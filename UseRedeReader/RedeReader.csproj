@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4B9D25CA-65BB-48AE-8EBA-121413EE2DE6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RedeReader</RootNamespace>
+    <AssemblyName>RedeReader</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Rest.ClientRuntime, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Rest.ClientRuntime.2.3.2\lib\net45\Microsoft.Rest.ClientRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Z.EntityFramework.Extensions, Version=3.18.5.0, Culture=neutral, PublicKeyToken=59b66d028979105b, processorArchitecture=MSIL">
+      <HintPath>..\packages\Z.EntityFramework.Extensions.3.18.5\lib\net45\Z.EntityFramework.Extensions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AquirerClient\AquirerClient.cs" />
+    <Compile Include="Class1.cs" />
+    <Compile Include="Files\CreditoFile.cs" />
+    <Compile Include="Files\DebitoFile.cs" />
+    <Compile Include="Files\FinanceiroFile.cs" />
+    <Compile Include="Lines\Credito\Registro002HeaderDoArquivo.cs" />
+    <Compile Include="Lines\Credito\Registro006RVRotativo.cs" />
+    <Compile Include="Lines\Credito\Registro008CVNSURotativo.cs" />
+    <Compile Include="Lines\Credito\Registro010RVparceladoSemJuros.cs" />
+    <Compile Include="Lines\Credito\Registro014ParcelasParceladoSemJuros.cs" />
+    <Compile Include="Lines\Credito\Registro12CVNSUParceladoSemJuros.cs" />
+    <Compile Include="Lines\Debito\Registro00.cs" />
+    <Compile Include="Lines\Debito\Registro05.cs" />
+    <Compile Include="Lines\Financeiro\Registro035AjustesDesagendamentos.cs" />
+    <Compile Include="Lines\Financeiro\Registro036AntecipacoesRAV.cs" />
+    <Compile Include="Models\Credito\CVNsuParceladoSemJurosModel.cs" />
+    <Compile Include="Models\Credito\CvNsuRotativoModel.cs" />
+    <Compile Include="Models\Credito\HeaderModel.cs" />
+    <Compile Include="Models\Credito\ParcelasParceladoSemJurosModel.cs" />
+    <Compile Include="Models\Credito\RequestModel.cs" />
+    <Compile Include="Models\Credito\RvParceladoSemJurosModel.cs" />
+    <Compile Include="Models\Credito\RvRotativModel.cs" />
+    <Compile Include="Models\Credito\TrailerModel.cs" />
+    <Compile Include="Models\Debito\ComprovanteVendaModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RedeEdi.cs" />
+    <Compile Include="SplitApiClient\ISplitApiClient.cs" />
+    <Compile Include="SplitApiClient\Models\BoletoConfirmModel.cs" />
+    <Compile Include="SplitApiClient\Models\CreditCardPaymentModel.cs" />
+    <Compile Include="SplitApiClient\Models\GatewayConfirmModel.cs" />
+    <Compile Include="SplitApiClient\Models\GatewayEcommerceConfirmModel.cs" />
+    <Compile Include="SplitApiClient\SplitApiClient.cs" />
+    <Compile Include="SplitApiClient\SplitApiClientExtensions.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\mil\conciliation\base-reader\BaseReader\BaseReader.csproj">
+      <Project>{ca34d819-9828-4871-a417-52294a9bd5a4}</Project>
+      <Name>BaseReader</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SplitCommon\SplitCommon.csproj">
+      <Project>{a206c9b5-c60f-4ffc-9173-f8e11af4845b}</Project>
+      <Name>SplitCommon</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SplitData\SplitData.csproj">
+      <Project>{8acda3d2-56b9-4864-90ea-18a268d93933}</Project>
+      <Name>SplitData</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

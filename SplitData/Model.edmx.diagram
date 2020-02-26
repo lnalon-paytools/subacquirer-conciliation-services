@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="177ba7fd65344ffabb302794efc04de2" Name="Diagram1">
+        <EntityTypeShape EntityType="SplitDataModel.Acquirer" Width="1.5" PointX="1.5" PointY="94.5" />
+        <EntityTypeShape EntityType="SplitDataModel.AcquirerCode" Width="1.5" PointX="3.75" PointY="94.5" />
+        <EntityTypeShape EntityType="SplitDataModel.AcquirerCodeMcc" Width="1.5" PointX="6" PointY="119.125" />
+        <EntityTypeShape EntityType="SplitDataModel.AcquirerCodeTaxes" Width="1.5" PointX="26.75" PointY="106.5" />
+        <EntityTypeShape EntityType="SplitDataModel.AcquirerHostResponse" Width="1.5" PointX="27.5" PointY="111" />
+        <EntityTypeShape EntityType="SplitDataModel.AlertFor" Width="1.5" PointX="8.25" PointY="120.375" />
+        <EntityTypeShape EntityType="SplitDataModel.Alerts" Width="1.5" PointX="6" PointY="111.875" />
+        <EntityTypeShape EntityType="SplitDataModel.AntecipationRequest" Width="1.5" PointX="14.25" PointY="124" />
+        <EntityTypeShape EntityType="SplitDataModel.AntecipationRequestStatus" Width="1.5" PointX="12" PointY="115.125" />
+        <EntityTypeShape EntityType="SplitDataModel.Apps" Width="1.5" PointX="14.25" PointY="152.625" />
+        <EntityTypeShape EntityType="SplitDataModel.AppsCaptureType" Width="1.5" PointX="16.5" PointY="140.25" />
+        <EntityTypeShape EntityType="SplitDataModel.Bank" Width="1.5" PointX="3.75" PointY="146.875" />
+        <EntityTypeShape EntityType="SplitDataModel.BankAccount" Width="1.5" PointX="17.25" PointY="113.125" />
+        <EntityTypeShape EntityType="SplitDataModel.BankFileConfiguration" Width="1.5" PointX="19.5" PointY="108.375" />
+        <EntityTypeShape EntityType="SplitDataModel.BankFiles" Width="1.5" PointX="19.5" PointY="113.375" />
+        <EntityTypeShape EntityType="SplitDataModel.Bins" Width="1.5" PointX="5.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SplitDataModel.BoletoMdr" Width="1.5" PointX="6" PointY="125.75" />
+        <EntityTypeShape EntityType="SplitDataModel.BoletoNegotiation" Width="1.5" PointX="17.25" PointY="135.75" />
+        <EntityTypeShape EntityType="SplitDataModel.Brand" Width="1.5" PointX="24.5" PointY="118.375" />
+        <EntityTypeShape EntityType="SplitDataModel.CalendarHolidays" Width="1.5" PointX="7.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CaptureMethodTerminals" Width="1.5" PointX="16.5" PointY="119.375" />
+        <EntityTypeShape EntityType="SplitDataModel.CaptureMethodTerminals_bkp" Width="1.5" PointX="0.75" PointY="8.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccount" Width="1.5" PointX="9.5" PointY="161.375" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccountTransaction" Width="1.5" PointX="11.75" PointY="158.375" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccountTransactionData" Width="1.5" PointX="14" PointY="159.625" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccountTransactionDataUnregistered" Width="1.5" PointX="14" PointY="193.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccountTransactionMerchant" Width="1.5" PointX="11.25" PointY="139.25" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccountTransactionParcel" Width="1.5" PointX="14" PointY="176.5" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccountTransactionParcelUnregistered" Width="1.5" PointX="14" PointY="190.25" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackAccountTransactionProducts" Width="1.5" PointX="29" PointY="132.625" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackAccountTransactionRating" Width="1.5" PointX="14" PointY="164.625" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackAccountTransactionRatingTags" Width="1.5" PointX="16.25" PointY="164.875" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccountTransactionUnregistered" Width="1.5" PointX="11.75" PointY="190.875" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackAccountTransferer" Width="1.5" PointX="2.75" PointY="8.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackAnswer" Width="1.5" PointX="32" PointY="150.5" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackDailyTransactionByCustomer" Width="1.5" PointX="16.25" PointY="132.125" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackInviteFriends" Width="1.5" PointX="21.25" PointY="163.25" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackInviteLink" Width="1.5" PointX="16.75" PointY="155.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackInviteLinkCustomers" Width="1.5" PointX="19" PointY="147.5" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackInviteRedeem" Width="1.5" PointX="21.25" PointY="160.5" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackInvites" Width="1.5" PointX="19" PointY="155.375" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackMerchantsTags" Width="1.5" PointX="9" PointY="116" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackPlan" Width="1.5" PointX="0.75" PointY="2.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackPlanCustomer" Width="1.5" PointX="3" PointY="4.375" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackPlanInvitation" Width="1.5" PointX="3" PointY="1.125" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackProductMerchant" Width="1.5" PointX="26.75" PointY="148.625" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackProvider" Width="1.5" PointX="15" PointY="181" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackProviderCustomers" Width="1.5" PointX="17.25" PointY="150.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackQuestion" Width="1.5" PointX="29.75" PointY="146.625" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackSurvey" Width="1.5" PointX="24.5" PointY="158.125" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackSurveyQuestion" Width="1.5" PointX="29.75" PointY="154" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackSurveySent" Width="1.5" PointX="26.75" PointY="155.5" />
+        <EntityTypeShape EntityType="SplitDataModel.CashBackTransactionType" Width="1.5" PointX="9.5" PointY="158.5" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackVoucher" Width="1.5" PointX="5.25" PointY="213.375" />
+        <EntityTypeShape EntityType="SplitDataModel.CashbackVoucherCustomer" Width="1.5" PointX="7.5" PointY="214.5" />
+        <EntityTypeShape EntityType="SplitDataModel.Client" Width="1.5" PointX="5.75" PointY="79.25" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantPartner" Width="1.5" PointX="5.25" PointY="182.375" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchants" Width="1.5" PointX="3" PointY="120.75" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsActiveBlacklist" Width="1.5" PointX="5.25" PointY="199.875" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsAttributes" Width="1.5" PointX="5.25" PointY="108.625" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsBranch" Width="1.5" PointX="5.25" PointY="243" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsCashBack" Width="1.5" PointX="26.75" PointY="160.625" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsCurrentAccount" Width="1.5" PointX="5.25" PointY="246" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsFirstTransaction" Width="1.5" PointX="5.25" PointY="122.875" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsHotDeals" Width="1.5" PointX="5.25" PointY="137.875" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsPartners" Width="1.5" PointX="3" PointY="153.625" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsProducts" Width="1.5" PointX="5.25" PointY="105.625" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsProductTaxes" Width="1.5" PointX="7.5" PointY="105.5" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsRatingValues" Width="1.5" PointX="5.25" PointY="237.25" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsRental" Width="1.5" PointX="5.25" PointY="205.125" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsSellerCommission" Width="1.5" PointX="5.25" PointY="208.125" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsSellers" Width="1.5" PointX="5.25" PointY="231" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsSellersBlacklist" Width="1.5" PointX="11.25" PointY="125.25" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsSellersWhitelist" Width="1.5" PointX="13.25" PointY="132.25" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsTags" Width="1.5" PointX="11.25" PointY="122.375" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsTerminals" Width="1.5" PointX="7.5" PointY="242.875" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsTransaction" Width="1.5" PointX="9.75" PointY="181.125" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsTransactions" Width="1.5" PointX="5.25" PointY="223.25" />
+        <EntityTypeShape EntityType="SplitDataModel.ClientMerchantsUser" Width="1.5" PointX="5.25" PointY="234.125" />
+        <EntityTypeShape EntityType="SplitDataModel.CloudWalkCalback" Width="1.5" PointX="9.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CloVisa" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SplitDataModel.ConciliationFile" Width="1.5" PointX="4.75" PointY="10.75" />
+        <EntityTypeShape EntityType="SplitDataModel.ConciliationLog" Width="1.5" PointX="10.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CostCenter" Width="1.5" PointX="3" PointY="98.875" />
+        <EntityTypeShape EntityType="SplitDataModel.Currency" Width="1.5" PointX="7.25" PointY="161.5" />
+        <EntityTypeShape EntityType="SplitDataModel.CustomerInvitationMethodRegister" Width="1.5" PointX="11.25" PointY="177.625" />
+        <EntityTypeShape EntityType="SplitDataModel.CustomerPreferences" Width="1.5" PointX="11.25" PointY="170.125" />
+        <EntityTypeShape EntityType="SplitDataModel.CustomerPreferenceType" Width="1.5" PointX="6.75" PointY="10.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CustomerRequests" Width="1.5" PointX="17.25" PointY="124.375" />
+        <EntityTypeShape EntityType="SplitDataModel.CustomerRequestStatus" Width="1.5" PointX="15" PointY="111.75" />
+        <EntityTypeShape EntityType="SplitDataModel.CustomerRequestTypes" Width="1.5" PointX="15" PointY="114.875" />
+        <EntityTypeShape EntityType="SplitDataModel.Customers" Width="1.5" PointX="9" PointY="147.25" />
+        <EntityTypeShape EntityType="SplitDataModel.CustomersMerchantsFavorites" Width="1.5" PointX="5.25" PointY="228.5" />
+        <EntityTypeShape EntityType="SplitDataModel.CustumersComments" Width="1.5" PointX="11.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SplitDataModel.DashboardAccess" Width="1.5" PointX="11.25" PointY="166" />
+        <EntityTypeShape EntityType="SplitDataModel.data_anteriores" Width="1.5" PointX="11.75" PointY="9.75" />
+        <EntityTypeShape EntityType="SplitDataModel.DateClosingErrorLog" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SplitDataModel.Department" Width="1.5" PointX="12" PointY="101.125" />
+        <EntityTypeShape EntityType="SplitDataModel.EstablishmenTypes" Width="1.5" PointX="22.25" PointY="148.625" />
+        <EntityTypeShape EntityType="SplitDataModel.Flags" Width="1.5" PointX="7.5" PointY="181.875" />
+        <EntityTypeShape EntityType="SplitDataModel.GatewayStatus" Width="1.5" PointX="24.5" PointY="114.25" />
+        <EntityTypeShape EntityType="SplitDataModel.Installations" Width="1.5" PointX="7.5" PointY="131.75" />
+        <EntityTypeShape EntityType="SplitDataModel.LogicalNumber" Width="1.5" PointX="12.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SplitDataModel.LoginRegisterLogs" Width="1.5" PointX="8.75" PointY="12.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceAccount" Width="1.5" PointX="8" PointY="84.875" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceAccountTransaction" Width="1.5" PointX="10.25" PointY="128.5" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceAccountTransactionPayment" Width="1.5" PointX="12" PointY="152.875" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceAccountTransactionPaymentMerchant" Width="1.5" PointX="14.25" PointY="127.875" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceAccountTransactionPaymentTransactions" Width="1.5" PointX="18.5" PointY="131.875" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceAccountTransactionPaymentTransactions_bk" Width="1.5" PointX="10.75" PointY="12.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceBulkAnticipations" Width="1.5" PointX="14.25" PointY="141.625" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceBulkAnticipationsTransactions" Width="1.5" PointX="19.5" PointY="136.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MarketPlaceTransactionType" Width="1.5" PointX="8" PointY="135.875" />
+        <EntityTypeShape EntityType="SplitDataModel.Mcc" Width="1.5" PointX="0.75" PointY="120.875" />
+        <EntityTypeShape EntityType="SplitDataModel.Mdr" Width="1.5" PointX="3" PointY="115" />
+        <EntityTypeShape EntityType="SplitDataModel.MdrComposition" Width="1.5" PointX="5.25" PointY="115.875" />
+        <EntityTypeShape EntityType="SplitDataModel.MdrNegotiation" Width="1.5" PointX="13.5" PointY="118.625" />
+        <EntityTypeShape EntityType="SplitDataModel.MdrNegotiation_bk" Width="1.5" PointX="12.75" PointY="12.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MdrType" Width="1.5" PointX="0.75" PointY="118.125" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantAccount" Width="1.5" PointX="5.25" PointY="219.125" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantBalance" Width="1.5" PointX="7.5" PointY="169.5" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantBalanceBlocked" Width="1.5" PointX="18.75" PointY="193.875" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantBalanceFuture" Width="1.5" PointX="10.5" PointY="173.125" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantBalanceItem" Width="1.5" PointX="21.75" PointY="171.125" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantBalanceOperation" Width="1.5" PointX="7.5" PointY="218.25" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantBalanceOperationSale" Width="1.5" PointX="21.75" PointY="174.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantBankAccount" Width="1.5" PointX="14.25" PointY="136.125" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantCaptureMethod" Width="1.5" PointX="5.25" PointY="130.125" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantCaptureMethodAntecipation" Width="1.5" PointX="19.5" PointY="139.875" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantCoverImages" Width="1.5" PointX="26.75" PointY="144.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantDocument" Width="1.5" PointX="5.25" PointY="102.875" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantFile" Width="1.5" PointX="5.25" PointY="240" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPayment" Width="1.5" PointX="16.5" PointY="168.375" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPaymentFrequency" Width="1.5" PointX="5.25" PointY="210.625" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPaymentOperation" Width="1.5" PointX="21.5" PointY="131.25" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPaymentOperationSituation" Width="1.5" PointX="21.5" PointY="154.375" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPaymentOperationStatus" Width="1.5" PointX="21.5" PointY="151.5" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPaymentOperationStatusHistory" Width="1.5" PointX="23.75" PointY="137.625" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPaymentPeriod" Width="1.5" PointX="14.25" PointY="168.25" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPaymentStatus" Width="1.5" PointX="14.25" PointY="173.125" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantPaymentType" Width="1.5" PointX="14.25" PointY="170.875" />
+        <EntityTypeShape EntityType="SplitDataModel.Merchants" Width="1.5" PointX="24.5" PointY="146" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantsRatings" Width="1.5" PointX="29.75" PointY="150.625" />
+        <EntityTypeShape EntityType="SplitDataModel.MerchantStatus" Width="1.5" PointX="0.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MobileCarrier" Width="1.5" PointX="12" PointY="149.625" />
+        <EntityTypeShape EntityType="SplitDataModel.MobileCarrierApn" Width="1.5" PointX="12" PointY="146.625" />
+        <EntityTypeShape EntityType="SplitDataModel.MobileSimCard" Width="1.5" PointX="14.25" PointY="147.625" />
+        <EntityTypeShape EntityType="SplitDataModel.MobileSimCardHistorical" Width="1.5" PointX="5.25" PointY="142.25" />
+        <EntityTypeShape EntityType="SplitDataModel.MobileStatus" Width="1.5" PointX="13.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MovementType" Width="1.5" PointX="5.25" PointY="170.375" />
+        <EntityTypeShape EntityType="SplitDataModel.PaymentGateway" Width="1.5" PointX="22.25" PointY="114.375" />
+        <EntityTypeShape EntityType="SplitDataModel.PaymentGatewayTransaction" Width="1.5" PointX="29.75" PointY="107.5" />
+        <EntityTypeShape EntityType="SplitDataModel.PaymentLog" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SplitDataModel.PaymentOperation" Width="1.5" PointX="19.25" PointY="144" />
+        <EntityTypeShape EntityType="SplitDataModel.PaymentOperationReturn" Width="1.5" PointX="21.5" PointY="156.875" />
+        <EntityTypeShape EntityType="SplitDataModel.PhoneRegister" Width="1.5" PointX="11.25" PointY="186.375" />
+        <EntityTypeShape EntityType="SplitDataModel.PlataformType" Width="1.5" PointX="3" PointY="150.375" />
+        <EntityTypeShape EntityType="SplitDataModel.Product" Width="1.5" PointX="24.5" PointY="153.625" />
+        <EntityTypeShape EntityType="SplitDataModel.ProductList" Width="1.5" PointX="13.75" PointY="9.75" />
+        <EntityTypeShape EntityType="SplitDataModel.Rental" Width="1.5" PointX="8.25" PointY="123.875" />
+        <EntityTypeShape EntityType="SplitDataModel.RentalConfiguration" Width="1.5" PointX="16.5" PointY="143.375" />
+        <EntityTypeShape EntityType="SplitDataModel.RentalMdr" Width="1.5" PointX="14.25" PointY="155" />
+        <EntityTypeShape EntityType="SplitDataModel.RentalMdrComposition" Width="1.5" PointX="19.5" PointY="119.125" />
+        <EntityTypeShape EntityType="SplitDataModel.RentalPeriod" Width="1.5" PointX="2.75" PointY="14.75" />
+        <EntityTypeShape EntityType="SplitDataModel.RentalRange" Width="1.5" PointX="6" PointY="146.25" />
+        <EntityTypeShape EntityType="SplitDataModel.RentalRanges" Width="1.5" PointX="4.75" PointY="14.75" />
+        <EntityTypeShape EntityType="SplitDataModel.Rentals" Width="1.5" PointX="14.75" PointY="12.75" />
+        <EntityTypeShape EntityType="SplitDataModel.RentalType" Width="1.5" PointX="15.75" PointY="4.75" />
+        <EntityTypeShape EntityType="SplitDataModel.RentEstablishments" Width="1.5" PointX="8.25" PointY="142.625" />
+        <EntityTypeShape EntityType="SplitDataModel.Sale" Width="1.5" PointX="26.75" PointY="127.75" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleAcquirer" Width="1.5" PointX="24.5" PointY="108.75" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleBoleto" Width="1.5" PointX="24.5" PointY="130.625" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleClosing" Width="1.5" PointX="15.75" PointY="7.75" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleHistory" Width="1.5" PointX="14.75" PointY="15.75" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleInstallment" Width="1.5" PointX="19.5" PointY="122.5" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleMetadata" Width="1.5" PointX="29" PointY="140.25" />
+        <EntityTypeShape EntityType="SplitDataModel.SalesInBankFile" Width="1.5" PointX="21.75" PointY="121.375" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleStatus" Width="1.5" PointX="22.25" PointY="141.875" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleStatusHistorical" Width="1.5" PointX="21.75" PointY="124.125" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleType" Width="1.5" PointX="1.5" PointY="110.875" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleWithoutEC" Width="1.5" PointX="27.75" PointY="120.625" />
+        <EntityTypeShape EntityType="SplitDataModel.SaleWithoutECInstallment" Width="1.5" PointX="32" PointY="130.875" />
+        <EntityTypeShape EntityType="SplitDataModel.ScheduleCommand" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SplitDataModel.Square" Width="1.5" PointX="6.75" PointY="16.75" />
+        <EntityTypeShape EntityType="SplitDataModel.Stock" Width="1.5" PointX="12" PointY="106.625" />
+        <EntityTypeShape EntityType="SplitDataModel.StoneTransactions" Width="1.5" PointX="8.75" PointY="16.75" />
+        <EntityTypeShape EntityType="SplitDataModel.SubAcquirersAccount" Width="1.5" PointX="8" PointY="89.125" />
+        <EntityTypeShape EntityType="SplitDataModel.TeaserCity" Width="1.5" PointX="16.75" PointY="10.75" />
+        <EntityTypeShape EntityType="SplitDataModel.TeaserCityCustomer" Width="1.5" PointX="16.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SplitDataModel.Terminal" Width="1.5" PointX="14.25" PointY="103.5" />
+        <EntityTypeShape EntityType="SplitDataModel.TerminalHistorical" Width="1.5" PointX="8.25" PointY="139.25" />
+        <EntityTypeShape EntityType="SplitDataModel.TerminalManufacturer" Width="1.5" PointX="9.75" PointY="109.625" />
+        <EntityTypeShape EntityType="SplitDataModel.TerminalModel" Width="1.5" PointX="12" PointY="110.125" />
+        <EntityTypeShape EntityType="SplitDataModel.TerminalPlataform" Width="1.5" PointX="12" PointY="104.125" />
+        <EntityTypeShape EntityType="SplitDataModel.TerminalStatus" Width="1.5" PointX="12" PointY="98.875" />
+        <EntityTypeShape EntityType="SplitDataModel.TerminalType" Width="1.5" PointX="9.75" PointY="112.125" />
+        <EntityTypeShape EntityType="SplitDataModel.Timezone" Width="1.5" PointX="5.75" PointY="2.125" />
+        <EntityTypeShape EntityType="SplitDataModel.TimezoneAdjustmentRule" Width="1.5" PointX="8" PointY="1" />
+        <EntityTypeShape EntityType="SplitDataModel.TradeRepresentative" Width="1.5" PointX="9" PointY="100" />
+        <EntityTypeShape EntityType="SplitDataModel.TradeRepresentativeClients" Width="1.5" PointX="11.25" PointY="142.25" />
+        <EntityTypeShape EntityType="SplitDataModel.transacoes_naop1" Width="1.5" PointX="16.75" PointY="16.75" />
+        <EntityTypeShape EntityType="SplitDataModel.TransactionProfile" Width="1.5" PointX="0.75" PointY="114.625" />
+        <EntityTypeShape EntityType="SplitDataModel.TransactionProfileBrand" Width="1.5" PointX="26.75" PointY="117" />
+        <EntityTypeShape EntityType="SplitDataModel.TransactionsConciliationLog" Width="1.5" PointX="24.75" PointY="124.25" />
+        <EntityTypeShape EntityType="SplitDataModel.TypeSalePaymentPrevision" Width="1.5" PointX="0.75" PointY="17.75" />
+        <EntityTypeShape EntityType="SplitDataModel.ZipCodes" Width="1.5" PointX="17.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SplitDataModel.MdrNegotiation_AJustes" Width="1.5" PointX="10.75" PointY="17.75" />
+        <EntityTypeShape EntityType="SplitDataModel.C_Sheet_1__" Width="1.5" PointX="2.75" PointY="18.75" />
+        <EntityTypeShape EntityType="SplitDataModel.C_Sheet_1____" Width="1.5" PointX="18.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SplitDataModel.C_Sheet_1_______" Width="1.5" PointX="18.75" PointY="11.75" />
+        <EntityTypeShape EntityType="SplitDataModel.C_Sheet_1___de" Width="1.5" PointX="12.75" PointY="18.75" />
+        <EntityTypeShape EntityType="SplitDataModel.transacoes_naop" Width="1.5" PointX="18.75" PointY="16.75" />
+        <AssociationConnector Association="SplitDataModel.FK_AcquirerCode_Acquirer" />
+        <AssociationConnector Association="SplitDataModel.FK_PaymentGatewayTransaction_Acquirer" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_Acquirer" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleAcquirer_Acquirer" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleWithoutEC_Acquirer" />
+        <AssociationConnector Association="SplitDataModel.FK_AcquirerCodeMcc_AcquirerCode" />
+        <AssociationConnector Association="SplitDataModel.FK_AcquirerCodeTaxes_AcquirerCode" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_AcquirerCode" />
+        <AssociationConnector Association="SplitDataModel.FK_AcquirerCodeMcc_Mcc" />
+        <AssociationConnector Association="SplitDataModel.FK_AcquirerCodeTaxes_Brand" />
+        <AssociationConnector Association="SplitDataModel.FK_AcquirerCodeTaxes_MdrTransactionProfile" />
+        <AssociationConnector Association="SplitDataModel.PaymentGatewayTransaction_HostResponseId_FK" />
+        <AssociationConnector Association="SplitDataModel.FK_AlertFor_Alerts" />
+        <AssociationConnector Association="SplitDataModel.FK_AlertFor_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_AntecipationRequest_AntecipationRequestStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_AntecipationRequest_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_AppsCaptureType_Apps" />
+        <AssociationConnector Association="SplitDataModel.FK_AppsCaptureType_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_BankAccount_Bank" />
+        <AssociationConnector Association="SplitDataModel.FK_BankFiles_Bank" />
+        <AssociationConnector Association="SplitDataModel.FK_BoletoMdr_Bank" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBankAccount_Bank" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperation_Bank" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleBoleto_Bank" />
+        <AssociationConnector Association="SplitDataModel.FK_BankFileConfiguration_BankAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_BankFiles_BankAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPayment_BankFiles" />
+        <AssociationConnector Association="SplitDataModel.FK_SalesInBankFile_BankFiles" />
+        <AssociationConnector Association="SplitDataModel.FK_BoletoMdr_Mcc" />
+        <AssociationConnector Association="SplitDataModel.FK_BoletoNegotiation_BoletoMdr" />
+        <AssociationConnector Association="SplitDataModel.FK_BoletoNegotiation_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_BoletoNegotiation_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleBoleto_BoletoNegotiation" />
+        <AssociationConnector Association="SplitDataModel.FK_MdrNegotiation_Brand" />
+        <AssociationConnector Association="SplitDataModel.FK_PaymentGatewayTransaction_Brand" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_Brand" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleAcquirer_Brand" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleWithoutEC_Brand" />
+        <AssociationConnector Association="SplitDataModel.FK_TransactionProfileBrand_Brand" />
+        <AssociationConnector Association="SplitDataModel.FK_CaptureMethodTerminals_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_CaptureMethodTerminals_MobileSimCard" />
+        <AssociationConnector Association="SplitDataModel.FK_CaptureMethodTerminals_Terminal" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_CaptureMethodTerminals" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccount_Customers" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccountTransaction_CashbackAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomerCashBackAccount_Currency" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackAccountTransaction_CashBackTransactionType" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackAccountTransactionData_CashBackAccountTransaction" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackAccountTransactionMerchant_CashBackAccountTransaction" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackAccountTransactionParcel_CashBackAccountTransaction" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccountTransactionProducts_CashBackAccountTransaction" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccountTransactionRating_CashBackAccountTransaction" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackSurveySent_CashBackAccountTransaction" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackDailyTransactionByCustomer_CashBackAccountTransactionData" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackAccountTransactionDataUnregistered_CashBackAccountTransactionUnregistered" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackAccountTransactionMerchant_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackAccountTransactionParcelUnregistered_CashBackAccountTransactionUnregistered" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccountTransactionProducts_CashbackProductMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccountTransactionProducts_Merchant" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccountTransactionProducts_Product" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccountTransactionProducts_Sale" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAccountTransactionRatingTags_CashbackAccountTransactionRating" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackAccountTransactionUnregistered_CashBackTransactionType" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAnswer_CashbackQuestion" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAnswer_CashbackSurvey" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAnswer_CashbackSurveyQuestion" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAnswer_CashbackSurveySent" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAnswer_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackAnswer_Merchant" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackDailyTransactionByCustomer_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackDailyTransactionByCustomer_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackInviteFriend_CashBackInvite" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackInvite_CashbackInviteLink" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackInviteLink_CashBackTransactionType" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackInviteLink_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackInviteLinkCustomers_CashbackInviteLink" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackInviteLinkCustomers_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackInviteRedeem_CashBackInvite" />
+        <AssociationConnector Association="SplitDataModel.FK_CashBackInvite_Customer" />
+        <AssociationConnector Association="SplitDataModel.FkyCliMerTagCasBacMerTag00" />
+        <AssociationConnector Association="SplitDataModel.FkyMerTagMerTag00" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackPlanCustomer_CashbackPlan" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackPlanInvitation_CashbackPlan" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackProductMerchant_Merchant" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackProductMerchant_Product" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackProvider_Client" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackProvider_Currency" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackProviderCustomers_CashbackProvider" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackProviderCustomers_Customers" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackSurveyQuestion_CashbackQuestion" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackSurveyQuestion_CashbackSurvey" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackSurveySent_SurveyCashback" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackSurveySent_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackSurveySent_Merchant" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackVoucher_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackVoucherCustomer_CashbackVoucher" />
+        <AssociationConnector Association="SplitDataModel.FK_CashbackVoucherCustomer_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_SubAcquirersAccountTransaction_Client" />
+        <AssociationConnector Association="SplitDataModel.FK_SubAcquirersAccountTransaction_Client2" />
+        <AssociationConnector Association="SplitDataModel.FK__ClientMer__Clien__68536ACF" />
+        <AssociationConnector Association="SplitDataModel.FK__MerchantD__Clien__1C0818FF" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsAttributes_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsBranch_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsCurrentAccount_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsHotDeals_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsProducts_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsRatingValues_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsRental_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsSellerCommission_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsSellers_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsTransaction_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsTransactions_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsUser_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_CMABlacklist_ClientMerchantId" />
+        <AssociationConnector Association="SplitDataModel.FK_CMSBlacklist_ClientMerchantId" />
+        <AssociationConnector Association="SplitDataModel.FK_CMSWhitelist_ClientMerchantId" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomerRequests_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomersMerchantsFavorite_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_Installations_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransaction_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransactionPaymentMerchant_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransactionPaymentTransactions_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceBulkAnticipation_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantAccount_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalance_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceFuture_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBankAccount_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantCaptureMethod_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantCaptureMethodAntecipation_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantFile_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPayment_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentFrequency_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperationStatusHistory_ClientMerchantId" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantSub_Mcc" />
+        <AssociationConnector Association="SplitDataModel.FK_MobileSimCardHistorical_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_Rental_ClientMerchantId" />
+        <AssociationConnector Association="SplitDataModel.FK_RentalConfiguration_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_RentEstablishments_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleBoleto_ClientMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_TerminalHistorical_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.FK_TradeRepresentativeClients_ClientMerchants" />
+        <AssociationConnector Association="SplitDataModel.fky_ClientMerchantsFirstTransaction_ClientMerchants_00" />
+        <AssociationConnector Association="SplitDataModel.FkyCliMerTagCliMer00" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsTerminals_ClientMerchantsBranch" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsCashBacks_Merchants" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsHotDeals_ClientMerchantsPartners" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsProductTaxes_ClientMerchantsProducts" />
+        <AssociationConnector Association="SplitDataModel.FK_CMSBlacklist_CustomerId" />
+        <AssociationConnector Association="SplitDataModel.FK_CMSWhitelist_CustomerId" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsTransaction_ClientMerchantsTerminals" />
+        <AssociationConnector Association="SplitDataModel.FK_ClientMerchantsTransaction_Flags" />
+        <AssociationConnector Association="SplitDataModel.FK_MdrComposition_CostCenter" />
+        <AssociationConnector Association="SplitDataModel.FK_RentalMdrComposition_CostCenter" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomerInvitationMethodRegister_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomerPreferences_Customers" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomerRequests_CustomerRequestStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomerRequests_CustomerRequestTypes" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomerRequests_MobileCarriers" />
+        <AssociationConnector Association="SplitDataModel.FK_CustomerRequests_TerminalModels" />
+        <AssociationConnector Association="SplitDataModel.FK_DashboardAccess_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransaction_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantsRating_Customer" />
+        <AssociationConnector Association="SplitDataModel.FK_PhoneRegister_Customers" />
+        <AssociationConnector Association="SplitDataModel.FK_Terminal_Department" />
+        <AssociationConnector Association="SplitDataModel.FK_Merchants_EstablishmenType" />
+        <AssociationConnector Association="SplitDataModel.FK_GatewayStatus_PaymentGateway" />
+        <AssociationConnector Association="SplitDataModel.FK_PaymentGatewayTransaction_GatewayStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_GatewayStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_Installations_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_Installations_MobileSimCard" />
+        <AssociationConnector Association="SplitDataModel.FK_Installations_Terminal" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceBulkAnticipations_MarketPlaceAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_SubAcquirersAccountTransaction_SubAcquirersAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransaction_Sale" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransactionPaymentTransactions_MarketPlaceAccountTransaction" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceBulkAnticipationsTransactions_MarketPlaceAccountTransaction" />
+        <AssociationConnector Association="SplitDataModel.FK_SubAcquirersAccountTransaction_SubAcquirersTransactionType" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransactionPaymentMerchant_MarketPlaceAccountTransactionPayment" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransactionPaymentTransactions_MarketPlaceAccountTransactionPayment" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceAccountTransactionPaymentTransaction_MarketPlaceAccountTransactionPaymentMerchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MarketPlaceBulkAnticipationsTransactions_MarketPlaceBulkAnticipations" />
+        <AssociationConnector Association="SplitDataModel.FK_Mdr_Mcc" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantCaptureMethod_Mcc" />
+        <AssociationConnector Association="SplitDataModel.FK_Mdr_MdrTransactionProfile" />
+        <AssociationConnector Association="SplitDataModel.FK_Mdr_MdrType" />
+        <AssociationConnector Association="SplitDataModel.FK_MdrComposition_Mdr" />
+        <AssociationConnector Association="SplitDataModel.FK_MdrNegotiation_Mdr" />
+        <AssociationConnector Association="SplitDataModel.FK_MdrNegotiation_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_MdrNegotiation" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalance_MerchantAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceBlocked_MerchantAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceFuture_MerchantAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceIten_MerchantAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceOperation_MerchantAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPayment_MerchantAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalance_MovementType" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceIten_MerchantBalance" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceBlocked_MerchantPayment" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceIten_Sale" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceIten_SaleInstallment" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceOperation_MovementType" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantBalanceOperation_PaymentBalanceOperationId" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantMovementObject_MerchantBalanceOperation" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantMovementObject_Sale" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantMovementObject_SaleInstallment" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPayment_MerchantBankAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperation_MerchantBankAccount" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantCaptureMethodAntecipation_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPlataformType_PlataformType" />
+        <AssociationConnector Association="SplitDataModel.FK_RentalConfiguration_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleBoleto_MerchantCaptureMethod" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantCoverImages_Merchant" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPayment_MerchantPaymentPeriod" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPayment_MerchantPaymentStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPayment_MerchantPaymentType" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperation_PaymentTranferer" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperationStatusHistory_OperationId" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperationStatusHistory_MerchantPaymentOperationSituationId" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperationStatusHistory_MerchantPaymentOperationStatusId" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperationStatusHistory_PaymentOperationId" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantPaymentOperationStatusHistory_PaymentOperationReturnId" />
+        <AssociationConnector Association="SplitDataModel.FK_MerchantsRating_Merchants" />
+        <AssociationConnector Association="SplitDataModel.FK_MobileSimCard_MobileCarrier" />
+        <AssociationConnector Association="SplitDataModel.FK_MobileSimCard_MobileCarrierApn" />
+        <AssociationConnector Association="SplitDataModel.FK_MobileSimCardHistorical_MobileSimCard" />
+        <AssociationConnector Association="SplitDataModel.FK_PaymentGatewayTransaction_PaymentGateway" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_PaymentGateway" />
+        <AssociationConnector Association="SplitDataModel.FK_Rental_TerminalModel" />
+        <AssociationConnector Association="SplitDataModel.FK_RentalConfiguration_RentalMdr" />
+        <AssociationConnector Association="SplitDataModel.FK_RentalMdr_TerminalModel" />
+        <AssociationConnector Association="SplitDataModel.FK_RentalMdrComposition_RentalMdr" />
+        <AssociationConnector Association="SplitDataModel.FK_RentEstablishments_RentalRange" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_SaleAcquirer" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_SaleStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_SaleType" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleHistorical_Sale" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleInstallment_Sale" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleMetadata_Sale" />
+        <AssociationConnector Association="SplitDataModel.TransactionConciliationLog_SALE_FK" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleBoleto_SaleStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleInstallment_SaleStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_SalesInBankFile_SaleInstallment" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleStatusHistorical_SaleInstallment" />
+        <AssociationConnector Association="SplitDataModel.TransactionConciliationLog_Installments_FK" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleHistorical_SaleStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleWithoutEC_SaleStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleWithoutECInstallment_SaleStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleWithoutEC_SaleType" />
+        <AssociationConnector Association="SplitDataModel.FK_TransactionProfile_SaleType" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleWithoutECInstallment_SaleWithoutEC" />
+        <AssociationConnector Association="SplitDataModel.FK_Terminal_Stock" />
+        <AssociationConnector Association="SplitDataModel.FK_Terminal_TerminalModel" />
+        <AssociationConnector Association="SplitDataModel.FK_Terminal_TerminalPlataformType" />
+        <AssociationConnector Association="SplitDataModel.FK_Terminal_TerminalStatus" />
+        <AssociationConnector Association="SplitDataModel.FK_TerminalHistorical_Terminal" />
+        <AssociationConnector Association="SplitDataModel.FK_TerminalModel_TerminalManufacturer" />
+        <AssociationConnector Association="SplitDataModel.FK_TerminalModel_TerminalType" />
+        <AssociationConnector Association="SplitDataModel.FK_TimezoneAdjustmentRule_Timezone" />
+        <AssociationConnector Association="SplitDataModel.FK_TradeRepresentativeClients_TradeRepresentative" />
+        <AssociationConnector Association="SplitDataModel.FK_TransactionProfileBrand_TransactionProfile" />
+        <AssociationConnector Association="SplitDataModel.AntecipationRequest_SaleInstallment" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

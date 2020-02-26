@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3bcc03420cc545bcabd5c2f056dba057" Name="Diagram1" ZoomLevel="63">
+        <EntityTypeShape EntityType="ConciliationModel.AcquirerFile" Width="1.5" PointX="3" PointY="33.5" />
+        <EntityTypeShape EntityType="ConciliationModel.Acquirers" Width="1.5" PointX="0.75" PointY="17.625" />
+        <EntityTypeShape EntityType="ConciliationModel.Affiliate" Width="1.5" PointX="5.75" PointY="0.75" />
+        <EntityTypeShape EntityType="ConciliationModel.Brand" Width="1.5" PointX="0.75" PointY="25.875" />
+        <EntityTypeShape EntityType="ConciliationModel.BrandAcquirer" Width="1.5" PointX="3" PointY="22.375" />
+        <EntityTypeShape EntityType="ConciliationModel.ClientTransaction" Width="1.5" PointX="0.75" PointY="2.5" />
+        <EntityTypeShape EntityType="ConciliationModel.ClientTransactionMetadata" Width="1.5" PointX="3" PointY="1.125" />
+        <EntityTypeShape EntityType="ConciliationModel.ClientTransactionPayment" Width="1.5" PointX="3" PointY="3.875" />
+        <EntityTypeShape EntityType="ConciliationModel.Currency" Width="1.5" PointX="8.25" PointY="29.875" />
+        <EntityTypeShape EntityType="ConciliationModel.Establishment" Width="1.5" PointX="3" PointY="30" />
+        <EntityTypeShape EntityType="ConciliationModel.EstablishmentsTerminal" Width="1.5" PointX="5.25" PointY="24.25" />
+        <EntityTypeShape EntityType="ConciliationModel.FinancialEvents" Width="1.5" PointX="8.25" PointY="25.875" />
+        <EntityTypeShape EntityType="ConciliationModel.FinancialEventType" Width="1.5" PointX="3.75" PointY="12.875" />
+        <EntityTypeShape EntityType="ConciliationModel.FinancialEventTypeAcquirer" Width="1.5" PointX="6" PointY="14.375" />
+        <EntityTypeShape EntityType="ConciliationModel.InstallmentType" Width="1.5" PointX="3.75" PointY="9.875" />
+        <EntityTypeShape EntityType="ConciliationModel.InstallmentTypeAcquirer" Width="1.5" PointX="6" PointY="18.375" />
+        <EntityTypeShape EntityType="ConciliationModel.PoiType" Width="1.5" PointX="0.75" PointY="22.875" />
+        <EntityTypeShape EntityType="ConciliationModel.PoiTypeAcquirer" Width="1.5" PointX="3" PointY="18.375" />
+        <EntityTypeShape EntityType="ConciliationModel.Sale" Width="1.5" PointX="10.5" PointY="23.25" />
+        <EntityTypeShape EntityType="ConciliationModel.SalesFields" Width="1.5" PointX="12.75" PointY="35.375" />
+        <EntityTypeShape EntityType="ConciliationModel.SalesParcel" Width="1.5" PointX="12.75" PointY="23.5" />
+        <EntityTypeShape EntityType="ConciliationModel.SalesParcelCancel" Width="1.5" PointX="15" PointY="23.75" />
+        <EntityTypeShape EntityType="ConciliationModel.SalesParcelChargeback" Width="1.5" PointX="15" PointY="27.25" />
+        <EntityTypeShape EntityType="ConciliationModel.Status" Width="1.5" PointX="10.5" PointY="20" />
+        <EntityTypeShape EntityType="ConciliationModel.TypeSale" Width="1.5" PointX="0.75" PointY="14.875" />
+        <EntityTypeShape EntityType="ConciliationModel.TypeSaleAcquirer" Width="1.5" PointX="3" PointY="15.5" />
+        <AssociationConnector Association="ConciliationModel.FK_AcquirerFile_Acquirers" />
+        <AssociationConnector Association="ConciliationModel.fk_FinancialEvents_File" />
+        <AssociationConnector Association="ConciliationModel.FK_Sale_AcquirerFile" />
+        <AssociationConnector Association="ConciliationModel.fk_BrandAcquirer_Acquirer" />
+        <AssociationConnector Association="ConciliationModel.FK_Establishment_Acquirer" />
+        <AssociationConnector Association="ConciliationModel.fk_FinancialEventTypeAcquirer_Acquirer" />
+        <AssociationConnector Association="ConciliationModel.FK_InstallmentTypeAcquirer_Acquirers" />
+        <AssociationConnector Association="ConciliationModel.fk_PoiTypeAcquirer_Acquirer" />
+        <AssociationConnector Association="ConciliationModel.FK_TypeSaleAcquirer_Acquirers" />
+        <AssociationConnector Association="ConciliationModel.fk_BrandAcquirer_Brande" />
+        <AssociationConnector Association="ConciliationModel.FK_Sale_BrandAcquirer" />
+        <AssociationConnector Association="ConciliationModel.FK_ClientTransactionAttributes_ClientTransaction" />
+        <AssociationConnector Association="ConciliationModel.FK_ClientTransactionPayment_ClientTransaction" />
+        <AssociationConnector Association="ConciliationModel.FK_Sale_Currency" />
+        <AssociationConnector Association="ConciliationModel.FK_EstablishmentsTerminal_Establishment" />
+        <AssociationConnector Association="ConciliationModel.FK_EstablishmentsTerminal_PoiTypeAcquirer" />
+        <AssociationConnector Association="ConciliationModel.FK_Sale_EstablishmentsTerminal" />
+        <AssociationConnector Association="ConciliationModel.FK_FinancialEvents_FinancialEventTypeAcquirer" />
+        <AssociationConnector Association="ConciliationModel.fk_FinancialEventTypeAcquirer_FinancialEventType" />
+        <AssociationConnector Association="ConciliationModel.fk_InstallmentTypeAcquirer_InstallmentType" />
+        <AssociationConnector Association="ConciliationModel.FK_SalesParcel_InstallmentTypeAcquirer" />
+        <AssociationConnector Association="ConciliationModel.fk_PoiTypeAcquirer_PoiType" />
+        <AssociationConnector Association="ConciliationModel.fk_SalesFields_Sale" />
+        <AssociationConnector Association="ConciliationModel.FK_SalesParcel_Sales" />
+        <AssociationConnector Association="ConciliationModel.FK_SalesParcel_Status" />
+        <AssociationConnector Association="ConciliationModel.FK_SalesParcelChargeback_SalesParcel" />
+        <AssociationConnector Association="ConciliationModel.fk_SSalesParcelCancel_SalesParcel" />
+        <AssociationConnector Association="ConciliationModel.FK_TypeSaleAcquirer_TypeSale" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

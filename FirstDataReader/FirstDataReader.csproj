@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FBDAF761-6FE0-4409-A644-EF0EBC74272F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FirstDataReader</RootNamespace>
+    <AssemblyName>FirstDataReader</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\FirstDataReader.xml</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Files\MovimentacaoFinanceira.cs" />
+    <Compile Include="Files\MovimentacaoVendas.cs" />
+    <Compile Include="FisrtDataEdi.cs" />
+    <Compile Include="Lines\10Registro_012_ResumoDeVendasCartaoDeCredito.cs" />
+    <Compile Include="Lines\11Registro_013_ComprovanteDeVendaCredito.cs" />
+    <Compile Include="Lines\12Registro_014_ResumoDeVendasCreditoParcelado.cs" />
+    <Compile Include="Lines\13Registro_015_ParcelasDoResumoDeVendasCreditoParcelado.cs" />
+    <Compile Include="Lines\14Registro_016_ComprovanteDeVendaParcelado.cs" />
+    <Compile Include="Lines\15Registro_017_ParcelasDoComprovanteDeVendaParcelado.cs" />
+    <Compile Include="Lines\16Registro_000_HeaderDoArquivo.cs" />
+    <Compile Include="Lines\17Registro_101_HeaderMatriz.cs" />
+    <Compile Include="Lines\18Registro_102_HeaderRegional.cs" />
+    <Compile Include="Lines\19Registro_103_HeaderCentralizadoraSubsidiaria.cs" />
+    <Compile Include="Lines\20Registro_201_TrailerMatriz.cs" />
+    <Compile Include="Lines\21Registro_202_RegionalTrailer.cs" />
+    <Compile Include="Lines\22Registro_203_TrailerCentralizadora_Subsidiaria.cs" />
+    <Compile Include="Lines\23Registro_999_TrailerDoArquivo.cs" />
+    <Compile Include="Lines\24Registro_020_ResumoDeVendasCartaoDeDebito.cs" />
+    <Compile Include="Lines\Line021.cs" />
+    <Compile Include="Lines\26Registro_022_ResumoDeVendasCartaoCredito.cs" />
+    <Compile Include="Lines\27Registro_023_ComprovanteDeVendaCredito.cs" />
+    <Compile Include="Lines\28Registro_024_ResumoDeVendasCreditoParcelado.cs" />
+    <Compile Include="Lines\29Registro_026_ComprovanteDeVendaParcelado.cs" />
+    <Compile Include="Lines\2HeaderMatriz.cs" />
+    <Compile Include="Lines\30Registro_027_PagamentosEValoresSuspensos.cs" />
+    <Compile Include="Lines\31Registro_030_AjustesProcessados.cs" />
+    <Compile Include="Lines\32Registro_031_Ajustes_Programados_LançamentosFuturos_DebitoAoCliente.cs" />
+    <Compile Include="Lines\33Registro_032_SolicitacaoDeComprovanteChargeback_EvidenciaDaVenda.cs" />
+    <Compile Include="Lines\3HeaderRegional.cs" />
+    <Compile Include="Lines\4HeaderCentralizadora_Subsidiaria.cs" />
+    <Compile Include="Lines\5Registro_201_Trailer_Matriz.cs" />
+    <Compile Include="Lines\8Registro_010_ResumoDeVendasCartaoDebito.cs" />
+    <Compile Include="Lines\9Registro_011_ComprovanteDeVendaDebito.cs" />
+    <Compile Include="Models\Line000Model.cs" />
+    <Compile Include="Models\Line010Model.cs" />
+    <Compile Include="Models\Line011Model.cs" />
+    <Compile Include="Models\Line012Model.cs" />
+    <Compile Include="Models\Line013Model.cs" />
+    <Compile Include="Models\Line014Model.cs" />
+    <Compile Include="Models\Line015Model.cs" />
+    <Compile Include="Models\Line016Model.cs" />
+    <Compile Include="Models\Line017Model.cs" />
+    <Compile Include="Models\Line020Model.cs" />
+    <Compile Include="Models\Line022Model.cs" />
+    <Compile Include="Models\Line023Model.cs" />
+    <Compile Include="Models\Line024Model.cs" />
+    <Compile Include="Models\Line021Model.cs" />
+    <Compile Include="Models\Line026Model.cs" />
+    <Compile Include="Models\Line027Model.cs" />
+    <Compile Include="Models\Line030Model.cs" />
+    <Compile Include="Models\Line999Model.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\base-reader\BaseReader\BaseReader.csproj">
+      <Project>{ca34d819-9828-4871-a417-52294a9bd5a4}</Project>
+      <Name>BaseReader</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

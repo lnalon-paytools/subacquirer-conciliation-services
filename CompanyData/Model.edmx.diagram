@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d78cfd7f20d64a819bf904666f08e22c" Name="Diagram1">
+        <EntityTypeShape EntityType="backofficeModel.C__EFMigrationsHistory" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ApiClaims" Width="1.5" PointX="18" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ApiResources" Width="1.5" PointX="15.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ApiScopeClaims" Width="1.5" PointX="20.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ApiScopes" Width="1.5" PointX="18" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ApiSecrets" Width="1.5" PointX="18" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientClaims" Width="1.5" PointX="15.75" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientCorsOrigins" Width="1.5" PointX="15.75" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientGrantTypes" Width="1.5" PointX="15.75" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientIdPRestrictions" Width="1.5" PointX="15.75" PointY="26.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientPostLogoutRedirectUris" Width="1.5" PointX="15.75" PointY="28.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientProperties" Width="1.5" PointX="15.75" PointY="31.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientRedirectUris" Width="1.5" PointX="15.75" PointY="34.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.Clients" Width="1.5" PointX="13.5" PointY="25.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientScopes" Width="1.5" PointX="15.75" PointY="36.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ClientSecrets" Width="1.5" PointX="15.75" PointY="39.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.Company" Width="1.5" PointX="3" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.CompanyAddress" Width="1.5" PointX="5.25" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.CompanyApiKey" Width="1.5" PointX="5.25" PointY="20.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.CompanyModuleConfiguration" Width="1.5" PointX="8.25" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.CompanyModuleWebhook" Width="1.5" PointX="5.25" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.CompanyStatus" Width="1.5" PointX="0.75" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.CompanyWebHook" Width="1.5" PointX="8.25" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.Country" Width="1.5" PointX="3" PointY="23.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.GatewayConfiguration" Width="1.5" PointX="8.25" PointY="21" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.GatewayModes" Width="1.5" PointX="6" PointY="25.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.IdentityClaims" Width="1.5" PointX="3" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.IdentityResources" Width="1.5" PointX="0.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.InternalWebHook" Width="1.5" PointX="3" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.IpGeo" Width="1.5" PointX="2.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.LocaleCultures" Width="1.5" PointX="0.75" PointY="17" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.Module" Width="1.5" PointX="11.25" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ModuleAmount" Width="1.5" PointX="13.5" PointY="36.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ModuleComponent" Width="1.5" PointX="11.25" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ModuleComponentExtra" Width="1.5" PointX="13.5" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.ModuleService" Width="1.5" PointX="13.5" PointY="39.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.PaymentGateway" Width="1.5" PointX="6" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.Permissions" Width="1.5" PointX="11.25" PointY="24.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.PersistedGrants" Width="1.5" PointX="4.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.Phone" Width="1.5" PointX="11.25" PointY="16.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.PhoneType" Width="1.5" PointX="9" PointY="24.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.Timezone" Width="1.5" PointX="0.75" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.User" Width="1.5" PointX="11.25" PointY="10.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.UserCompany" Width="1.5" PointX="13.5" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.UserModule" Width="1.5" PointX="13.5" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.UserModuleExtra" Width="1.5" PointX="15.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="backofficeModel.Whitelabel" Width="1.5" PointX="13.5" PointY="42.625" IsExpanded="true" />
+        <AssociationConnector Association="backofficeModel.FK_ApiClaims_ApiResources_ApiResourceId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ApiScopes_ApiResources_ApiResourceId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ApiSecrets_ApiResources_ApiResourceId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ApiScopeClaims_ApiScopes_ApiScopeId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientClaims_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientCorsOrigins_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientGrantTypes_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientIdPRestrictions_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientPostLogoutRedirectUris_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientProperties_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientRedirectUris_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Client_Module" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientScopes_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ClientSecrets_Clients_ClientId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Company_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Company_CompanyStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Company_LocaleCultures" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Company_Timezone" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_CompanyAddress_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_CompanyApiKey_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_CompanyModuleConfiguration_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_CompanyModuleWebhook_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_GatewayConfiguration_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Phone_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_User_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserCompany_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_WebHook_Company" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Companyaddress_Country" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_CompanyModuleConfiguration_Module" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_CompanyModuleWebhook_WebHook" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_CompanyWebHook_PaymentGateway" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Phone_Country" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_GatewayConfiguration_GatewayModes" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_IdentityClaims_IdentityResources_IdentityResourceId" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_WebHook_Module" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_WebHook_Module1" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_User_LocaleCultures" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ModuleAmount_Module" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ModuleComponent_Module" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ModuleService_Module" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserModule_Module" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Whitelabel_Module" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_ModuleComponentExtra_ModuleComponent" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserModule_ModuleComponent" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserModuleExtra_ModuleComponentExtra" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserModule_Permissions" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserModuleExtra_Permissions" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_Phone_PhoneType" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_User_Timezone" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserCompany_User" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserModule_User" ManuallyRouted="false" />
+        <AssociationConnector Association="backofficeModel.FK_UserModuleExtra_UserModule" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,1464 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="backofficeModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012.Azure" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="__EFMigrationsHistory">
+    <Key>
+      <PropertyRef Name="MigrationId" />
+    </Key>
+    <Property Name="MigrationId" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="ProductVersion" Type="nvarchar" MaxLength="32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ApiClaims">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ApiResourceId" Type="int" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ApiResources">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="1000" />
+    <Property Name="DisplayName" Type="nvarchar" MaxLength="200" />
+    <Property Name="Enabled" Type="bit" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ApiScopeClaims">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ApiScopeId" Type="int" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ApiScopes">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ApiResourceId" Type="int" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="1000" />
+    <Property Name="DisplayName" Type="nvarchar" MaxLength="200" />
+    <Property Name="Emphasize" Type="bit" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="Required" Type="bit" Nullable="false" />
+    <Property Name="ShowInDiscoveryDocument" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ApiSecrets">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ApiResourceId" Type="int" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="1000" />
+    <Property Name="Expiration" Type="datetime2" Precision="7" />
+    <Property Name="Type" Type="nvarchar" MaxLength="250" />
+    <Property Name="Value" Type="nvarchar" MaxLength="2000" />
+  </EntityType>
+  <EntityType Name="ClientClaims">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="Value" Type="nvarchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClientCorsOrigins">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="Origin" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClientGrantTypes">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="GrantType" Type="nvarchar" MaxLength="250" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClientIdPRestrictions">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="Provider" Type="nvarchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClientPostLogoutRedirectUris">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="PostLogoutRedirectUri" Type="nvarchar" MaxLength="2000" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClientProperties">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="Key" Type="nvarchar" MaxLength="250" Nullable="false" />
+    <Property Name="Value" Type="nvarchar" MaxLength="2000" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClientRedirectUris">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="RedirectUri" Type="nvarchar" MaxLength="2000" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Clients">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AbsoluteRefreshTokenLifetime" Type="int" Nullable="false" />
+    <Property Name="AccessTokenLifetime" Type="int" Nullable="false" />
+    <Property Name="AccessTokenType" Type="int" Nullable="false" />
+    <Property Name="AllowAccessTokensViaBrowser" Type="bit" Nullable="false" />
+    <Property Name="AllowOfflineAccess" Type="bit" Nullable="false" />
+    <Property Name="AllowPlainTextPkce" Type="bit" Nullable="false" />
+    <Property Name="AllowRememberConsent" Type="bit" Nullable="false" />
+    <Property Name="AlwaysIncludeUserClaimsInIdToken" Type="bit" Nullable="false" />
+    <Property Name="AlwaysSendClientClaims" Type="bit" Nullable="false" />
+    <Property Name="AuthorizationCodeLifetime" Type="int" Nullable="false" />
+    <Property Name="BackChannelLogoutSessionRequired" Type="bit" Nullable="false" />
+    <Property Name="BackChannelLogoutUri" Type="nvarchar" MaxLength="2000" />
+    <Property Name="ClientClaimsPrefix" Type="nvarchar" MaxLength="200" />
+    <Property Name="ClientId" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="ClientName" Type="nvarchar" MaxLength="200" />
+    <Property Name="ClientUri" Type="nvarchar" MaxLength="2000" />
+    <Property Name="ConsentLifetime" Type="int" />
+    <Property Name="Description" Type="nvarchar" MaxLength="1000" />
+    <Property Name="EnableLocalLogin" Type="bit" Nullable="false" />
+    <Property Name="Enabled" Type="bit" Nullable="false" />
+    <Property Name="FrontChannelLogoutSessionRequired" Type="bit" Nullable="false" />
+    <Property Name="FrontChannelLogoutUri" Type="nvarchar" MaxLength="2000" />
+    <Property Name="IdentityTokenLifetime" Type="int" Nullable="false" />
+    <Property Name="IncludeJwtId" Type="bit" Nullable="false" />
+    <Property Name="LogoUri" Type="nvarchar" MaxLength="2000" />
+    <Property Name="PairWiseSubjectSalt" Type="nvarchar" MaxLength="200" />
+    <Property Name="ProtocolType" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="RefreshTokenExpiration" Type="int" Nullable="false" />
+    <Property Name="RefreshTokenUsage" Type="int" Nullable="false" />
+    <Property Name="RequireClientSecret" Type="bit" Nullable="false" />
+    <Property Name="RequireConsent" Type="bit" Nullable="false" />
+    <Property Name="RequirePkce" Type="bit" Nullable="false" />
+    <Property Name="SlidingRefreshTokenLifetime" Type="int" Nullable="false" />
+    <Property Name="UpdateAccessTokenClaimsOnRefresh" Type="bit" Nullable="false" />
+    <Property Name="Id1" Type="int" />
+  </EntityType>
+  <EntityType Name="ClientScopes">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="Scope" Type="nvarchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ClientSecrets">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClientId" Type="int" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="2000" />
+    <Property Name="Expiration" Type="datetime2" Precision="7" />
+    <Property Name="Type" Type="nvarchar" MaxLength="250" />
+    <Property Name="Value" Type="nvarchar" MaxLength="2000" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Company">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Code" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Signature" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="LegalName" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="AdmEmail" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="AdmName" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="LegalNumber" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="DocumentType" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Thumbnail" Type="varchar" MaxLength="8000" />
+    <Property Name="Description" Type="varchar" MaxLength="8000" />
+    <Property Name="Category" Type="varchar" MaxLength="8000" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="ActivationKey" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="RequireActivate" Type="bit" Nullable="false" />
+    <Property Name="Website" Type="varchar" MaxLength="8000" />
+    <Property Name="Status" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="ApiEnabled" Type="bit" Nullable="false" />
+    <Property Name="ApiLiveEnabled" Type="bit" Nullable="false" />
+    <Property Name="UpdateDate" Type="datetime" />
+    <Property Name="CompanyStatusId" Type="int" Nullable="false" />
+    <Property Name="ProviderId" Type="int" />
+    <Property Name="IsProvider" Type="bit" Nullable="false" />
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TimezoneId" Type="int" />
+    <Property Name="LocaleCulturesId" Type="int" />
+  </EntityType>
+  <EntityType Name="CompanyAddress">
+    <Key>
+      <PropertyRef Name="CompanyId" />
+    </Key>
+    <Property Name="Street" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="State" Type="varchar" MaxLength="2" Nullable="false" />
+    <Property Name="City" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="PostalCode" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="CountryCode" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Latitude" Type="float" Nullable="false" />
+    <Property Name="Longitude" Type="float" Nullable="false" />
+    <Property Name="Complement" Type="varchar" MaxLength="8000" />
+    <Property Name="CompanyId" Type="int" Nullable="false" />
+    <Property Name="CountryId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="CompanyApiKey">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="CompanyId" Type="int" />
+    <Property Name="Mode" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Key" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Type" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="EndDate" Type="datetime" />
+    <Property Name="IsMain" Type="bit" Nullable="false" />
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+  </EntityType>
+  <EntityType Name="CompanyModuleConfiguration">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="CompanyId" Type="int" />
+    <Property Name="Metadata" Type="varchar" MaxLength="8000" />
+    <Property Name="ModuleId" Type="int" />
+    <Property Name="Dns" Type="varchar" MaxLength="8000" />
+    <Property Name="ProviderDns" Type="varchar" MaxLength="8000" />
+    <Property Name="Style" Type="varchar" MaxLength="8000" />
+    <Property Name="StrConnection" Type="varchar" MaxLength="8000" />
+    <Property Name="BackofficeDns" Type="varchar" MaxLength="8000" />
+    <Property Name="Debug" Type="bit" Nullable="false" />
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Active" Type="bit" />
+    <Property Name="ActiveWebHook" Type="bit" />
+    <Property Name="WebhookUri" Type="varchar" MaxLength="8000" />
+  </EntityType>
+  <EntityType Name="CompanyModuleWebhook">
+    <Key>
+      <PropertyRef Name="ModuleWebhookId" />
+    </Key>
+    <Property Name="ModuleWebhookId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Active" Type="bit" Nullable="false" />
+    <Property Name="InternalWebHookkId" Type="int" Nullable="false" />
+    <Property Name="CompanyId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="CompanyStatus">
+    <Key>
+      <PropertyRef Name="CompanyStatusId" />
+    </Key>
+    <Property Name="CompanyStatusId" Type="int" Nullable="false" />
+    <Property Name="StatusCode" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Description" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="UpdateDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="CompanyWebHook">
+    <Key>
+      <PropertyRef Name="CompanyId" />
+    </Key>
+    <Property Name="CompanyId" Type="int" Nullable="false" />
+    <Property Name="Active" Type="bit" Nullable="false" />
+    <Property Name="ReceveiveTransaction" Type="bit" />
+    <Property Name="LiveKey" Type="varchar" MaxLength="8000" />
+    <Property Name="SandBoxKey" Type="varchar" MaxLength="8000" />
+    <Property Name="PaymentGatewayId" Type="int" />
+  </EntityType>
+  <EntityType Name="Country">
+    <Key>
+      <PropertyRef Name="CountryId" />
+    </Key>
+    <Property Name="CountryId" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="45" Nullable="false" />
+    <Property Name="Alpha2" Type="varchar" MaxLength="45" Nullable="false" />
+    <Property Name="Alpha3" Type="varchar" MaxLength="45" Nullable="false" />
+    <Property Name="CountryCode" Type="varchar" MaxLength="45" Nullable="false" />
+    <Property Name="IsoCode" Type="varchar" MaxLength="45" Nullable="false" />
+    <Property Name="Region" Type="varchar" MaxLength="45" />
+    <Property Name="SubRegion" Type="varchar" MaxLength="45" />
+    <Property Name="RegionCode" Type="varchar" MaxLength="45" />
+    <Property Name="SubRegionCode" Type="varchar" MaxLength="45" />
+    <Property Name="DialCode" Type="varchar" MaxLength="45" />
+  </EntityType>
+  <EntityType Name="GatewayConfiguration">
+    <Key>
+      <PropertyRef Name="GatewayId" />
+    </Key>
+    <Property Name="GatewayId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GatewayName" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Metadata" Type="varchar" MaxLength="8000" />
+    <Property Name="ModeId" Type="int" Nullable="false" />
+    <Property Name="CompanyId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="GatewayModes">
+    <Key>
+      <PropertyRef Name="ModeId" />
+    </Key>
+    <Property Name="ModeId" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="UpdateDate" Type="datetime" />
+    <Property Name="Active" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="IdentityClaims">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IdentityResourceId" Type="int" Nullable="false" />
+    <Property Name="Type" Type="nvarchar" MaxLength="200" Nullable="false" />
+  </EntityType>
+  <EntityType Name="IdentityResources">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="1000" />
+    <Property Name="DisplayName" Type="nvarchar" MaxLength="200" />
+    <Property Name="Emphasize" Type="bit" Nullable="false" />
+    <Property Name="Enabled" Type="bit" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="Required" Type="bit" Nullable="false" />
+    <Property Name="ShowInDiscoveryDocument" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="InternalWebHook">
+    <Key>
+      <PropertyRef Name="InternalWebHookkId" />
+    </Key>
+    <Property Name="InternalWebHookkId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" />
+    <Property Name="Description" Type="varchar" MaxLength="8000" />
+    <Property Name="Active" Type="bit" Nullable="false" />
+    <Property Name="SourceModule" Type="int" Nullable="false" />
+    <Property Name="DestinationModule" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="IpGeo">
+    <Key>
+      <PropertyRef Name="IpGeoId" />
+    </Key>
+    <Property Name="IPRange" Type="varchar" MaxLength="50" />
+    <Property Name="Country" Type="varchar" MaxLength="50" />
+    <Property Name="Region" Type="varchar" MaxLength="50" />
+    <Property Name="City" Type="varchar" MaxLength="50" />
+    <Property Name="PostalCode" Type="varchar" MaxLength="50" />
+    <Property Name="IpGeoId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LocaleCultures">
+    <Key>
+      <PropertyRef Name="LocaleCulturesId" />
+    </Key>
+    <Property Name="Name" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="DisplayName" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="ShortDatePattern" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="ShortTimePattern" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="LocaleCulturesId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Module">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Name" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Code" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Description" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="LongDescription" Type="varchar" MaxLength="8000" />
+    <Property Name="BaseHost" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="ProductUrl" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="SubDomainBase" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="UpdateDate" Type="datetime" />
+    <Property Name="Id" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ModuleAmount">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MinimalMonthlyValue" Type="decimal" Precision="14" Scale="2" />
+    <Property Name="TransactionStart" Type="decimal" Precision="14" Scale="2" />
+    <Property Name="TransactionEnd" Type="decimal" Precision="14" Scale="2" />
+    <Property Name="AmountTransaction" Type="decimal" Precision="14" Scale="2" />
+    <Property Name="ModuleId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="ModuleComponent">
+    <Key>
+      <PropertyRef Name="ModuleComponentId" />
+    </Key>
+    <Property Name="ModuleComponentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" />
+    <Property Name="Description" Type="varchar" MaxLength="8000" />
+    <Property Name="GroupName" Type="varchar" MaxLength="128" />
+    <Property Name="Ico" Type="varchar" MaxLength="64" />
+  </EntityType>
+  <EntityType Name="ModuleComponentExtra">
+    <Key>
+      <PropertyRef Name="ModuleComponentExtraId" />
+    </Key>
+    <Property Name="ModuleComponentExtraId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ModuleComponentId" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" />
+  </EntityType>
+  <EntityType Name="ModuleService">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ModuleId" Type="int" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" />
+    <Property Name="Cost" Type="decimal" Precision="14" Scale="2" />
+    <Property Name="CostType" Type="varchar" MaxLength="8000" />
+    <Property Name="ModuleId1" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PaymentGateway">
+    <Key>
+      <PropertyRef Name="PaymentGatewayId" />
+    </Key>
+    <Property Name="PaymentGatewayId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" />
+  </EntityType>
+  <EntityType Name="Permissions">
+    <Key>
+      <PropertyRef Name="PermissionsId" />
+    </Key>
+    <Property Name="PermissionsId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" />
+    <Property Name="Operation" Type="varchar" MaxLength="8000" />
+  </EntityType>
+  <EntityType Name="PersistedGrants">
+    <Key>
+      <PropertyRef Name="Key" />
+    </Key>
+    <Property Name="Key" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="ClientId" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="CreationTime" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="Data" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="Expiration" Type="datetime2" Precision="7" />
+    <Property Name="SubjectId" Type="nvarchar" MaxLength="200" />
+    <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Phone">
+    <Key>
+      <PropertyRef Name="PhoneId" />
+    </Key>
+    <Property Name="PhoneId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NationalDialCode" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Number" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="CountryId" Type="int" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="UpdateDate" Type="datetime" />
+    <Property Name="CompanyId" Type="int" Nullable="false" />
+    <Property Name="PhoneTypeId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PhoneType">
+    <Key>
+      <PropertyRef Name="PhoneTypeId" />
+    </Key>
+    <Property Name="PhoneTypeId" Type="int" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="45" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="UpdateDate" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Timezone">
+    <Key>
+      <PropertyRef Name="TimezoneId" />
+    </Key>
+    <Property Name="TimezoneId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Identifier" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="BaseUtcOffset" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="DaylightName" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="StandardName" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="SuportDaylightSavingTime" Type="bit" Nullable="false" />
+    <Property Name="DisplayName" Type="varchar" MaxLength="8000" Nullable="false" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="LastName" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Email" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="EmailConfirmed" Type="bit" Nullable="false" />
+    <Property Name="Active" Type="bit" Nullable="false" />
+    <Property Name="CreateDate" Type="datetime" Nullable="false" />
+    <Property Name="UpdateDate" Type="datetime" Nullable="false" />
+    <Property Name="Password" Type="varchar" MaxLength="8000" />
+    <Property Name="Salt" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="ProviderId" Type="int" />
+    <Property Name="TokenHash" Type="varchar" MaxLength="8000" />
+    <Property Name="TimezoneId" Type="int" />
+    <Property Name="LocaleCulturesId" Type="int" />
+  </EntityType>
+  <EntityType Name="UserCompany">
+    <Key>
+      <PropertyRef Name="UserProviderId" />
+    </Key>
+    <Property Name="UserProviderId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="CompanyId" Type="int" Nullable="false" />
+    <Property Name="Active" Type="bit" />
+  </EntityType>
+  <EntityType Name="UserModule">
+    <Key>
+      <PropertyRef Name="UserModuleId" />
+    </Key>
+    <Property Name="UserModuleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="ModuleComponentId" Type="int" />
+    <Property Name="PermissionsId" Type="int" Nullable="false" />
+    <Property Name="Active" Type="bit" />
+  </EntityType>
+  <EntityType Name="UserModuleExtra">
+    <Key>
+      <PropertyRef Name="UserModuleExtraId" />
+    </Key>
+    <Property Name="UserModuleExtraId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserModuleId" Type="int" Nullable="false" />
+    <Property Name="ModuleComponentExtraId" Type="int" Nullable="false" />
+    <Property Name="PermissionsId" Type="int" Nullable="false" />
+    <Property Name="Active" Type="bit" />
+  </EntityType>
+  <EntityType Name="Whitelabel">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="45" />
+    <Property Name="ModuleId" Type="int" />
+    <Property Name="UseHost" Type="bit" />
+    <Property Name="ForceSsl" Type="bit" />
+    <Property Name="SubDomain" Type="varchar" MaxLength="45" />
+    <Property Name="Host" Type="varchar" MaxLength="45" />
+    <Property Name="Theme" Type="varchar(max)" />
+    <Property Name="ModuleId1" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_ApiClaims_ApiResources_ApiResourceId">
+    <End Role="ApiResources" Type="Self.ApiResources" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ApiClaims" Type="Self.ApiClaims" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ApiResources">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ApiClaims">
+        <PropertyRef Name="ApiResourceId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ApiScopeClaims_ApiScopes_ApiScopeId">
+    <End Role="ApiScopes" Type="Self.ApiScopes" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ApiScopeClaims" Type="Self.ApiScopeClaims" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ApiScopes">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ApiScopeClaims">
+        <PropertyRef Name="ApiScopeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ApiScopes_ApiResources_ApiResourceId">
+    <End Role="ApiResources" Type="Self.ApiResources" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ApiScopes" Type="Self.ApiScopes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ApiResources">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ApiScopes">
+        <PropertyRef Name="ApiResourceId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ApiSecrets_ApiResources_ApiResourceId">
+    <End Role="ApiResources" Type="Self.ApiResources" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ApiSecrets" Type="Self.ApiSecrets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ApiResources">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ApiSecrets">
+        <PropertyRef Name="ApiResourceId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Client_Module">
+    <End Role="Module" Type="Self.Module" Multiplicity="0..1" />
+    <End Role="Clients" Type="Self.Clients" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Clients">
+        <PropertyRef Name="Id1" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientClaims_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientClaims" Type="Self.ClientClaims" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientClaims">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientCorsOrigins_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientCorsOrigins" Type="Self.ClientCorsOrigins" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientCorsOrigins">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientGrantTypes_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientGrantTypes" Type="Self.ClientGrantTypes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientGrantTypes">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientIdPRestrictions_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientIdPRestrictions" Type="Self.ClientIdPRestrictions" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientIdPRestrictions">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientPostLogoutRedirectUris_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientPostLogoutRedirectUris" Type="Self.ClientPostLogoutRedirectUris" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientPostLogoutRedirectUris">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientProperties_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientProperties" Type="Self.ClientProperties" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientProperties">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientRedirectUris_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientRedirectUris" Type="Self.ClientRedirectUris" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientRedirectUris">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientScopes_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientScopes" Type="Self.ClientScopes" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientScopes">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ClientSecrets_Clients_ClientId">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ClientSecrets" Type="Self.ClientSecrets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ClientSecrets">
+        <PropertyRef Name="ClientId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Company_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="0..1" />
+    <End Role="Company1" Type="Self.Company" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Company1">
+        <PropertyRef Name="ProviderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Company_CompanyStatus">
+    <End Role="CompanyStatus" Type="Self.CompanyStatus" Multiplicity="1" />
+    <End Role="Company" Type="Self.Company" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CompanyStatus">
+        <PropertyRef Name="CompanyStatusId" />
+      </Principal>
+      <Dependent Role="Company">
+        <PropertyRef Name="CompanyStatusId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Company_LocaleCultures">
+    <End Role="LocaleCultures" Type="Self.LocaleCultures" Multiplicity="0..1" />
+    <End Role="Company" Type="Self.Company" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LocaleCultures">
+        <PropertyRef Name="LocaleCulturesId" />
+      </Principal>
+      <Dependent Role="Company">
+        <PropertyRef Name="LocaleCulturesId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Company_Timezone">
+    <End Role="Timezone" Type="Self.Timezone" Multiplicity="0..1" />
+    <End Role="Company" Type="Self.Company" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Timezone">
+        <PropertyRef Name="TimezoneId" />
+      </Principal>
+      <Dependent Role="Company">
+        <PropertyRef Name="TimezoneId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompanyAddress_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="1" />
+    <End Role="CompanyAddress" Type="Self.CompanyAddress" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="CompanyAddress">
+        <PropertyRef Name="CompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Companyaddress_Country">
+    <End Role="Country" Type="Self.Country" Multiplicity="1" />
+    <End Role="CompanyAddress" Type="Self.CompanyAddress" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Country">
+        <PropertyRef Name="CountryId" />
+      </Principal>
+      <Dependent Role="CompanyAddress">
+        <PropertyRef Name="CountryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompanyApiKey_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="0..1" />
+    <End Role="CompanyApiKey" Type="Self.CompanyApiKey" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="CompanyApiKey">
+        <PropertyRef Name="CompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompanyModuleConfiguration_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="0..1" />
+    <End Role="CompanyModuleConfiguration" Type="Self.CompanyModuleConfiguration" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="CompanyModuleConfiguration">
+        <PropertyRef Name="CompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompanyModuleConfiguration_Module">
+    <End Role="Module" Type="Self.Module" Multiplicity="0..1" />
+    <End Role="CompanyModuleConfiguration" Type="Self.CompanyModuleConfiguration" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="CompanyModuleConfiguration">
+        <PropertyRef Name="ModuleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompanyModuleWebhook_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="1" />
+    <End Role="CompanyModuleWebhook" Type="Self.CompanyModuleWebhook" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="CompanyModuleWebhook">
+        <PropertyRef Name="CompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompanyModuleWebhook_WebHook">
+    <End Role="InternalWebHook" Type="Self.InternalWebHook" Multiplicity="1" />
+    <End Role="CompanyModuleWebhook" Type="Self.CompanyModuleWebhook" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="InternalWebHook">
+        <PropertyRef Name="InternalWebHookkId" />
+      </Principal>
+      <Dependent Role="CompanyModuleWebhook">
+        <PropertyRef Name="InternalWebHookkId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CompanyWebHook_PaymentGateway">
+    <End Role="PaymentGateway" Type="Self.PaymentGateway" Multiplicity="0..1" />
+    <End Role="CompanyWebHook" Type="Self.CompanyWebHook" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentGateway">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Principal>
+      <Dependent Role="CompanyWebHook">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GatewayConfiguration_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="1" />
+    <End Role="GatewayConfiguration" Type="Self.GatewayConfiguration" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="GatewayConfiguration">
+        <PropertyRef Name="CompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GatewayConfiguration_GatewayModes">
+    <End Role="GatewayModes" Type="Self.GatewayModes" Multiplicity="1" />
+    <End Role="GatewayConfiguration" Type="Self.GatewayConfiguration" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GatewayModes">
+        <PropertyRef Name="ModeId" />
+      </Principal>
+      <Dependent Role="GatewayConfiguration">
+        <PropertyRef Name="ModeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_IdentityClaims_IdentityResources_IdentityResourceId">
+    <End Role="IdentityResources" Type="Self.IdentityResources" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="IdentityClaims" Type="Self.IdentityClaims" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="IdentityResources">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="IdentityClaims">
+        <PropertyRef Name="IdentityResourceId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ModuleAmount_Module">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="ModuleAmount" Type="Self.ModuleAmount" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ModuleAmount">
+        <PropertyRef Name="ModuleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ModuleComponent_Module">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="ModuleComponent" Type="Self.ModuleComponent" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ModuleComponent">
+        <PropertyRef Name="Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ModuleComponentExtra_ModuleComponent">
+    <End Role="ModuleComponent" Type="Self.ModuleComponent" Multiplicity="1" />
+    <End Role="ModuleComponentExtra" Type="Self.ModuleComponentExtra" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ModuleComponent">
+        <PropertyRef Name="ModuleComponentId" />
+      </Principal>
+      <Dependent Role="ModuleComponentExtra">
+        <PropertyRef Name="ModuleComponentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ModuleService_Module">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="ModuleService" Type="Self.ModuleService" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ModuleService">
+        <PropertyRef Name="ModuleId1" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Phone_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="1" />
+    <End Role="Phone" Type="Self.Phone" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Phone">
+        <PropertyRef Name="CompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Phone_Country">
+    <End Role="Country" Type="Self.Country" Multiplicity="1" />
+    <End Role="Phone" Type="Self.Phone" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Country">
+        <PropertyRef Name="CountryId" />
+      </Principal>
+      <Dependent Role="Phone">
+        <PropertyRef Name="CountryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Phone_PhoneType">
+    <End Role="PhoneType" Type="Self.PhoneType" Multiplicity="1" />
+    <End Role="Phone" Type="Self.Phone" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PhoneType">
+        <PropertyRef Name="PhoneTypeId" />
+      </Principal>
+      <Dependent Role="Phone">
+        <PropertyRef Name="PhoneTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_User_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="0..1" />
+    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="User">
+        <PropertyRef Name="ProviderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_User_LocaleCultures">
+    <End Role="LocaleCultures" Type="Self.LocaleCultures" Multiplicity="0..1" />
+    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LocaleCultures">
+        <PropertyRef Name="LocaleCulturesId" />
+      </Principal>
+      <Dependent Role="User">
+        <PropertyRef Name="LocaleCulturesId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_User_Timezone">
+    <End Role="Timezone" Type="Self.Timezone" Multiplicity="0..1" />
+    <End Role="User" Type="Self.User" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Timezone">
+        <PropertyRef Name="TimezoneId" />
+      </Principal>
+      <Dependent Role="User">
+        <PropertyRef Name="TimezoneId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserCompany_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="1" />
+    <End Role="UserCompany" Type="Self.UserCompany" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="UserCompany">
+        <PropertyRef Name="CompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserCompany_User">
+    <End Role="User" Type="Self.User" Multiplicity="1" />
+    <End Role="UserCompany" Type="Self.UserCompany" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="User">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="UserCompany">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserModule_Module">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="UserModule" Type="Self.UserModule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="UserModule">
+        <PropertyRef Name="Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserModule_ModuleComponent">
+    <End Role="ModuleComponent" Type="Self.ModuleComponent" Multiplicity="0..1" />
+    <End Role="UserModule" Type="Self.UserModule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ModuleComponent">
+        <PropertyRef Name="ModuleComponentId" />
+      </Principal>
+      <Dependent Role="UserModule">
+        <PropertyRef Name="ModuleComponentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserModule_Permissions">
+    <End Role="Permissions" Type="Self.Permissions" Multiplicity="1" />
+    <End Role="UserModule" Type="Self.UserModule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Permissions">
+        <PropertyRef Name="PermissionsId" />
+      </Principal>
+      <Dependent Role="UserModule">
+        <PropertyRef Name="PermissionsId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserModule_User">
+    <End Role="User" Type="Self.User" Multiplicity="1" />
+    <End Role="UserModule" Type="Self.UserModule" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="User">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="UserModule">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserModuleExtra_ModuleComponentExtra">
+    <End Role="ModuleComponentExtra" Type="Self.ModuleComponentExtra" Multiplicity="1" />
+    <End Role="UserModuleExtra" Type="Self.UserModuleExtra" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ModuleComponentExtra">
+        <PropertyRef Name="ModuleComponentExtraId" />
+      </Principal>
+      <Dependent Role="UserModuleExtra">
+        <PropertyRef Name="ModuleComponentExtraId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserModuleExtra_Permissions">
+    <End Role="Permissions" Type="Self.Permissions" Multiplicity="1" />
+    <End Role="UserModuleExtra" Type="Self.UserModuleExtra" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Permissions">
+        <PropertyRef Name="PermissionsId" />
+      </Principal>
+      <Dependent Role="UserModuleExtra">
+        <PropertyRef Name="PermissionsId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserModuleExtra_UserModule">
+    <End Role="UserModule" Type="Self.UserModule" Multiplicity="1" />
+    <End Role="UserModuleExtra" Type="Self.UserModuleExtra" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="UserModule">
+        <PropertyRef Name="UserModuleId" />
+      </Principal>
+      <Dependent Role="UserModuleExtra">
+        <PropertyRef Name="UserModuleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_WebHook_Company">
+    <End Role="Company" Type="Self.Company" Multiplicity="1" />
+    <End Role="CompanyWebHook" Type="Self.CompanyWebHook" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Company">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="CompanyWebHook">
+        <PropertyRef Name="CompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_WebHook_Module">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="InternalWebHook" Type="Self.InternalWebHook" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="InternalWebHook">
+        <PropertyRef Name="SourceModule" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_WebHook_Module1">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="InternalWebHook" Type="Self.InternalWebHook" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="InternalWebHook">
+        <PropertyRef Name="DestinationModule" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Whitelabel_Module">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="Whitelabel" Type="Self.Whitelabel" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Whitelabel">
+        <PropertyRef Name="ModuleId1" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="backofficeModelStoreContainer">
+    <EntitySet Name="__EFMigrationsHistory" EntityType="Self.__EFMigrationsHistory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ApiClaims" EntityType="Self.ApiClaims" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ApiResources" EntityType="Self.ApiResources" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ApiScopeClaims" EntityType="Self.ApiScopeClaims" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ApiScopes" EntityType="Self.ApiScopes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ApiSecrets" EntityType="Self.ApiSecrets" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientClaims" EntityType="Self.ClientClaims" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientCorsOrigins" EntityType="Self.ClientCorsOrigins" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientGrantTypes" EntityType="Self.ClientGrantTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientIdPRestrictions" EntityType="Self.ClientIdPRestrictions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientPostLogoutRedirectUris" EntityType="Self.ClientPostLogoutRedirectUris" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientProperties" EntityType="Self.ClientProperties" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientRedirectUris" EntityType="Self.ClientRedirectUris" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Clients" EntityType="Self.Clients" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientScopes" EntityType="Self.ClientScopes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ClientSecrets" EntityType="Self.ClientSecrets" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Company" EntityType="Self.Company" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CompanyAddress" EntityType="Self.CompanyAddress" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CompanyApiKey" EntityType="Self.CompanyApiKey" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CompanyModuleConfiguration" EntityType="Self.CompanyModuleConfiguration" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CompanyModuleWebhook" EntityType="Self.CompanyModuleWebhook" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CompanyStatus" EntityType="Self.CompanyStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CompanyWebHook" EntityType="Self.CompanyWebHook" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Country" EntityType="Self.Country" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="GatewayConfiguration" EntityType="Self.GatewayConfiguration" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="GatewayModes" EntityType="Self.GatewayModes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="IdentityClaims" EntityType="Self.IdentityClaims" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="IdentityResources" EntityType="Self.IdentityResources" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="InternalWebHook" EntityType="Self.InternalWebHook" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="IpGeo" EntityType="Self.IpGeo" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LocaleCultures" EntityType="Self.LocaleCultures" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Module" EntityType="Self.Module" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ModuleAmount" EntityType="Self.ModuleAmount" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ModuleComponent" EntityType="Self.ModuleComponent" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ModuleComponentExtra" EntityType="Self.ModuleComponentExtra" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ModuleService" EntityType="Self.ModuleService" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PaymentGateway" EntityType="Self.PaymentGateway" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Permissions" EntityType="Self.Permissions" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PersistedGrants" EntityType="Self.PersistedGrants" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Phone" EntityType="Self.Phone" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PhoneType" EntityType="Self.PhoneType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Timezone" EntityType="Self.Timezone" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserCompany" EntityType="Self.UserCompany" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserModule" EntityType="Self.UserModule" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserModuleExtra" EntityType="Self.UserModuleExtra" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Whitelabel" EntityType="Self.Whitelabel" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_ApiClaims_ApiResources_ApiResourceId" Association="Self.FK_ApiClaims_ApiResources_ApiResourceId">
+      <End Role="ApiResources" EntitySet="ApiResources" />
+      <End Role="ApiClaims" EntitySet="ApiClaims" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ApiScopeClaims_ApiScopes_ApiScopeId" Association="Self.FK_ApiScopeClaims_ApiScopes_ApiScopeId">
+      <End Role="ApiScopes" EntitySet="ApiScopes" />
+      <End Role="ApiScopeClaims" EntitySet="ApiScopeClaims" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ApiScopes_ApiResources_ApiResourceId" Association="Self.FK_ApiScopes_ApiResources_ApiResourceId">
+      <End Role="ApiResources" EntitySet="ApiResources" />
+      <End Role="ApiScopes" EntitySet="ApiScopes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ApiSecrets_ApiResources_ApiResourceId" Association="Self.FK_ApiSecrets_ApiResources_ApiResourceId">
+      <End Role="ApiResources" EntitySet="ApiResources" />
+      <End Role="ApiSecrets" EntitySet="ApiSecrets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Client_Module" Association="Self.FK_Client_Module">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="Clients" EntitySet="Clients" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientClaims_Clients_ClientId" Association="Self.FK_ClientClaims_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientClaims" EntitySet="ClientClaims" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientCorsOrigins_Clients_ClientId" Association="Self.FK_ClientCorsOrigins_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientCorsOrigins" EntitySet="ClientCorsOrigins" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientGrantTypes_Clients_ClientId" Association="Self.FK_ClientGrantTypes_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientGrantTypes" EntitySet="ClientGrantTypes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientIdPRestrictions_Clients_ClientId" Association="Self.FK_ClientIdPRestrictions_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientIdPRestrictions" EntitySet="ClientIdPRestrictions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientPostLogoutRedirectUris_Clients_ClientId" Association="Self.FK_ClientPostLogoutRedirectUris_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientPostLogoutRedirectUris" EntitySet="ClientPostLogoutRedirectUris" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientProperties_Clients_ClientId" Association="Self.FK_ClientProperties_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientProperties" EntitySet="ClientProperties" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientRedirectUris_Clients_ClientId" Association="Self.FK_ClientRedirectUris_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientRedirectUris" EntitySet="ClientRedirectUris" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientScopes_Clients_ClientId" Association="Self.FK_ClientScopes_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientScopes" EntitySet="ClientScopes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ClientSecrets_Clients_ClientId" Association="Self.FK_ClientSecrets_Clients_ClientId">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="ClientSecrets" EntitySet="ClientSecrets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Company_Company" Association="Self.FK_Company_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="Company1" EntitySet="Company" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Company_CompanyStatus" Association="Self.FK_Company_CompanyStatus">
+      <End Role="CompanyStatus" EntitySet="CompanyStatus" />
+      <End Role="Company" EntitySet="Company" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Company_LocaleCultures" Association="Self.FK_Company_LocaleCultures">
+      <End Role="LocaleCultures" EntitySet="LocaleCultures" />
+      <End Role="Company" EntitySet="Company" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Company_Timezone" Association="Self.FK_Company_Timezone">
+      <End Role="Timezone" EntitySet="Timezone" />
+      <End Role="Company" EntitySet="Company" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompanyAddress_Company" Association="Self.FK_CompanyAddress_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="CompanyAddress" EntitySet="CompanyAddress" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Companyaddress_Country" Association="Self.FK_Companyaddress_Country">
+      <End Role="Country" EntitySet="Country" />
+      <End Role="CompanyAddress" EntitySet="CompanyAddress" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompanyApiKey_Company" Association="Self.FK_CompanyApiKey_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="CompanyApiKey" EntitySet="CompanyApiKey" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompanyModuleConfiguration_Company" Association="Self.FK_CompanyModuleConfiguration_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="CompanyModuleConfiguration" EntitySet="CompanyModuleConfiguration" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompanyModuleConfiguration_Module" Association="Self.FK_CompanyModuleConfiguration_Module">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="CompanyModuleConfiguration" EntitySet="CompanyModuleConfiguration" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompanyModuleWebhook_Company" Association="Self.FK_CompanyModuleWebhook_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="CompanyModuleWebhook" EntitySet="CompanyModuleWebhook" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompanyModuleWebhook_WebHook" Association="Self.FK_CompanyModuleWebhook_WebHook">
+      <End Role="InternalWebHook" EntitySet="InternalWebHook" />
+      <End Role="CompanyModuleWebhook" EntitySet="CompanyModuleWebhook" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CompanyWebHook_PaymentGateway" Association="Self.FK_CompanyWebHook_PaymentGateway">
+      <End Role="PaymentGateway" EntitySet="PaymentGateway" />
+      <End Role="CompanyWebHook" EntitySet="CompanyWebHook" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GatewayConfiguration_Company" Association="Self.FK_GatewayConfiguration_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="GatewayConfiguration" EntitySet="GatewayConfiguration" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GatewayConfiguration_GatewayModes" Association="Self.FK_GatewayConfiguration_GatewayModes">
+      <End Role="GatewayModes" EntitySet="GatewayModes" />
+      <End Role="GatewayConfiguration" EntitySet="GatewayConfiguration" />
+    </AssociationSet>
+    <AssociationSet Name="FK_IdentityClaims_IdentityResources_IdentityResourceId" Association="Self.FK_IdentityClaims_IdentityResources_IdentityResourceId">
+      <End Role="IdentityResources" EntitySet="IdentityResources" />
+      <End Role="IdentityClaims" EntitySet="IdentityClaims" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ModuleAmount_Module" Association="Self.FK_ModuleAmount_Module">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="ModuleAmount" EntitySet="ModuleAmount" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ModuleComponent_Module" Association="Self.FK_ModuleComponent_Module">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="ModuleComponent" EntitySet="ModuleComponent" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ModuleComponentExtra_ModuleComponent" Association="Self.FK_ModuleComponentExtra_ModuleComponent">
+      <End Role="ModuleComponent" EntitySet="ModuleComponent" />
+      <End Role="ModuleComponentExtra" EntitySet="ModuleComponentExtra" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ModuleService_Module" Association="Self.FK_ModuleService_Module">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="ModuleService" EntitySet="ModuleService" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Phone_Company" Association="Self.FK_Phone_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="Phone" EntitySet="Phone" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Phone_Country" Association="Self.FK_Phone_Country">
+      <End Role="Country" EntitySet="Country" />
+      <End Role="Phone" EntitySet="Phone" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Phone_PhoneType" Association="Self.FK_Phone_PhoneType">
+      <End Role="PhoneType" EntitySet="PhoneType" />
+      <End Role="Phone" EntitySet="Phone" />
+    </AssociationSet>
+    <AssociationSet Name="FK_User_Company" Association="Self.FK_User_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="User" EntitySet="User" />
+    </AssociationSet>
+    <AssociationSet Name="FK_User_LocaleCultures" Association="Self.FK_User_LocaleCultures">
+      <End Role="LocaleCultures" EntitySet="LocaleCultures" />
+      <End Role="User" EntitySet="User" />
+    </AssociationSet>
+    <AssociationSet Name="FK_User_Timezone" Association="Self.FK_User_Timezone">
+      <End Role="Timezone" EntitySet="Timezone" />
+      <End Role="User" EntitySet="User" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserCompany_Company" Association="Self.FK_UserCompany_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="UserCompany" EntitySet="UserCompany" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserCompany_User" Association="Self.FK_UserCompany_User">
+      <End Role="User" EntitySet="User" />
+      <End Role="UserCompany" EntitySet="UserCompany" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserModule_Module" Association="Self.FK_UserModule_Module">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="UserModule" EntitySet="UserModule" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserModule_ModuleComponent" Association="Self.FK_UserModule_ModuleComponent">
+      <End Role="ModuleComponent" EntitySet="ModuleComponent" />
+      <End Role="UserModule" EntitySet="UserModule" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserModule_Permissions" Association="Self.FK_UserModule_Permissions">
+      <End Role="Permissions" EntitySet="Permissions" />
+      <End Role="UserModule" EntitySet="UserModule" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserModule_User" Association="Self.FK_UserModule_User">
+      <End Role="User" EntitySet="User" />
+      <End Role="UserModule" EntitySet="UserModule" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserModuleExtra_ModuleComponentExtra" Association="Self.FK_UserModuleExtra_ModuleComponentExtra">
+      <End Role="ModuleComponentExtra" EntitySet="ModuleComponentExtra" />
+      <End Role="UserModuleExtra" EntitySet="UserModuleExtra" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserModuleExtra_Permissions" Association="Self.FK_UserModuleExtra_Permissions">
+      <End Role="Permissions" EntitySet="Permissions" />
+      <End Role="UserModuleExtra" EntitySet="UserModuleExtra" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserModuleExtra_UserModule" Association="Self.FK_UserModuleExtra_UserModule">
+      <End Role="UserModule" EntitySet="UserModule" />
+      <End Role="UserModuleExtra" EntitySet="UserModuleExtra" />
+    </AssociationSet>
+    <AssociationSet Name="FK_WebHook_Company" Association="Self.FK_WebHook_Company">
+      <End Role="Company" EntitySet="Company" />
+      <End Role="CompanyWebHook" EntitySet="CompanyWebHook" />
+    </AssociationSet>
+    <AssociationSet Name="FK_WebHook_Module" Association="Self.FK_WebHook_Module">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="InternalWebHook" EntitySet="InternalWebHook" />
+    </AssociationSet>
+    <AssociationSet Name="FK_WebHook_Module1" Association="Self.FK_WebHook_Module1">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="InternalWebHook" EntitySet="InternalWebHook" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Whitelabel_Module" Association="Self.FK_Whitelabel_Module">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="Whitelabel" EntitySet="Whitelabel" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

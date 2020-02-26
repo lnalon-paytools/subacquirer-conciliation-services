@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="backoffice_uaipagueiModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="backoffice_uaipagueiEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="GatewayStatus" EntityType="backoffice_uaipagueiModel.GatewayStatus" />
+    <EntitySet Name="PaymentGateway" EntityType="backoffice_uaipagueiModel.PaymentGateway" />
+    <EntitySet Name="PaymentGatewayTransaction" EntityType="backoffice_uaipagueiModel.PaymentGatewayTransaction" />
+    <EntitySet Name="Sale" EntityType="backoffice_uaipagueiModel.Sale" />
+    <EntitySet Name="SaleInstallment" EntityType="backoffice_uaipagueiModel.SaleInstallment" />
+    <AssociationSet Name="FK_GatewayStatus_PaymentGateway" Association="backoffice_uaipagueiModel.FK_GatewayStatus_PaymentGateway">
+      <End Role="PaymentGateway" EntitySet="PaymentGateway" />
+      <End Role="GatewayStatus" EntitySet="GatewayStatus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PaymentGatewayTransaction_GatewayStatus" Association="backoffice_uaipagueiModel.FK_PaymentGatewayTransaction_GatewayStatus">
+      <End Role="GatewayStatus" EntitySet="GatewayStatus" />
+      <End Role="PaymentGatewayTransaction" EntitySet="PaymentGatewayTransaction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Sale_GatewayStatus" Association="backoffice_uaipagueiModel.FK_Sale_GatewayStatus">
+      <End Role="GatewayStatus" EntitySet="GatewayStatus" />
+      <End Role="Sale" EntitySet="Sale" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PaymentGatewayTransaction_PaymentGateway" Association="backoffice_uaipagueiModel.FK_PaymentGatewayTransaction_PaymentGateway">
+      <End Role="PaymentGateway" EntitySet="PaymentGateway" />
+      <End Role="PaymentGatewayTransaction" EntitySet="PaymentGatewayTransaction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Sale_PaymentGateway" Association="backoffice_uaipagueiModel.FK_Sale_PaymentGateway">
+      <End Role="PaymentGateway" EntitySet="PaymentGateway" />
+      <End Role="Sale" EntitySet="Sale" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SaleInstallment_Sale" Association="backoffice_uaipagueiModel.FK_SaleInstallment_Sale">
+      <End Role="Sale" EntitySet="Sale" />
+      <End Role="SaleInstallment" EntitySet="SaleInstallment" />
+    </AssociationSet>
+    <EntitySet Name="AcquirerHostResponse" EntityType="backoffice_uaipagueiModel.AcquirerHostResponse" />
+    <AssociationSet Name="PaymentGatewayTransaction_HostResponseId_FK" Association="backoffice_uaipagueiModel.PaymentGatewayTransaction_HostResponseId_FK">
+      <End Role="AcquirerHostResponse" EntitySet="AcquirerHostResponse" />
+      <End Role="PaymentGatewayTransaction" EntitySet="PaymentGatewayTransaction" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="GatewayStatus">
+    <Key>
+      <PropertyRef Name="GatewayStatusId" />
+    </Key>
+    <Property Name="GatewayStatusId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Code" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="PaymentGatewayId" Type="Int32" Nullable="false" />
+    <Property Name="PaymentGatewayCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Color" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="PaymentGateway" Relationship="backoffice_uaipagueiModel.FK_GatewayStatus_PaymentGateway" FromRole="GatewayStatus" ToRole="PaymentGateway" />
+    <NavigationProperty Name="PaymentGatewayTransaction" Relationship="backoffice_uaipagueiModel.FK_PaymentGatewayTransaction_GatewayStatus" FromRole="GatewayStatus" ToRole="PaymentGatewayTransaction" />
+    <NavigationProperty Name="Sale" Relationship="backoffice_uaipagueiModel.FK_Sale_GatewayStatus" FromRole="GatewayStatus" ToRole="Sale" />
+  </EntityType>
+  <EntityType Name="PaymentGateway">
+    <Key>
+      <PropertyRef Name="PaymentGatewayId" />
+    </Key>
+    <Property Name="PaymentGatewayId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Code" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Default" Type="Boolean" />
+    <NavigationProperty Name="GatewayStatus" Relationship="backoffice_uaipagueiModel.FK_GatewayStatus_PaymentGateway" FromRole="PaymentGateway" ToRole="GatewayStatus" />
+    <NavigationProperty Name="PaymentGatewayTransaction" Relationship="backoffice_uaipagueiModel.FK_PaymentGatewayTransaction_PaymentGateway" FromRole="PaymentGateway" ToRole="PaymentGatewayTransaction" />
+    <NavigationProperty Name="Sale" Relationship="backoffice_uaipagueiModel.FK_Sale_PaymentGateway" FromRole="PaymentGateway" ToRole="Sale" />
+  </EntityType>
+  <EntityType Name="PaymentGatewayTransaction">
+    <Key>
+      <PropertyRef Name="GatewayTransactionId" />
+    </Key>
+    <Property Name="GatewayTransactionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Nsu" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="AcquirerNsu" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Value" Type="Decimal" Precision="14" Scale="2" />
+    <Property Name="Parcels" Type="Int32" />
+    <Property Name="ResponseCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="AuthorizationNumber" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Terminal" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="TerminalSerialNumber" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="GatewayStatusId" Type="Int32" Nullable="false" />
+    <Property Name="PaymentGatewayId" Type="Int32" Nullable="false" />
+    <Property Name="Acquirer" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Date" Type="DateTime" Precision="3" />
+    <Property Name="HostResponseId" Type="Int32" />
+    <Property Name="HostResponse" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+    <Property Name="InstallmentQtd" Type="Int32" />
+    <Property Name="AuthorizationCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="CaptureMode" Type="String" MaxLength="48" FixedLength="false" Unicode="false" />
+    <Property Name="EstablishmentCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="TaxId" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Mid" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="CardNumber" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="InfoTransaction" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Product" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="GatewayStatus" Relationship="backoffice_uaipagueiModel.FK_PaymentGatewayTransaction_GatewayStatus" FromRole="PaymentGatewayTransaction" ToRole="GatewayStatus" />
+    <NavigationProperty Name="PaymentGateway" Relationship="backoffice_uaipagueiModel.FK_PaymentGatewayTransaction_PaymentGateway" FromRole="PaymentGatewayTransaction" ToRole="PaymentGateway" />
+    <NavigationProperty Name="AcquirerHostResponse" Relationship="backoffice_uaipagueiModel.PaymentGatewayTransaction_HostResponseId_FK" FromRole="PaymentGatewayTransaction" ToRole="AcquirerHostResponse" />
+  </EntityType>
+  <EntityType Name="Sale">
+    <Key>
+      <PropertyRef Name="SaleId" />
+    </Key>
+    <Property Name="SaleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TerminalNsu" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="14" Scale="9" />
+    <Property Name="StatusReason" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="AuthorizationCode" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="StartedAt" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="FinishedAt" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="HolderName" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="LastDigits" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="FirstDigits" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="CardExpirationDate" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="InstallmentQtd" Type="Int32" Nullable="false" />
+    <Property Name="CardNumber" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="AcquirerTransactionKey" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="International" Type="Boolean" />
+    <Property Name="AuthorizedAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="CapturedAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="CashbackAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="AcquirerAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="AcquirerPayDate" Type="DateTime" Precision="3" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <Property Name="BrandId" Type="Int32" Nullable="false" />
+    <Property Name="ClientMerchantId" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="AcquirersId" Type="Int32" Nullable="false" />
+    <Property Name="AcquirerConfirmed" Type="Boolean" Nullable="false" />
+    <Property Name="AdmAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="OldTransactionId" Type="Int32" />
+    <Property Name="SaleStatusId" Type="Int32" Nullable="false" />
+    <Property Name="SaleTypeId" Type="Int32" Nullable="false" />
+    <Property Name="CaptureMethodTerminalsId" Type="Int32" />
+    <Property Name="CaptureMethodId" Type="Int64" />
+    <Property Name="MdrNegotiationId" Type="Int32" />
+    <Property Name="NetAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="CustomerId" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="OperationId" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="Fee" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="Spread" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="ExpirationDate" Type="DateTime" Precision="3" />
+    <Property Name="AcquirerCodeId" Type="Int32" />
+    <Property Name="ConciliationId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="PaymentGatewayId" Type="Int32" />
+    <Property Name="GatewayStatusId" Type="Int32" />
+    <Property Name="Tid" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="CaptureMode" Type="String" MaxLength="48" FixedLength="false" Unicode="false" />
+    <Property Name="BinId" Type="Int32" />
+    <Property Name="Metadata" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+    <Property Name="SaleOrigemId" Type="Int32" />
+    <Property Name="IsFraud" Type="Boolean" Nullable="false" />
+    <Property Name="AuthorizedDate" Type="DateTime" Precision="3" />
+    <Property Name="RefundDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="GatewayStatus" Relationship="backoffice_uaipagueiModel.FK_Sale_GatewayStatus" FromRole="Sale" ToRole="GatewayStatus" />
+    <NavigationProperty Name="PaymentGateway" Relationship="backoffice_uaipagueiModel.FK_Sale_PaymentGateway" FromRole="Sale" ToRole="PaymentGateway" />
+    <NavigationProperty Name="SaleInstallment" Relationship="backoffice_uaipagueiModel.FK_SaleInstallment_Sale" FromRole="Sale" ToRole="SaleInstallment" />
+  </EntityType>
+  <EntityType Name="SaleInstallment">
+    <Key>
+      <PropertyRef Name="InstallmentId" />
+    </Key>
+    <Property Name="InstallmentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GrossAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="NetAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="PrevisionPaymentDate" Type="DateTime" Precision="3" />
+    <Property Name="SaleId" Type="Int32" Nullable="false" />
+    <Property Name="AcquirerAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="InstalmentNumber" Type="Int32" />
+    <Property Name="SaleStatusId" Type="Int32" />
+    <Property Name="AntecipatedAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="AntecipationDate" Type="DateTime" Precision="3" />
+    <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+    <Property Name="AcquirerPaymentDate" Type="DateTime" Precision="3" />
+    <Property Name="CashbackAmount" Type="Decimal" Precision="14" Scale="9" />
+    <Property Name="nsu" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="AuthorizationCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Name="AcquirerPrevisionDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Sale" Relationship="backoffice_uaipagueiModel.FK_SaleInstallment_Sale" FromRole="SaleInstallment" ToRole="Sale" />
+  </EntityType>
+  <Association Name="FK_GatewayStatus_PaymentGateway">
+    <End Type="backoffice_uaipagueiModel.PaymentGateway" Role="PaymentGateway" Multiplicity="1" />
+    <End Type="backoffice_uaipagueiModel.GatewayStatus" Role="GatewayStatus" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentGateway">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Principal>
+      <Dependent Role="GatewayStatus">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PaymentGatewayTransaction_GatewayStatus">
+    <End Type="backoffice_uaipagueiModel.GatewayStatus" Role="GatewayStatus" Multiplicity="1" />
+    <End Type="backoffice_uaipagueiModel.PaymentGatewayTransaction" Role="PaymentGatewayTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GatewayStatus">
+        <PropertyRef Name="GatewayStatusId" />
+      </Principal>
+      <Dependent Role="PaymentGatewayTransaction">
+        <PropertyRef Name="GatewayStatusId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Sale_GatewayStatus">
+    <End Type="backoffice_uaipagueiModel.GatewayStatus" Role="GatewayStatus" Multiplicity="0..1" />
+    <End Type="backoffice_uaipagueiModel.Sale" Role="Sale" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GatewayStatus">
+        <PropertyRef Name="GatewayStatusId" />
+      </Principal>
+      <Dependent Role="Sale">
+        <PropertyRef Name="GatewayStatusId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PaymentGatewayTransaction_PaymentGateway">
+    <End Type="backoffice_uaipagueiModel.PaymentGateway" Role="PaymentGateway" Multiplicity="1" />
+    <End Type="backoffice_uaipagueiModel.PaymentGatewayTransaction" Role="PaymentGatewayTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentGateway">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Principal>
+      <Dependent Role="PaymentGatewayTransaction">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Sale_PaymentGateway">
+    <End Type="backoffice_uaipagueiModel.PaymentGateway" Role="PaymentGateway" Multiplicity="0..1" />
+    <End Type="backoffice_uaipagueiModel.Sale" Role="Sale" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentGateway">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Principal>
+      <Dependent Role="Sale">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SaleInstallment_Sale">
+    <End Type="backoffice_uaipagueiModel.Sale" Role="Sale" Multiplicity="1" />
+    <End Type="backoffice_uaipagueiModel.SaleInstallment" Role="SaleInstallment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Sale">
+        <PropertyRef Name="SaleId" />
+      </Principal>
+      <Dependent Role="SaleInstallment">
+        <PropertyRef Name="SaleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="AcquirerHostResponse">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Code" Type="String" Nullable="false" MaxLength="512" FixedLength="false" Unicode="false" />
+    <Property Name="Description" Type="String" Nullable="false" MaxLength="512" FixedLength="false" Unicode="false" />
+    <Property Name="AcquirerId" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="PaymentGatewayTransaction" Relationship="backoffice_uaipagueiModel.PaymentGatewayTransaction_HostResponseId_FK" FromRole="AcquirerHostResponse" ToRole="PaymentGatewayTransaction" />
+  </EntityType>
+  <Association Name="PaymentGatewayTransaction_HostResponseId_FK">
+    <End Type="backoffice_uaipagueiModel.AcquirerHostResponse" Role="AcquirerHostResponse" Multiplicity="0..1" />
+    <End Type="backoffice_uaipagueiModel.PaymentGatewayTransaction" Role="PaymentGatewayTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AcquirerHostResponse">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="PaymentGatewayTransaction">
+        <PropertyRef Name="HostResponseId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

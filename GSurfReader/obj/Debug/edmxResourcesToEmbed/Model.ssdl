@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="backoffice_uaipagueiModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012.Azure" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="AcquirerHostResponse">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Code" Type="varchar" MaxLength="512" Nullable="false" />
+    <Property Name="Description" Type="varchar" MaxLength="512" Nullable="false" />
+    <Property Name="AcquirerId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="GatewayStatus">
+    <Key>
+      <PropertyRef Name="GatewayStatusId" />
+    </Key>
+    <Property Name="GatewayStatusId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" />
+    <Property Name="Code" Type="varchar" MaxLength="8000" />
+    <Property Name="PaymentGatewayId" Type="int" Nullable="false" />
+    <Property Name="PaymentGatewayCode" Type="varchar" MaxLength="8000" />
+    <Property Name="Color" Type="varchar" MaxLength="8000" />
+  </EntityType>
+  <EntityType Name="PaymentGateway">
+    <Key>
+      <PropertyRef Name="PaymentGatewayId" />
+    </Key>
+    <Property Name="PaymentGatewayId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="8000" />
+    <Property Name="Code" Type="varchar" MaxLength="8000" />
+    <Property Name="Default" Type="bit" />
+  </EntityType>
+  <EntityType Name="PaymentGatewayTransaction">
+    <Key>
+      <PropertyRef Name="GatewayTransactionId" />
+    </Key>
+    <Property Name="GatewayTransactionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nsu" Type="varchar" MaxLength="8000" />
+    <Property Name="AcquirerNsu" Type="varchar" MaxLength="8000" />
+    <Property Name="Value" Type="decimal" Precision="14" Scale="2" />
+    <Property Name="Parcels" Type="int" />
+    <Property Name="ResponseCode" Type="varchar" MaxLength="8000" />
+    <Property Name="AuthorizationNumber" Type="varchar" MaxLength="8000" />
+    <Property Name="Terminal" Type="varchar" MaxLength="8000" />
+    <Property Name="TerminalSerialNumber" Type="varchar" MaxLength="8000" />
+    <Property Name="GatewayStatusId" Type="int" Nullable="false" />
+    <Property Name="PaymentGatewayId" Type="int" Nullable="false" />
+    <Property Name="Acquirer" Type="varchar" MaxLength="8000" />
+    <Property Name="Date" Type="datetime" />
+    <Property Name="HostResponseId" Type="int" />
+    <Property Name="HostResponse" Type="varchar" MaxLength="6" />
+    <Property Name="InstallmentQtd" Type="int" />
+    <Property Name="AuthorizationCode" Type="varchar" MaxLength="8000" />
+    <Property Name="CaptureMode" Type="varchar" MaxLength="48" />
+    <Property Name="EstablishmentCode" Type="varchar" MaxLength="8000" />
+    <Property Name="TaxId" Type="varchar" MaxLength="8000" />
+    <Property Name="Mid" Type="varchar" MaxLength="8000" />
+    <Property Name="CardNumber" Type="varchar" MaxLength="8000" />
+    <Property Name="InfoTransaction" Type="varchar" MaxLength="8000" />
+    <Property Name="Product" Type="varchar" MaxLength="8000" />
+  </EntityType>
+  <EntityType Name="Sale">
+    <Key>
+      <PropertyRef Name="SaleId" />
+    </Key>
+    <Property Name="SaleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TerminalNsu" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="Amount" Type="decimal" Precision="14" Scale="9" Nullable="false" />
+    <Property Name="StatusReason" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="AuthorizationCode" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="StartedAt" Type="datetime" Nullable="false" />
+    <Property Name="FinishedAt" Type="datetime" Nullable="false" />
+    <Property Name="HolderName" Type="varchar" MaxLength="8000" />
+    <Property Name="LastDigits" Type="varchar" MaxLength="8000" />
+    <Property Name="FirstDigits" Type="varchar" MaxLength="8000" />
+    <Property Name="CardExpirationDate" Type="varchar" MaxLength="8000" />
+    <Property Name="InstallmentQtd" Type="int" Nullable="false" />
+    <Property Name="CardNumber" Type="varchar" MaxLength="8000" />
+    <Property Name="AcquirerTransactionKey" Type="varchar" MaxLength="8000" />
+    <Property Name="International" Type="bit" />
+    <Property Name="AuthorizedAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="CapturedAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="CashbackAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="AcquirerAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="AcquirerPayDate" Type="datetime" />
+    <Property Name="TransactionDate" Type="datetime" />
+    <Property Name="BrandId" Type="int" Nullable="false" />
+    <Property Name="ClientMerchantId" Type="varchar" MaxLength="8000" Nullable="false" />
+    <Property Name="AcquirersId" Type="int" Nullable="false" />
+    <Property Name="AcquirerConfirmed" Type="bit" Nullable="false" />
+    <Property Name="AdmAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="OldTransactionId" Type="int" />
+    <Property Name="SaleStatusId" Type="int" Nullable="false" />
+    <Property Name="SaleTypeId" Type="int" Nullable="false" />
+    <Property Name="CaptureMethodTerminalsId" Type="int" />
+    <Property Name="CaptureMethodId" Type="bigint" />
+    <Property Name="MdrNegotiationId" Type="int" />
+    <Property Name="NetAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="CustomerId" Type="varchar" MaxLength="8000" />
+    <Property Name="OperationId" Type="varchar" MaxLength="8000" />
+    <Property Name="Fee" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="Spread" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="ExpirationDate" Type="datetime" />
+    <Property Name="AcquirerCodeId" Type="int" />
+    <Property Name="ConciliationId" Type="varchar" MaxLength="100" />
+    <Property Name="PaymentGatewayId" Type="int" />
+    <Property Name="GatewayStatusId" Type="int" />
+    <Property Name="Tid" Type="varchar" MaxLength="8000" />
+    <Property Name="CaptureMode" Type="varchar" MaxLength="48" />
+    <Property Name="BinId" Type="int" />
+    <Property Name="Metadata" Type="varchar" MaxLength="8000" />
+    <Property Name="SaleOrigemId" Type="int" />
+    <Property Name="IsFraud" Type="bit" Nullable="false" />
+    <Property Name="AuthorizedDate" Type="datetime" />
+    <Property Name="RefundDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="SaleInstallment">
+    <Key>
+      <PropertyRef Name="InstallmentId" />
+    </Key>
+    <Property Name="InstallmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GrossAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="NetAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="PrevisionPaymentDate" Type="datetime" />
+    <Property Name="SaleId" Type="int" Nullable="false" />
+    <Property Name="AcquirerAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="InstalmentNumber" Type="int" />
+    <Property Name="SaleStatusId" Type="int" />
+    <Property Name="AntecipatedAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="AntecipationDate" Type="datetime" />
+    <Property Name="PaymentDate" Type="datetime" />
+    <Property Name="AcquirerPaymentDate" Type="datetime" />
+    <Property Name="CashbackAmount" Type="decimal" Precision="14" Scale="9" />
+    <Property Name="nsu" Type="varchar(max)" />
+    <Property Name="AuthorizationCode" Type="varchar(max)" />
+    <Property Name="AcquirerPrevisionDate" Type="datetime" />
+  </EntityType>
+  <Association Name="FK_GatewayStatus_PaymentGateway">
+    <End Role="PaymentGateway" Type="Self.PaymentGateway" Multiplicity="1" />
+    <End Role="GatewayStatus" Type="Self.GatewayStatus" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentGateway">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Principal>
+      <Dependent Role="GatewayStatus">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PaymentGatewayTransaction_GatewayStatus">
+    <End Role="GatewayStatus" Type="Self.GatewayStatus" Multiplicity="1" />
+    <End Role="PaymentGatewayTransaction" Type="Self.PaymentGatewayTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GatewayStatus">
+        <PropertyRef Name="GatewayStatusId" />
+      </Principal>
+      <Dependent Role="PaymentGatewayTransaction">
+        <PropertyRef Name="GatewayStatusId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PaymentGatewayTransaction_PaymentGateway">
+    <End Role="PaymentGateway" Type="Self.PaymentGateway" Multiplicity="1" />
+    <End Role="PaymentGatewayTransaction" Type="Self.PaymentGatewayTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentGateway">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Principal>
+      <Dependent Role="PaymentGatewayTransaction">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Sale_GatewayStatus">
+    <End Role="GatewayStatus" Type="Self.GatewayStatus" Multiplicity="0..1" />
+    <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GatewayStatus">
+        <PropertyRef Name="GatewayStatusId" />
+      </Principal>
+      <Dependent Role="Sale">
+        <PropertyRef Name="GatewayStatusId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Sale_PaymentGateway">
+    <End Role="PaymentGateway" Type="Self.PaymentGateway" Multiplicity="0..1" />
+    <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentGateway">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Principal>
+      <Dependent Role="Sale">
+        <PropertyRef Name="PaymentGatewayId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SaleInstallment_Sale">
+    <End Role="Sale" Type="Self.Sale" Multiplicity="1" />
+    <End Role="SaleInstallment" Type="Self.SaleInstallment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Sale">
+        <PropertyRef Name="SaleId" />
+      </Principal>
+      <Dependent Role="SaleInstallment">
+        <PropertyRef Name="SaleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="PaymentGatewayTransaction_HostResponseId_FK">
+    <End Role="AcquirerHostResponse" Type="Self.AcquirerHostResponse" Multiplicity="0..1" />
+    <End Role="PaymentGatewayTransaction" Type="Self.PaymentGatewayTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AcquirerHostResponse">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="PaymentGatewayTransaction">
+        <PropertyRef Name="HostResponseId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="backoffice_uaipagueiModelStoreContainer">
+    <EntitySet Name="AcquirerHostResponse" EntityType="Self.AcquirerHostResponse" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="GatewayStatus" EntityType="Self.GatewayStatus" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PaymentGateway" EntityType="Self.PaymentGateway" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PaymentGatewayTransaction" EntityType="Self.PaymentGatewayTransaction" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Sale" EntityType="Self.Sale" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SaleInstallment" EntityType="Self.SaleInstallment" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_GatewayStatus_PaymentGateway" Association="Self.FK_GatewayStatus_PaymentGateway">
+      <End Role="PaymentGateway" EntitySet="PaymentGateway" />
+      <End Role="GatewayStatus" EntitySet="GatewayStatus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PaymentGatewayTransaction_GatewayStatus" Association="Self.FK_PaymentGatewayTransaction_GatewayStatus">
+      <End Role="GatewayStatus" EntitySet="GatewayStatus" />
+      <End Role="PaymentGatewayTransaction" EntitySet="PaymentGatewayTransaction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PaymentGatewayTransaction_PaymentGateway" Association="Self.FK_PaymentGatewayTransaction_PaymentGateway">
+      <End Role="PaymentGateway" EntitySet="PaymentGateway" />
+      <End Role="PaymentGatewayTransaction" EntitySet="PaymentGatewayTransaction" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Sale_GatewayStatus" Association="Self.FK_Sale_GatewayStatus">
+      <End Role="GatewayStatus" EntitySet="GatewayStatus" />
+      <End Role="Sale" EntitySet="Sale" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Sale_PaymentGateway" Association="Self.FK_Sale_PaymentGateway">
+      <End Role="PaymentGateway" EntitySet="PaymentGateway" />
+      <End Role="Sale" EntitySet="Sale" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SaleInstallment_Sale" Association="Self.FK_SaleInstallment_Sale">
+      <End Role="Sale" EntitySet="Sale" />
+      <End Role="SaleInstallment" EntitySet="SaleInstallment" />
+    </AssociationSet>
+    <AssociationSet Name="PaymentGatewayTransaction_HostResponseId_FK" Association="Self.PaymentGatewayTransaction_HostResponseId_FK">
+      <End Role="AcquirerHostResponse" EntitySet="AcquirerHostResponse" />
+      <End Role="PaymentGatewayTransaction" EntitySet="PaymentGatewayTransaction" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

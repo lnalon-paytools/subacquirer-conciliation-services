@@ -1,0 +1,2202 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ConciliationModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AcquirerFile">
+          <Key>
+            <PropertyRef Name="FileId" />
+          </Key>
+          <Property Name="FileId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Van" Type="varchar" MaxLength="8000" />
+          <Property Name="Name" Type="varchar" MaxLength="512" Nullable="false" />
+          <Property Name="AcquirerId" Type="int" Nullable="false" />
+          <Property Name="Imported" Type="bit" Nullable="false" />
+          <Property Name="ImportedDate" Type="datetime" />
+          <Property Name="ImportedDateUTC" Type="datetime" />
+          <Property Name="FileBin" Type="varbinary(max)" />
+          <Property Name="Sequence" Type="int" />
+          <Property Name="RegistrationDate" Type="datetime" />
+          <Property Name="RegistrationDateUTC" Type="datetime" />
+          <Property Name="BytesLenght" Type="float" />
+          <Property Name="ProcessingDate" Type="datetime" />
+          <Property Name="ProcessingDateUTC" Type="datetime" />
+          <Property Name="MovementDate" Type="datetime" />
+          <Property Name="MovementDateUTC" Type="datetime" />
+          <Property Name="TotalRecords" Type="int" Nullable="false" />
+          <Property Name="FileVersion" Type="varchar" MaxLength="8000" />
+          <Property Name="AcquirerNameOnFile" Type="varchar" MaxLength="8000" />
+          <Property Name="EdiMailboxId" Type="int" Nullable="false" />
+          <Property Name="ClientId" Type="int" Nullable="false" />
+          <Property Name="EDIEstablishmentsId" Type="int" />
+          <Property Name="GzipLenght" Type="int" />
+          <Property Name="BlobUri" Type="varchar" MaxLength="8000" />
+          <Property Name="UpdateDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Acquirers">
+          <Key>
+            <PropertyRef Name="AcquirersId" />
+          </Key>
+          <Property Name="AcquirersId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="8000" Nullable="false" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="TimeZoneId" Type="int" Nullable="false" />
+          <Property Name="Icon" Type="varchar" MaxLength="8000" />
+          <Property Name="Url" Type="varchar" MaxLength="8000" />
+          <Property Name="ApiUrl" Type="varchar" MaxLength="8000" />
+          <Property Name="Color" Type="varchar" MaxLength="10" />
+          <Property Name="PathApi" Type="varchar" MaxLength="8000" />
+        </EntityType>
+        <EntityType Name="Affiliate">
+          <Key>
+            <PropertyRef Name="AffiliatesId" />
+          </Key>
+          <Property Name="AffiliatesId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AffiliatesCode" Type="varchar" MaxLength="8000" />
+          <Property Name="Name" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="FederalTax" Type="varchar" MaxLength="19" Nullable="false" />
+          <Property Name="CorporateName" Type="varchar" MaxLength="300" />
+          <Property Name="StateInscription" Type="varchar" MaxLength="19" />
+          <Property Name="PostalCode" Type="varchar" MaxLength="9" />
+          <Property Name="Address" Type="varchar" MaxLength="150" />
+          <Property Name="Number" Type="varchar" MaxLength="10" />
+          <Property Name="Complement" Type="varchar" MaxLength="150" />
+          <Property Name="Neighborhood" Type="varchar" MaxLength="40" />
+          <Property Name="City" Type="varchar" MaxLength="35" />
+          <Property Name="State" Type="char" MaxLength="2" />
+          <Property Name="Country" Type="varchar" MaxLength="35" />
+          <Property Name="Phone" Type="varchar" MaxLength="10" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" />
+          <Property Name="CreationDateUTC" Type="datetime" />
+          <Property Name="Standard" Type="bit" />
+          <Property Name="ClientId" Type="int" Nullable="false" />
+          <Property Name="TerminalsQtd" Type="int" />
+          <Property Name="AffiliatesQtd" Type="int" />
+          <Property Name="EstablishmentsQtd" Type="int" />
+          <Property Name="BankAccountsQtd" Type="int" />
+          <Property Name="AffiliatesParentId" Type="int" />
+          <Property Name="LastUpdate" Type="datetime" />
+          <Property Name="LastUpdateUTC" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Brand">
+          <Key>
+            <PropertyRef Name="BrandId" />
+          </Key>
+          <Property Name="BrandId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BrandAcquirer">
+          <Key>
+            <PropertyRef Name="BrandAcquirerId" />
+          </Key>
+          <Property Name="BrandAcquirerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BrandId" Type="int" Nullable="false" />
+          <Property Name="AcquirerId" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ClientTransaction">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Id" Type="varchar" MaxLength="8000" Nullable="false" />
+          <Property Name="Recurring" Type="bit" />
+          <Property Name="Amount" Type="decimal" Precision="14" Scale="9" Nullable="false" />
+          <Property Name="Currency" Type="varchar" MaxLength="8000" Nullable="false" />
+          <Property Name="Date" Type="datetime" Nullable="false" />
+          <Property Name="TransactionCode" Type="varchar" MaxLength="8000" />
+          <Property Name="Source" Type="varchar" MaxLength="8000" />
+          <Property Name="Reconciled" Type="bit" />
+          <Property Name="ClientId" Type="int" Nullable="false" />
+          <Property Name="Ec" Type="varchar" MaxLength="8000" />
+          <Property Name="Terminal" Type="varchar" MaxLength="8000" />
+        </EntityType>
+        <EntityType Name="ClientTransactionMetadata">
+          <Key>
+            <PropertyRef Name="MetadataId" />
+          </Key>
+          <Property Name="MetadataId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="8000" Nullable="false" />
+          <Property Name="Value" Type="varchar" MaxLength="8000" />
+          <Property Name="TransactionId" Type="uniqueidentifier" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ClientTransactionPayment">
+          <Key>
+            <PropertyRef Name="PaymentId" />
+          </Key>
+          <Property Name="AutorizationCode" Type="varchar" MaxLength="8000" />
+          <Property Name="Type" Type="varchar" MaxLength="8000" Nullable="false" />
+          <Property Name="Method" Type="varchar" MaxLength="8000" Nullable="false" />
+          <Property Name="Bin" Type="varchar" MaxLength="8000" />
+          <Property Name="Last4" Type="varchar" MaxLength="8000" />
+          <Property Name="PaymentCode" Type="varchar" MaxLength="8000" />
+          <Property Name="PaymentDate" Type="varchar" MaxLength="8000" />
+          <Property Name="Status" Type="varchar" MaxLength="8000" />
+          <Property Name="Installments" Type="int" />
+          <Property Name="TransactionId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="PaymentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="14" Scale="9" Nullable="false" />
+          <Property Name="FinancialInstitution" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="CurrencyId" />
+          </Key>
+          <Property Name="CurrencyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="50" />
+          <Property Name="CodeISO" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="8000" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="Symbol" Type="varchar" MaxLength="8000" Nullable="false" />
+          <Property Name="Icon" Type="varchar" MaxLength="8000" />
+          <Property Name="Default" Type="bit" />
+        </EntityType>
+        <EntityType Name="Establishment">
+          <Key>
+            <PropertyRef Name="EstablishmentsId" />
+          </Key>
+          <Property Name="EstablishmentsId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AffiliatesId" Type="int" Nullable="false" />
+          <Property Name="AcquirersId" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="ClientId" Type="int" Nullable="false" />
+          <Property Name="ApiKey" Type="varchar" MaxLength="8000" />
+        </EntityType>
+        <EntityType Name="EstablishmentsTerminal">
+          <Key>
+            <PropertyRef Name="EstablishmentsMachinesId" />
+          </Key>
+          <Property Name="EstablishmentsMachinesId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EstablishmentsId" Type="int" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="8000" />
+          <Property Name="PoiTypeId" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="8000" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FinancialEvents">
+          <Key>
+            <PropertyRef Name="FinancialEventsId" />
+          </Key>
+          <Property Name="FinancialEventsId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FileId" Type="int" Nullable="false" />
+          <Property Name="EventId" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="varchar" MaxLength="100" />
+          <Property Name="PrevisionPaymentDate" Type="datetime" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="FinancialEventTypeAcquirerId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FinancialEventType">
+          <Key>
+            <PropertyRef Name="FinancialEventTypeId" />
+          </Key>
+          <Property Name="FinancialEventTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FinancialEventTypeAcquirer">
+          <Key>
+            <PropertyRef Name="FinancialEventTypeAcquirerId" />
+          </Key>
+          <Property Name="FinancialEventTypeAcquirerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FinancialEventTypeId" Type="int" Nullable="false" />
+          <Property Name="AcquirerId" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="InstallmentType">
+          <Key>
+            <PropertyRef Name="InstallmentTypeId" />
+          </Key>
+          <Property Name="InstallmentTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="InstallmentTypeAcquirer">
+          <Key>
+            <PropertyRef Name="InstallmentTypeAcquirerId" />
+          </Key>
+          <Property Name="InstallmentTypeAcquirerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="InstallmentTypeId" Type="int" Nullable="false" />
+          <Property Name="AcquirerId" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PoiType">
+          <Key>
+            <PropertyRef Name="PoiTypeId" />
+          </Key>
+          <Property Name="PoiTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PoiTypeAcquirer">
+          <Key>
+            <PropertyRef Name="PoiTypeAcquirerId" />
+          </Key>
+          <Property Name="PoiTypeAcquirerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PoiTypeId" Type="int" Nullable="false" />
+          <Property Name="AcquirerId" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Sale">
+          <Key>
+            <PropertyRef Name="SalesId" />
+          </Key>
+          <Property Name="SalesId" Type="uniqueidentifier" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="FileId" Type="int" Nullable="false" />
+          <Property Name="AffiliatesId" Type="int" />
+          <Property Name="OrderId" Type="varchar" MaxLength="8000" />
+          <Property Name="SalesClientsId" Type="int" />
+          <Property Name="CardNumber" Type="varchar" MaxLength="20" />
+          <Property Name="BrandAcquirerId" Type="int" />
+          <Property Name="IssueDate" Type="datetime" Nullable="false" />
+          <Property Name="IssueDateUTC" Type="datetime" />
+          <Property Name="ParcelQtd" Type="int" Nullable="false" />
+          <Property Name="Expiration" Type="datetime" />
+          <Property Name="ExpirationUTC" Type="datetime" />
+          <Property Name="TaxCouponNumber" Type="varchar" MaxLength="15" />
+          <Property Name="UniqueTransactionNumber" Type="uniqueidentifier" />
+          <Property Name="NsuDoc" Type="varchar" MaxLength="20" />
+          <Property Name="Tid" Type="varchar" MaxLength="8000" />
+          <Property Name="ProductTypeId" Type="int" />
+          <Property Name="EstablishmentsId" Type="int" />
+          <Property Name="EstablishmentsMachinesId" Type="int" />
+          <Property Name="FlagId" Type="int" />
+          <Property Name="AcquirersId" Type="int" />
+          <Property Name="CaptureMediaId" Type="int" />
+          <Property Name="ClientId" Type="int" Nullable="false" />
+          <Property Name="OriginalGrossValue" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalTax" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalValueTax" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalValueLiquid" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="GrossValueReceived" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="ReceivedTax" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="ValueTaxReceived" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="LiquidValueReceived" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="CurrencyId" Type="int" />
+          <Property Name="Reconciled" Type="bit" />
+          <Property Name="TypeSaleAcquirerId" Type="int" />
+          <Property Name="AuthorizationCode" Type="varchar" MaxLength="8000" />
+          <Property Name="PresentationDate" Type="datetime" />
+          <Property Name="PresentationDateUTC" Type="datetime" />
+          <Property Name="AntecipationPlan" Type="varchar" MaxLength="8000" />
+          <Property Name="Rejected" Type="varchar" MaxLength="8000" />
+          <Property Name="PayValue" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="ImportDate" Type="datetime" />
+          <Property Name="ClientTransactionId" Type="uniqueidentifier" />
+          <Property Name="ClientTransactionPaymentId" Type="int" />
+          <Property Name="CaptureLocalDateTime" Type="datetime" />
+          <Property Name="CancellationCharges" Type="varchar" MaxLength="50" />
+          <Property Name="Cancellations" Type="varchar" MaxLength="50" />
+          <Property Name="Captures" Type="varchar" MaxLength="50" />
+          <Property Name="ChargebackRefunds" Type="varchar" MaxLength="50" />
+          <Property Name="Chargebacks" Type="varchar" MaxLength="50" />
+          <Property Name="Payments" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="SalesFields">
+          <Key>
+            <PropertyRef Name="SalesFieldsId" />
+          </Key>
+          <Property Name="SalesFieldsId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SaleId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Key" Type="varchar" MaxLength="200" />
+          <Property Name="Value" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="SalesParcel">
+          <Key>
+            <PropertyRef Name="SalesParcelId" />
+          </Key>
+          <Property Name="SalesParcelId" Type="uniqueidentifier" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="SalesId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Parcel" Type="int" />
+          <Property Name="Expiration" Type="datetime" />
+          <Property Name="ExpirationUTC" Type="datetime" />
+          <Property Name="IssueDate" Type="datetime" />
+          <Property Name="IssueDateUTC" Type="datetime" />
+          <Property Name="OriginalGrossValue" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalTax" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalValueTax" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalValueLiquid" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="GrossValueReceived" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="ReceivedTax" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="ValueTaxReceived" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="LiquidValueReceived" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="PaymentDate" Type="datetime" />
+          <Property Name="PaymentId" Type="varchar" MaxLength="100" />
+          <Property Name="SummaryOperationsId" Type="uniqueidentifier" />
+          <Property Name="StatusPaymentTypesId" Type="int" />
+          <Property Name="PayValue" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="InstallmentTypeAcquirerId" Type="int" />
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="Canceled" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SalesParcelCancel">
+          <Key>
+            <PropertyRef Name="SalesParcelCancelId" />
+          </Key>
+          <Property Name="SalesParcelCancelId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SalesParcelId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="CancellationDateTime" Type="datetime" />
+          <Property Name="ReturnedAmount" Type="decimal" Precision="18" Scale="9" />
+          <Property Name="PrevisionChargeDate" Type="datetime" />
+          <Property Name="InstallmentNumber" Type="varchar" MaxLength="10" />
+          <Property Name="OperationKey" Type="varchar" MaxLength="50" />
+          <Property Name="ChargedAmount" Type="decimal" Precision="18" Scale="9" />
+        </EntityType>
+        <EntityType Name="SalesParcelChargeback">
+          <Key>
+            <PropertyRef Name="SalesParcelChargebackId" />
+          </Key>
+          <Property Name="SalesParcelChargebackId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SalesParcelId" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="ChargeBackId" Type="varchar" MaxLength="50" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="9" />
+          <Property Name="Date" Type="datetime" />
+          <Property Name="ChargeDate" Type="datetime" />
+          <Property Name="ReasonCode" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="StatusId" />
+          </Key>
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="TypeSale">
+          <Key>
+            <PropertyRef Name="TypeSaleId" />
+          </Key>
+          <Property Name="TypeSaleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Description" Type="varchar" MaxLength="8000" />
+        </EntityType>
+        <EntityType Name="TypeSaleAcquirer">
+          <Key>
+            <PropertyRef Name="TypeSaleAcquirerId" />
+          </Key>
+          <Property Name="TypeSaleAcquirerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TypeSaleId" Type="int" Nullable="false" />
+          <Property Name="AcquirerId" Type="int" Nullable="false" />
+          <Property Name="Code" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_AcquirerFile_Acquirers">
+          <End Role="Acquirers" Type="Self.Acquirers" Multiplicity="1" />
+          <End Role="AcquirerFile" Type="Self.AcquirerFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="AcquirerFile">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BrandAcquirer_Acquirer">
+          <End Role="Acquirers" Type="Self.Acquirers" Multiplicity="1" />
+          <End Role="BrandAcquirer" Type="Self.BrandAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="BrandAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BrandAcquirer_Brande">
+          <End Role="Brand" Type="Self.Brand" Multiplicity="1" />
+          <End Role="BrandAcquirer" Type="Self.BrandAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brand">
+              <PropertyRef Name="BrandId" />
+            </Principal>
+            <Dependent Role="BrandAcquirer">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientTransactionAttributes_ClientTransaction">
+          <End Role="ClientTransaction" Type="Self.ClientTransaction" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ClientTransactionMetadata" Type="Self.ClientTransactionMetadata" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientTransaction">
+              <PropertyRef Name="TransactionId" />
+            </Principal>
+            <Dependent Role="ClientTransactionMetadata">
+              <PropertyRef Name="TransactionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientTransactionPayment_ClientTransaction">
+          <End Role="ClientTransaction" Type="Self.ClientTransaction" Multiplicity="1" />
+          <End Role="ClientTransactionPayment" Type="Self.ClientTransactionPayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientTransaction">
+              <PropertyRef Name="TransactionId" />
+            </Principal>
+            <Dependent Role="ClientTransactionPayment">
+              <PropertyRef Name="TransactionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Establishment_Acquirer">
+          <End Role="Acquirers" Type="Self.Acquirers" Multiplicity="1" />
+          <End Role="Establishment" Type="Self.Establishment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="Establishment">
+              <PropertyRef Name="AcquirersId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EstablishmentsTerminal_Establishment">
+          <End Role="Establishment" Type="Self.Establishment" Multiplicity="1" />
+          <End Role="EstablishmentsTerminal" Type="Self.EstablishmentsTerminal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Establishment">
+              <PropertyRef Name="EstablishmentsId" />
+            </Principal>
+            <Dependent Role="EstablishmentsTerminal">
+              <PropertyRef Name="EstablishmentsId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EstablishmentsTerminal_PoiTypeAcquirer">
+          <End Role="PoiTypeAcquirer" Type="Self.PoiTypeAcquirer" Multiplicity="1" />
+          <End Role="EstablishmentsTerminal" Type="Self.EstablishmentsTerminal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PoiTypeAcquirer">
+              <PropertyRef Name="PoiTypeAcquirerId" />
+            </Principal>
+            <Dependent Role="EstablishmentsTerminal">
+              <PropertyRef Name="PoiTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_FinancialEvents_File">
+          <End Role="AcquirerFile" Type="Self.AcquirerFile" Multiplicity="1" />
+          <End Role="FinancialEvents" Type="Self.FinancialEvents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AcquirerFile">
+              <PropertyRef Name="FileId" />
+            </Principal>
+            <Dependent Role="FinancialEvents">
+              <PropertyRef Name="FileId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FinancialEvents_FinancialEventTypeAcquirer">
+          <End Role="FinancialEventTypeAcquirer" Type="Self.FinancialEventTypeAcquirer" Multiplicity="1" />
+          <End Role="FinancialEvents" Type="Self.FinancialEvents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FinancialEventTypeAcquirer">
+              <PropertyRef Name="FinancialEventTypeAcquirerId" />
+            </Principal>
+            <Dependent Role="FinancialEvents">
+              <PropertyRef Name="FinancialEventTypeAcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_FinancialEventTypeAcquirer_Acquirer">
+          <End Role="Acquirers" Type="Self.Acquirers" Multiplicity="1" />
+          <End Role="FinancialEventTypeAcquirer" Type="Self.FinancialEventTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="FinancialEventTypeAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_FinancialEventTypeAcquirer_FinancialEventType">
+          <End Role="FinancialEventType" Type="Self.FinancialEventType" Multiplicity="1" />
+          <End Role="FinancialEventTypeAcquirer" Type="Self.FinancialEventTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FinancialEventType">
+              <PropertyRef Name="FinancialEventTypeId" />
+            </Principal>
+            <Dependent Role="FinancialEventTypeAcquirer">
+              <PropertyRef Name="FinancialEventTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_InstallmentTypeAcquirer_Acquirers">
+          <End Role="Acquirers" Type="Self.Acquirers" Multiplicity="1" />
+          <End Role="InstallmentTypeAcquirer" Type="Self.InstallmentTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="InstallmentTypeAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_InstallmentTypeAcquirer_InstallmentType">
+          <End Role="InstallmentType" Type="Self.InstallmentType" Multiplicity="1" />
+          <End Role="InstallmentTypeAcquirer" Type="Self.InstallmentTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="InstallmentType">
+              <PropertyRef Name="InstallmentTypeId" />
+            </Principal>
+            <Dependent Role="InstallmentTypeAcquirer">
+              <PropertyRef Name="InstallmentTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_PoiTypeAcquirer_Acquirer">
+          <End Role="Acquirers" Type="Self.Acquirers" Multiplicity="1" />
+          <End Role="PoiTypeAcquirer" Type="Self.PoiTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="PoiTypeAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_PoiTypeAcquirer_PoiType">
+          <End Role="PoiType" Type="Self.PoiType" Multiplicity="1" />
+          <End Role="PoiTypeAcquirer" Type="Self.PoiTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PoiType">
+              <PropertyRef Name="PoiTypeId" />
+            </Principal>
+            <Dependent Role="PoiTypeAcquirer">
+              <PropertyRef Name="PoiTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_AcquirerFile">
+          <End Role="AcquirerFile" Type="Self.AcquirerFile" Multiplicity="1" />
+          <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AcquirerFile">
+              <PropertyRef Name="FileId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="FileId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_BrandAcquirer">
+          <End Role="BrandAcquirer" Type="Self.BrandAcquirer" Multiplicity="0..1" />
+          <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BrandAcquirer">
+              <PropertyRef Name="BrandAcquirerId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="BrandAcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_Currency">
+          <End Role="Currency" Type="Self.Currency" Multiplicity="0..1" />
+          <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="CurrencyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_EstablishmentsTerminal">
+          <End Role="EstablishmentsTerminal" Type="Self.EstablishmentsTerminal" Multiplicity="0..1" />
+          <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstablishmentsTerminal">
+              <PropertyRef Name="EstablishmentsMachinesId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="EstablishmentsMachinesId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SalesFields_Sale">
+          <End Role="Sale" Type="Self.Sale" Multiplicity="1" />
+          <End Role="SalesFields" Type="Self.SalesFields" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sale">
+              <PropertyRef Name="SalesId" />
+            </Principal>
+            <Dependent Role="SalesFields">
+              <PropertyRef Name="SaleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesParcel_InstallmentTypeAcquirer">
+          <End Role="InstallmentTypeAcquirer" Type="Self.InstallmentTypeAcquirer" Multiplicity="0..1" />
+          <End Role="SalesParcel" Type="Self.SalesParcel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="InstallmentTypeAcquirer">
+              <PropertyRef Name="InstallmentTypeAcquirerId" />
+            </Principal>
+            <Dependent Role="SalesParcel">
+              <PropertyRef Name="InstallmentTypeAcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesParcel_Sales">
+          <End Role="Sale" Type="Self.Sale" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="SalesParcel" Type="Self.SalesParcel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sale">
+              <PropertyRef Name="SalesId" />
+            </Principal>
+            <Dependent Role="SalesParcel">
+              <PropertyRef Name="SalesId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesParcel_Status">
+          <End Role="Status" Type="Self.Status" Multiplicity="1" />
+          <End Role="SalesParcel" Type="Self.SalesParcel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="StatusId" />
+            </Principal>
+            <Dependent Role="SalesParcel">
+              <PropertyRef Name="StatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesParcelChargeback_SalesParcel">
+          <End Role="SalesParcel" Type="Self.SalesParcel" Multiplicity="1" />
+          <End Role="SalesParcelChargeback" Type="Self.SalesParcelChargeback" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SalesParcel">
+              <PropertyRef Name="SalesParcelId" />
+            </Principal>
+            <Dependent Role="SalesParcelChargeback">
+              <PropertyRef Name="SalesParcelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SSalesParcelCancel_SalesParcel">
+          <End Role="SalesParcel" Type="Self.SalesParcel" Multiplicity="1" />
+          <End Role="SalesParcelCancel" Type="Self.SalesParcelCancel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SalesParcel">
+              <PropertyRef Name="SalesParcelId" />
+            </Principal>
+            <Dependent Role="SalesParcelCancel">
+              <PropertyRef Name="SalesParcelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TypeSaleAcquirer_Acquirers">
+          <End Role="Acquirers" Type="Self.Acquirers" Multiplicity="1" />
+          <End Role="TypeSaleAcquirer" Type="Self.TypeSaleAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="TypeSaleAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TypeSaleAcquirer_TypeSale">
+          <End Role="TypeSale" Type="Self.TypeSale" Multiplicity="1" />
+          <End Role="TypeSaleAcquirer" Type="Self.TypeSaleAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeSale">
+              <PropertyRef Name="TypeSaleId" />
+            </Principal>
+            <Dependent Role="TypeSaleAcquirer">
+              <PropertyRef Name="TypeSaleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ConciliationModelStoreContainer">
+          <EntitySet Name="AcquirerFile" EntityType="Self.AcquirerFile" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Acquirers" EntityType="Self.Acquirers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Affiliate" EntityType="Self.Affiliate" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Brand" EntityType="Self.Brand" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BrandAcquirer" EntityType="Self.BrandAcquirer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClientTransaction" EntityType="Self.ClientTransaction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClientTransactionMetadata" EntityType="Self.ClientTransactionMetadata" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClientTransactionPayment" EntityType="Self.ClientTransactionPayment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Currency" EntityType="Self.Currency" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Establishment" EntityType="Self.Establishment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EstablishmentsTerminal" EntityType="Self.EstablishmentsTerminal" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FinancialEvents" EntityType="Self.FinancialEvents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FinancialEventType" EntityType="Self.FinancialEventType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FinancialEventTypeAcquirer" EntityType="Self.FinancialEventTypeAcquirer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="InstallmentType" EntityType="Self.InstallmentType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="InstallmentTypeAcquirer" EntityType="Self.InstallmentTypeAcquirer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PoiType" EntityType="Self.PoiType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PoiTypeAcquirer" EntityType="Self.PoiTypeAcquirer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sale" EntityType="Self.Sale" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SalesFields" EntityType="Self.SalesFields" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SalesParcel" EntityType="Self.SalesParcel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SalesParcelCancel" EntityType="Self.SalesParcelCancel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SalesParcelChargeback" EntityType="Self.SalesParcelChargeback" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Status" EntityType="Self.Status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TypeSale" EntityType="Self.TypeSale" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TypeSaleAcquirer" EntityType="Self.TypeSaleAcquirer" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AcquirerFile_Acquirers" Association="Self.FK_AcquirerFile_Acquirers">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="AcquirerFile" EntitySet="AcquirerFile" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BrandAcquirer_Acquirer" Association="Self.fk_BrandAcquirer_Acquirer">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="BrandAcquirer" EntitySet="BrandAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BrandAcquirer_Brande" Association="Self.fk_BrandAcquirer_Brande">
+            <End Role="Brand" EntitySet="Brand" />
+            <End Role="BrandAcquirer" EntitySet="BrandAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientTransactionAttributes_ClientTransaction" Association="Self.FK_ClientTransactionAttributes_ClientTransaction">
+            <End Role="ClientTransaction" EntitySet="ClientTransaction" />
+            <End Role="ClientTransactionMetadata" EntitySet="ClientTransactionMetadata" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientTransactionPayment_ClientTransaction" Association="Self.FK_ClientTransactionPayment_ClientTransaction">
+            <End Role="ClientTransaction" EntitySet="ClientTransaction" />
+            <End Role="ClientTransactionPayment" EntitySet="ClientTransactionPayment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Establishment_Acquirer" Association="Self.FK_Establishment_Acquirer">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="Establishment" EntitySet="Establishment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EstablishmentsTerminal_Establishment" Association="Self.FK_EstablishmentsTerminal_Establishment">
+            <End Role="Establishment" EntitySet="Establishment" />
+            <End Role="EstablishmentsTerminal" EntitySet="EstablishmentsTerminal" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EstablishmentsTerminal_PoiTypeAcquirer" Association="Self.FK_EstablishmentsTerminal_PoiTypeAcquirer">
+            <End Role="PoiTypeAcquirer" EntitySet="PoiTypeAcquirer" />
+            <End Role="EstablishmentsTerminal" EntitySet="EstablishmentsTerminal" />
+          </AssociationSet>
+          <AssociationSet Name="fk_FinancialEvents_File" Association="Self.fk_FinancialEvents_File">
+            <End Role="AcquirerFile" EntitySet="AcquirerFile" />
+            <End Role="FinancialEvents" EntitySet="FinancialEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FinancialEvents_FinancialEventTypeAcquirer" Association="Self.FK_FinancialEvents_FinancialEventTypeAcquirer">
+            <End Role="FinancialEventTypeAcquirer" EntitySet="FinancialEventTypeAcquirer" />
+            <End Role="FinancialEvents" EntitySet="FinancialEvents" />
+          </AssociationSet>
+          <AssociationSet Name="fk_FinancialEventTypeAcquirer_Acquirer" Association="Self.fk_FinancialEventTypeAcquirer_Acquirer">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="FinancialEventTypeAcquirer" EntitySet="FinancialEventTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_FinancialEventTypeAcquirer_FinancialEventType" Association="Self.fk_FinancialEventTypeAcquirer_FinancialEventType">
+            <End Role="FinancialEventType" EntitySet="FinancialEventType" />
+            <End Role="FinancialEventTypeAcquirer" EntitySet="FinancialEventTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_InstallmentTypeAcquirer_Acquirers" Association="Self.FK_InstallmentTypeAcquirer_Acquirers">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="InstallmentTypeAcquirer" EntitySet="InstallmentTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_InstallmentTypeAcquirer_InstallmentType" Association="Self.fk_InstallmentTypeAcquirer_InstallmentType">
+            <End Role="InstallmentType" EntitySet="InstallmentType" />
+            <End Role="InstallmentTypeAcquirer" EntitySet="InstallmentTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_PoiTypeAcquirer_Acquirer" Association="Self.fk_PoiTypeAcquirer_Acquirer">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="PoiTypeAcquirer" EntitySet="PoiTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_PoiTypeAcquirer_PoiType" Association="Self.fk_PoiTypeAcquirer_PoiType">
+            <End Role="PoiType" EntitySet="PoiType" />
+            <End Role="PoiTypeAcquirer" EntitySet="PoiTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_AcquirerFile" Association="Self.FK_Sale_AcquirerFile">
+            <End Role="AcquirerFile" EntitySet="AcquirerFile" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_BrandAcquirer" Association="Self.FK_Sale_BrandAcquirer">
+            <End Role="BrandAcquirer" EntitySet="BrandAcquirer" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_Currency" Association="Self.FK_Sale_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_EstablishmentsTerminal" Association="Self.FK_Sale_EstablishmentsTerminal">
+            <End Role="EstablishmentsTerminal" EntitySet="EstablishmentsTerminal" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SalesFields_Sale" Association="Self.fk_SalesFields_Sale">
+            <End Role="Sale" EntitySet="Sale" />
+            <End Role="SalesFields" EntitySet="SalesFields" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesParcel_InstallmentTypeAcquirer" Association="Self.FK_SalesParcel_InstallmentTypeAcquirer">
+            <End Role="InstallmentTypeAcquirer" EntitySet="InstallmentTypeAcquirer" />
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesParcel_Sales" Association="Self.FK_SalesParcel_Sales">
+            <End Role="Sale" EntitySet="Sale" />
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesParcel_Status" Association="Self.FK_SalesParcel_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesParcelChargeback_SalesParcel" Association="Self.FK_SalesParcelChargeback_SalesParcel">
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+            <End Role="SalesParcelChargeback" EntitySet="SalesParcelChargeback" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SSalesParcelCancel_SalesParcel" Association="Self.fk_SSalesParcelCancel_SalesParcel">
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+            <End Role="SalesParcelCancel" EntitySet="SalesParcelCancel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TypeSaleAcquirer_Acquirers" Association="Self.FK_TypeSaleAcquirer_Acquirers">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="TypeSaleAcquirer" EntitySet="TypeSaleAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TypeSaleAcquirer_TypeSale" Association="Self.FK_TypeSaleAcquirer_TypeSale">
+            <End Role="TypeSale" EntitySet="TypeSale" />
+            <End Role="TypeSaleAcquirer" EntitySet="TypeSaleAcquirer" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ConciliationModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ConciliationEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AcquirerFile" EntityType="ConciliationModel.AcquirerFile" />
+          <EntitySet Name="Acquirers" EntityType="ConciliationModel.Acquirers" />
+          <EntitySet Name="Affiliate" EntityType="ConciliationModel.Affiliate" />
+          <EntitySet Name="Brand" EntityType="ConciliationModel.Brand" />
+          <EntitySet Name="BrandAcquirer" EntityType="ConciliationModel.BrandAcquirer" />
+          <EntitySet Name="ClientTransaction" EntityType="ConciliationModel.ClientTransaction" />
+          <EntitySet Name="ClientTransactionMetadata" EntityType="ConciliationModel.ClientTransactionMetadata" />
+          <EntitySet Name="ClientTransactionPayment" EntityType="ConciliationModel.ClientTransactionPayment" />
+          <EntitySet Name="Currency" EntityType="ConciliationModel.Currency" />
+          <EntitySet Name="Establishment" EntityType="ConciliationModel.Establishment" />
+          <EntitySet Name="EstablishmentsTerminal" EntityType="ConciliationModel.EstablishmentsTerminal" />
+          <EntitySet Name="FinancialEvents" EntityType="ConciliationModel.FinancialEvents" />
+          <EntitySet Name="FinancialEventType" EntityType="ConciliationModel.FinancialEventType" />
+          <EntitySet Name="FinancialEventTypeAcquirer" EntityType="ConciliationModel.FinancialEventTypeAcquirer" />
+          <EntitySet Name="InstallmentType" EntityType="ConciliationModel.InstallmentType" />
+          <EntitySet Name="InstallmentTypeAcquirer" EntityType="ConciliationModel.InstallmentTypeAcquirer" />
+          <EntitySet Name="PoiType" EntityType="ConciliationModel.PoiType" />
+          <EntitySet Name="PoiTypeAcquirer" EntityType="ConciliationModel.PoiTypeAcquirer" />
+          <EntitySet Name="Sale" EntityType="ConciliationModel.Sale" />
+          <EntitySet Name="SalesFields" EntityType="ConciliationModel.SalesFields" />
+          <EntitySet Name="SalesParcel" EntityType="ConciliationModel.SalesParcel" />
+          <EntitySet Name="SalesParcelCancel" EntityType="ConciliationModel.SalesParcelCancel" />
+          <EntitySet Name="SalesParcelChargeback" EntityType="ConciliationModel.SalesParcelChargeback" />
+          <EntitySet Name="Status" EntityType="ConciliationModel.Status" />
+          <EntitySet Name="TypeSale" EntityType="ConciliationModel.TypeSale" />
+          <EntitySet Name="TypeSaleAcquirer" EntityType="ConciliationModel.TypeSaleAcquirer" />
+          <AssociationSet Name="FK_AcquirerFile_Acquirers" Association="ConciliationModel.FK_AcquirerFile_Acquirers">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="AcquirerFile" EntitySet="AcquirerFile" />
+          </AssociationSet>
+          <AssociationSet Name="fk_FinancialEvents_File" Association="ConciliationModel.fk_FinancialEvents_File">
+            <End Role="AcquirerFile" EntitySet="AcquirerFile" />
+            <End Role="FinancialEvents" EntitySet="FinancialEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_AcquirerFile" Association="ConciliationModel.FK_Sale_AcquirerFile">
+            <End Role="AcquirerFile" EntitySet="AcquirerFile" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BrandAcquirer_Acquirer" Association="ConciliationModel.fk_BrandAcquirer_Acquirer">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="BrandAcquirer" EntitySet="BrandAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Establishment_Acquirer" Association="ConciliationModel.FK_Establishment_Acquirer">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="Establishment" EntitySet="Establishment" />
+          </AssociationSet>
+          <AssociationSet Name="fk_FinancialEventTypeAcquirer_Acquirer" Association="ConciliationModel.fk_FinancialEventTypeAcquirer_Acquirer">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="FinancialEventTypeAcquirer" EntitySet="FinancialEventTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_InstallmentTypeAcquirer_Acquirers" Association="ConciliationModel.FK_InstallmentTypeAcquirer_Acquirers">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="InstallmentTypeAcquirer" EntitySet="InstallmentTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_PoiTypeAcquirer_Acquirer" Association="ConciliationModel.fk_PoiTypeAcquirer_Acquirer">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="PoiTypeAcquirer" EntitySet="PoiTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TypeSaleAcquirer_Acquirers" Association="ConciliationModel.FK_TypeSaleAcquirer_Acquirers">
+            <End Role="Acquirers" EntitySet="Acquirers" />
+            <End Role="TypeSaleAcquirer" EntitySet="TypeSaleAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_BrandAcquirer_Brande" Association="ConciliationModel.fk_BrandAcquirer_Brande">
+            <End Role="Brand" EntitySet="Brand" />
+            <End Role="BrandAcquirer" EntitySet="BrandAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_BrandAcquirer" Association="ConciliationModel.FK_Sale_BrandAcquirer">
+            <End Role="BrandAcquirer" EntitySet="BrandAcquirer" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientTransactionAttributes_ClientTransaction" Association="ConciliationModel.FK_ClientTransactionAttributes_ClientTransaction">
+            <End Role="ClientTransaction" EntitySet="ClientTransaction" />
+            <End Role="ClientTransactionMetadata" EntitySet="ClientTransactionMetadata" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientTransactionPayment_ClientTransaction" Association="ConciliationModel.FK_ClientTransactionPayment_ClientTransaction">
+            <End Role="ClientTransaction" EntitySet="ClientTransaction" />
+            <End Role="ClientTransactionPayment" EntitySet="ClientTransactionPayment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_Currency" Association="ConciliationModel.FK_Sale_Currency">
+            <End Role="Currency" EntitySet="Currency" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EstablishmentsTerminal_Establishment" Association="ConciliationModel.FK_EstablishmentsTerminal_Establishment">
+            <End Role="Establishment" EntitySet="Establishment" />
+            <End Role="EstablishmentsTerminal" EntitySet="EstablishmentsTerminal" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EstablishmentsTerminal_PoiTypeAcquirer" Association="ConciliationModel.FK_EstablishmentsTerminal_PoiTypeAcquirer">
+            <End Role="PoiTypeAcquirer" EntitySet="PoiTypeAcquirer" />
+            <End Role="EstablishmentsTerminal" EntitySet="EstablishmentsTerminal" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_EstablishmentsTerminal" Association="ConciliationModel.FK_Sale_EstablishmentsTerminal">
+            <End Role="EstablishmentsTerminal" EntitySet="EstablishmentsTerminal" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FinancialEvents_FinancialEventTypeAcquirer" Association="ConciliationModel.FK_FinancialEvents_FinancialEventTypeAcquirer">
+            <End Role="FinancialEventTypeAcquirer" EntitySet="FinancialEventTypeAcquirer" />
+            <End Role="FinancialEvents" EntitySet="FinancialEvents" />
+          </AssociationSet>
+          <AssociationSet Name="fk_FinancialEventTypeAcquirer_FinancialEventType" Association="ConciliationModel.fk_FinancialEventTypeAcquirer_FinancialEventType">
+            <End Role="FinancialEventType" EntitySet="FinancialEventType" />
+            <End Role="FinancialEventTypeAcquirer" EntitySet="FinancialEventTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_InstallmentTypeAcquirer_InstallmentType" Association="ConciliationModel.fk_InstallmentTypeAcquirer_InstallmentType">
+            <End Role="InstallmentType" EntitySet="InstallmentType" />
+            <End Role="InstallmentTypeAcquirer" EntitySet="InstallmentTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesParcel_InstallmentTypeAcquirer" Association="ConciliationModel.FK_SalesParcel_InstallmentTypeAcquirer">
+            <End Role="InstallmentTypeAcquirer" EntitySet="InstallmentTypeAcquirer" />
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+          </AssociationSet>
+          <AssociationSet Name="fk_PoiTypeAcquirer_PoiType" Association="ConciliationModel.fk_PoiTypeAcquirer_PoiType">
+            <End Role="PoiType" EntitySet="PoiType" />
+            <End Role="PoiTypeAcquirer" EntitySet="PoiTypeAcquirer" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SalesFields_Sale" Association="ConciliationModel.fk_SalesFields_Sale">
+            <End Role="Sale" EntitySet="Sale" />
+            <End Role="SalesFields" EntitySet="SalesFields" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesParcel_Sales" Association="ConciliationModel.FK_SalesParcel_Sales">
+            <End Role="Sale" EntitySet="Sale" />
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesParcel_Status" Association="ConciliationModel.FK_SalesParcel_Status">
+            <End Role="Status" EntitySet="Status" />
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SalesParcelChargeback_SalesParcel" Association="ConciliationModel.FK_SalesParcelChargeback_SalesParcel">
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+            <End Role="SalesParcelChargeback" EntitySet="SalesParcelChargeback" />
+          </AssociationSet>
+          <AssociationSet Name="fk_SSalesParcelCancel_SalesParcel" Association="ConciliationModel.fk_SSalesParcelCancel_SalesParcel">
+            <End Role="SalesParcel" EntitySet="SalesParcel" />
+            <End Role="SalesParcelCancel" EntitySet="SalesParcelCancel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TypeSaleAcquirer_TypeSale" Association="ConciliationModel.FK_TypeSaleAcquirer_TypeSale">
+            <End Role="TypeSale" EntitySet="TypeSale" />
+            <End Role="TypeSaleAcquirer" EntitySet="TypeSaleAcquirer" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="AcquirerFile">
+          <Key>
+            <PropertyRef Name="FileId" />
+          </Key>
+          <Property Name="FileId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Van" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Name="AcquirerId" Type="Int32" Nullable="false" />
+          <Property Name="Imported" Type="Boolean" Nullable="false" />
+          <Property Name="ImportedDate" Type="DateTime" Precision="3" />
+          <Property Name="ImportedDateUTC" Type="DateTime" Precision="3" />
+          <Property Name="FileBin" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="Sequence" Type="Int32" />
+          <Property Name="RegistrationDate" Type="DateTime" Precision="3" />
+          <Property Name="RegistrationDateUTC" Type="DateTime" Precision="3" />
+          <Property Name="BytesLenght" Type="Double" />
+          <Property Name="ProcessingDate" Type="DateTime" Precision="3" />
+          <Property Name="ProcessingDateUTC" Type="DateTime" Precision="3" />
+          <Property Name="MovementDate" Type="DateTime" Precision="3" />
+          <Property Name="MovementDateUTC" Type="DateTime" Precision="3" />
+          <Property Name="TotalRecords" Type="Int32" Nullable="false" />
+          <Property Name="FileVersion" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="AcquirerNameOnFile" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="EdiMailboxId" Type="Int32" Nullable="false" />
+          <Property Name="ClientId" Type="Int32" Nullable="false" />
+          <Property Name="EDIEstablishmentsId" Type="Int32" />
+          <Property Name="GzipLenght" Type="Int32" />
+          <Property Name="BlobUri" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Acquirers" Relationship="ConciliationModel.FK_AcquirerFile_Acquirers" FromRole="AcquirerFile" ToRole="Acquirers" />
+          <NavigationProperty Name="FinancialEvents" Relationship="ConciliationModel.fk_FinancialEvents_File" FromRole="AcquirerFile" ToRole="FinancialEvents" />
+          <NavigationProperty Name="Sale" Relationship="ConciliationModel.FK_Sale_AcquirerFile" FromRole="AcquirerFile" ToRole="Sale" />
+        </EntityType>
+        <EntityType Name="Acquirers">
+          <Key>
+            <PropertyRef Name="AcquirersId" />
+          </Key>
+          <Property Name="AcquirersId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="TimeZoneId" Type="Int32" Nullable="false" />
+          <Property Name="Icon" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Url" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="ApiUrl" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Color" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="PathApi" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AcquirerFile" Relationship="ConciliationModel.FK_AcquirerFile_Acquirers" FromRole="Acquirers" ToRole="AcquirerFile" />
+          <NavigationProperty Name="BrandAcquirer" Relationship="ConciliationModel.fk_BrandAcquirer_Acquirer" FromRole="Acquirers" ToRole="BrandAcquirer" />
+          <NavigationProperty Name="Establishment" Relationship="ConciliationModel.FK_Establishment_Acquirer" FromRole="Acquirers" ToRole="Establishment" />
+          <NavigationProperty Name="FinancialEventTypeAcquirer" Relationship="ConciliationModel.fk_FinancialEventTypeAcquirer_Acquirer" FromRole="Acquirers" ToRole="FinancialEventTypeAcquirer" />
+          <NavigationProperty Name="InstallmentTypeAcquirer" Relationship="ConciliationModel.FK_InstallmentTypeAcquirer_Acquirers" FromRole="Acquirers" ToRole="InstallmentTypeAcquirer" />
+          <NavigationProperty Name="PoiTypeAcquirer" Relationship="ConciliationModel.fk_PoiTypeAcquirer_Acquirer" FromRole="Acquirers" ToRole="PoiTypeAcquirer" />
+          <NavigationProperty Name="TypeSaleAcquirer" Relationship="ConciliationModel.FK_TypeSaleAcquirer_Acquirers" FromRole="Acquirers" ToRole="TypeSaleAcquirer" />
+        </EntityType>
+        <EntityType Name="Affiliate">
+          <Key>
+            <PropertyRef Name="AffiliatesId" />
+          </Key>
+          <Property Name="AffiliatesId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AffiliatesCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="FederalTax" Type="String" Nullable="false" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="CorporateName" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <Property Name="StateInscription" Type="String" MaxLength="19" FixedLength="false" Unicode="false" />
+          <Property Name="PostalCode" Type="String" MaxLength="9" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Number" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Complement" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Neighborhood" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="35" FixedLength="false" Unicode="false" />
+          <Property Name="State" Type="String" MaxLength="2" FixedLength="true" Unicode="false" />
+          <Property Name="Country" Type="String" MaxLength="35" FixedLength="false" Unicode="false" />
+          <Property Name="Phone" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="CreationDateUTC" Type="DateTime" Precision="3" />
+          <Property Name="Standard" Type="Boolean" />
+          <Property Name="ClientId" Type="Int32" Nullable="false" />
+          <Property Name="TerminalsQtd" Type="Int32" />
+          <Property Name="AffiliatesQtd" Type="Int32" />
+          <Property Name="EstablishmentsQtd" Type="Int32" />
+          <Property Name="BankAccountsQtd" Type="Int32" />
+          <Property Name="AffiliatesParentId" Type="Int32" />
+          <Property Name="LastUpdate" Type="DateTime" Precision="3" />
+          <Property Name="LastUpdateUTC" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Brand">
+          <Key>
+            <PropertyRef Name="BrandId" />
+          </Key>
+          <Property Name="BrandId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BrandAcquirer" Relationship="ConciliationModel.fk_BrandAcquirer_Brande" FromRole="Brand" ToRole="BrandAcquirer" />
+        </EntityType>
+        <EntityType Name="BrandAcquirer">
+          <Key>
+            <PropertyRef Name="BrandAcquirerId" />
+          </Key>
+          <Property Name="BrandAcquirerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <Property Name="AcquirerId" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Acquirers" Relationship="ConciliationModel.fk_BrandAcquirer_Acquirer" FromRole="BrandAcquirer" ToRole="Acquirers" />
+          <NavigationProperty Name="Brand" Relationship="ConciliationModel.fk_BrandAcquirer_Brande" FromRole="BrandAcquirer" ToRole="Brand" />
+          <NavigationProperty Name="Sale" Relationship="ConciliationModel.FK_Sale_BrandAcquirer" FromRole="BrandAcquirer" ToRole="Sale" />
+        </EntityType>
+        <EntityType Name="ClientTransaction">
+          <Key>
+            <PropertyRef Name="TransactionId" />
+          </Key>
+          <Property Name="TransactionId" Type="Guid" Nullable="false" />
+          <Property Name="Id" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Recurring" Type="Boolean" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="14" Scale="9" />
+          <Property Name="Currency" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="TransactionCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Source" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Reconciled" Type="Boolean" />
+          <Property Name="ClientId" Type="Int32" Nullable="false" />
+          <Property Name="Ec" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Terminal" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ClientTransactionMetadata" Relationship="ConciliationModel.FK_ClientTransactionAttributes_ClientTransaction" FromRole="ClientTransaction" ToRole="ClientTransactionMetadata" />
+          <NavigationProperty Name="ClientTransactionPayment" Relationship="ConciliationModel.FK_ClientTransactionPayment_ClientTransaction" FromRole="ClientTransaction" ToRole="ClientTransactionPayment" />
+        </EntityType>
+        <EntityType Name="ClientTransactionMetadata">
+          <Key>
+            <PropertyRef Name="MetadataId" />
+          </Key>
+          <Property Name="MetadataId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Value" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="TransactionId" Type="Guid" Nullable="false" />
+          <NavigationProperty Name="ClientTransaction" Relationship="ConciliationModel.FK_ClientTransactionAttributes_ClientTransaction" FromRole="ClientTransactionMetadata" ToRole="ClientTransaction" />
+        </EntityType>
+        <EntityType Name="ClientTransactionPayment">
+          <Key>
+            <PropertyRef Name="PaymentId" />
+          </Key>
+          <Property Name="AutorizationCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Type" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Method" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Bin" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Last4" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="PaymentCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="PaymentDate" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Installments" Type="Int32" />
+          <Property Name="TransactionId" Type="Guid" Nullable="false" />
+          <Property Name="PaymentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="14" Scale="9" />
+          <Property Name="FinancialInstitution" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ClientTransaction" Relationship="ConciliationModel.FK_ClientTransactionPayment_ClientTransaction" FromRole="ClientTransactionPayment" ToRole="ClientTransaction" />
+        </EntityType>
+        <EntityType Name="Currency">
+          <Key>
+            <PropertyRef Name="CurrencyId" />
+          </Key>
+          <Property Name="CurrencyId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CodeISO" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Name" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="Symbol" Type="String" Nullable="false" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Icon" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Default" Type="Boolean" />
+          <NavigationProperty Name="Sale" Relationship="ConciliationModel.FK_Sale_Currency" FromRole="Currency" ToRole="Sale" />
+        </EntityType>
+        <EntityType Name="Establishment">
+          <Key>
+            <PropertyRef Name="EstablishmentsId" />
+          </Key>
+          <Property Name="EstablishmentsId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AffiliatesId" Type="Int32" Nullable="false" />
+          <Property Name="AcquirersId" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="ClientId" Type="Int32" Nullable="false" />
+          <Property Name="ApiKey" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Acquirers" Relationship="ConciliationModel.FK_Establishment_Acquirer" FromRole="Establishment" ToRole="Acquirers" />
+          <NavigationProperty Name="EstablishmentsTerminal" Relationship="ConciliationModel.FK_EstablishmentsTerminal_Establishment" FromRole="Establishment" ToRole="EstablishmentsTerminal" />
+        </EntityType>
+        <EntityType Name="EstablishmentsTerminal">
+          <Key>
+            <PropertyRef Name="EstablishmentsMachinesId" />
+          </Key>
+          <Property Name="EstablishmentsMachinesId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EstablishmentsId" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="PoiTypeId" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Establishment" Relationship="ConciliationModel.FK_EstablishmentsTerminal_Establishment" FromRole="EstablishmentsTerminal" ToRole="Establishment" />
+          <NavigationProperty Name="PoiTypeAcquirer" Relationship="ConciliationModel.FK_EstablishmentsTerminal_PoiTypeAcquirer" FromRole="EstablishmentsTerminal" ToRole="PoiTypeAcquirer" />
+          <NavigationProperty Name="Sale" Relationship="ConciliationModel.FK_Sale_EstablishmentsTerminal" FromRole="EstablishmentsTerminal" ToRole="Sale" />
+        </EntityType>
+        <EntityType Name="FinancialEvents">
+          <Key>
+            <PropertyRef Name="FinancialEventsId" />
+          </Key>
+          <Property Name="FinancialEventsId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FileId" Type="Int32" Nullable="false" />
+          <Property Name="EventId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PrevisionPaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="FinancialEventTypeAcquirerId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="AcquirerFile" Relationship="ConciliationModel.fk_FinancialEvents_File" FromRole="FinancialEvents" ToRole="AcquirerFile" />
+          <NavigationProperty Name="FinancialEventTypeAcquirer" Relationship="ConciliationModel.FK_FinancialEvents_FinancialEventTypeAcquirer" FromRole="FinancialEvents" ToRole="FinancialEventTypeAcquirer" />
+        </EntityType>
+        <EntityType Name="FinancialEventType">
+          <Key>
+            <PropertyRef Name="FinancialEventTypeId" />
+          </Key>
+          <Property Name="FinancialEventTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="FinancialEventTypeAcquirer" Relationship="ConciliationModel.fk_FinancialEventTypeAcquirer_FinancialEventType" FromRole="FinancialEventType" ToRole="FinancialEventTypeAcquirer" />
+        </EntityType>
+        <EntityType Name="FinancialEventTypeAcquirer">
+          <Key>
+            <PropertyRef Name="FinancialEventTypeAcquirerId" />
+          </Key>
+          <Property Name="FinancialEventTypeAcquirerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FinancialEventTypeId" Type="Int32" Nullable="false" />
+          <Property Name="AcquirerId" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Acquirers" Relationship="ConciliationModel.fk_FinancialEventTypeAcquirer_Acquirer" FromRole="FinancialEventTypeAcquirer" ToRole="Acquirers" />
+          <NavigationProperty Name="FinancialEvents" Relationship="ConciliationModel.FK_FinancialEvents_FinancialEventTypeAcquirer" FromRole="FinancialEventTypeAcquirer" ToRole="FinancialEvents" />
+          <NavigationProperty Name="FinancialEventType" Relationship="ConciliationModel.fk_FinancialEventTypeAcquirer_FinancialEventType" FromRole="FinancialEventTypeAcquirer" ToRole="FinancialEventType" />
+        </EntityType>
+        <EntityType Name="InstallmentType">
+          <Key>
+            <PropertyRef Name="InstallmentTypeId" />
+          </Key>
+          <Property Name="InstallmentTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="InstallmentTypeAcquirer" Relationship="ConciliationModel.fk_InstallmentTypeAcquirer_InstallmentType" FromRole="InstallmentType" ToRole="InstallmentTypeAcquirer" />
+        </EntityType>
+        <EntityType Name="InstallmentTypeAcquirer">
+          <Key>
+            <PropertyRef Name="InstallmentTypeAcquirerId" />
+          </Key>
+          <Property Name="InstallmentTypeAcquirerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="InstallmentTypeId" Type="Int32" Nullable="false" />
+          <Property Name="AcquirerId" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Acquirers" Relationship="ConciliationModel.FK_InstallmentTypeAcquirer_Acquirers" FromRole="InstallmentTypeAcquirer" ToRole="Acquirers" />
+          <NavigationProperty Name="InstallmentType" Relationship="ConciliationModel.fk_InstallmentTypeAcquirer_InstallmentType" FromRole="InstallmentTypeAcquirer" ToRole="InstallmentType" />
+          <NavigationProperty Name="SalesParcel" Relationship="ConciliationModel.FK_SalesParcel_InstallmentTypeAcquirer" FromRole="InstallmentTypeAcquirer" ToRole="SalesParcel" />
+        </EntityType>
+        <EntityType Name="PoiType">
+          <Key>
+            <PropertyRef Name="PoiTypeId" />
+          </Key>
+          <Property Name="PoiTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PoiTypeAcquirer" Relationship="ConciliationModel.fk_PoiTypeAcquirer_PoiType" FromRole="PoiType" ToRole="PoiTypeAcquirer" />
+        </EntityType>
+        <EntityType Name="PoiTypeAcquirer">
+          <Key>
+            <PropertyRef Name="PoiTypeAcquirerId" />
+          </Key>
+          <Property Name="PoiTypeAcquirerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PoiTypeId" Type="Int32" Nullable="false" />
+          <Property Name="AcquirerId" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Acquirers" Relationship="ConciliationModel.fk_PoiTypeAcquirer_Acquirer" FromRole="PoiTypeAcquirer" ToRole="Acquirers" />
+          <NavigationProperty Name="EstablishmentsTerminal" Relationship="ConciliationModel.FK_EstablishmentsTerminal_PoiTypeAcquirer" FromRole="PoiTypeAcquirer" ToRole="EstablishmentsTerminal" />
+          <NavigationProperty Name="PoiType" Relationship="ConciliationModel.fk_PoiTypeAcquirer_PoiType" FromRole="PoiTypeAcquirer" ToRole="PoiType" />
+        </EntityType>
+        <EntityType Name="Sale">
+          <Key>
+            <PropertyRef Name="SalesId" />
+          </Key>
+          <Property Name="SalesId" Type="Guid" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FileId" Type="Int32" Nullable="false" />
+          <Property Name="AffiliatesId" Type="Int32" />
+          <Property Name="OrderId" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="SalesClientsId" Type="Int32" />
+          <Property Name="CardNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="BrandAcquirerId" Type="Int32" />
+          <Property Name="IssueDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IssueDateUTC" Type="DateTime" Precision="3" />
+          <Property Name="ParcelQtd" Type="Int32" Nullable="false" />
+          <Property Name="Expiration" Type="DateTime" Precision="3" />
+          <Property Name="ExpirationUTC" Type="DateTime" Precision="3" />
+          <Property Name="TaxCouponNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="UniqueTransactionNumber" Type="Guid" />
+          <Property Name="NsuDoc" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Tid" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="ProductTypeId" Type="Int32" />
+          <Property Name="EstablishmentsId" Type="Int32" />
+          <Property Name="EstablishmentsMachinesId" Type="Int32" />
+          <Property Name="FlagId" Type="Int32" />
+          <Property Name="AcquirersId" Type="Int32" />
+          <Property Name="CaptureMediaId" Type="Int32" />
+          <Property Name="ClientId" Type="Int32" Nullable="false" />
+          <Property Name="OriginalGrossValue" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalTax" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalValueTax" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalValueLiquid" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="GrossValueReceived" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="ReceivedTax" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="ValueTaxReceived" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="LiquidValueReceived" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="CurrencyId" Type="Int32" />
+          <Property Name="Reconciled" Type="Boolean" />
+          <Property Name="TypeSaleAcquirerId" Type="Int32" />
+          <Property Name="AuthorizationCode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="PresentationDate" Type="DateTime" Precision="3" />
+          <Property Name="PresentationDateUTC" Type="DateTime" Precision="3" />
+          <Property Name="AntecipationPlan" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Rejected" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="PayValue" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="ImportDate" Type="DateTime" Precision="3" />
+          <Property Name="ClientTransactionId" Type="Guid" />
+          <Property Name="ClientTransactionPaymentId" Type="Int32" />
+          <Property Name="CaptureLocalDateTime" Type="DateTime" Precision="3" />
+          <Property Name="CancellationCharges" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Cancellations" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Captures" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ChargebackRefunds" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Chargebacks" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Payments" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AcquirerFile" Relationship="ConciliationModel.FK_Sale_AcquirerFile" FromRole="Sale" ToRole="AcquirerFile" />
+          <NavigationProperty Name="BrandAcquirer" Relationship="ConciliationModel.FK_Sale_BrandAcquirer" FromRole="Sale" ToRole="BrandAcquirer" />
+          <NavigationProperty Name="Currency" Relationship="ConciliationModel.FK_Sale_Currency" FromRole="Sale" ToRole="Currency" />
+          <NavigationProperty Name="EstablishmentsTerminal" Relationship="ConciliationModel.FK_Sale_EstablishmentsTerminal" FromRole="Sale" ToRole="EstablishmentsTerminal" />
+          <NavigationProperty Name="SalesFields" Relationship="ConciliationModel.fk_SalesFields_Sale" FromRole="Sale" ToRole="SalesFields" />
+          <NavigationProperty Name="SalesParcel" Relationship="ConciliationModel.FK_SalesParcel_Sales" FromRole="Sale" ToRole="SalesParcel" />
+        </EntityType>
+        <EntityType Name="SalesFields">
+          <Key>
+            <PropertyRef Name="SalesFieldsId" />
+          </Key>
+          <Property Name="SalesFieldsId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SaleId" Type="Guid" Nullable="false" />
+          <Property Name="Key" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Value" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Sale" Relationship="ConciliationModel.fk_SalesFields_Sale" FromRole="SalesFields" ToRole="Sale" />
+        </EntityType>
+        <EntityType Name="SalesParcel">
+          <Key>
+            <PropertyRef Name="SalesParcelId" />
+          </Key>
+          <Property Name="SalesParcelId" Type="Guid" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SalesId" Type="Guid" Nullable="false" />
+          <Property Name="Parcel" Type="Int32" />
+          <Property Name="Expiration" Type="DateTime" Precision="3" />
+          <Property Name="ExpirationUTC" Type="DateTime" Precision="3" />
+          <Property Name="IssueDate" Type="DateTime" Precision="3" />
+          <Property Name="IssueDateUTC" Type="DateTime" Precision="3" />
+          <Property Name="OriginalGrossValue" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalTax" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalValueTax" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="OriginalValueLiquid" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="GrossValueReceived" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="ReceivedTax" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="ValueTaxReceived" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="LiquidValueReceived" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="PaymentId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="SummaryOperationsId" Type="Guid" />
+          <Property Name="StatusPaymentTypesId" Type="Int32" />
+          <Property Name="PayValue" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="InstallmentTypeAcquirerId" Type="Int32" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="Canceled" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="InstallmentTypeAcquirer" Relationship="ConciliationModel.FK_SalesParcel_InstallmentTypeAcquirer" FromRole="SalesParcel" ToRole="InstallmentTypeAcquirer" />
+          <NavigationProperty Name="Sale" Relationship="ConciliationModel.FK_SalesParcel_Sales" FromRole="SalesParcel" ToRole="Sale" />
+          <NavigationProperty Name="Status" Relationship="ConciliationModel.FK_SalesParcel_Status" FromRole="SalesParcel" ToRole="Status" />
+          <NavigationProperty Name="SalesParcelChargeback" Relationship="ConciliationModel.FK_SalesParcelChargeback_SalesParcel" FromRole="SalesParcel" ToRole="SalesParcelChargeback" />
+          <NavigationProperty Name="SalesParcelCancel" Relationship="ConciliationModel.fk_SSalesParcelCancel_SalesParcel" FromRole="SalesParcel" ToRole="SalesParcelCancel" />
+        </EntityType>
+        <EntityType Name="SalesParcelCancel">
+          <Key>
+            <PropertyRef Name="SalesParcelCancelId" />
+          </Key>
+          <Property Name="SalesParcelCancelId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SalesParcelId" Type="Guid" Nullable="false" />
+          <Property Name="CancellationDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ReturnedAmount" Type="Decimal" Precision="18" Scale="9" />
+          <Property Name="PrevisionChargeDate" Type="DateTime" Precision="3" />
+          <Property Name="InstallmentNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="OperationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ChargedAmount" Type="Decimal" Precision="18" Scale="9" />
+          <NavigationProperty Name="SalesParcel" Relationship="ConciliationModel.fk_SSalesParcelCancel_SalesParcel" FromRole="SalesParcelCancel" ToRole="SalesParcel" />
+        </EntityType>
+        <EntityType Name="SalesParcelChargeback">
+          <Key>
+            <PropertyRef Name="SalesParcelChargebackId" />
+          </Key>
+          <Property Name="SalesParcelChargebackId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SalesParcelId" Type="Guid" Nullable="false" />
+          <Property Name="ChargeBackId" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="9" />
+          <Property Name="Date" Type="DateTime" Precision="3" />
+          <Property Name="ChargeDate" Type="DateTime" Precision="3" />
+          <Property Name="ReasonCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="SalesParcel" Relationship="ConciliationModel.FK_SalesParcelChargeback_SalesParcel" FromRole="SalesParcelChargeback" ToRole="SalesParcel" />
+        </EntityType>
+        <EntityType Name="Status">
+          <Key>
+            <PropertyRef Name="StatusId" />
+          </Key>
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="SalesParcel" Relationship="ConciliationModel.FK_SalesParcel_Status" FromRole="Status" ToRole="SalesParcel" />
+        </EntityType>
+        <EntityType Name="TypeSale">
+          <Key>
+            <PropertyRef Name="TypeSaleId" />
+          </Key>
+          <Property Name="TypeSaleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Description" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TypeSaleAcquirer" Relationship="ConciliationModel.FK_TypeSaleAcquirer_TypeSale" FromRole="TypeSale" ToRole="TypeSaleAcquirer" />
+        </EntityType>
+        <EntityType Name="TypeSaleAcquirer">
+          <Key>
+            <PropertyRef Name="TypeSaleAcquirerId" />
+          </Key>
+          <Property Name="TypeSaleAcquirerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TypeSaleId" Type="Int32" Nullable="false" />
+          <Property Name="AcquirerId" Type="Int32" Nullable="false" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Acquirers" Relationship="ConciliationModel.FK_TypeSaleAcquirer_Acquirers" FromRole="TypeSaleAcquirer" ToRole="Acquirers" />
+          <NavigationProperty Name="TypeSale" Relationship="ConciliationModel.FK_TypeSaleAcquirer_TypeSale" FromRole="TypeSaleAcquirer" ToRole="TypeSale" />
+        </EntityType>
+        <Association Name="FK_AcquirerFile_Acquirers">
+          <End Type="ConciliationModel.Acquirers" Role="Acquirers" Multiplicity="1" />
+          <End Type="ConciliationModel.AcquirerFile" Role="AcquirerFile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="AcquirerFile">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_FinancialEvents_File">
+          <End Type="ConciliationModel.AcquirerFile" Role="AcquirerFile" Multiplicity="1" />
+          <End Type="ConciliationModel.FinancialEvents" Role="FinancialEvents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AcquirerFile">
+              <PropertyRef Name="FileId" />
+            </Principal>
+            <Dependent Role="FinancialEvents">
+              <PropertyRef Name="FileId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_AcquirerFile">
+          <End Type="ConciliationModel.AcquirerFile" Role="AcquirerFile" Multiplicity="1" />
+          <End Type="ConciliationModel.Sale" Role="Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AcquirerFile">
+              <PropertyRef Name="FileId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="FileId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BrandAcquirer_Acquirer">
+          <End Type="ConciliationModel.Acquirers" Role="Acquirers" Multiplicity="1" />
+          <End Type="ConciliationModel.BrandAcquirer" Role="BrandAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="BrandAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Establishment_Acquirer">
+          <End Type="ConciliationModel.Acquirers" Role="Acquirers" Multiplicity="1" />
+          <End Type="ConciliationModel.Establishment" Role="Establishment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="Establishment">
+              <PropertyRef Name="AcquirersId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_FinancialEventTypeAcquirer_Acquirer">
+          <End Type="ConciliationModel.Acquirers" Role="Acquirers" Multiplicity="1" />
+          <End Type="ConciliationModel.FinancialEventTypeAcquirer" Role="FinancialEventTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="FinancialEventTypeAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_InstallmentTypeAcquirer_Acquirers">
+          <End Type="ConciliationModel.Acquirers" Role="Acquirers" Multiplicity="1" />
+          <End Type="ConciliationModel.InstallmentTypeAcquirer" Role="InstallmentTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="InstallmentTypeAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_PoiTypeAcquirer_Acquirer">
+          <End Type="ConciliationModel.Acquirers" Role="Acquirers" Multiplicity="1" />
+          <End Type="ConciliationModel.PoiTypeAcquirer" Role="PoiTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="PoiTypeAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TypeSaleAcquirer_Acquirers">
+          <End Type="ConciliationModel.Acquirers" Role="Acquirers" Multiplicity="1" />
+          <End Type="ConciliationModel.TypeSaleAcquirer" Role="TypeSaleAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Acquirers">
+              <PropertyRef Name="AcquirersId" />
+            </Principal>
+            <Dependent Role="TypeSaleAcquirer">
+              <PropertyRef Name="AcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_BrandAcquirer_Brande">
+          <End Type="ConciliationModel.Brand" Role="Brand" Multiplicity="1" />
+          <End Type="ConciliationModel.BrandAcquirer" Role="BrandAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brand">
+              <PropertyRef Name="BrandId" />
+            </Principal>
+            <Dependent Role="BrandAcquirer">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_BrandAcquirer">
+          <End Type="ConciliationModel.BrandAcquirer" Role="BrandAcquirer" Multiplicity="0..1" />
+          <End Type="ConciliationModel.Sale" Role="Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BrandAcquirer">
+              <PropertyRef Name="BrandAcquirerId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="BrandAcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientTransactionAttributes_ClientTransaction">
+          <End Type="ConciliationModel.ClientTransaction" Role="ClientTransaction" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ConciliationModel.ClientTransactionMetadata" Role="ClientTransactionMetadata" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientTransaction">
+              <PropertyRef Name="TransactionId" />
+            </Principal>
+            <Dependent Role="ClientTransactionMetadata">
+              <PropertyRef Name="TransactionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientTransactionPayment_ClientTransaction">
+          <End Type="ConciliationModel.ClientTransaction" Role="ClientTransaction" Multiplicity="1" />
+          <End Type="ConciliationModel.ClientTransactionPayment" Role="ClientTransactionPayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientTransaction">
+              <PropertyRef Name="TransactionId" />
+            </Principal>
+            <Dependent Role="ClientTransactionPayment">
+              <PropertyRef Name="TransactionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_Currency">
+          <End Type="ConciliationModel.Currency" Role="Currency" Multiplicity="0..1" />
+          <End Type="ConciliationModel.Sale" Role="Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Currency">
+              <PropertyRef Name="CurrencyId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="CurrencyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EstablishmentsTerminal_Establishment">
+          <End Type="ConciliationModel.Establishment" Role="Establishment" Multiplicity="1" />
+          <End Type="ConciliationModel.EstablishmentsTerminal" Role="EstablishmentsTerminal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Establishment">
+              <PropertyRef Name="EstablishmentsId" />
+            </Principal>
+            <Dependent Role="EstablishmentsTerminal">
+              <PropertyRef Name="EstablishmentsId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EstablishmentsTerminal_PoiTypeAcquirer">
+          <End Type="ConciliationModel.PoiTypeAcquirer" Role="PoiTypeAcquirer" Multiplicity="1" />
+          <End Type="ConciliationModel.EstablishmentsTerminal" Role="EstablishmentsTerminal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PoiTypeAcquirer">
+              <PropertyRef Name="PoiTypeAcquirerId" />
+            </Principal>
+            <Dependent Role="EstablishmentsTerminal">
+              <PropertyRef Name="PoiTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_EstablishmentsTerminal">
+          <End Type="ConciliationModel.EstablishmentsTerminal" Role="EstablishmentsTerminal" Multiplicity="0..1" />
+          <End Type="ConciliationModel.Sale" Role="Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstablishmentsTerminal">
+              <PropertyRef Name="EstablishmentsMachinesId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="EstablishmentsMachinesId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FinancialEvents_FinancialEventTypeAcquirer">
+          <End Type="ConciliationModel.FinancialEventTypeAcquirer" Role="FinancialEventTypeAcquirer" Multiplicity="1" />
+          <End Type="ConciliationModel.FinancialEvents" Role="FinancialEvents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FinancialEventTypeAcquirer">
+              <PropertyRef Name="FinancialEventTypeAcquirerId" />
+            </Principal>
+            <Dependent Role="FinancialEvents">
+              <PropertyRef Name="FinancialEventTypeAcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_FinancialEventTypeAcquirer_FinancialEventType">
+          <End Type="ConciliationModel.FinancialEventType" Role="FinancialEventType" Multiplicity="1" />
+          <End Type="ConciliationModel.FinancialEventTypeAcquirer" Role="FinancialEventTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FinancialEventType">
+              <PropertyRef Name="FinancialEventTypeId" />
+            </Principal>
+            <Dependent Role="FinancialEventTypeAcquirer">
+              <PropertyRef Name="FinancialEventTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_InstallmentTypeAcquirer_InstallmentType">
+          <End Type="ConciliationModel.InstallmentType" Role="InstallmentType" Multiplicity="1" />
+          <End Type="ConciliationModel.InstallmentTypeAcquirer" Role="InstallmentTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="InstallmentType">
+              <PropertyRef Name="InstallmentTypeId" />
+            </Principal>
+            <Dependent Role="InstallmentTypeAcquirer">
+              <PropertyRef Name="InstallmentTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesParcel_InstallmentTypeAcquirer">
+          <End Type="ConciliationModel.InstallmentTypeAcquirer" Role="InstallmentTypeAcquirer" Multiplicity="0..1" />
+          <End Type="ConciliationModel.SalesParcel" Role="SalesParcel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="InstallmentTypeAcquirer">
+              <PropertyRef Name="InstallmentTypeAcquirerId" />
+            </Principal>
+            <Dependent Role="SalesParcel">
+              <PropertyRef Name="InstallmentTypeAcquirerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_PoiTypeAcquirer_PoiType">
+          <End Type="ConciliationModel.PoiType" Role="PoiType" Multiplicity="1" />
+          <End Type="ConciliationModel.PoiTypeAcquirer" Role="PoiTypeAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PoiType">
+              <PropertyRef Name="PoiTypeId" />
+            </Principal>
+            <Dependent Role="PoiTypeAcquirer">
+              <PropertyRef Name="PoiTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SalesFields_Sale">
+          <End Type="ConciliationModel.Sale" Role="Sale" Multiplicity="1" />
+          <End Type="ConciliationModel.SalesFields" Role="SalesFields" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sale">
+              <PropertyRef Name="SalesId" />
+            </Principal>
+            <Dependent Role="SalesFields">
+              <PropertyRef Name="SaleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesParcel_Sales">
+          <End Type="ConciliationModel.Sale" Role="Sale" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="ConciliationModel.SalesParcel" Role="SalesParcel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sale">
+              <PropertyRef Name="SalesId" />
+            </Principal>
+            <Dependent Role="SalesParcel">
+              <PropertyRef Name="SalesId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesParcel_Status">
+          <End Type="ConciliationModel.Status" Role="Status" Multiplicity="1" />
+          <End Type="ConciliationModel.SalesParcel" Role="SalesParcel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="StatusId" />
+            </Principal>
+            <Dependent Role="SalesParcel">
+              <PropertyRef Name="StatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SalesParcelChargeback_SalesParcel">
+          <End Type="ConciliationModel.SalesParcel" Role="SalesParcel" Multiplicity="1" />
+          <End Type="ConciliationModel.SalesParcelChargeback" Role="SalesParcelChargeback" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SalesParcel">
+              <PropertyRef Name="SalesParcelId" />
+            </Principal>
+            <Dependent Role="SalesParcelChargeback">
+              <PropertyRef Name="SalesParcelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_SSalesParcelCancel_SalesParcel">
+          <End Type="ConciliationModel.SalesParcel" Role="SalesParcel" Multiplicity="1" />
+          <End Type="ConciliationModel.SalesParcelCancel" Role="SalesParcelCancel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SalesParcel">
+              <PropertyRef Name="SalesParcelId" />
+            </Principal>
+            <Dependent Role="SalesParcelCancel">
+              <PropertyRef Name="SalesParcelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TypeSaleAcquirer_TypeSale">
+          <End Type="ConciliationModel.TypeSale" Role="TypeSale" Multiplicity="1" />
+          <End Type="ConciliationModel.TypeSaleAcquirer" Role="TypeSaleAcquirer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeSale">
+              <PropertyRef Name="TypeSaleId" />
+            </Principal>
+            <Dependent Role="TypeSaleAcquirer">
+              <PropertyRef Name="TypeSaleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ConciliationModelStoreContainer" CdmEntityContainer="ConciliationEntities">
+          <EntitySetMapping Name="AcquirerFile">
+            <EntityTypeMapping TypeName="ConciliationModel.AcquirerFile">
+              <MappingFragment StoreEntitySet="AcquirerFile">
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="BlobUri" ColumnName="BlobUri" />
+                <ScalarProperty Name="GzipLenght" ColumnName="GzipLenght" />
+                <ScalarProperty Name="EDIEstablishmentsId" ColumnName="EDIEstablishmentsId" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="EdiMailboxId" ColumnName="EdiMailboxId" />
+                <ScalarProperty Name="AcquirerNameOnFile" ColumnName="AcquirerNameOnFile" />
+                <ScalarProperty Name="FileVersion" ColumnName="FileVersion" />
+                <ScalarProperty Name="TotalRecords" ColumnName="TotalRecords" />
+                <ScalarProperty Name="MovementDateUTC" ColumnName="MovementDateUTC" />
+                <ScalarProperty Name="MovementDate" ColumnName="MovementDate" />
+                <ScalarProperty Name="ProcessingDateUTC" ColumnName="ProcessingDateUTC" />
+                <ScalarProperty Name="ProcessingDate" ColumnName="ProcessingDate" />
+                <ScalarProperty Name="BytesLenght" ColumnName="BytesLenght" />
+                <ScalarProperty Name="RegistrationDateUTC" ColumnName="RegistrationDateUTC" />
+                <ScalarProperty Name="RegistrationDate" ColumnName="RegistrationDate" />
+                <ScalarProperty Name="Sequence" ColumnName="Sequence" />
+                <ScalarProperty Name="FileBin" ColumnName="FileBin" />
+                <ScalarProperty Name="ImportedDateUTC" ColumnName="ImportedDateUTC" />
+                <ScalarProperty Name="ImportedDate" ColumnName="ImportedDate" />
+                <ScalarProperty Name="Imported" ColumnName="Imported" />
+                <ScalarProperty Name="AcquirerId" ColumnName="AcquirerId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Van" ColumnName="Van" />
+                <ScalarProperty Name="FileId" ColumnName="FileId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Acquirers">
+            <EntityTypeMapping TypeName="ConciliationModel.Acquirers">
+              <MappingFragment StoreEntitySet="Acquirers">
+                <ScalarProperty Name="PathApi" ColumnName="PathApi" />
+                <ScalarProperty Name="Color" ColumnName="Color" />
+                <ScalarProperty Name="ApiUrl" ColumnName="ApiUrl" />
+                <ScalarProperty Name="Url" ColumnName="Url" />
+                <ScalarProperty Name="Icon" ColumnName="Icon" />
+                <ScalarProperty Name="TimeZoneId" ColumnName="TimeZoneId" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Affiliate">
+            <EntityTypeMapping TypeName="ConciliationModel.Affiliate">
+              <MappingFragment StoreEntitySet="Affiliate">
+                <ScalarProperty Name="LastUpdateUTC" ColumnName="LastUpdateUTC" />
+                <ScalarProperty Name="LastUpdate" ColumnName="LastUpdate" />
+                <ScalarProperty Name="AffiliatesParentId" ColumnName="AffiliatesParentId" />
+                <ScalarProperty Name="BankAccountsQtd" ColumnName="BankAccountsQtd" />
+                <ScalarProperty Name="EstablishmentsQtd" ColumnName="EstablishmentsQtd" />
+                <ScalarProperty Name="AffiliatesQtd" ColumnName="AffiliatesQtd" />
+                <ScalarProperty Name="TerminalsQtd" ColumnName="TerminalsQtd" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="Standard" ColumnName="Standard" />
+                <ScalarProperty Name="CreationDateUTC" ColumnName="CreationDateUTC" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Neighborhood" ColumnName="Neighborhood" />
+                <ScalarProperty Name="Complement" ColumnName="Complement" />
+                <ScalarProperty Name="Number" ColumnName="Number" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+                <ScalarProperty Name="StateInscription" ColumnName="StateInscription" />
+                <ScalarProperty Name="CorporateName" ColumnName="CorporateName" />
+                <ScalarProperty Name="FederalTax" ColumnName="FederalTax" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="AffiliatesCode" ColumnName="AffiliatesCode" />
+                <ScalarProperty Name="AffiliatesId" ColumnName="AffiliatesId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Brand">
+            <EntityTypeMapping TypeName="ConciliationModel.Brand">
+              <MappingFragment StoreEntitySet="Brand">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BrandAcquirer">
+            <EntityTypeMapping TypeName="ConciliationModel.BrandAcquirer">
+              <MappingFragment StoreEntitySet="BrandAcquirer">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="AcquirerId" ColumnName="AcquirerId" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+                <ScalarProperty Name="BrandAcquirerId" ColumnName="BrandAcquirerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClientTransaction">
+            <EntityTypeMapping TypeName="ConciliationModel.ClientTransaction">
+              <MappingFragment StoreEntitySet="ClientTransaction">
+                <ScalarProperty Name="Terminal" ColumnName="Terminal" />
+                <ScalarProperty Name="Ec" ColumnName="Ec" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="Reconciled" ColumnName="Reconciled" />
+                <ScalarProperty Name="Source" ColumnName="Source" />
+                <ScalarProperty Name="TransactionCode" ColumnName="TransactionCode" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Currency" ColumnName="Currency" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="Recurring" ColumnName="Recurring" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClientTransactionMetadata">
+            <EntityTypeMapping TypeName="ConciliationModel.ClientTransactionMetadata">
+              <MappingFragment StoreEntitySet="ClientTransactionMetadata">
+                <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="MetadataId" ColumnName="MetadataId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClientTransactionPayment">
+            <EntityTypeMapping TypeName="ConciliationModel.ClientTransactionPayment">
+              <MappingFragment StoreEntitySet="ClientTransactionPayment">
+                <ScalarProperty Name="FinancialInstitution" ColumnName="FinancialInstitution" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="PaymentId" ColumnName="PaymentId" />
+                <ScalarProperty Name="TransactionId" ColumnName="TransactionId" />
+                <ScalarProperty Name="Installments" ColumnName="Installments" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="PaymentCode" ColumnName="PaymentCode" />
+                <ScalarProperty Name="Last4" ColumnName="Last4" />
+                <ScalarProperty Name="Bin" ColumnName="Bin" />
+                <ScalarProperty Name="Method" ColumnName="Method" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="AutorizationCode" ColumnName="AutorizationCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Currency">
+            <EntityTypeMapping TypeName="ConciliationModel.Currency">
+              <MappingFragment StoreEntitySet="Currency">
+                <ScalarProperty Name="Default" ColumnName="Default" />
+                <ScalarProperty Name="Icon" ColumnName="Icon" />
+                <ScalarProperty Name="Symbol" ColumnName="Symbol" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CodeISO" ColumnName="CodeISO" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="CurrencyId" ColumnName="CurrencyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Establishment">
+            <EntityTypeMapping TypeName="ConciliationModel.Establishment">
+              <MappingFragment StoreEntitySet="Establishment">
+                <ScalarProperty Name="ApiKey" ColumnName="ApiKey" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
+                <ScalarProperty Name="AffiliatesId" ColumnName="AffiliatesId" />
+                <ScalarProperty Name="EstablishmentsId" ColumnName="EstablishmentsId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EstablishmentsTerminal">
+            <EntityTypeMapping TypeName="ConciliationModel.EstablishmentsTerminal">
+              <MappingFragment StoreEntitySet="EstablishmentsTerminal">
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="PoiTypeId" ColumnName="PoiTypeId" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="EstablishmentsId" ColumnName="EstablishmentsId" />
+                <ScalarProperty Name="EstablishmentsMachinesId" ColumnName="EstablishmentsMachinesId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FinancialEvents">
+            <EntityTypeMapping TypeName="ConciliationModel.FinancialEvents">
+              <MappingFragment StoreEntitySet="FinancialEvents">
+                <ScalarProperty Name="FinancialEventTypeAcquirerId" ColumnName="FinancialEventTypeAcquirerId" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="PrevisionPaymentDate" ColumnName="PrevisionPaymentDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
+                <ScalarProperty Name="FileId" ColumnName="FileId" />
+                <ScalarProperty Name="FinancialEventsId" ColumnName="FinancialEventsId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FinancialEventType">
+            <EntityTypeMapping TypeName="ConciliationModel.FinancialEventType">
+              <MappingFragment StoreEntitySet="FinancialEventType">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="FinancialEventTypeId" ColumnName="FinancialEventTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FinancialEventTypeAcquirer">
+            <EntityTypeMapping TypeName="ConciliationModel.FinancialEventTypeAcquirer">
+              <MappingFragment StoreEntitySet="FinancialEventTypeAcquirer">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="AcquirerId" ColumnName="AcquirerId" />
+                <ScalarProperty Name="FinancialEventTypeId" ColumnName="FinancialEventTypeId" />
+                <ScalarProperty Name="FinancialEventTypeAcquirerId" ColumnName="FinancialEventTypeAcquirerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InstallmentType">
+            <EntityTypeMapping TypeName="ConciliationModel.InstallmentType">
+              <MappingFragment StoreEntitySet="InstallmentType">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="InstallmentTypeId" ColumnName="InstallmentTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InstallmentTypeAcquirer">
+            <EntityTypeMapping TypeName="ConciliationModel.InstallmentTypeAcquirer">
+              <MappingFragment StoreEntitySet="InstallmentTypeAcquirer">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="AcquirerId" ColumnName="AcquirerId" />
+                <ScalarProperty Name="InstallmentTypeId" ColumnName="InstallmentTypeId" />
+                <ScalarProperty Name="InstallmentTypeAcquirerId" ColumnName="InstallmentTypeAcquirerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PoiType">
+            <EntityTypeMapping TypeName="ConciliationModel.PoiType">
+              <MappingFragment StoreEntitySet="PoiType">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PoiTypeId" ColumnName="PoiTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PoiTypeAcquirer">
+            <EntityTypeMapping TypeName="ConciliationModel.PoiTypeAcquirer">
+              <MappingFragment StoreEntitySet="PoiTypeAcquirer">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="AcquirerId" ColumnName="AcquirerId" />
+                <ScalarProperty Name="PoiTypeId" ColumnName="PoiTypeId" />
+                <ScalarProperty Name="PoiTypeAcquirerId" ColumnName="PoiTypeAcquirerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sale">
+            <EntityTypeMapping TypeName="ConciliationModel.Sale">
+              <MappingFragment StoreEntitySet="Sale">
+                <ScalarProperty Name="Payments" ColumnName="Payments" />
+                <ScalarProperty Name="Chargebacks" ColumnName="Chargebacks" />
+                <ScalarProperty Name="ChargebackRefunds" ColumnName="ChargebackRefunds" />
+                <ScalarProperty Name="Captures" ColumnName="Captures" />
+                <ScalarProperty Name="Cancellations" ColumnName="Cancellations" />
+                <ScalarProperty Name="CancellationCharges" ColumnName="CancellationCharges" />
+                <ScalarProperty Name="CaptureLocalDateTime" ColumnName="CaptureLocalDateTime" />
+                <ScalarProperty Name="ClientTransactionPaymentId" ColumnName="ClientTransactionPaymentId" />
+                <ScalarProperty Name="ClientTransactionId" ColumnName="ClientTransactionId" />
+                <ScalarProperty Name="ImportDate" ColumnName="ImportDate" />
+                <ScalarProperty Name="PayValue" ColumnName="PayValue" />
+                <ScalarProperty Name="Rejected" ColumnName="Rejected" />
+                <ScalarProperty Name="AntecipationPlan" ColumnName="AntecipationPlan" />
+                <ScalarProperty Name="PresentationDateUTC" ColumnName="PresentationDateUTC" />
+                <ScalarProperty Name="PresentationDate" ColumnName="PresentationDate" />
+                <ScalarProperty Name="AuthorizationCode" ColumnName="AuthorizationCode" />
+                <ScalarProperty Name="TypeSaleAcquirerId" ColumnName="TypeSaleAcquirerId" />
+                <ScalarProperty Name="Reconciled" ColumnName="Reconciled" />
+                <ScalarProperty Name="CurrencyId" ColumnName="CurrencyId" />
+                <ScalarProperty Name="LiquidValueReceived" ColumnName="LiquidValueReceived" />
+                <ScalarProperty Name="ValueTaxReceived" ColumnName="ValueTaxReceived" />
+                <ScalarProperty Name="ReceivedTax" ColumnName="ReceivedTax" />
+                <ScalarProperty Name="GrossValueReceived" ColumnName="GrossValueReceived" />
+                <ScalarProperty Name="OriginalValueLiquid" ColumnName="OriginalValueLiquid" />
+                <ScalarProperty Name="OriginalValueTax" ColumnName="OriginalValueTax" />
+                <ScalarProperty Name="OriginalTax" ColumnName="OriginalTax" />
+                <ScalarProperty Name="OriginalGrossValue" ColumnName="OriginalGrossValue" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="CaptureMediaId" ColumnName="CaptureMediaId" />
+                <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
+                <ScalarProperty Name="FlagId" ColumnName="FlagId" />
+                <ScalarProperty Name="EstablishmentsMachinesId" ColumnName="EstablishmentsMachinesId" />
+                <ScalarProperty Name="EstablishmentsId" ColumnName="EstablishmentsId" />
+                <ScalarProperty Name="ProductTypeId" ColumnName="ProductTypeId" />
+                <ScalarProperty Name="Tid" ColumnName="Tid" />
+                <ScalarProperty Name="NsuDoc" ColumnName="NsuDoc" />
+                <ScalarProperty Name="UniqueTransactionNumber" ColumnName="UniqueTransactionNumber" />
+                <ScalarProperty Name="TaxCouponNumber" ColumnName="TaxCouponNumber" />
+                <ScalarProperty Name="ExpirationUTC" ColumnName="ExpirationUTC" />
+                <ScalarProperty Name="Expiration" ColumnName="Expiration" />
+                <ScalarProperty Name="ParcelQtd" ColumnName="ParcelQtd" />
+                <ScalarProperty Name="IssueDateUTC" ColumnName="IssueDateUTC" />
+                <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+                <ScalarProperty Name="BrandAcquirerId" ColumnName="BrandAcquirerId" />
+                <ScalarProperty Name="CardNumber" ColumnName="CardNumber" />
+                <ScalarProperty Name="SalesClientsId" ColumnName="SalesClientsId" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="AffiliatesId" ColumnName="AffiliatesId" />
+                <ScalarProperty Name="FileId" ColumnName="FileId" />
+                <ScalarProperty Name="SalesId" ColumnName="SalesId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SalesFields">
+            <EntityTypeMapping TypeName="ConciliationModel.SalesFields">
+              <MappingFragment StoreEntitySet="SalesFields">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="SaleId" ColumnName="SaleId" />
+                <ScalarProperty Name="SalesFieldsId" ColumnName="SalesFieldsId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SalesParcel">
+            <EntityTypeMapping TypeName="ConciliationModel.SalesParcel">
+              <MappingFragment StoreEntitySet="SalesParcel">
+                <ScalarProperty Name="Canceled" ColumnName="Canceled" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="InstallmentTypeAcquirerId" ColumnName="InstallmentTypeAcquirerId" />
+                <ScalarProperty Name="PayValue" ColumnName="PayValue" />
+                <ScalarProperty Name="StatusPaymentTypesId" ColumnName="StatusPaymentTypesId" />
+                <ScalarProperty Name="SummaryOperationsId" ColumnName="SummaryOperationsId" />
+                <ScalarProperty Name="PaymentId" ColumnName="PaymentId" />
+                <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+                <ScalarProperty Name="LiquidValueReceived" ColumnName="LiquidValueReceived" />
+                <ScalarProperty Name="ValueTaxReceived" ColumnName="ValueTaxReceived" />
+                <ScalarProperty Name="ReceivedTax" ColumnName="ReceivedTax" />
+                <ScalarProperty Name="GrossValueReceived" ColumnName="GrossValueReceived" />
+                <ScalarProperty Name="OriginalValueLiquid" ColumnName="OriginalValueLiquid" />
+                <ScalarProperty Name="OriginalValueTax" ColumnName="OriginalValueTax" />
+                <ScalarProperty Name="OriginalTax" ColumnName="OriginalTax" />
+                <ScalarProperty Name="OriginalGrossValue" ColumnName="OriginalGrossValue" />
+                <ScalarProperty Name="IssueDateUTC" ColumnName="IssueDateUTC" />
+                <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+                <ScalarProperty Name="ExpirationUTC" ColumnName="ExpirationUTC" />
+                <ScalarProperty Name="Expiration" ColumnName="Expiration" />
+                <ScalarProperty Name="Parcel" ColumnName="Parcel" />
+                <ScalarProperty Name="SalesId" ColumnName="SalesId" />
+                <ScalarProperty Name="SalesParcelId" ColumnName="SalesParcelId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SalesParcelCancel">
+            <EntityTypeMapping TypeName="ConciliationModel.SalesParcelCancel">
+              <MappingFragment StoreEntitySet="SalesParcelCancel">
+                <ScalarProperty Name="ChargedAmount" ColumnName="ChargedAmount" />
+                <ScalarProperty Name="OperationKey" ColumnName="OperationKey" />
+                <ScalarProperty Name="InstallmentNumber" ColumnName="InstallmentNumber" />
+                <ScalarProperty Name="PrevisionChargeDate" ColumnName="PrevisionChargeDate" />
+                <ScalarProperty Name="ReturnedAmount" ColumnName="ReturnedAmount" />
+                <ScalarProperty Name="CancellationDateTime" ColumnName="CancellationDateTime" />
+                <ScalarProperty Name="SalesParcelId" ColumnName="SalesParcelId" />
+                <ScalarProperty Name="SalesParcelCancelId" ColumnName="SalesParcelCancelId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SalesParcelChargeback">
+            <EntityTypeMapping TypeName="ConciliationModel.SalesParcelChargeback">
+              <MappingFragment StoreEntitySet="SalesParcelChargeback">
+                <ScalarProperty Name="ReasonCode" ColumnName="ReasonCode" />
+                <ScalarProperty Name="ChargeDate" ColumnName="ChargeDate" />
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="ChargeBackId" ColumnName="ChargeBackId" />
+                <ScalarProperty Name="SalesParcelId" ColumnName="SalesParcelId" />
+                <ScalarProperty Name="SalesParcelChargebackId" ColumnName="SalesParcelChargebackId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Status">
+            <EntityTypeMapping TypeName="ConciliationModel.Status">
+              <MappingFragment StoreEntitySet="Status">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TypeSale">
+            <EntityTypeMapping TypeName="ConciliationModel.TypeSale">
+              <MappingFragment StoreEntitySet="TypeSale">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="TypeSaleId" ColumnName="TypeSaleId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TypeSaleAcquirer">
+            <EntityTypeMapping TypeName="ConciliationModel.TypeSaleAcquirer">
+              <MappingFragment StoreEntitySet="TypeSaleAcquirer">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="AcquirerId" ColumnName="AcquirerId" />
+                <ScalarProperty Name="TypeSaleId" ColumnName="TypeSaleId" />
+                <ScalarProperty Name="TypeSaleAcquirerId" ColumnName="TypeSaleAcquirerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

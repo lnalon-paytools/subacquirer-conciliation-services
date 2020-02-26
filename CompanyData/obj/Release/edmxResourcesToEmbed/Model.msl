@@ -1,0 +1,604 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="backofficeModelStoreContainer" CdmEntityContainer="backofficeEntities">
+    <EntitySetMapping Name="C__EFMigrationsHistory">
+      <EntityTypeMapping TypeName="backofficeModel.C__EFMigrationsHistory">
+        <MappingFragment StoreEntitySet="__EFMigrationsHistory">
+          <ScalarProperty Name="MigrationId" ColumnName="MigrationId" />
+          <ScalarProperty Name="ProductVersion" ColumnName="ProductVersion" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ApiClaims">
+      <EntityTypeMapping TypeName="backofficeModel.ApiClaims">
+        <MappingFragment StoreEntitySet="ApiClaims">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ApiResourceId" ColumnName="ApiResourceId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ApiResources">
+      <EntityTypeMapping TypeName="backofficeModel.ApiResources">
+        <MappingFragment StoreEntitySet="ApiResources">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="Enabled" ColumnName="Enabled" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ApiScopeClaims">
+      <EntityTypeMapping TypeName="backofficeModel.ApiScopeClaims">
+        <MappingFragment StoreEntitySet="ApiScopeClaims">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ApiScopeId" ColumnName="ApiScopeId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ApiScopes">
+      <EntityTypeMapping TypeName="backofficeModel.ApiScopes">
+        <MappingFragment StoreEntitySet="ApiScopes">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ApiResourceId" ColumnName="ApiResourceId" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="Emphasize" ColumnName="Emphasize" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Required" ColumnName="Required" />
+          <ScalarProperty Name="ShowInDiscoveryDocument" ColumnName="ShowInDiscoveryDocument" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ApiSecrets">
+      <EntityTypeMapping TypeName="backofficeModel.ApiSecrets">
+        <MappingFragment StoreEntitySet="ApiSecrets">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ApiResourceId" ColumnName="ApiResourceId" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Expiration" ColumnName="Expiration" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientClaims">
+      <EntityTypeMapping TypeName="backofficeModel.ClientClaims">
+        <MappingFragment StoreEntitySet="ClientClaims">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientCorsOrigins">
+      <EntityTypeMapping TypeName="backofficeModel.ClientCorsOrigins">
+        <MappingFragment StoreEntitySet="ClientCorsOrigins">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="Origin" ColumnName="Origin" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientGrantTypes">
+      <EntityTypeMapping TypeName="backofficeModel.ClientGrantTypes">
+        <MappingFragment StoreEntitySet="ClientGrantTypes">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="GrantType" ColumnName="GrantType" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientIdPRestrictions">
+      <EntityTypeMapping TypeName="backofficeModel.ClientIdPRestrictions">
+        <MappingFragment StoreEntitySet="ClientIdPRestrictions">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="Provider" ColumnName="Provider" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientPostLogoutRedirectUris">
+      <EntityTypeMapping TypeName="backofficeModel.ClientPostLogoutRedirectUris">
+        <MappingFragment StoreEntitySet="ClientPostLogoutRedirectUris">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="PostLogoutRedirectUri" ColumnName="PostLogoutRedirectUri" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientProperties">
+      <EntityTypeMapping TypeName="backofficeModel.ClientProperties">
+        <MappingFragment StoreEntitySet="ClientProperties">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="Key" ColumnName="Key" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientRedirectUris">
+      <EntityTypeMapping TypeName="backofficeModel.ClientRedirectUris">
+        <MappingFragment StoreEntitySet="ClientRedirectUris">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="RedirectUri" ColumnName="RedirectUri" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Clients">
+      <EntityTypeMapping TypeName="backofficeModel.Clients">
+        <MappingFragment StoreEntitySet="Clients">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="AbsoluteRefreshTokenLifetime" ColumnName="AbsoluteRefreshTokenLifetime" />
+          <ScalarProperty Name="AccessTokenLifetime" ColumnName="AccessTokenLifetime" />
+          <ScalarProperty Name="AccessTokenType" ColumnName="AccessTokenType" />
+          <ScalarProperty Name="AllowAccessTokensViaBrowser" ColumnName="AllowAccessTokensViaBrowser" />
+          <ScalarProperty Name="AllowOfflineAccess" ColumnName="AllowOfflineAccess" />
+          <ScalarProperty Name="AllowPlainTextPkce" ColumnName="AllowPlainTextPkce" />
+          <ScalarProperty Name="AllowRememberConsent" ColumnName="AllowRememberConsent" />
+          <ScalarProperty Name="AlwaysIncludeUserClaimsInIdToken" ColumnName="AlwaysIncludeUserClaimsInIdToken" />
+          <ScalarProperty Name="AlwaysSendClientClaims" ColumnName="AlwaysSendClientClaims" />
+          <ScalarProperty Name="AuthorizationCodeLifetime" ColumnName="AuthorizationCodeLifetime" />
+          <ScalarProperty Name="BackChannelLogoutSessionRequired" ColumnName="BackChannelLogoutSessionRequired" />
+          <ScalarProperty Name="BackChannelLogoutUri" ColumnName="BackChannelLogoutUri" />
+          <ScalarProperty Name="ClientClaimsPrefix" ColumnName="ClientClaimsPrefix" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="ClientName" ColumnName="ClientName" />
+          <ScalarProperty Name="ClientUri" ColumnName="ClientUri" />
+          <ScalarProperty Name="ConsentLifetime" ColumnName="ConsentLifetime" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="EnableLocalLogin" ColumnName="EnableLocalLogin" />
+          <ScalarProperty Name="Enabled" ColumnName="Enabled" />
+          <ScalarProperty Name="FrontChannelLogoutSessionRequired" ColumnName="FrontChannelLogoutSessionRequired" />
+          <ScalarProperty Name="FrontChannelLogoutUri" ColumnName="FrontChannelLogoutUri" />
+          <ScalarProperty Name="IdentityTokenLifetime" ColumnName="IdentityTokenLifetime" />
+          <ScalarProperty Name="IncludeJwtId" ColumnName="IncludeJwtId" />
+          <ScalarProperty Name="LogoUri" ColumnName="LogoUri" />
+          <ScalarProperty Name="PairWiseSubjectSalt" ColumnName="PairWiseSubjectSalt" />
+          <ScalarProperty Name="ProtocolType" ColumnName="ProtocolType" />
+          <ScalarProperty Name="RefreshTokenExpiration" ColumnName="RefreshTokenExpiration" />
+          <ScalarProperty Name="RefreshTokenUsage" ColumnName="RefreshTokenUsage" />
+          <ScalarProperty Name="RequireClientSecret" ColumnName="RequireClientSecret" />
+          <ScalarProperty Name="RequireConsent" ColumnName="RequireConsent" />
+          <ScalarProperty Name="RequirePkce" ColumnName="RequirePkce" />
+          <ScalarProperty Name="SlidingRefreshTokenLifetime" ColumnName="SlidingRefreshTokenLifetime" />
+          <ScalarProperty Name="UpdateAccessTokenClaimsOnRefresh" ColumnName="UpdateAccessTokenClaimsOnRefresh" />
+          <ScalarProperty Name="Id1" ColumnName="Id1" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientScopes">
+      <EntityTypeMapping TypeName="backofficeModel.ClientScopes">
+        <MappingFragment StoreEntitySet="ClientScopes">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="Scope" ColumnName="Scope" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientSecrets">
+      <EntityTypeMapping TypeName="backofficeModel.ClientSecrets">
+        <MappingFragment StoreEntitySet="ClientSecrets">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Expiration" ColumnName="Expiration" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Company">
+      <EntityTypeMapping TypeName="backofficeModel.Company">
+        <MappingFragment StoreEntitySet="Company">
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="Signature" ColumnName="Signature" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="LegalName" ColumnName="LegalName" />
+          <ScalarProperty Name="AdmEmail" ColumnName="AdmEmail" />
+          <ScalarProperty Name="AdmName" ColumnName="AdmName" />
+          <ScalarProperty Name="LegalNumber" ColumnName="LegalNumber" />
+          <ScalarProperty Name="DocumentType" ColumnName="DocumentType" />
+          <ScalarProperty Name="Thumbnail" ColumnName="Thumbnail" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Category" ColumnName="Category" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="ActivationKey" ColumnName="ActivationKey" />
+          <ScalarProperty Name="RequireActivate" ColumnName="RequireActivate" />
+          <ScalarProperty Name="Website" ColumnName="Website" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ApiEnabled" ColumnName="ApiEnabled" />
+          <ScalarProperty Name="ApiLiveEnabled" ColumnName="ApiLiveEnabled" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+          <ScalarProperty Name="CompanyStatusId" ColumnName="CompanyStatusId" />
+          <ScalarProperty Name="ProviderId" ColumnName="ProviderId" />
+          <ScalarProperty Name="IsProvider" ColumnName="IsProvider" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="TimezoneId" ColumnName="TimezoneId" />
+          <ScalarProperty Name="LocaleCulturesId" ColumnName="LocaleCulturesId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CompanyAddress">
+      <EntityTypeMapping TypeName="backofficeModel.CompanyAddress">
+        <MappingFragment StoreEntitySet="CompanyAddress">
+          <ScalarProperty Name="Street" ColumnName="Street" />
+          <ScalarProperty Name="State" ColumnName="State" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+          <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="Complement" ColumnName="Complement" />
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+          <ScalarProperty Name="CountryId" ColumnName="CountryId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CompanyApiKey">
+      <EntityTypeMapping TypeName="backofficeModel.CompanyApiKey">
+        <MappingFragment StoreEntitySet="CompanyApiKey">
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+          <ScalarProperty Name="Mode" ColumnName="Mode" />
+          <ScalarProperty Name="Key" ColumnName="Key" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="IsMain" ColumnName="IsMain" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CompanyModuleConfiguration">
+      <EntityTypeMapping TypeName="backofficeModel.CompanyModuleConfiguration">
+        <MappingFragment StoreEntitySet="CompanyModuleConfiguration">
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+          <ScalarProperty Name="Metadata" ColumnName="Metadata" />
+          <ScalarProperty Name="ModuleId" ColumnName="ModuleId" />
+          <ScalarProperty Name="Dns" ColumnName="Dns" />
+          <ScalarProperty Name="ProviderDns" ColumnName="ProviderDns" />
+          <ScalarProperty Name="Style" ColumnName="Style" />
+          <ScalarProperty Name="StrConnection" ColumnName="StrConnection" />
+          <ScalarProperty Name="BackofficeDns" ColumnName="BackofficeDns" />
+          <ScalarProperty Name="Debug" ColumnName="Debug" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="ActiveWebHook" ColumnName="ActiveWebHook" />
+          <ScalarProperty Name="WebhookUri" ColumnName="WebhookUri" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CompanyModuleWebhook">
+      <EntityTypeMapping TypeName="backofficeModel.CompanyModuleWebhook">
+        <MappingFragment StoreEntitySet="CompanyModuleWebhook">
+          <ScalarProperty Name="ModuleWebhookId" ColumnName="ModuleWebhookId" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="InternalWebHookkId" ColumnName="InternalWebHookkId" />
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CompanyStatus">
+      <EntityTypeMapping TypeName="backofficeModel.CompanyStatus">
+        <MappingFragment StoreEntitySet="CompanyStatus">
+          <ScalarProperty Name="CompanyStatusId" ColumnName="CompanyStatusId" />
+          <ScalarProperty Name="StatusCode" ColumnName="StatusCode" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CompanyWebHook">
+      <EntityTypeMapping TypeName="backofficeModel.CompanyWebHook">
+        <MappingFragment StoreEntitySet="CompanyWebHook">
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="ReceveiveTransaction" ColumnName="ReceveiveTransaction" />
+          <ScalarProperty Name="LiveKey" ColumnName="LiveKey" />
+          <ScalarProperty Name="SandBoxKey" ColumnName="SandBoxKey" />
+          <ScalarProperty Name="PaymentGatewayId" ColumnName="PaymentGatewayId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Country">
+      <EntityTypeMapping TypeName="backofficeModel.Country">
+        <MappingFragment StoreEntitySet="Country">
+          <ScalarProperty Name="CountryId" ColumnName="CountryId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Alpha2" ColumnName="Alpha2" />
+          <ScalarProperty Name="Alpha3" ColumnName="Alpha3" />
+          <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+          <ScalarProperty Name="IsoCode" ColumnName="IsoCode" />
+          <ScalarProperty Name="Region" ColumnName="Region" />
+          <ScalarProperty Name="SubRegion" ColumnName="SubRegion" />
+          <ScalarProperty Name="RegionCode" ColumnName="RegionCode" />
+          <ScalarProperty Name="SubRegionCode" ColumnName="SubRegionCode" />
+          <ScalarProperty Name="DialCode" ColumnName="DialCode" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GatewayConfiguration">
+      <EntityTypeMapping TypeName="backofficeModel.GatewayConfiguration">
+        <MappingFragment StoreEntitySet="GatewayConfiguration">
+          <ScalarProperty Name="GatewayId" ColumnName="GatewayId" />
+          <ScalarProperty Name="GatewayName" ColumnName="GatewayName" />
+          <ScalarProperty Name="Metadata" ColumnName="Metadata" />
+          <ScalarProperty Name="ModeId" ColumnName="ModeId" />
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GatewayModes">
+      <EntityTypeMapping TypeName="backofficeModel.GatewayModes">
+        <MappingFragment StoreEntitySet="GatewayModes">
+          <ScalarProperty Name="ModeId" ColumnName="ModeId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IdentityClaims">
+      <EntityTypeMapping TypeName="backofficeModel.IdentityClaims">
+        <MappingFragment StoreEntitySet="IdentityClaims">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="IdentityResourceId" ColumnName="IdentityResourceId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IdentityResources">
+      <EntityTypeMapping TypeName="backofficeModel.IdentityResources">
+        <MappingFragment StoreEntitySet="IdentityResources">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="Emphasize" ColumnName="Emphasize" />
+          <ScalarProperty Name="Enabled" ColumnName="Enabled" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Required" ColumnName="Required" />
+          <ScalarProperty Name="ShowInDiscoveryDocument" ColumnName="ShowInDiscoveryDocument" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="InternalWebHook">
+      <EntityTypeMapping TypeName="backofficeModel.InternalWebHook">
+        <MappingFragment StoreEntitySet="InternalWebHook">
+          <ScalarProperty Name="InternalWebHookkId" ColumnName="InternalWebHookkId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="SourceModule" ColumnName="SourceModule" />
+          <ScalarProperty Name="DestinationModule" ColumnName="DestinationModule" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IpGeo">
+      <EntityTypeMapping TypeName="backofficeModel.IpGeo">
+        <MappingFragment StoreEntitySet="IpGeo">
+          <ScalarProperty Name="IPRange" ColumnName="IPRange" />
+          <ScalarProperty Name="Country" ColumnName="Country" />
+          <ScalarProperty Name="Region" ColumnName="Region" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="PostalCode" ColumnName="PostalCode" />
+          <ScalarProperty Name="IpGeoId" ColumnName="IpGeoId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LocaleCultures">
+      <EntityTypeMapping TypeName="backofficeModel.LocaleCultures">
+        <MappingFragment StoreEntitySet="LocaleCultures">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+          <ScalarProperty Name="ShortDatePattern" ColumnName="ShortDatePattern" />
+          <ScalarProperty Name="ShortTimePattern" ColumnName="ShortTimePattern" />
+          <ScalarProperty Name="LocaleCulturesId" ColumnName="LocaleCulturesId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Module">
+      <EntityTypeMapping TypeName="backofficeModel.Module">
+        <MappingFragment StoreEntitySet="Module">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="LongDescription" ColumnName="LongDescription" />
+          <ScalarProperty Name="BaseHost" ColumnName="BaseHost" />
+          <ScalarProperty Name="ProductUrl" ColumnName="ProductUrl" />
+          <ScalarProperty Name="SubDomainBase" ColumnName="SubDomainBase" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ModuleAmount">
+      <EntityTypeMapping TypeName="backofficeModel.ModuleAmount">
+        <MappingFragment StoreEntitySet="ModuleAmount">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="MinimalMonthlyValue" ColumnName="MinimalMonthlyValue" />
+          <ScalarProperty Name="TransactionStart" ColumnName="TransactionStart" />
+          <ScalarProperty Name="TransactionEnd" ColumnName="TransactionEnd" />
+          <ScalarProperty Name="AmountTransaction" ColumnName="AmountTransaction" />
+          <ScalarProperty Name="ModuleId" ColumnName="ModuleId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ModuleComponent">
+      <EntityTypeMapping TypeName="backofficeModel.ModuleComponent">
+        <MappingFragment StoreEntitySet="ModuleComponent">
+          <ScalarProperty Name="ModuleComponentId" ColumnName="ModuleComponentId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+          <ScalarProperty Name="Ico" ColumnName="Ico" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ModuleComponentExtra">
+      <EntityTypeMapping TypeName="backofficeModel.ModuleComponentExtra">
+        <MappingFragment StoreEntitySet="ModuleComponentExtra">
+          <ScalarProperty Name="ModuleComponentExtraId" ColumnName="ModuleComponentExtraId" />
+          <ScalarProperty Name="ModuleComponentId" ColumnName="ModuleComponentId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ModuleService">
+      <EntityTypeMapping TypeName="backofficeModel.ModuleService">
+        <MappingFragment StoreEntitySet="ModuleService">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="ModuleId" ColumnName="ModuleId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Cost" ColumnName="Cost" />
+          <ScalarProperty Name="CostType" ColumnName="CostType" />
+          <ScalarProperty Name="ModuleId1" ColumnName="ModuleId1" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PaymentGateway">
+      <EntityTypeMapping TypeName="backofficeModel.PaymentGateway">
+        <MappingFragment StoreEntitySet="PaymentGateway">
+          <ScalarProperty Name="PaymentGatewayId" ColumnName="PaymentGatewayId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Permissions">
+      <EntityTypeMapping TypeName="backofficeModel.Permissions">
+        <MappingFragment StoreEntitySet="Permissions">
+          <ScalarProperty Name="PermissionsId" ColumnName="PermissionsId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Operation" ColumnName="Operation" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PersistedGrants">
+      <EntityTypeMapping TypeName="backofficeModel.PersistedGrants">
+        <MappingFragment StoreEntitySet="PersistedGrants">
+          <ScalarProperty Name="Key" ColumnName="Key" />
+          <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+          <ScalarProperty Name="CreationTime" ColumnName="CreationTime" />
+          <ScalarProperty Name="Data" ColumnName="Data" />
+          <ScalarProperty Name="Expiration" ColumnName="Expiration" />
+          <ScalarProperty Name="SubjectId" ColumnName="SubjectId" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Phone">
+      <EntityTypeMapping TypeName="backofficeModel.Phone">
+        <MappingFragment StoreEntitySet="Phone">
+          <ScalarProperty Name="PhoneId" ColumnName="PhoneId" />
+          <ScalarProperty Name="NationalDialCode" ColumnName="NationalDialCode" />
+          <ScalarProperty Name="Number" ColumnName="Number" />
+          <ScalarProperty Name="CountryId" ColumnName="CountryId" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+          <ScalarProperty Name="PhoneTypeId" ColumnName="PhoneTypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PhoneType">
+      <EntityTypeMapping TypeName="backofficeModel.PhoneType">
+        <MappingFragment StoreEntitySet="PhoneType">
+          <ScalarProperty Name="PhoneTypeId" ColumnName="PhoneTypeId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Timezone">
+      <EntityTypeMapping TypeName="backofficeModel.Timezone">
+        <MappingFragment StoreEntitySet="Timezone">
+          <ScalarProperty Name="TimezoneId" ColumnName="TimezoneId" />
+          <ScalarProperty Name="Identifier" ColumnName="Identifier" />
+          <ScalarProperty Name="BaseUtcOffset" ColumnName="BaseUtcOffset" />
+          <ScalarProperty Name="DaylightName" ColumnName="DaylightName" />
+          <ScalarProperty Name="StandardName" ColumnName="StandardName" />
+          <ScalarProperty Name="SuportDaylightSavingTime" ColumnName="SuportDaylightSavingTime" />
+          <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="User">
+      <EntityTypeMapping TypeName="backofficeModel.User">
+        <MappingFragment StoreEntitySet="User">
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="EmailConfirmed" ColumnName="EmailConfirmed" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="Salt" ColumnName="Salt" />
+          <ScalarProperty Name="ProviderId" ColumnName="ProviderId" />
+          <ScalarProperty Name="TokenHash" ColumnName="TokenHash" />
+          <ScalarProperty Name="TimezoneId" ColumnName="TimezoneId" />
+          <ScalarProperty Name="LocaleCulturesId" ColumnName="LocaleCulturesId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserCompany">
+      <EntityTypeMapping TypeName="backofficeModel.UserCompany">
+        <MappingFragment StoreEntitySet="UserCompany">
+          <ScalarProperty Name="UserProviderId" ColumnName="UserProviderId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserModule">
+      <EntityTypeMapping TypeName="backofficeModel.UserModule">
+        <MappingFragment StoreEntitySet="UserModule">
+          <ScalarProperty Name="UserModuleId" ColumnName="UserModuleId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="ModuleComponentId" ColumnName="ModuleComponentId" />
+          <ScalarProperty Name="PermissionsId" ColumnName="PermissionsId" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserModuleExtra">
+      <EntityTypeMapping TypeName="backofficeModel.UserModuleExtra">
+        <MappingFragment StoreEntitySet="UserModuleExtra">
+          <ScalarProperty Name="UserModuleExtraId" ColumnName="UserModuleExtraId" />
+          <ScalarProperty Name="UserModuleId" ColumnName="UserModuleId" />
+          <ScalarProperty Name="ModuleComponentExtraId" ColumnName="ModuleComponentExtraId" />
+          <ScalarProperty Name="PermissionsId" ColumnName="PermissionsId" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Whitelabel">
+      <EntityTypeMapping TypeName="backofficeModel.Whitelabel">
+        <MappingFragment StoreEntitySet="Whitelabel">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ModuleId" ColumnName="ModuleId" />
+          <ScalarProperty Name="UseHost" ColumnName="UseHost" />
+          <ScalarProperty Name="ForceSsl" ColumnName="ForceSsl" />
+          <ScalarProperty Name="SubDomain" ColumnName="SubDomain" />
+          <ScalarProperty Name="Host" ColumnName="Host" />
+          <ScalarProperty Name="Theme" ColumnName="Theme" />
+          <ScalarProperty Name="ModuleId1" ColumnName="ModuleId1" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9af81add26e7460c8e77880ad1c9e039" Name="Diagram1" ZoomLevel="99">
+        <EntityTypeShape EntityType="new_conciliationModel.Account" Width="1.5" PointX="7.75" PointY="0.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.Acquirer" Width="1.5" PointX="6" PointY="79.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.AcquirerAffiliation" Width="1.5" PointX="8.25" PointY="138.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.AcquirerAffiliationEdi" Width="1.5" PointX="18.5" PointY="114.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.AcquirerCode" Width="1.5" PointX="0.75" PointY="87.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.AcquirerFile" Width="1.5" PointX="19.25" PointY="78.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.AcquirerPaymentGateway" Width="1.5" PointX="25.5" PointY="86.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.AcquirerTypeSale" Width="1.5" PointX="22.25" PointY="91.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.AfiliationGateway" Width="1.5" PointX="22.5" PointY="120.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.AntecipationData" Width="1.5" PointX="17" PointY="123.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.AntecipationFund" Width="1.5" PointX="17" PointY="119.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.AntecipationMerchant" Width="1.5" PointX="19.25" PointY="100.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.AntecipationMerchantItem" Width="1.5" PointX="30" PointY="99.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.AntecipationRequest" Width="1.5" PointX="19.25" PointY="88.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.AntecipationRequest_SaleInstallment" Width="1.5" PointX="35.25" PointY="95.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.AntecipationRequestStatus" Width="1.5" PointX="17" PointY="84.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.AntecipationType" Width="1.5" PointX="17" PointY="81.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.Apps" Width="1.5" PointX="0.75" PointY="8.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.AppsCaptureType" Width="1.5" PointX="10.5" PointY="115.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.Bank" Width="1.5" PointX="0.75" PointY="91.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.BankAccount" Width="1.5" PointX="2.75" PointY="8.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.BankFile" Width="1.5" PointX="4.75" PointY="8.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.BankFileConfiguration" Width="1.5" PointX="6.75" PointY="8.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.Bin" Width="1.5" PointX="8.75" PointY="8.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.Bins" Width="1.5" PointX="9.75" PointY="0.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.BoletoMdr" Width="1.5" PointX="3" PointY="91.5" />
+        <EntityTypeShape EntityType="new_conciliationModel.BoletoNegotiation" Width="1.5" PointX="10.5" PointY="96.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.Brand" Width="1.5" PointX="0.75" PointY="112.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.BrandAcquirer" Width="1.5" PointX="22.25" PointY="101.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.BrandPaymentGateway" Width="1.5" PointX="25.5" PointY="114.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.CaptureMethod" Width="1.5" PointX="14" PointY="72.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.CaptureMethodAcquirer" Width="1.5" PointX="16.25" PointY="74.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.CaptureMethodTerminal" Width="1.5" PointX="10.5" PointY="100.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.ClientMerchantsActiveBlacklist" Width="1.5" PointX="8.25" PointY="119.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.ClientMerchantsRental" Width="1.5" PointX="8.25" PointY="156.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.ClientMerchantsUser" Width="1.5" PointX="8.25" PointY="168.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.Company" Width="1.5" PointX="10.75" PointY="4.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.ConciliationFile" Width="1.5" PointX="10.75" PointY="7.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.Configuration" Width="1.5" PointX="11.75" PointY="0.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.CostCenter" Width="1.5" PointX="5.25" PointY="127.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.Country" Width="1.5" PointX="3.75" PointY="101.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.CustomerRequest" Width="1.5" PointX="8.25" PointY="102.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.CustomerRequestStatus" Width="1.5" PointX="6" PointY="116.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.CustomerRequestType" Width="1.5" PointX="6" PointY="113.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.DocumentType" Width="1.5" PointX="3.75" PointY="105.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.EstablishmenType" Width="1.5" PointX="10.75" PointY="11.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.ExtraDataPreset" Width="1.5" PointX="14" PointY="122.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.GatewayStatus" Width="1.5" PointX="22.5" PointY="107" />
+        <EntityTypeShape EntityType="new_conciliationModel.Importer" Width="1.5" PointX="22.5" PointY="85.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.ImporterDeployType" Width="1.5" PointX="20.25" PointY="69.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.ImporterError" Width="1.5" PointX="24.75" PointY="79.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.ImportersRunHistory" Width="1.5" PointX="24.75" PointY="83.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.Installation" Width="1.5" PointX="13.5" PointY="91.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.LocaleCulture" Width="1.5" PointX="12.75" PointY="3.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.LogHistorical" Width="1.5" PointX="5.75" PointY="5" />
+        <EntityTypeShape EntityType="new_conciliationModel.LogHistoricalOperation" Width="1.5" PointX="8" PointY="5" />
+        <EntityTypeShape EntityType="new_conciliationModel.LogicalNumber" Width="1.5" PointX="12.75" PointY="6.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.Mcc" Width="1.5" PointX="0.75" PointY="96.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.MccReleased" Width="1.5" PointX="3" PointY="148.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.Mdr" Width="1.5" PointX="5.25" PointY="121.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.MdrAdditional" Width="1.5" PointX="7.5" PointY="134.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MdrComposition" Width="1.5" PointX="7.5" PointY="122.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.MdrCost" Width="1.5" PointX="3" PointY="96" />
+        <EntityTypeShape EntityType="new_conciliationModel.MdrCostMdr" Width="1.5" PointX="7.5" PointY="110.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MdrNegotiation" Width="1.5" PointX="15.5" PointY="108.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.MdrType" Width="1.5" PointX="3" PointY="123.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.Merchant" Width="1.5" PointX="6" PointY="89.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantAccount" Width="1.5" PointX="8.25" PointY="126.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantAccreditationHistory" Width="1.5" PointX="16.25" PointY="104.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantAddress" Width="1.5" PointX="8.25" PointY="163.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantAlert" Width="1.5" PointX="8.25" PointY="153.5" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBalance" Width="1.5" PointX="12.75" PointY="107.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBalanceBlocked" Width="1.5" PointX="10.5" PointY="126.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBalanceClosing" Width="1.5" PointX="10.5" PointY="141.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBalanceClosingItem" Width="1.5" PointX="20.25" PointY="125.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBalanceFuture" Width="1.5" PointX="10.5" PointY="107.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBalanceItem" Width="1.5" PointX="27" PointY="110.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBalanceRecord" Width="1.5" PointX="18" PointY="108.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBalanceRecordType" Width="1.5" PointX="15.75" PointY="128" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantBankAccount" Width="1.5" PointX="8.25" PointY="88.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantCaptureMethod" Width="1.5" PointX="8.25" PointY="94.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantCaptureMethodAntecipation" Width="1.5" PointX="10.5" PointY="91.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantDispute" Width="1.5" PointX="27" PointY="97.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantDisputeEvidence" Width="1.5" PointX="29.25" PointY="95.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantDisputeStatus" Width="1.5" PointX="24.75" PointY="90.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantDocument" Width="1.5" PointX="8.25" PointY="150.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantExtraData" Width="1.5" PointX="16.25" PointY="100.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantFile" Width="1.5" PointX="8.25" PointY="147" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPartner" Width="1.5" PointX="8.25" PointY="160.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPayment" Width="1.5" PointX="12.75" PointY="113.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPaymentFrequency" Width="1.5" PointX="8.25" PointY="80.5" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPaymentIten" Width="1.5" PointX="15" PointY="115.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPaymentOperation" Width="1.5" PointX="13.5" PointY="85.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPaymentPeriod" Width="1.5" PointX="10.5" PointY="113" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPaymentStatus" Width="1.5" PointX="10.5" PointY="136.5" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPaymentType" Width="1.5" PointX="12.75" PointY="128.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantPhone" Width="1.5" PointX="11.25" PointY="86.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MerchantStatus" Width="1.5" PointX="14" PointY="125.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.MobileCarrier" Width="1.5" PointX="9" PointY="61.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MobileCarrierApn" Width="1.5" PointX="9" PointY="55.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.MobileSimCard" Width="1.5" PointX="11.25" PointY="57.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.MobileSimCardHistorical" Width="1.5" PointX="19.25" PointY="96.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.MobileStatus" Width="1.5" PointX="9" PointY="58.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.ModuleComponent" Width="1.5" PointX="0.75" PointY="1" />
+        <EntityTypeShape EntityType="new_conciliationModel.ModuleComponentExtra" Width="1.5" PointX="3" PointY="1.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.MovementType" Width="1.5" PointX="11.75" PointY="64.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.NationalDialCode" Width="1.5" PointX="12.75" PointY="9.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.PaymentGateway" Width="1.5" PointX="20.25" PointY="106.5" />
+        <EntityTypeShape EntityType="new_conciliationModel.PaymentGatewayTransaction" Width="1.5" PointX="22.5" PointY="111" />
+        <EntityTypeShape EntityType="new_conciliationModel.PaymentOperation" Width="1.5" PointX="11.25" PointY="78.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.Permission" Width="1.5" PointX="3" PointY="5.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.PhoneType" Width="1.5" PointX="9" PointY="85" />
+        <EntityTypeShape EntityType="new_conciliationModel.PlataformType" Width="1.5" PointX="6" PointY="85.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.Portal" Width="1.5" PointX="14" PointY="138.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.PortalAccesskey" Width="1.5" PointX="16.25" PointY="138.5" />
+        <EntityTypeShape EntityType="new_conciliationModel.ProcessingFailure" Width="1.5" PointX="21.5" PointY="79.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.Rental" Width="1.5" PointX="13.25" PointY="101.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentalCharge" Width="1.5" PointX="8.25" PointY="115.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentalChargeItem" Width="1.5" PointX="10.5" PointY="121.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentalConfiguration" Width="1.5" PointX="13.5" PointY="95.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentalMdr" Width="1.5" PointX="11.25" PointY="82.5" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentalMdrComposition" Width="1.5" PointX="21.5" PointY="117" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentalPeriod" Width="1.5" PointX="12.75" PointY="12.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentalRange" Width="1.5" PointX="14" PointY="81.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentalType" Width="1.5" PointX="13.75" PointY="0.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.RentEstablishment" Width="1.5" PointX="16.25" PointY="88" />
+        <EntityTypeShape EntityType="new_conciliationModel.Sale" Width="1.5" PointX="24.75" PointY="93.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleAssignment" Width="1.5" PointX="24.75" PointY="109.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleAssignmentItem" Width="1.5" PointX="27" PointY="101.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleBoleto" Width="1.5" PointX="21.75" PointY="95" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleInstallment" Width="1.5" PointX="33" PointY="97.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleMetadata" Width="1.5" PointX="27" PointY="122.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleOperation" Width="1.5" PointX="0.75" PointY="13.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleOrigem" Width="1.5" PointX="2.75" PointY="13.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleStatus" Width="1.5" PointX="19.5" PointY="83.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleStatusHistorical" Width="1.5" PointX="35.25" PointY="99.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleType" Width="1.5" PointX="1.5" PointY="109.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleWithoutEC" Width="1.5" PointX="27.75" PointY="89.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.SaleWithoutECInstallment" Width="1.5" PointX="30" PointY="86.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.ServiceMdr" Width="1.5" PointX="14" PointY="64.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.ServiceMdrMerchant" Width="1.5" PointX="16.25" PointY="92.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.Stock" Width="1.5" PointX="9" PointY="65.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.Terminal" Width="1.5" PointX="11.25" PointY="68.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.TerminalAcquirer" Width="1.5" PointX="13.5" PointY="75.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.TerminalHistorical" Width="1.5" PointX="19.25" PointY="92.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.TerminalManufacturer" Width="1.5" PointX="6.75" PointY="73.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.TerminalModel" Width="1.5" PointX="9" PointY="74.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.TerminalPlataform" Width="1.5" PointX="9" PointY="70.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.TerminalStatus" Width="1.5" PointX="9" PointY="68.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.TerminalType" Width="1.5" PointX="6.75" PointY="76.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.Timezone" Width="1.5" PointX="4.75" PointY="13.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.TradeRepresentative" Width="1.5" PointX="14" PointY="131" />
+        <EntityTypeShape EntityType="new_conciliationModel.TradeRepresentativeClient" Width="1.5" PointX="16.25" PointY="96.625" />
+        <EntityTypeShape EntityType="new_conciliationModel.TradeRepresentativeGroup" Width="1.5" PointX="11.75" PointY="132.875" />
+        <EntityTypeShape EntityType="new_conciliationModel.TransactionProfile" Width="1.5" PointX="0.75" PointY="100.125" />
+        <EntityTypeShape EntityType="new_conciliationModel.TransactionProfileBrand" Width="1.5" PointX="4" PointY="109.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.TransferType" Width="1.5" PointX="20.25" PointY="75.375" />
+        <EntityTypeShape EntityType="new_conciliationModel.TypePerson" Width="1.5" PointX="1.5" PointY="106.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.User" Width="1.5" PointX="6.75" PointY="13.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.UserModule" Width="1.5" PointX="14.75" PointY="3.75" />
+        <EntityTypeShape EntityType="new_conciliationModel.UserModuleExtra" Width="1.5" PointX="5.25" PointY="1" />
+        <EntityTypeShape EntityType="new_conciliationModel.Van" Width="1.5" PointX="14" PointY="69.25" />
+        <EntityTypeShape EntityType="new_conciliationModel.VanAcquirer" Width="1.5" PointX="16.25" PointY="78" />
+        <EntityTypeShape EntityType="new_conciliationModel.VanPaymentGateway" Width="1.5" PointX="20.25" PointY="72.25" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerAffiliation_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerCode_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerFile_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerPaymentGateway_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerTypeSale_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_AnticipationFund_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_BrandAcquirer_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_CaptureMethodAcquirer_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_Importer_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrCost_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantCaptureMethod_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_PaymentGatewayTransaction_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleWithoutEC_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_TerminalAcquirer_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_VanAcquirer_Acquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerAffiliationEdi_AcquirerAffiliation" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerAffiliationEdi_TransferType" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerAffiliationEdi_VanAcquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrCost_AcquirerCode" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_AcquirerCode" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerFile_Van" />
+        <AssociationConnector Association="new_conciliationModel.FK_ProcessingFailure_AcquirerFile" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerPaymentGateway_PaymentGateway" />
+        <AssociationConnector Association="new_conciliationModel.FK_AcquirerTypeSale_SaleType" />
+        <AssociationConnector Association="new_conciliationModel.FK_AfiliationGateway_PaymentGateway" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationMerchant_AntecipationData" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationMerchantItem_AntecipationData" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationMerchant_AntecipationFund" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationMerchant_AntecipationType" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationMerchant_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationMerchantItem_AntecipationMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationMerchantItem_Sale" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationMerchantItem_SaleInstallment" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationRequest_AntecipationRequestStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationRequest_AntecipationType" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationRequest_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationRequestSaleInstallment_AntecipationRequest" />
+        <AssociationConnector Association="new_conciliationModel.FK_AntecipationRequestSaleInstallment_SaleInstallment" />
+        <AssociationConnector Association="new_conciliationModel.FK_AppsCaptureType_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_BoletoMdr_Bank" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBankAccount_Bank" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentOperation_Bank" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleBoleto_Bank" />
+        <AssociationConnector Association="new_conciliationModel.FK_BoletoMdr_Mcc" />
+        <AssociationConnector Association="new_conciliationModel.FK_BoletoNegotiation_BoletoMdr" />
+        <AssociationConnector Association="new_conciliationModel.FK_BoletoNegotiation_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_BoletoNegotiation_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleBoleto_BoletoNegotiation" />
+        <AssociationConnector Association="new_conciliationModel.FK_BrandAcquirer_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_BrandPaymentGateway_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrCost_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrNegotiation_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceRecord_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentIten_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleWithoutEC_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_TransactionProfileBrand_Brand" />
+        <AssociationConnector Association="new_conciliationModel.FK_BrandPaymentGateway_PaymentGateway" />
+        <AssociationConnector Association="new_conciliationModel.FK_CaptureMethodAcquirer_CaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_CaptureMethodTerminal_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_CaptureMethodTerminal_MobileSimCard" />
+        <AssociationConnector Association="new_conciliationModel.FK_CaptureMethodTerminal_Terminal" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_CaptureMethodTerminal" />
+        <AssociationConnector Association="new_conciliationModel.FK_ClientMerchantsActiveBlacklist_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_ClientMerchantsRental_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalChargeItem_ClientMerchantsRental" />
+        <AssociationConnector Association="new_conciliationModel.FK_ClientMerchantsUser_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrComposition_CostCenter" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalMdrComposition_CostCenter" />
+        <AssociationConnector Association="new_conciliationModel.FK__Merchant__Countr__302F0D3D" />
+        <AssociationConnector Association="new_conciliationModel.FK_DocumentType_Country" />
+        <AssociationConnector Association="new_conciliationModel.FK_Phone_Country" />
+        <AssociationConnector Association="new_conciliationModel.FK_CustomerRequest_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_CustomerRequest_CustomerRequestType" />
+        <AssociationConnector Association="new_conciliationModel.FK_CustomerRequests_CustomerRequestStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_CustomerRequests_MobileCarriers" />
+        <AssociationConnector Association="new_conciliationModel.FK_CustomerRequests_TerminalModels" />
+        <AssociationConnector Association="new_conciliationModel.FK__Merchant__Docume__31233176" />
+        <AssociationConnector Association="new_conciliationModel.FK__MerchantB__Docum__6C23FBB3" />
+        <AssociationConnector Association="new_conciliationModel.FK__TradeRepr__Docum__6A3BB341" />
+        <AssociationConnector Association="new_conciliationModel.FK_DocumentType_TypePerson" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantExtraData_ExtraDataPreset" />
+        <AssociationConnector Association="new_conciliationModel.FK_GatewayStatus_PaymentGateway" />
+        <AssociationConnector Association="new_conciliationModel.FK_PaymentGatewayTransaction_GatewayStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_GatewayStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_Importer_ImporterDeployType" />
+        <AssociationConnector Association="new_conciliationModel.FK_Importer_PaymentGateway" />
+        <AssociationConnector Association="new_conciliationModel.FK_Importer_TransferType" />
+        <AssociationConnector Association="new_conciliationModel.FK_Importer_VanAcquirer" />
+        <AssociationConnector Association="new_conciliationModel.FK_Importer_VanPaymentGateway" />
+        <AssociationConnector Association="new_conciliationModel.FK_ImporterError_Importer" />
+        <AssociationConnector Association="new_conciliationModel.FK_ImportersRunHistory_Importer" />
+        <AssociationConnector Association="new_conciliationModel.FK_Installation_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_Installation_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_Installation_MobileSimCard" />
+        <AssociationConnector Association="new_conciliationModel.FK_Installation_Terminal" />
+        <AssociationConnector Association="new_conciliationModel.FK_LogHistoricalOperation_LogHistorical" />
+        <AssociationConnector Association="new_conciliationModel.FK_MccReleased_Mcc" />
+        <AssociationConnector Association="new_conciliationModel.FK_Mdr_Mcc" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrCost_Mcc" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantCaptureMethod_Mcc" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantSub_Mcc" />
+        <AssociationConnector Association="new_conciliationModel.FK_Mdr_MccReleased" />
+        <AssociationConnector Association="new_conciliationModel.FK_Mdr_MdrTransactionProfile" />
+        <AssociationConnector Association="new_conciliationModel.FK_Mdr_MdrType" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrAdditional_Mdr" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrComposition_Mdr" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrCostMdr_Mdr" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrNegotiation_Mdr" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrCost_TransactionProfile" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrCostMdr_MdrCost" />
+        <AssociationConnector Association="new_conciliationModel.FK_MdrNegotiation_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_MdrNegotiation" />
+        <AssociationConnector Association="new_conciliationModel.FK__Merchant__TypePe__321755AF" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantAccount_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantAccreditationHistory_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantAddress_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantAlert_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalance_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceFuture_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBankAccount_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantCaptureMethod_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantCaptureMethodAntecipation_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantDispute_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantDocument_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantExtraData_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantFile_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPartner_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPayment_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentFrequency_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentOperation_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPhone_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MobileSimCardHistorical_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_Rental_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalChargeItem_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalConfiguration_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentEstablishment_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleBoleto_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_ServiceMdrMerchant_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_TerminalHistorical_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_TradeRepresentativeClient_ClientMerchant" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalance_MerchantAccount" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceBlocked_MerchantAccount" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceClosing_MerchantAccount" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceFuture_MerchantAccount" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceItem_MerchantAccount" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPayment_MerchantAccount" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantAccreditationHistory_MerchantStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalance_MerchantBalanceFuture" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalance_MovementType" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceItem_MerchantBalance" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceRecord_MerchantBalance" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceBlocked_MerchantPayment" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceClosingItem_MerchantBalanceClosing" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPayment_MerchantBalanceClosing" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceClosingItem_MerchantBalanceRecord" />
+        <AssociationConnector Association="new_conciliationModel.FK__MerchantB__Movem__666B225D" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceItem_Sale" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceItem_SaleInstallment" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceRecord_MerchantBalanceRecordType" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantBalanceRecord_SaleType" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPayment_MerchantBankAccount" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentOperation_MerchantBankAccount" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantCaptureMethodAntecipation_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPlataformType_PlataformType" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalConfiguration_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleBoleto_MerchantCaptureMethod" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantDispute_MerchantDisputeStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantDispute_Sale" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantDisputeEvidence_MerchantDispute" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPayment_MerchantPaymentPeriod" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPayment_MerchantPaymentStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentIten_MerchantPayment" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentIten_MerchantPaymentType" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentIten_SaleType" />
+        <AssociationConnector Association="new_conciliationModel.FK_MerchantPaymentOperation_PaymentOperation" />
+        <AssociationConnector Association="new_conciliationModel.FK_Phone_PhoneType" />
+        <AssociationConnector Association="new_conciliationModel.FK_MobileSimCard_MobileCarrier" />
+        <AssociationConnector Association="new_conciliationModel.FK_MobileSimCard_MobileCarrierApn" />
+        <AssociationConnector Association="new_conciliationModel.FK_MobileSimCard_MobileStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_MobileSimCardHistorical_MobileSimCard" />
+        <AssociationConnector Association="new_conciliationModel.FK_ModuleComponentExtra_ModuleComponent" />
+        <AssociationConnector Association="new_conciliationModel.FK_UserModuleExtra_ModuleComponentExtra" />
+        <AssociationConnector Association="new_conciliationModel.FK_ServiceMdr_MovementType" />
+        <AssociationConnector Association="new_conciliationModel.FK_PaymentGatewayTransaction_PaymentGateway" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_PaymentGateway" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_PaymentGatewayTransaction" />
+        <AssociationConnector Association="new_conciliationModel.FK_UserModuleExtra_Permission" />
+        <AssociationConnector Association="new_conciliationModel.FK_Portal_TradeRepresentativeGroup" />
+        <AssociationConnector Association="new_conciliationModel.FK_PortalAccesskey_Portal" />
+        <AssociationConnector Association="new_conciliationModel.FK_Rental_TerminalModel" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalChargeItem_RentalCharge" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalChargeItem_Terminal" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalConfiguration_RentalMdr" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalMdr_TerminalModel" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentalMdrComposition_RentalMdr" />
+        <AssociationConnector Association="new_conciliationModel.FK_RentEstablishment_RentalRange" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_SaleStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_SaleType" />
+        <AssociationConnector Association="new_conciliationModel.FK_Sale_TradeRepresentative" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleAssignmentItem_Sale" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleInstallment_Sale" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleMetadata_Sale" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleStatusHistorical_Sale" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleAssignmentItem_SaleAssignment" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleAssignmentItem_SaleInstallment" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleBoleto_SaleStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleInstallment_SaleStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleInstallment_SaleStatus1" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleStatusHistorical_SaleInstallment" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleHistorical_SaleStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleWithoutEC_SaleStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleWithoutECInstallment_SaleStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleWithoutEC_SaleType" />
+        <AssociationConnector Association="new_conciliationModel.FK_TransactionProfile_SaleType" />
+        <AssociationConnector Association="new_conciliationModel.FK_SaleWithoutECInstallment_SaleWithoutEC" />
+        <AssociationConnector Association="new_conciliationModel.FK_ServiceMdrMerchant_ServiceMdr" />
+        <AssociationConnector Association="new_conciliationModel.FK_Terminal_Stock" />
+        <AssociationConnector Association="new_conciliationModel.FK_Terminal_TerminalModel" />
+        <AssociationConnector Association="new_conciliationModel.FK_Terminal_TerminalPlataformType" />
+        <AssociationConnector Association="new_conciliationModel.FK_Terminal_TerminalStatus" />
+        <AssociationConnector Association="new_conciliationModel.FK_TerminalAcquirer_Terminal" />
+        <AssociationConnector Association="new_conciliationModel.FK_TerminalHistorical_Terminal" />
+        <AssociationConnector Association="new_conciliationModel.FK_TerminalModel_TerminalManufacturer" />
+        <AssociationConnector Association="new_conciliationModel.FK_TerminalModel_TerminalType" />
+        <AssociationConnector Association="new_conciliationModel.FK_TradeRepresentative_TradeRepresentativeGroup" />
+        <AssociationConnector Association="new_conciliationModel.FK_TradeRepresentativeClient_TradeRepresentative" />
+        <AssociationConnector Association="new_conciliationModel.FK_TransactionProfileBrand_TransactionProfile" />
+        <AssociationConnector Association="new_conciliationModel.FK_VanAcquirer_Van" />
+        <AssociationConnector Association="new_conciliationModel.FK_VanPaymentGateway_Van" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
