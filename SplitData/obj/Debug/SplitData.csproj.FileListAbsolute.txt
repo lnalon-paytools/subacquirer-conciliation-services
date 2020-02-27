@@ -21,3 +21,14 @@ D:\VeripagCheck\SplitData\obj\Debug\SplitData.csprojAssemblyReference.cache
 D:\VeripagCheck\SplitData\obj\Debug\SplitData.csproj.CopyComplete
 D:\VeripagCheck\SplitData\obj\Debug\SplitData.dll
 D:\VeripagCheck\SplitData\obj\Debug\SplitData.pdb
+D:\OLD_P\VeripagCheck\SplitData\bin\Debug\SplitData.dll.config
+D:\OLD_P\VeripagCheck\SplitData\bin\Debug\SplitData.dll
+D:\OLD_P\VeripagCheck\SplitData\bin\Debug\SplitData.pdb
+D:\OLD_P\VeripagCheck\SplitData\bin\Debug\EntityFramework.dll
+D:\OLD_P\VeripagCheck\SplitData\bin\Debug\EntityFramework.SqlServer.dll
+D:\OLD_P\VeripagCheck\SplitData\bin\Debug\EntityFramework.xml
+D:\OLD_P\VeripagCheck\SplitData\bin\Debug\EntityFramework.SqlServer.xml
+D:\OLD_P\VeripagCheck\SplitData\obj\Debug\SplitData.csprojAssemblyReference.cache
+D:\OLD_P\VeripagCheck\SplitData\obj\Debug\SplitData.csproj.CopyComplete
+D:\OLD_P\VeripagCheck\SplitData\obj\Debug\SplitData.dll
+D:\OLD_P\VeripagCheck\SplitData\obj\Debug\SplitData.pdb

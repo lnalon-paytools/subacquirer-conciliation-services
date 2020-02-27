@@ -97,9 +97,9 @@ namespace GSurfService
 
                     var gatewayService = new GatewayService();
 
-                    var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).Where(s => s.CompanyId == "30791fdd-2198-4c48-b534-4982f8ed4d8b").ToList();
-                    var datIni = new DateTime(2020, 02, 21);
-                    var dtHoje = new DateTime(2020, 02, 26);
+                    var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).Where(s => s.CompanyId == "537992d7-50b0-4344-a0b9-63207b6704df").ToList();
+                    var datIni = new DateTime(2020, 02, 15);
+                    var dtHoje = new DateTime(2020, 02, 25);
                     var listDate = new List<DateTime>();
 
                     for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)

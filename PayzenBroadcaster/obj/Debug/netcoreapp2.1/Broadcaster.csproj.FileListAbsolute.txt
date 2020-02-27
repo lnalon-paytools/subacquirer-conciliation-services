@@ -161,3 +161,5 @@ D:\VeripagCheck\PayzenBroadcaster\obj\Debug\netcoreapp2.1\Broadcaster.AssemblyIn
 D:\VeripagCheck\PayzenBroadcaster\obj\Debug\netcoreapp2.1\Broadcaster.AssemblyInfo.cs
 D:\VeripagCheck\PayzenBroadcaster\obj\Debug\netcoreapp2.1\Broadcaster.RazorTargetAssemblyInfo.cache
 D:\VeripagCheck\PayzenBroadcaster\obj\Debug\netcoreapp2.1\Broadcaster.csproj.CopyComplete
+D:\OLD_P\VeripagCheck\PayzenBroadcaster\obj\Debug\netcoreapp2.1\Broadcaster.dll
+D:\OLD_P\VeripagCheck\PayzenBroadcaster\obj\Debug\netcoreapp2.1\Broadcaster.pdb

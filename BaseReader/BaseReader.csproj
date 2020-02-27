@@ -731,7 +731,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\BaseReader.Data\BaseReader.Data.csproj">
+    <ProjectReference Include="..\BaseReader.Data\BaseReader.Data.csproj">
       <Project>{bf28a407-4938-4628-bc7f-dcf9916ba348}</Project>
       <Name>BaseReader.Data</Name>
     </ProjectReference>

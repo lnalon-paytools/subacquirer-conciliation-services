@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.29411.108
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoebusImport", "D:\VeripagCheck\PhoebusImport\PhoebusImport.csproj", "{1702907D-0133-4FF0-AB2E-50CBBA7E023B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoebusImport", "PhoebusImport\PhoebusImport.csproj", "{1702907D-0133-4FF0-AB2E-50CBBA7E023B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaseReader", "D:\VeripagCheck\BaseReader\BaseReader.csproj", "{CA34D819-9828-4871-A417-52294A9BD5A4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaseReader", "BaseReader\BaseReader.csproj", "{CA34D819-9828-4871-A417-52294A9BD5A4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GSurfReader", "GSurfReader\GSurfReader.csproj", "{E3EEEFA4-3F05-4A72-97AE-2784F6C55099}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoebusReader", "D:\VeripagCheck\PhoebusReader\PhoebusReader.csproj", "{33E0A7A4-E090-4C29-986E-B5F60B3FEEB0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoebusReader", "PhoebusReader\PhoebusReader.csproj", "{33E0A7A4-E090-4C29-986E-B5F60B3FEEB0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GSurfService", "GSurfService\GSurfService.csproj", "{D6EB1F18-491C-49B5-8AED-3137D9843936}"
 EndProject
@@ -23,9 +23,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CompanyData", "CompanyData\
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Adiq", "Adiq", "{C805DCFC-D6FA-440B-9604-F8049741C2EF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdiqReader", "D:\VeripagCheck\AdiqReader\AdiqReader.csproj", "{E3D7D40A-16A5-4537-A545-654D5B224548}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdiqReader", "AdiqReader\AdiqReader.csproj", "{E3D7D40A-16A5-4537-A545-654D5B224548}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdiqImporter", "D:\VeripagCheck\AdiqImporter\AdiqImporter.csproj", "{F507DC21-5A5E-4571-8839-AAE5CA3CAB22}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AdiqImporter", "AdiqImporter\AdiqImporter.csproj", "{F507DC21-5A5E-4571-8839-AAE5CA3CAB22}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Cielo", "Cielo", "{FA415B76-D4D7-4F48-94A3-25F47E250535}"
 EndProject
@@ -33,51 +33,53 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Rede", "Rede", "{B6442BEB-7
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Vero", "Vero", "{D4CCC169-BB80-42E5-B59B-8BD1A32B070F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VeroImporter", "D:\VeripagCheck\VeroImporter\VeroImporter.csproj", "{9C6BC095-C3F1-426A-B862-B1575768CB32}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VeroImporter", "VeroImporter\VeroImporter.csproj", "{9C6BC095-C3F1-426A-B862-B1575768CB32}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VeroReader", "D:\VeripagCheck\VeroReader\VeroReader.csproj", "{E9599297-7210-4239-80D6-04B8DAE78BEF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VeroReader", "VeroReader\VeroReader.csproj", "{E9599297-7210-4239-80D6-04B8DAE78BEF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedeImport", "D:\VeripagCheck\RedeImport\RedeImport.csproj", "{5F7711C1-C0E0-4FA5-9D1C-0C4E97710888}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedeImport", "RedeImport\RedeImport.csproj", "{5F7711C1-C0E0-4FA5-9D1C-0C4E97710888}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedeReader", "D:\VeripagCheck\UseRedeReader\RedeReader.csproj", "{4B9D25CA-65BB-48AE-8EBA-121413EE2DE6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RedeReader", "UseRedeReader\RedeReader.csproj", "{4B9D25CA-65BB-48AE-8EBA-121413EE2DE6}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Stone", "Stone", "{308CBD80-63F0-4C97-92D2-16B7355B56CF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoneReader", "D:\VeripagCheck\CieloReader\StoneReader\StoneReader.csproj", "{F4BADB9D-8AD1-48D5-B70D-E8712092B65A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoneReader", "CieloReader\StoneReader\StoneReader.csproj", "{F4BADB9D-8AD1-48D5-B70D-E8712092B65A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoneService", "D:\VeripagCheck\StoneService\StoneService.csproj", "{C70EB47A-CC3C-4EAA-AACC-A7F81BA06ED8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoneService", "StoneService\StoneService.csproj", "{C70EB47A-CC3C-4EAA-AACC-A7F81BA06ED8}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Split", "Split", "{538F0C6D-6AA0-4535-9F24-24B4273318AD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SplitCommon", "D:\VeripagCheck\SplitCommon\SplitCommon.csproj", "{A206C9B5-C60F-4FFC-9173-F8E11AF4845B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SplitCommon", "SplitCommon\SplitCommon.csproj", "{A206C9B5-C60F-4FFC-9173-F8E11AF4845B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlobalReader", "D:\VeripagCheck\GlobalReader\GlobalReader.csproj", "{083806DA-8900-4D96-8A14-D55C493D4169}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlobalReader", "GlobalReader\GlobalReader.csproj", "{083806DA-8900-4D96-8A14-D55C493D4169}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlobalImporter", "D:\VeripagCheck\GlobalImporter\GlobalImporter.csproj", "{74B531E9-D162-49AF-962D-040651415164}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GlobalImporter", "GlobalImporter\GlobalImporter.csproj", "{74B531E9-D162-49AF-962D-040651415164}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoneRetroactive", "D:\VeripagCheck\StoneRetroactive\StoneRetroactive.csproj", "{14A35E99-D629-4403-B6CA-E328344AAC6B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StoneRetroactive", "StoneRetroactive\StoneRetroactive.csproj", "{14A35E99-D629-4403-B6CA-E328344AAC6B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SplitData", "D:\VeripagCheck\SplitData\SplitData.csproj", "{53FD6FF9-AAC7-4804-80D5-5669436E8B38}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SplitData", "SplitData\SplitData.csproj", "{53FD6FF9-AAC7-4804-80D5-5669436E8B38}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Payzen", "Payzen", "{96B9D546-18B4-4FBE-9B40-0534B410DC5D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayzenRedis", "D:\VeripagCheck\PayzenRedis\PayzenRedis.csproj", "{EE21A664-4163-4F0C-8480-59D6083890C0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayzenRedis", "PayzenRedis\PayzenRedis.csproj", "{EE21A664-4163-4F0C-8480-59D6083890C0}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Broadcaster", "D:\VeripagCheck\PayzenBroadcaster\Broadcaster.csproj", "{1E0A204F-21A2-43B2-B468-26A10917B9B3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Broadcaster", "PayzenBroadcaster\Broadcaster.csproj", "{1E0A204F-21A2-43B2-B468-26A10917B9B3}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Gerset", "Gerset", "{CFC6EE78-C498-4CAE-AB2B-05ACAA214DC5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GersetService", "D:\VeripagCheck\GersetService\GersetService.csproj", "{4EA5366B-909C-486C-BC71-1D0AF935DECF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GersetService", "GersetService\GersetService.csproj", "{4EA5366B-909C-486C-BC71-1D0AF935DECF}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SoftwareExpress", "SoftwareExpress", "{BB9ECC74-D626-4080-96A8-CDE156EE3BCA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SoftwareExpressService", "D:\VeripagCheck\SoftwareExpressService\SoftwareExpressService.csproj", "{31E7ABE2-9D2C-458E-BBE6-57355549ED94}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SoftwareExpressService", "SoftwareExpressService\SoftwareExpressService.csproj", "{31E7ABE2-9D2C-458E-BBE6-57355549ED94}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Global", "Global", "{10E29DCB-F4D3-4201-9BBB-18DE5CC4D0B1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CieloReader", "CieloReader\CieloReader.csproj", "{29808D51-1199-4A47-AF8C-63B40C533BAF}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CieloImporter", "CieloImporter\CieloImporter.csproj", "{3C6CFF4F-D783-405B-BDB0-976C1D9A7A06}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaseReader.Data", "BaseReader.Data\BaseReader.Data.csproj", "{BF28A407-4938-4628-BC7F-DCF9916BA348}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -185,6 +187,10 @@ Global
 		{3C6CFF4F-D783-405B-BDB0-976C1D9A7A06}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3C6CFF4F-D783-405B-BDB0-976C1D9A7A06}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3C6CFF4F-D783-405B-BDB0-976C1D9A7A06}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BF28A407-4938-4628-BC7F-DCF9916BA348}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BF28A407-4938-4628-BC7F-DCF9916BA348}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BF28A407-4938-4628-BC7F-DCF9916BA348}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BF28A407-4938-4628-BC7F-DCF9916BA348}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -215,6 +221,7 @@ Global
 		{31E7ABE2-9D2C-458E-BBE6-57355549ED94} = {BB9ECC74-D626-4080-96A8-CDE156EE3BCA}
 		{29808D51-1199-4A47-AF8C-63B40C533BAF} = {FA415B76-D4D7-4F48-94A3-25F47E250535}
 		{3C6CFF4F-D783-405B-BDB0-976C1D9A7A06} = {FA415B76-D4D7-4F48-94A3-25F47E250535}
+		{BF28A407-4938-4628-BC7F-DCF9916BA348} = {E5B181BF-D60C-4BF6-AEE1-9E87E231F4C1}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {EC9BD8A8-D2E1-4826-B3F9-32822D1A7C9B}

@@ -77,7 +77,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\mil\conciliation\base-reader\BaseReader\BaseReader.csproj">
+    <ProjectReference Include="..\BaseReader\BaseReader.csproj">
       <Project>{ca34d819-9828-4871-a417-52294a9bd5a4}</Project>
       <Name>BaseReader</Name>
     </ProjectReference>

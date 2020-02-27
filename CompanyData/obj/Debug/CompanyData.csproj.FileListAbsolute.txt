@@ -33,3 +33,14 @@ D:\VeripagCheck\CompanyData\obj\Debug\CompanyData.csprojAssemblyReference.cache
 D:\VeripagCheck\CompanyData\obj\Debug\CompanyData.csproj.CopyComplete
 D:\VeripagCheck\CompanyData\obj\Debug\CompanyData.dll
 D:\VeripagCheck\CompanyData\obj\Debug\CompanyData.pdb
+D:\OLD_P\VeripagCheck\CompanyData\bin\Debug\CompanyData.dll.config
+D:\OLD_P\VeripagCheck\CompanyData\bin\Debug\CompanyData.dll
+D:\OLD_P\VeripagCheck\CompanyData\bin\Debug\CompanyData.pdb
+D:\OLD_P\VeripagCheck\CompanyData\bin\Debug\EntityFramework.dll
+D:\OLD_P\VeripagCheck\CompanyData\bin\Debug\EntityFramework.SqlServer.dll
+D:\OLD_P\VeripagCheck\CompanyData\bin\Debug\EntityFramework.xml
+D:\OLD_P\VeripagCheck\CompanyData\bin\Debug\EntityFramework.SqlServer.xml
+D:\OLD_P\VeripagCheck\CompanyData\obj\Debug\CompanyData.csprojAssemblyReference.cache
+D:\OLD_P\VeripagCheck\CompanyData\obj\Debug\CompanyData.csproj.CopyComplete
+D:\OLD_P\VeripagCheck\CompanyData\obj\Debug\CompanyData.dll
+D:\OLD_P\VeripagCheck\CompanyData\obj\Debug\CompanyData.pdb

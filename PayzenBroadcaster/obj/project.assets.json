@@ -4559,11 +4559,23 @@
       },
       "BaseReader/1.0.0": {
         "type": "project",
+        "dependencies": {
+          "BaseReader.Data": "1.0.0"
+        },
         "compile": {
           "bin/placeholder/BaseReader.dll": {}
         },
         "runtime": {
           "bin/placeholder/BaseReader.dll": {}
+        }
+      },
+      "BaseReader.Data/1.0.0": {
+        "type": "project",
+        "compile": {
+          "bin/placeholder/BaseReader.Data.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BaseReader.Data.dll": {}
         }
       },
       "PayzenRedis/1.0.0": {
@@ -12423,6 +12435,11 @@
       "path": "../BaseReader/BaseReader.csproj",
       "msbuildProject": "../BaseReader/BaseReader.csproj"
     },
+    "BaseReader.Data/1.0.0": {
+      "type": "project",
+      "path": "../BaseReader.Data/BaseReader.Data.csproj",
+      "msbuildProject": "../BaseReader.Data/BaseReader.Data.csproj"
+    },
     "PayzenRedis/1.0.0": {
       "type": "project",
       "path": "../PayzenRedis/PayzenRedis.csproj",
@@ -12442,6 +12459,8 @@
   "projectFileDependencyGroups": {
     ".NETCoreApp,Version=v2.1": [
       "BaseReader >= 1.0.0",
+      "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj",
+      "D:\\VeripagCheck\\SplitData\\SplitData.csproj",
       "EntityFramework >= 6.2.0",
       "Microsoft.ApplicationInsights.AspNetCore >= 2.1.1",
       "Microsoft.AspNetCore.App >= 2.1.1",
@@ -12449,8 +12468,6 @@
       "Microsoft.NETCore.App >= 2.1.0",
       "PayzenRedis >= 1.0.0",
       "Sendgrid >= 9.10.0",
-      "SplitCommon >= 1.0.0",
-      "SplitData >= 1.0.0",
       "StackExchange.Redis >= 2.0.601",
       "StackExchange.Redis.Extensions.Core >= 5.3.0",
       "StackExchange.Redis.Extensions.Newtonsoft >= 5.3.0"
@@ -12464,11 +12481,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj",
+      "projectUniqueName": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj",
       "projectName": "Broadcaster",
-      "projectPath": "D:\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj",
+      "projectPath": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj",
       "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-      "outputPath": "D:\\VeripagCheck\\PayzenBroadcaster\\obj\\",
+      "outputPath": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Microsoft\\Xamarin\\NuGet\\",
@@ -12489,11 +12506,11 @@
       "frameworks": {
         "netcoreapp2.1": {
           "projectReferences": {
-            "D:\\VeripagCheck\\BaseReader\\BaseReader.csproj": {
-              "projectPath": "D:\\VeripagCheck\\BaseReader\\BaseReader.csproj"
+            "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj": {
+              "projectPath": "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj"
             },
-            "D:\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj": {
-              "projectPath": "D:\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj"
+            "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj": {
+              "projectPath": "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj"
             },
             "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj": {
               "projectPath": "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj"
@@ -12570,6 +12587,24 @@
     }
   },
   "logs": [
+    {
+      "code": "NU1104",
+      "level": "Error",
+      "message": "Unable to find project 'D:\\VeripagCheck\\SplitData\\SplitData.csproj'. Check that the project reference is valid and that the project file exists.",
+      "libraryId": "D:\\VeripagCheck\\SplitData\\SplitData.csproj",
+      "targetGraphs": [
+        ".NETCoreApp,Version=v2.1"
+      ]
+    },
+    {
+      "code": "NU1104",
+      "level": "Error",
+      "message": "Unable to find project 'D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj'. Check that the project reference is valid and that the project file exists.",
+      "libraryId": "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj",
+      "targetGraphs": [
+        ".NETCoreApp,Version=v2.1"
+      ]
+    },
     {
       "code": "NU1701",
       "level": "Warning",

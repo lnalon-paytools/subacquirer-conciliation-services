@@ -322,3 +322,5 @@ D:\VeripagCheck\PayzenRedis\obj\Debug\PayzenRedis.csprojAssemblyReference.cache
 D:\VeripagCheck\PayzenRedis\obj\Debug\PayzenRedis.csproj.CopyComplete
 D:\VeripagCheck\PayzenRedis\obj\Debug\PayzenRedis.exe
 D:\VeripagCheck\PayzenRedis\obj\Debug\PayzenRedis.pdb
+D:\OLD_P\VeripagCheck\PayzenRedis\obj\Debug\PayzenRedis.exe
+D:\OLD_P\VeripagCheck\PayzenRedis\obj\Debug\PayzenRedis.pdb

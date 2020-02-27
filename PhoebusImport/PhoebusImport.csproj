@@ -203,19 +203,19 @@
     <None Include="settings.job" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\base-reader\BaseReader\BaseReader.csproj">
+    <ProjectReference Include="..\BaseReader\BaseReader.csproj">
       <Project>{ca34d819-9828-4871-a417-52294a9bd5a4}</Project>
       <Name>BaseReader</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\PhoebusReader\PhoebusReader.csproj">
+    <ProjectReference Include="..\PhoebusReader\PhoebusReader.csproj">
       <Project>{33e0a7a4-e090-4c29-986e-b5f60b3feeb0}</Project>
       <Name>PhoebusReader</Name>
     </ProjectReference>
-    <ProjectReference Include="D:\VeripagCheck\SplitCommon\SplitCommon.csproj">
+    <ProjectReference Include="..\SplitCommon\SplitCommon.csproj">
       <Project>{a206c9b5-c60f-4ffc-9173-f8e11af4845b}</Project>
       <Name>SplitCommon</Name>
     </ProjectReference>
-    <ProjectReference Include="D:\VeripagCheck\SplitData\SplitData.csproj">
+    <ProjectReference Include="..\SplitData\SplitData.csproj">
       <Project>{53fd6ff9-aac7-4804-80d5-5669436e8b38}</Project>
       <Name>SplitData</Name>
     </ProjectReference>
