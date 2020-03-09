@@ -59,21 +59,21 @@ namespace PhoebusImport
         {
             lock (this)
             {
-                //try
-                //{
-                Execute();
-                //}
-                //catch (Exception ex)
-                //{
-                //    Console.WriteLine(ex.Message);
+                try
+                {
+                    Execute();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
 
-                //    if (ex.InnerException != null)
-                //    {
-                //        Console.WriteLine(ex.InnerException.Message);
-                //    }
+                    if (ex.InnerException != null)
+                    {
+                        Console.WriteLine(ex.InnerException.Message);
+                    }
 
-                //    Error = true;
-                //}
+                    Error = true;
+                }
             }
 
             Running = false;

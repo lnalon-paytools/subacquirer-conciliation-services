@@ -97,9 +97,9 @@ namespace GSurfService
 
                     var gatewayService = new GatewayService();
 
-                    var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).Where(s => s.CompanyId == "537992d7-50b0-4344-a0b9-63207b6704df").ToList();
-                    var datIni = new DateTime(2020, 02, 15);
-                    var dtHoje = new DateTime(2020, 02, 25);
+                    var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).Where(c=>c.CompanyId== "c4241082-142c-4ecb-b777-1f13d48252c2").ToList();
+                    var datIni = new DateTime(2020, 03, 04);
+                    var dtHoje = new DateTime(2020, 03, 07);
                     var listDate = new List<DateTime>();
 
                     for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
@@ -107,21 +107,21 @@ namespace GSurfService
                         listDate.Add(datIni.AddDays(i));
                     }
 
-                    ////listDate.Add(new DateTime(2020, 01, 05));
-                    ////listDate.Add(new DateTime(2020, 01, 15));
-                    ////listDate.Add(new DateTime(2020, 01, 16));
-                    ////listDate.Add(new DateTime(2020, 01, 17));
-                    ////listDate.Add(new DateTime(2020, 01, 18));
+                    //////listDate.Add(new DateTime(2020, 01, 05));
+                    //////listDate.Add(new DateTime(2020, 01, 15));
+                    //////listDate.Add(new DateTime(2020, 01, 16));
+                    //////listDate.Add(new DateTime(2020, 01, 17));
+                    //////listDate.Add(new DateTime(2020, 01, 18));
 
-                    ////listDate.Add(new DateTime(2020, 01, 19));
-                    ////listDate.Add(new DateTime(2020, 01, 21));
-                    ////listDate.Add(new DateTime(2020, 01, 22));
-                    ////listDate.Add(new DateTime(2020, 01, 25));
-                    ////listDate.Add(new DateTime(2020, 01, 26));
+                    //////listDate.Add(new DateTime(2020, 01, 19));
+                    //////listDate.Add(new DateTime(2020, 01, 21));
+                    //////listDate.Add(new DateTime(2020, 01, 22));
+                    //////listDate.Add(new DateTime(2020, 01, 25));
+                    //////listDate.Add(new DateTime(2020, 01, 26));
 
-                    ////listDate.Add(new DateTime(2020, 01, 27));
-                    ////listDate.Add(new DateTime(2020, 01, 28));
-                    ////listDate.Add(new DateTime(2020, 01, 29));
+                    //////listDate.Add(new DateTime(2020, 01, 27));
+                    //////listDate.Add(new DateTime(2020, 01, 28));
+                    //////listDate.Add(new DateTime(2020, 01, 29));
 
                     var token = tokens.FirstOrDefault();
 

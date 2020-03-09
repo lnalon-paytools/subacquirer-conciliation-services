@@ -144,6 +144,11 @@ namespace GSurfReader
 
                                 var response = statusResponse.FirstOrDefault(s => s.Code == item.codResp);
 
+                                if (item.produto == null)
+                                {
+                                    continue;
+                                }
+
                                 var brandSplit = item.produto.ToLower().Split(' ').ToList();
 
                                 foreach (var brandsItem in brandSplit)
@@ -215,6 +220,9 @@ namespace GSurfReader
                                         productType = "credit";
                                         break;
                                     case "Captura Pre Autorizacao":
+                                        productType = "credit";
+                                        break;
+                                    default:
                                         productType = "credit";
                                         break;
                                 }
@@ -509,6 +517,11 @@ namespace GSurfReader
 
                             var response = statusResponse.FirstOrDefault(s => s.Code == item.codResp);
 
+                            if (item.produto == null)
+                            {
+                                continue;
+                            }
+
                             var brandSplit = item.produto.ToLower().Split(' ').ToList();
 
                             foreach (var brandsItem in brandSplit)
@@ -584,13 +597,15 @@ namespace GSurfReader
                                 case "Captura Pre Autorizacao":
                                     productType = "credit";
                                     break;
+                                default:
+                                    productType = "credit";
+                                    break;
                             }
 
                             if (productType == "voucher")
                             {
                                 continue;
                             }
-
 
                             if (item.infoTransacao == "Desfazimento Eletronico")
                             {
