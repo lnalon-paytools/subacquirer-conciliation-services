@@ -64,7 +64,7 @@ namespace GlobalReader.Files
             var saleIds = sales.Select(s => s.SaleId).ToList();
             var salesInstallments = companyDb.SaleInstallment.Where(s => saleIds.Contains(s.SaleId)).ToList();
 
-            var salesNsuCancaltion = Cancelations.Select(s => s.Model.NsuHostTransacao).ToList();
+            var salesNsuCancaltion = Cancelations.Select(s => s.Model.NsuHostTransacaoOriginal).ToList();
             var salesNsuAjustment = Ajustments.Select(s => s.Model.NsuHostTransacaoOriginal).ToList();
             var salesAjustmentsCancelation = companyDb.Sale.Where(s => salesNsuCancaltion.Contains(s.AcquirerTransactionKey) || salesNsuAjustment.Contains(s.AcquirerTransactionKey)).ToList();
             var saleIdsCancelation = salesAjustmentsCancelation.Select(s => s.SaleId).ToList();
@@ -191,7 +191,7 @@ namespace GlobalReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "1" && c.Model.TipoProduto.SaleTypeId == 1 && c.Model.NumeroParcela == 1).ToList())
             {
-                if (item.Model.NsuHostTransacao == "24041320000158")
+                if (item.Model.NsuHostTransacao == "200060126746")
                 {
                     var teste = "";
                 }
@@ -347,7 +347,7 @@ namespace GlobalReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "0" && c.Model.TipoProduto.SaleTypeId == 2 && c.Model.NumeroParcela == 1).ToList())
             {
-                if (item.Model.NsuHostTransacao == "24041320000158")
+                if (item.Model.NsuHostTransacao == "200060126746")
                 {
                     var teste = "";
                 }
@@ -591,7 +591,7 @@ namespace GlobalReader.Files
 
             foreach (var item in Cancelations)
             {
-                if (item.Model.NsuHostTransacao == "24041320000158" || item.Model.NsuHostTransacaoOriginal == "24041320000158")
+                if (item.Model.NsuHostTransacao == "500056987530" || item.Model.NsuHostTransacaoOriginal == "500056987530")
                 {
                     var teste = "";
                 }
@@ -610,6 +610,8 @@ namespace GlobalReader.Files
                     if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16 || sale.SaleStatusId == 2)
                     {
                         sale.SaleStatusId = 4;
+
+                        listSaleCancelationUpdate.Add(sale);
                     }
 
                     foreach (var installment in installments)
@@ -617,12 +619,10 @@ namespace GlobalReader.Files
                         if (installment.SaleStatusId == 2 || installment.SaleStatusId == 16 || installment.SaleStatusId == 1)
                         {
                             installment.SaleStatusId = 4;
-                        }
 
-                        listSaleCancelationInstallmentUpdate.Add(installment);
+                            listSaleCancelationInstallmentUpdate.Add(installment);
+                        } 
                     }
-
-                    listSaleCancelationUpdate.Add(sale);
                 }
 
             }
