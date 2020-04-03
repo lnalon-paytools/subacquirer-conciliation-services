@@ -48,32 +48,32 @@ namespace GlobalImporter
 
                 var listEdiConnect = baseDb.AcquirerAffiliationEdi.Where(d => d.VanAcquirer.VanAcquirerId == vanAcquirer.VanAcquirerId && d.TransferTypeId == 1 && d.AcquirerAffiliation.Active == true).ToList();
 
-                //foreach (var item in listEdiConnect)
-                //{
-                //    if (!string.IsNullOrEmpty(item.User) && !string.IsNullOrEmpty(item.Pass))
-                //    {
-                //        try
-                //        {
-                //            var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == item.CompanyId);
+                foreach (var item in listEdiConnect)
+                {
+                    if (!string.IsNullOrEmpty(item.User) && !string.IsNullOrEmpty(item.Pass))
+                    {
+                        try
+                        {
+                            var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == item.CompanyId);
 
-                //            var adiqSFtp = new AdiqSFtp(item.User, item.Pass, item.CompanyId);
+                            var adiqSFtp = new AdiqSFtp(item.User, item.Pass, item.CompanyId);
 
-                //            Console.WriteLine(item.CompanyId);
-                //            Console.WriteLine(item.Code);
-                //            Console.WriteLine(dataBase.Name);
+                            Console.WriteLine(item.CompanyId);
+                            Console.WriteLine(item.Code);
+                            Console.WriteLine(dataBase.Name);
 
-                //            var file = adiqSFtp.DownloadSftpFile(item.VanAcquirer.Path);
-                //            //var file = adiqSFtp.DownloadSftpFileDays(item.VanAcquirer.Path);
+                            var file = adiqSFtp.DownloadSftpFile(item.VanAcquirer.Path);
+                            //var file = adiqSFtp.DownloadSftpFileDays(item.VanAcquirer.Path);
 
-                //            Console.WriteLine(file);
-                //        }
-                //        catch (Exception ex)
-                //        {
-                //            Console.WriteLine(ex.Message);
-                //            //Console.Read();
-                //        }
-                //    }
-                //}
+                            Console.WriteLine(file);
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                            //Console.Read();
+                        }
+                    }
+                }
 
                 var files = ediAdiq.ListFiles(vanAcquirer.Path);
 
