@@ -17,6 +17,7 @@ namespace SplitData
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Bank()
         {
+            this.ClientMerchantReceiverBanckAccount = new HashSet<ClientMerchantReceiverBanckAccount>();
             this.BankAccount = new HashSet<BankAccount>();
             this.BankFiles = new HashSet<BankFiles>();
             this.BoletoMdr = new HashSet<BoletoMdr>();
@@ -28,6 +29,8 @@ namespace SplitData
         public string BankId { get; set; }
         public string Name { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ClientMerchantReceiverBanckAccount> ClientMerchantReceiverBanckAccount { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BankAccount> BankAccount { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

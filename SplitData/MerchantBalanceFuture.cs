@@ -22,8 +22,10 @@ namespace SplitData
         public string ClientMerchantId { get; set; }
         public bool Released { get; set; }
         public int MerchantAccountId { get; set; }
+        public Nullable<int> MovementTypeId { get; set; }
     
         public virtual ClientMerchants ClientMerchants { get; set; }
         public virtual MerchantAccount MerchantAccount { get; set; }
+        public virtual MovementType MovementType { get; set; }
     }
 }

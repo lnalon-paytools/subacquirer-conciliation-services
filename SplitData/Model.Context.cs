@@ -29,17 +29,19 @@ namespace SplitData
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<a_historico_pos> a_historico_pos { get; set; }
         public virtual DbSet<Acquirer> Acquirer { get; set; }
         public virtual DbSet<AcquirerCode> AcquirerCode { get; set; }
         public virtual DbSet<AcquirerCodeMcc> AcquirerCodeMcc { get; set; }
         public virtual DbSet<AcquirerCodeTaxes> AcquirerCodeTaxes { get; set; }
         public virtual DbSet<AcquirerHostResponse> AcquirerHostResponse { get; set; }
-        public virtual DbSet<AlertFor> AlertFor { get; set; }
-        public virtual DbSet<Alerts> Alerts { get; set; }
+        public virtual DbSet<AcquirerMerchantCode> AcquirerMerchantCode { get; set; }
+        public virtual DbSet<aeeeecs> aeeeecs { get; set; }
         public virtual DbSet<AntecipationRequest> AntecipationRequest { get; set; }
         public virtual DbSet<AntecipationRequestStatus> AntecipationRequestStatus { get; set; }
         public virtual DbSet<Apps> Apps { get; set; }
         public virtual DbSet<AppsCaptureType> AppsCaptureType { get; set; }
+        public virtual DbSet<Asl> Asl { get; set; }
         public virtual DbSet<Bank> Bank { get; set; }
         public virtual DbSet<BankAccount> BankAccount { get; set; }
         public virtual DbSet<BankFileConfiguration> BankFileConfiguration { get; set; }
@@ -50,7 +52,6 @@ namespace SplitData
         public virtual DbSet<Brand> Brand { get; set; }
         public virtual DbSet<CalendarHolidays> CalendarHolidays { get; set; }
         public virtual DbSet<CaptureMethodTerminals> CaptureMethodTerminals { get; set; }
-        public virtual DbSet<CaptureMethodTerminals_bkp> CaptureMethodTerminals_bkp { get; set; }
         public virtual DbSet<CashBackAccount> CashBackAccount { get; set; }
         public virtual DbSet<CashBackAccountTransaction> CashBackAccountTransaction { get; set; }
         public virtual DbSet<CashBackAccountTransactionData> CashBackAccountTransactionData { get; set; }
@@ -85,7 +86,12 @@ namespace SplitData
         public virtual DbSet<CashbackVoucher> CashbackVoucher { get; set; }
         public virtual DbSet<CashbackVoucherCustomer> CashbackVoucherCustomer { get; set; }
         public virtual DbSet<Client> Client { get; set; }
+        public virtual DbSet<ClientMerchantGroups> ClientMerchantGroups { get; set; }
+        public virtual DbSet<ClientMerchantGroupUsers> ClientMerchantGroupUsers { get; set; }
         public virtual DbSet<ClientMerchantPartner> ClientMerchantPartner { get; set; }
+        public virtual DbSet<ClientMerchantPortalUsers> ClientMerchantPortalUsers { get; set; }
+        public virtual DbSet<ClientMerchantReceiverBanckAccount> ClientMerchantReceiverBanckAccount { get; set; }
+        public virtual DbSet<ClientMerchantReceivers> ClientMerchantReceivers { get; set; }
         public virtual DbSet<ClientMerchants> ClientMerchants { get; set; }
         public virtual DbSet<ClientMerchantsActiveBlacklist> ClientMerchantsActiveBlacklist { get; set; }
         public virtual DbSet<ClientMerchantsAttributes> ClientMerchantsAttributes { get; set; }
@@ -95,6 +101,8 @@ namespace SplitData
         public virtual DbSet<ClientMerchantsFirstTransaction> ClientMerchantsFirstTransaction { get; set; }
         public virtual DbSet<ClientMerchantsHotDeals> ClientMerchantsHotDeals { get; set; }
         public virtual DbSet<ClientMerchantsPartners> ClientMerchantsPartners { get; set; }
+        public virtual DbSet<ClientMerchantSplitReceivers> ClientMerchantSplitReceivers { get; set; }
+        public virtual DbSet<ClientMerchantSplitRules> ClientMerchantSplitRules { get; set; }
         public virtual DbSet<ClientMerchantsProducts> ClientMerchantsProducts { get; set; }
         public virtual DbSet<ClientMerchantsProductTaxes> ClientMerchantsProductTaxes { get; set; }
         public virtual DbSet<ClientMerchantsRatingValues> ClientMerchantsRatingValues { get; set; }
@@ -108,6 +116,7 @@ namespace SplitData
         public virtual DbSet<ClientMerchantsTransaction> ClientMerchantsTransaction { get; set; }
         public virtual DbSet<ClientMerchantsTransactions> ClientMerchantsTransactions { get; set; }
         public virtual DbSet<ClientMerchantsUser> ClientMerchantsUser { get; set; }
+        public virtual DbSet<clisp> clisp { get; set; }
         public virtual DbSet<CloudWalkCalback> CloudWalkCalback { get; set; }
         public virtual DbSet<CloVisa> CloVisa { get; set; }
         public virtual DbSet<ConciliationFile> ConciliationFile { get; set; }
@@ -128,8 +137,10 @@ namespace SplitData
         public virtual DbSet<DateClosingErrorLog> DateClosingErrorLog { get; set; }
         public virtual DbSet<Department> Department { get; set; }
         public virtual DbSet<EstablishmenTypes> EstablishmenTypes { get; set; }
+        public virtual DbSet<ExtraDataPreset> ExtraDataPreset { get; set; }
         public virtual DbSet<Flags> Flags { get; set; }
         public virtual DbSet<GatewayStatus> GatewayStatus { get; set; }
+        public virtual DbSet<importacao_antecipação> importacao_antecipação { get; set; }
         public virtual DbSet<Installations> Installations { get; set; }
         public virtual DbSet<LogicalNumber> LogicalNumber { get; set; }
         public virtual DbSet<LoginRegisterLogs> LoginRegisterLogs { get; set; }
@@ -146,7 +157,6 @@ namespace SplitData
         public virtual DbSet<Mdr> Mdr { get; set; }
         public virtual DbSet<MdrComposition> MdrComposition { get; set; }
         public virtual DbSet<MdrNegotiation> MdrNegotiation { get; set; }
-        public virtual DbSet<MdrNegotiation_bk> MdrNegotiation_bk { get; set; }
         public virtual DbSet<MdrType> MdrType { get; set; }
         public virtual DbSet<MerchantAccount> MerchantAccount { get; set; }
         public virtual DbSet<MerchantBalance> MerchantBalance { get; set; }
@@ -160,13 +170,12 @@ namespace SplitData
         public virtual DbSet<MerchantCaptureMethodAntecipation> MerchantCaptureMethodAntecipation { get; set; }
         public virtual DbSet<MerchantCoverImages> MerchantCoverImages { get; set; }
         public virtual DbSet<MerchantDocument> MerchantDocument { get; set; }
+        public virtual DbSet<MerchantExtraData> MerchantExtraData { get; set; }
         public virtual DbSet<MerchantFile> MerchantFile { get; set; }
+        public virtual DbSet<MerchantGroups> MerchantGroups { get; set; }
         public virtual DbSet<MerchantPayment> MerchantPayment { get; set; }
         public virtual DbSet<MerchantPaymentFrequency> MerchantPaymentFrequency { get; set; }
         public virtual DbSet<MerchantPaymentOperation> MerchantPaymentOperation { get; set; }
-        public virtual DbSet<MerchantPaymentOperationSituation> MerchantPaymentOperationSituation { get; set; }
-        public virtual DbSet<MerchantPaymentOperationStatus> MerchantPaymentOperationStatus { get; set; }
-        public virtual DbSet<MerchantPaymentOperationStatusHistory> MerchantPaymentOperationStatusHistory { get; set; }
         public virtual DbSet<MerchantPaymentPeriod> MerchantPaymentPeriod { get; set; }
         public virtual DbSet<MerchantPaymentStatus> MerchantPaymentStatus { get; set; }
         public virtual DbSet<MerchantPaymentType> MerchantPaymentType { get; set; }
@@ -183,9 +192,12 @@ namespace SplitData
         public virtual DbSet<PaymentGatewayTransaction> PaymentGatewayTransaction { get; set; }
         public virtual DbSet<PaymentLog> PaymentLog { get; set; }
         public virtual DbSet<PaymentOperation> PaymentOperation { get; set; }
-        public virtual DbSet<PaymentOperationReturn> PaymentOperationReturn { get; set; }
         public virtual DbSet<PhoneRegister> PhoneRegister { get; set; }
+        public virtual DbSet<Plan1_t_> Plan1_t_ { get; set; }
+        public virtual DbSet<Plan1termin_> Plan1termin_ { get; set; }
+        public virtual DbSet<PlanConta_> PlanConta_ { get; set; }
         public virtual DbSet<PlataformType> PlataformType { get; set; }
+        public virtual DbSet<precos_importacao> precos_importacao { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<ProductList> ProductList { get; set; }
         public virtual DbSet<Rental> Rental { get; set; }
@@ -194,8 +206,6 @@ namespace SplitData
         public virtual DbSet<RentalMdrComposition> RentalMdrComposition { get; set; }
         public virtual DbSet<RentalPeriod> RentalPeriod { get; set; }
         public virtual DbSet<RentalRange> RentalRange { get; set; }
-        public virtual DbSet<RentalRanges> RentalRanges { get; set; }
-        public virtual DbSet<Rentals> Rentals { get; set; }
         public virtual DbSet<RentalType> RentalType { get; set; }
         public virtual DbSet<RentEstablishments> RentEstablishments { get; set; }
         public virtual DbSet<Sale> Sale { get; set; }
@@ -205,13 +215,15 @@ namespace SplitData
         public virtual DbSet<SaleHistory> SaleHistory { get; set; }
         public virtual DbSet<SaleInstallment> SaleInstallment { get; set; }
         public virtual DbSet<SaleMetadata> SaleMetadata { get; set; }
-        public virtual DbSet<SalesInBankFile> SalesInBankFile { get; set; }
+        public virtual DbSet<SaleOrigem> SaleOrigem { get; set; }
         public virtual DbSet<SaleStatus> SaleStatus { get; set; }
         public virtual DbSet<SaleStatusHistorical> SaleStatusHistorical { get; set; }
         public virtual DbSet<SaleType> SaleType { get; set; }
         public virtual DbSet<SaleWithoutEC> SaleWithoutEC { get; set; }
         public virtual DbSet<SaleWithoutECInstallment> SaleWithoutECInstallment { get; set; }
         public virtual DbSet<ScheduleCommand> ScheduleCommand { get; set; }
+        public virtual DbSet<sp_ecs_ex> sp_ecs_ex { get; set; }
+        public virtual DbSet<sp_lista_ecs> sp_lista_ecs { get; set; }
         public virtual DbSet<Square> Square { get; set; }
         public virtual DbSet<Stock> Stock { get; set; }
         public virtual DbSet<StoneTransactions> StoneTransactions { get; set; }
@@ -229,17 +241,19 @@ namespace SplitData
         public virtual DbSet<TimezoneAdjustmentRule> TimezoneAdjustmentRule { get; set; }
         public virtual DbSet<TradeRepresentative> TradeRepresentative { get; set; }
         public virtual DbSet<TradeRepresentativeClients> TradeRepresentativeClients { get; set; }
-        public virtual DbSet<transacoes_naop1> transacoes_naop1 { get; set; }
+        public virtual DbSet<TradeRepresentativeGroup> TradeRepresentativeGroup { get; set; }
         public virtual DbSet<TransactionProfile> TransactionProfile { get; set; }
         public virtual DbSet<TransactionProfileBrand> TransactionProfileBrand { get; set; }
         public virtual DbSet<TransactionsConciliationLog> TransactionsConciliationLog { get; set; }
         public virtual DbSet<TypeSalePaymentPrevision> TypeSalePaymentPrevision { get; set; }
         public virtual DbSet<ZipCodes> ZipCodes { get; set; }
-        public virtual DbSet<MdrNegotiation_AJustes> MdrNegotiation_AJustes { get; set; }
-        public virtual DbSet<C_Sheet_1__> C_Sheet_1__ { get; set; }
-        public virtual DbSet<C_Sheet_1____> C_Sheet_1____ { get; set; }
-        public virtual DbSet<C_Sheet_1_______> C_Sheet_1_______ { get; set; }
-        public virtual DbSet<C_Sheet_1___de> C_Sheet_1___de { get; set; }
-        public virtual DbSet<transacoes_naop> transacoes_naop { get; set; }
+        public virtual DbSet<boleto_certo_> boleto_certo_ { get; set; }
+        public virtual DbSet<CaptureMethodTerminals_bkp> CaptureMethodTerminals_bkp { get; set; }
+        public virtual DbSet<Plan1_> Plan1_ { get; set; }
+        public virtual DbSet<Planilha1_> Planilha1_ { get; set; }
+        public virtual DbSet<presage_tran> presage_tran { get; set; }
+        public virtual DbSet<Sale_bk> Sale_bk { get; set; }
+        public virtual DbSet<sale_teste> sale_teste { get; set; }
+        public virtual DbSet<SaleInstallment_bk> SaleInstallment_bk { get; set; }
     }
 }

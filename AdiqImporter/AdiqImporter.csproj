@@ -83,7 +83,7 @@
       <Project>{ca34d819-9828-4871-a417-52294a9bd5a4}</Project>
       <Name>BaseReader</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\..\BaseReader.Data\BaseReader.Data.csproj">
+    <ProjectReference Include="..\BaseReader.Data\BaseReader.Data.csproj">
       <Project>{bf28a407-4938-4628-bc7f-dcf9916ba348}</Project>
       <Name>BaseReader.Data</Name>
     </ProjectReference>

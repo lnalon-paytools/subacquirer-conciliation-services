@@ -87,7 +87,9 @@ namespace SplitCommon.Services
                 CaptureMode = model.CaptureMode,
                 IsFraud = model.IsFraud,
                 BrandId = model.BrandId,
-                SaleStatusId = status
+                SaleStatusId = status,
+                
+                AcquirerMerchantCodeId = model.AquirerLogical.AcquirerMerchantCodeId
             };
 
             if (!string.IsNullOrEmpty(model.CardNumber))
@@ -100,13 +102,13 @@ namespace SplitCommon.Services
 
             if (!string.IsNullOrEmpty(sale.FirstDigits))
             {
-                var binCard = Convert.ToDouble(sale.FirstDigits);
-                var bin = db.Bins.FromCache().FirstOrDefault(b => b.Bin == binCard);
+                //var binCard = Convert.ToDouble(sale.FirstDigits);
+                //var bin = db.Bins.FromCache().FirstOrDefault(b => b.Bin == binCard);
 
-                if (bin != null)
-                {
-                    sale.BinId = bin.BinId;
-                }
+                //if (bin != null)
+                //{
+                //    sale.BinId = bin.BinId;
+                //}
             }
             #endregion
 
@@ -114,19 +116,26 @@ namespace SplitCommon.Services
 
             var capture = db.CaptureMethodTerminals.AsQueryable();
 
-            if (findWithSerial && findWithLoginal == false)
+            if (model.AcquirersId != 1)
             {
-                capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber);
+                if (findWithLoginal)
+                {
+                    capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
+                   
+                }
             }
-
-            if (findWithLoginal && findWithSerial == false)
+            else
             {
-                capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
-            }
+                if (findWithSerial)
+                {
+                    capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
+                }
 
-            if (findWithLoginal && findWithSerial)
-            {
-                capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber || t.Terminal.SerialNumber == model.Terminal.SeriaNumber);
+                //if (findWithLoginal && )
+                //{
+                //    capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
+
+                //}
             }
 
             var terminal = capture.FirstOrDefault(t => t.Active == true && t.DeactivateDate == null);
@@ -162,12 +171,17 @@ namespace SplitCommon.Services
                 return null;
             }
 
-
             var mdrTax = Convert.ToDecimal(((model.Amount * (mdrNegotiation.Mdr.Charging / 100)) / 100) * (100 - mdrNegotiation.Discount));
             var netAmountCalculated = Convert.ToDecimal(model.Amount - (mdrTax));
 
             sale.MdrNegotiationId = mdrNegotiation.MdrNegotiationId;
             sale.Spread = 0;
+
+            //if (decimal.Round(mdrTax, 2) < affiliation.MinimumTariffAmount)
+            //{
+            //    mdrTax = Convert.ToDecimal(affiliation.MinimumTariffAmount);
+            //}
+
             sale.Fee = decimal.Round(mdrTax, 2);
             sale.NetAmount = decimal.Round(netAmountCalculated, 2);
             #endregion
@@ -182,7 +196,7 @@ namespace SplitCommon.Services
 
             #endregion
 
-            var grossamountInstalment = ReturnAmount(sale.Amount, model.InstallmentQtd);
+            var grossamountInstalment = ReturnAmount(Convert.ToDecimal(sale.Amount), model.InstallmentQtd);
             var netamountInstalment = ReturnAmount(Convert.ToDecimal(sale.NetAmount), model.InstallmentQtd);
 
             #region Installments

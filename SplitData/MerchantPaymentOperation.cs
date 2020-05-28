@@ -14,12 +14,6 @@ namespace SplitData
     
     public partial class MerchantPaymentOperation
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public MerchantPaymentOperation()
-        {
-            this.MerchantPaymentOperationStatusHistory = new HashSet<MerchantPaymentOperationStatusHistory>();
-        }
-    
         public int OperationId { get; set; }
         public System.Guid AccountID { get; set; }
         public decimal Amount { get; set; }
@@ -37,7 +31,5 @@ namespace SplitData
         public virtual Bank Bank { get; set; }
         public virtual MerchantBankAccount MerchantBankAccount { get; set; }
         public virtual PaymentOperation PaymentOperation { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<MerchantPaymentOperationStatusHistory> MerchantPaymentOperationStatusHistory { get; set; }
     }
 }

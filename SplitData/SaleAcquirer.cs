@@ -26,10 +26,10 @@ namespace SplitData
         public string Tid { get; set; }
         public int BrandId { get; set; }
         public string StatusReason { get; set; }
-        public decimal Amount { get; set; }
-        public decimal NetAmount { get; set; }
-        public decimal Fee { get; set; }
-        public decimal AntecipationFee { get; set; }
+        public Nullable<decimal> Amount { get; set; }
+        public Nullable<decimal> NetAmount { get; set; }
+        public Nullable<decimal> Fee { get; set; }
+        public Nullable<decimal> AntecipationFee { get; set; }
         public string SerialNumber { get; set; }
         public bool GenerateSale { get; set; }
         public int InstallmentQtd { get; set; }

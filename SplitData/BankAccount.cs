@@ -36,6 +36,7 @@ namespace SplitData
         public string AgencyNumber { get; set; }
         public string AgencyDigit { get; set; }
         public string Convenio { get; set; }
+        public string Host { get; set; }
     
         public virtual Bank Bank { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

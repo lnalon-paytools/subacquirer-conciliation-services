@@ -18,7 +18,6 @@ namespace SplitData
         public BankFiles()
         {
             this.MerchantPayment = new HashSet<MerchantPayment>();
-            this.SalesInBankFile = new HashSet<SalesInBankFile>();
         }
     
         public int BankFileId { get; set; }
@@ -31,13 +30,10 @@ namespace SplitData
         public Nullable<System.DateTime> CreatedForDate { get; set; }
         public string BankId { get; set; }
         public Nullable<int> BankAccountId { get; set; }
-        public Nullable<int> BoletoAffiliationId { get; set; }
     
         public virtual Bank Bank { get; set; }
         public virtual BankAccount BankAccount { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantPayment> MerchantPayment { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<SalesInBankFile> SalesInBankFile { get; set; }
     }
 }

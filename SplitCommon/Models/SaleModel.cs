@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SplitData;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -78,6 +79,8 @@ namespace SplitCommon.Models
         public List<SaleInstallmentModel> Installment { get; set; }
         public AcquirerModel Acquirer { get; set; }
         public List<InstallmentPrevision> InstallmentPrevision { get; set; }
+
+        public AcquirerMerchantCode AquirerLogical { get; set; }
     }
 
     public class InstallmentPrevision

@@ -19,7 +19,6 @@ namespace SplitData
         {
             this.MerchantBalanceItem = new HashSet<MerchantBalanceItem>();
             this.MerchantBalanceOperationSale = new HashSet<MerchantBalanceOperationSale>();
-            this.SalesInBankFile = new HashSet<SalesInBankFile>();
             this.SaleStatusHistorical = new HashSet<SaleStatusHistorical>();
             this.TransactionsConciliationLog = new HashSet<TransactionsConciliationLog>();
             this.AntecipationRequest = new HashSet<AntecipationRequest>();
@@ -38,8 +37,8 @@ namespace SplitData
         public Nullable<System.DateTime> PaymentDate { get; set; }
         public Nullable<System.DateTime> AcquirerPaymentDate { get; set; }
         public Nullable<decimal> CashbackAmount { get; set; }
-        public string nsu { get; set; }
         public string AuthorizationCode { get; set; }
+        public string nsu { get; set; }
         public Nullable<System.DateTime> AcquirerPrevisionDate { get; set; }
         public Nullable<decimal> AcquirerAntecipatedAmount { get; set; }
     
@@ -49,8 +48,6 @@ namespace SplitData
         public virtual ICollection<MerchantBalanceOperationSale> MerchantBalanceOperationSale { get; set; }
         public virtual Sale Sale { get; set; }
         public virtual SaleStatus SaleStatus { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<SalesInBankFile> SalesInBankFile { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SaleStatusHistorical> SaleStatusHistorical { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

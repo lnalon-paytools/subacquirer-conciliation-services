@@ -18,6 +18,7 @@ namespace SplitData
         public MovementType()
         {
             this.MerchantBalance = new HashSet<MerchantBalance>();
+            this.MerchantBalanceFuture = new HashSet<MerchantBalanceFuture>();
             this.MerchantBalanceOperation = new HashSet<MerchantBalanceOperation>();
         }
     
@@ -29,6 +30,8 @@ namespace SplitData
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantBalance> MerchantBalance { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<MerchantBalanceFuture> MerchantBalanceFuture { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantBalanceOperation> MerchantBalanceOperation { get; set; }
     }

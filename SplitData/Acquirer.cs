@@ -18,6 +18,7 @@ namespace SplitData
         public Acquirer()
         {
             this.AcquirerCode = new HashSet<AcquirerCode>();
+            this.AcquirerMerchantCode = new HashSet<AcquirerMerchantCode>();
             this.PaymentGatewayTransaction = new HashSet<PaymentGatewayTransaction>();
             this.Sale = new HashSet<Sale>();
             this.SaleAcquirer = new HashSet<SaleAcquirer>();
@@ -34,6 +35,8 @@ namespace SplitData
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AcquirerCode> AcquirerCode { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AcquirerMerchantCode> AcquirerMerchantCode { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PaymentGatewayTransaction> PaymentGatewayTransaction { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

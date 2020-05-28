@@ -1,6 +1,25 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
   <EntityContainerMapping StorageEntityContainer="SplitDataModelStoreContainer" CdmEntityContainer="SplitDataEntities">
+    <EntitySetMapping Name="a_historico_pos">
+      <EntityTypeMapping TypeName="SplitDataModel.a_historico_pos">
+        <MappingFragment StoreEntitySet="a_historico_pos">
+          <ScalarProperty Name="id" ColumnName="id" />
+          <ScalarProperty Name="F12" ColumnName="F12" />
+          <ScalarProperty Name="F11" ColumnName="F11" />
+          <ScalarProperty Name="F10" ColumnName="F10" />
+          <ScalarProperty Name="F9" ColumnName="F9" />
+          <ScalarProperty Name="F8" ColumnName="F8" />
+          <ScalarProperty Name="F7" ColumnName="F7" />
+          <ScalarProperty Name="Data_Fim" ColumnName="Data Fim" />
+          <ScalarProperty Name="Cod_estabelecimento" ColumnName="Cod estabelecimento" />
+          <ScalarProperty Name="F4" ColumnName="F4" />
+          <ScalarProperty Name="N_POS" ColumnName="N POS" />
+          <ScalarProperty Name="Dt__da_Transação" ColumnName="Dt# da Transação" />
+          <ScalarProperty Name="Estabelecimento_Comercial" ColumnName="Estabelecimento Comercial" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="Acquirer">
       <EntityTypeMapping TypeName="SplitDataModel.Acquirer">
         <MappingFragment StoreEntitySet="Acquirer">
@@ -60,27 +79,50 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="AlertFor">
-      <EntityTypeMapping TypeName="SplitDataModel.AlertFor">
-        <MappingFragment StoreEntitySet="AlertFor">
-          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
-          <ScalarProperty Name="AlertId" ColumnName="AlertId" />
-          <ScalarProperty Name="AlertForId" ColumnName="AlertForId" />
+    <EntitySetMapping Name="AcquirerMerchantCode">
+      <EntityTypeMapping TypeName="SplitDataModel.AcquirerMerchantCode">
+        <MappingFragment StoreEntitySet="AcquirerMerchantCode">
+          <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
+          <ScalarProperty Name="MccCode" ColumnName="MccCode" />
+          <ScalarProperty Name="Logical" ColumnName="Logical" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="AcquirerMerchantCodeId" ColumnName="AcquirerMerchantCodeId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="Alerts">
-      <EntityTypeMapping TypeName="SplitDataModel.Alerts">
-        <MappingFragment StoreEntitySet="Alerts">
-          <ScalarProperty Name="Image" ColumnName="Image" />
-          <ScalarProperty Name="ShowEveryone" ColumnName="ShowEveryone" />
-          <ScalarProperty Name="IsInfinite" ColumnName="IsInfinite" />
-          <ScalarProperty Name="DateEnd" ColumnName="DateEnd" />
-          <ScalarProperty Name="DateStart" ColumnName="DateStart" />
-          <ScalarProperty Name="Active" ColumnName="Active" />
-          <ScalarProperty Name="Message" ColumnName="Message" />
-          <ScalarProperty Name="Title" ColumnName="Title" />
-          <ScalarProperty Name="AlertId" ColumnName="AlertId" />
+    <EntitySetMapping Name="aeeeecs">
+      <EntityTypeMapping TypeName="SplitDataModel.aeeeecs">
+        <MappingFragment StoreEntitySet="aeeeecs">
+          <ScalarProperty Name="BANCO" ColumnName="BANCO" />
+          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
+          <ScalarProperty Name="CONTA" ColumnName="CONTA" />
+          <ScalarProperty Name="AGÊNCIA" ColumnName="AGÊNCIA" />
+          <ScalarProperty Name="SN_TERMINAL" ColumnName="SN TERMINAL" />
+          <ScalarProperty Name="DESCRIÇÃO_DA_TARIFA__ALUGUEL__COMPRA__ETC__" ColumnName="DESCRIÇÃO DA TARIFA (ALUGUEL, COMPRA, ETC#)" />
+          <ScalarProperty Name="C12x" ColumnName="12x" />
+          <ScalarProperty Name="C11x" ColumnName="11x" />
+          <ScalarProperty Name="C10x" ColumnName="10x" />
+          <ScalarProperty Name="C9x" ColumnName="9x" />
+          <ScalarProperty Name="C8x" ColumnName="8x" />
+          <ScalarProperty Name="C7x" ColumnName="7x" />
+          <ScalarProperty Name="C6x" ColumnName="6x" />
+          <ScalarProperty Name="C5x" ColumnName="5x" />
+          <ScalarProperty Name="C4x" ColumnName="4x" />
+          <ScalarProperty Name="C3x" ColumnName="3x" />
+          <ScalarProperty Name="C2x" ColumnName="2x" />
+          <ScalarProperty Name="CRÉDITO_À_VISTA__" ColumnName="CRÉDITO À VISTA %" />
+          <ScalarProperty Name="DÉBITO" ColumnName="DÉBITO" />
+          <ScalarProperty Name="PLANO" ColumnName="PLANO" />
+          <ScalarProperty Name="E_MAIL" ColumnName="E-MAIL" />
+          <ScalarProperty Name="ENDEREÇO" ColumnName="ENDEREÇO" />
+          <ScalarProperty Name="Bairro" ColumnName="Bairro" />
+          <ScalarProperty Name="Municipio" ColumnName="Municipio" />
+          <ScalarProperty Name="Estado" ColumnName="Estado" />
+          <ScalarProperty Name="Cep" ColumnName="Cep" />
+          <ScalarProperty Name="TELEFONE" ColumnName="TELEFONE" />
+          <ScalarProperty Name="Nome_Fantasia" ColumnName="Nome Fantasia" />
+          <ScalarProperty Name="Razão_Social" ColumnName="Razão Social" />
+          <ScalarProperty Name="CNPJ_CPF" ColumnName="CNPJ/CPF" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -128,6 +170,44 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="Asl">
+      <EntityTypeMapping TypeName="SplitDataModel.Asl">
+        <MappingFragment StoreEntitySet="Asl">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="BANCO" ColumnName="BANCO" />
+          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
+          <ScalarProperty Name="CONTA" ColumnName="CONTA" />
+          <ScalarProperty Name="AGÊNCIA" ColumnName="AGÊNCIA" />
+          <ScalarProperty Name="SN_TERMINAL" ColumnName="SN TERMINAL" />
+          <ScalarProperty Name="DESCRIÇÃO_DA_TARIFA__ALUGUEL__COMPRA__ETC__" ColumnName="DESCRIÇÃO DA TARIFA (ALUGUEL, COMPRA, ETC#)" />
+          <ScalarProperty Name="Antecipação" ColumnName="Antecipação" />
+          <ScalarProperty Name="C12x" ColumnName="12x" />
+          <ScalarProperty Name="C11x" ColumnName="11x" />
+          <ScalarProperty Name="C10x" ColumnName="10x" />
+          <ScalarProperty Name="C9x" ColumnName="9x" />
+          <ScalarProperty Name="C8x" ColumnName="8x" />
+          <ScalarProperty Name="C7x" ColumnName="7x" />
+          <ScalarProperty Name="C6x" ColumnName="6x" />
+          <ScalarProperty Name="C5x" ColumnName="5x" />
+          <ScalarProperty Name="C4x" ColumnName="4x" />
+          <ScalarProperty Name="C3x" ColumnName="3x" />
+          <ScalarProperty Name="C2x" ColumnName="2x" />
+          <ScalarProperty Name="CRÉDITO_À_VISTA__" ColumnName="CRÉDITO À VISTA %" />
+          <ScalarProperty Name="DÉBITO" ColumnName="DÉBITO" />
+          <ScalarProperty Name="PLANO" ColumnName="PLANO" />
+          <ScalarProperty Name="E_MAIL" ColumnName="E-MAIL" />
+          <ScalarProperty Name="ENDEREÇO" ColumnName="ENDEREÇO" />
+          <ScalarProperty Name="Bairro" ColumnName="Bairro" />
+          <ScalarProperty Name="Municipio" ColumnName="Municipio" />
+          <ScalarProperty Name="Estado" ColumnName="Estado" />
+          <ScalarProperty Name="Cep" ColumnName="Cep" />
+          <ScalarProperty Name="TELEFONE" ColumnName="TELEFONE" />
+          <ScalarProperty Name="Nome_Fantasia" ColumnName="Nome Fantasia" />
+          <ScalarProperty Name="Razão_Social" ColumnName="Razão Social" />
+          <ScalarProperty Name="CNPJ_CPF" ColumnName="CNPJ/CPF" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="Bank">
       <EntityTypeMapping TypeName="SplitDataModel.Bank">
         <MappingFragment StoreEntitySet="Bank">
@@ -139,6 +219,7 @@
     <EntitySetMapping Name="BankAccount">
       <EntityTypeMapping TypeName="SplitDataModel.BankAccount">
         <MappingFragment StoreEntitySet="BankAccount">
+          <ScalarProperty Name="Host" ColumnName="Host" />
           <ScalarProperty Name="Convenio" ColumnName="Convenio" />
           <ScalarProperty Name="AgencyDigit" ColumnName="AgencyDigit" />
           <ScalarProperty Name="AgencyNumber" ColumnName="AgencyNumber" />
@@ -180,7 +261,6 @@
     <EntitySetMapping Name="BankFiles">
       <EntityTypeMapping TypeName="SplitDataModel.BankFiles">
         <MappingFragment StoreEntitySet="BankFiles">
-          <ScalarProperty Name="BoletoAffiliationId" ColumnName="BoletoAffiliationId" />
           <ScalarProperty Name="BankAccountId" ColumnName="BankAccountId" />
           <ScalarProperty Name="BankId" ColumnName="BankId" />
           <ScalarProperty Name="CreatedForDate" ColumnName="CreatedForDate" />
@@ -262,24 +342,6 @@
     <EntitySetMapping Name="CaptureMethodTerminals">
       <EntityTypeMapping TypeName="SplitDataModel.CaptureMethodTerminals">
         <MappingFragment StoreEntitySet="CaptureMethodTerminals">
-          <ScalarProperty Name="PlataformId" ColumnName="PlataformId" />
-          <ScalarProperty Name="DeactivateDate" ColumnName="DeactivateDate" />
-          <ScalarProperty Name="LogicalNumberId" ColumnName="LogicalNumberId" />
-          <ScalarProperty Name="Subkey" ColumnName="Subkey" />
-          <ScalarProperty Name="Active" ColumnName="Active" />
-          <ScalarProperty Name="ActivationDate" ColumnName="ActivationDate" />
-          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
-          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
-          <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
-          <ScalarProperty Name="TerminalId" ColumnName="TerminalId" />
-          <ScalarProperty Name="MobileSimCardId" ColumnName="MobileSimCardId" />
-          <ScalarProperty Name="CaptureMethodTerminalsId" ColumnName="CaptureMethodTerminalsId" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="CaptureMethodTerminals_bkp">
-      <EntityTypeMapping TypeName="SplitDataModel.CaptureMethodTerminals_bkp">
-        <MappingFragment StoreEntitySet="CaptureMethodTerminals_bkp">
           <ScalarProperty Name="PlataformId" ColumnName="PlataformId" />
           <ScalarProperty Name="DeactivateDate" ColumnName="DeactivateDate" />
           <ScalarProperty Name="LogicalNumberId" ColumnName="LogicalNumberId" />
@@ -861,6 +923,25 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="ClientMerchantGroups">
+      <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantGroups">
+        <MappingFragment StoreEntitySet="ClientMerchantGroups">
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="MerchantGroupId" ColumnName="MerchantGroupId" />
+          <ScalarProperty Name="ClientMerchantGroupId" ColumnName="ClientMerchantGroupId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientMerchantGroupUsers">
+      <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantGroupUsers">
+        <MappingFragment StoreEntitySet="ClientMerchantGroupUsers">
+          <ScalarProperty Name="ClientMerchantPortalUserId" ColumnName="ClientMerchantPortalUserId" />
+          <ScalarProperty Name="MerchantGroupId" ColumnName="MerchantGroupId" />
+          <ScalarProperty Name="ClientMerchantGroupUserID" ColumnName="ClientMerchantGroupUserID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="ClientMerchantPartner">
       <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantPartner">
         <MappingFragment StoreEntitySet="ClientMerchantPartner">
@@ -879,9 +960,75 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="ClientMerchantPortalUsers">
+      <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantPortalUsers">
+        <MappingFragment StoreEntitySet="ClientMerchantPortalUsers">
+          <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="deactivationDate" ColumnName="deactivationDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="AllowEdition" ColumnName="AllowEdition" />
+          <ScalarProperty Name="AllowSolicitation" ColumnName="AllowSolicitation" />
+          <ScalarProperty Name="AllowAntecipation" ColumnName="AllowAntecipation" />
+          <ScalarProperty Name="AllowExportation" ColumnName="AllowExportation" />
+          <ScalarProperty Name="Birthday" ColumnName="Birthday" />
+          <ScalarProperty Name="CellPhone" ColumnName="CellPhone" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="TaxId" ColumnName="TaxId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ClientMerchantPartnerId" ColumnName="ClientMerchantPartnerId" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="ClientMerchantPortalUserId" ColumnName="ClientMerchantPortalUserId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientMerchantReceiverBanckAccount">
+      <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantReceiverBanckAccount">
+        <MappingFragment StoreEntitySet="ClientMerchantReceiverBanckAccount">
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+          <ScalarProperty Name="Default" ColumnName="Default" />
+          <ScalarProperty Name="Operation" ColumnName="Operation" />
+          <ScalarProperty Name="AccountVerificationCode" ColumnName="AccountVerificationCode" />
+          <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+          <ScalarProperty Name="AgencyVerificationCode" ColumnName="AgencyVerificationCode" />
+          <ScalarProperty Name="AgencyNumber" ColumnName="AgencyNumber" />
+          <ScalarProperty Name="TaxId" ColumnName="TaxId" />
+          <ScalarProperty Name="LegalTaxName" ColumnName="LegalTaxName" />
+          <ScalarProperty Name="BankId" ColumnName="BankId" />
+          <ScalarProperty Name="ClientMerchantReceiverId" ColumnName="ClientMerchantReceiverId" />
+          <ScalarProperty Name="ClientMerchantReceiverBanckAccountId" ColumnName="ClientMerchantReceiverBanckAccountId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientMerchantReceivers">
+      <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantReceivers">
+        <MappingFragment StoreEntitySet="ClientMerchantReceivers">
+          <ScalarProperty Name="Nickname" ColumnName="Nickname" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="CellPhone" ColumnName="CellPhone" />
+          <ScalarProperty Name="Phone" ColumnName="Phone" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="TaxId" ColumnName="TaxId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="ClientMerchantReceiverId" ColumnName="ClientMerchantReceiverId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="ClientMerchants">
       <EntityTypeMapping TypeName="SplitDataModel.ClientMerchants">
         <MappingFragment StoreEntitySet="ClientMerchants">
+          <ScalarProperty Name="DefaultMinimumTariffAmount" ColumnName="DefaultMinimumTariffAmount" />
+          <ScalarProperty Name="ShowLogistica" ColumnName="ShowLogistica" />
+          <ScalarProperty Name="ShowBoleto" ColumnName="ShowBoleto" />
+          <ScalarProperty Name="DefaultValueLiquidation" ColumnName="DefaultValueLiquidation" />
+          <ScalarProperty Name="BlockTaxBankAccount" ColumnName="BlockTaxBankAccount" />
           <ScalarProperty Name="PortalAcceptedBrowser" ColumnName="PortalAcceptedBrowser" />
           <ScalarProperty Name="PortalAccepted" ColumnName="PortalAccepted" />
           <ScalarProperty Name="PortalAcceptedTaxId" ColumnName="PortalAcceptedTaxId" />
@@ -891,8 +1038,8 @@
           <ScalarProperty Name="PortalAcceptedDate" ColumnName="PortalAcceptedDate" />
           <ScalarProperty Name="PortalAcceptedLocation" ColumnName="PortalAcceptedLocation" />
           <ScalarProperty Name="ShowExtract" ColumnName="ShowExtract" />
-          <ScalarProperty Name="ContractNumber" ColumnName="ContractNumber" />
           <ScalarProperty Name="LiquidationType" ColumnName="LiquidationType" />
+          <ScalarProperty Name="ContractNumber" ColumnName="ContractNumber" />
           <ScalarProperty Name="RefCode" ColumnName="RefCode" />
           <ScalarProperty Name="MinValueLiquidation" ColumnName="MinValueLiquidation" />
           <ScalarProperty Name="DayOfPaymentCron" ColumnName="DayOfPaymentCron" />
@@ -1043,6 +1190,30 @@
         <MappingFragment StoreEntitySet="ClientMerchantsPartners">
           <ScalarProperty Name="ClientMerchanstPartnersId" ColumnName="ClientMerchanstPartnersId" />
           <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientMerchantSplitReceivers">
+      <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantSplitReceivers">
+        <MappingFragment StoreEntitySet="ClientMerchantSplitReceivers">
+          <ScalarProperty Name="IsPercentage" ColumnName="IsPercentage" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="PercentageAttributed" ColumnName="PercentageAttributed" />
+          <ScalarProperty Name="ClientMerchantReceiverId" ColumnName="ClientMerchantReceiverId" />
+          <ScalarProperty Name="ClientMerchantSplitRuleId" ColumnName="ClientMerchantSplitRuleId" />
+          <ScalarProperty Name="ClientMerchantSplitReceiverId" ColumnName="ClientMerchantSplitReceiverId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ClientMerchantSplitRules">
+      <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantSplitRules">
+        <MappingFragment StoreEntitySet="ClientMerchantSplitRules">
+          <ScalarProperty Name="MaxAmount" ColumnName="MaxAmount" />
+          <ScalarProperty Name="MaxPercentage" ColumnName="MaxPercentage" />
+          <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="ClientMerchantSplitRuleId" ColumnName="ClientMerchantSplitRuleId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -1200,6 +1371,44 @@
           <ScalarProperty Name="SendEmail" ColumnName="SendEmail" />
           <ScalarProperty Name="Password" ColumnName="Password" />
           <ScalarProperty Name="Email" ColumnName="Email" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="clisp">
+      <EntityTypeMapping TypeName="SplitDataModel.clisp">
+        <MappingFragment StoreEntitySet="clisp">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="BANCO" ColumnName="BANCO" />
+          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
+          <ScalarProperty Name="CONTA" ColumnName="CONTA" />
+          <ScalarProperty Name="AGÊNCIA" ColumnName="AGÊNCIA" />
+          <ScalarProperty Name="SN_TERMINAL" ColumnName="SN TERMINAL" />
+          <ScalarProperty Name="DESCRIÇÃO_DA_TARIFA__ALUGUEL__COMPRA__ETC__" ColumnName="DESCRIÇÃO DA TARIFA (ALUGUEL, COMPRA, ETC#)" />
+          <ScalarProperty Name="Antecipação" ColumnName="Antecipação" />
+          <ScalarProperty Name="C12x" ColumnName="12x" />
+          <ScalarProperty Name="C11x" ColumnName="11x" />
+          <ScalarProperty Name="C10x" ColumnName="10x" />
+          <ScalarProperty Name="C9x" ColumnName="9x" />
+          <ScalarProperty Name="C8x" ColumnName="8x" />
+          <ScalarProperty Name="C7x" ColumnName="7x" />
+          <ScalarProperty Name="C6x" ColumnName="6x" />
+          <ScalarProperty Name="C5x" ColumnName="5x" />
+          <ScalarProperty Name="C4x" ColumnName="4x" />
+          <ScalarProperty Name="C3x" ColumnName="3x" />
+          <ScalarProperty Name="C2x" ColumnName="2x" />
+          <ScalarProperty Name="CRÉDITO_À_VISTA__" ColumnName="CRÉDITO À VISTA %" />
+          <ScalarProperty Name="DÉBITO" ColumnName="DÉBITO" />
+          <ScalarProperty Name="PLANO" ColumnName="PLANO" />
+          <ScalarProperty Name="E_MAIL" ColumnName="E-MAIL" />
+          <ScalarProperty Name="ENDEREÇO" ColumnName="ENDEREÇO" />
+          <ScalarProperty Name="Bairro" ColumnName="Bairro" />
+          <ScalarProperty Name="Municipio" ColumnName="Municipio" />
+          <ScalarProperty Name="Estado" ColumnName="Estado" />
+          <ScalarProperty Name="Cep" ColumnName="Cep" />
+          <ScalarProperty Name="TELEFONE" ColumnName="TELEFONE" />
+          <ScalarProperty Name="Nome_Fantasia" ColumnName="Nome Fantasia" />
+          <ScalarProperty Name="Razão_Social" ColumnName="Razão Social" />
+          <ScalarProperty Name="CNPJ_CPF" ColumnName="CNPJ/CPF" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -1474,6 +1683,14 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="ExtraDataPreset">
+      <EntityTypeMapping TypeName="SplitDataModel.ExtraDataPreset">
+        <MappingFragment StoreEntitySet="ExtraDataPreset">
+          <ScalarProperty Name="Key" ColumnName="Key" />
+          <ScalarProperty Name="ExtraDataPresetId" ColumnName="ExtraDataPresetId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="Flags">
       <EntityTypeMapping TypeName="SplitDataModel.Flags">
         <MappingFragment StoreEntitySet="Flags">
@@ -1494,6 +1711,42 @@
           <ScalarProperty Name="Code" ColumnName="Code" />
           <ScalarProperty Name="Name" ColumnName="Name" />
           <ScalarProperty Name="GatewayStatusId" ColumnName="GatewayStatusId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="importacao_antecipação">
+      <EntityTypeMapping TypeName="SplitDataModel.importacao_antecipação">
+        <MappingFragment StoreEntitySet="importacao_antecipação">
+          <ScalarProperty Name="Antecipação_automática" ColumnName="Antecipação automática" />
+          <ScalarProperty Name="F29" ColumnName="F29" />
+          <ScalarProperty Name="Mcc" ColumnName="Mcc" />
+          <ScalarProperty Name="Nome_na_Fatura" ColumnName="Nome na Fatura" />
+          <ScalarProperty Name="NUmero" ColumnName="NUmero" />
+          <ScalarProperty Name="Bairro" ColumnName="Bairro" />
+          <ScalarProperty Name="Tipo_Empresa" ColumnName="Tipo Empresa" />
+          <ScalarProperty Name="Razao_Social" ColumnName="Razao Social" />
+          <ScalarProperty Name="Data_caadstro" ColumnName="Data caadstro" />
+          <ScalarProperty Name="Permite_Antecipar" ColumnName="Permite Antecipar" />
+          <ScalarProperty Name="Pagamento_Automatico" ColumnName="Pagamento Automatico" />
+          <ScalarProperty Name="Mostrar_App" ColumnName="Mostrar App" />
+          <ScalarProperty Name="Celular" ColumnName="Celular" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Cnpj_Cpf" ColumnName="Cnpj Cpf" />
+          <ScalarProperty Name="Cep" ColumnName="Cep" />
+          <ScalarProperty Name="Pais" ColumnName="Pais" />
+          <ScalarProperty Name="Estado" ColumnName="Estado" />
+          <ScalarProperty Name="Categoria" ColumnName="Categoria" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="Ativo" ColumnName="Ativo" />
+          <ScalarProperty Name="Rating" ColumnName="Rating" />
+          <ScalarProperty Name="Descricao" ColumnName="Descricao" />
+          <ScalarProperty Name="Imagem" ColumnName="Imagem" />
+          <ScalarProperty Name="Telefone" ColumnName="Telefone" />
+          <ScalarProperty Name="Cidade" ColumnName="Cidade" />
+          <ScalarProperty Name="Endereço" ColumnName="Endereço" />
+          <ScalarProperty Name="Nome" ColumnName="Nome" />
+          <ScalarProperty Name="Cod" ColumnName="Cod" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -1738,26 +1991,6 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="MdrNegotiation_bk">
-      <EntityTypeMapping TypeName="SplitDataModel.MdrNegotiation_bk">
-        <MappingFragment StoreEntitySet="MdrNegotiation_bk">
-          <ScalarProperty Name="AntecipationFlatRate" ColumnName="AntecipationFlatRate" />
-          <ScalarProperty Name="AdmFlatRate" ColumnName="AdmFlatRate" />
-          <ScalarProperty Name="AdmDiscount" ColumnName="AdmDiscount" />
-          <ScalarProperty Name="AntecipationDiscount" ColumnName="AntecipationDiscount" />
-          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
-          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
-          <ScalarProperty Name="MinimumDiscountAmount" ColumnName="MinimumDiscountAmount" />
-          <ScalarProperty Name="FlatRate" ColumnName="FlatRate" />
-          <ScalarProperty Name="MdrId" ColumnName="MdrId" />
-          <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
-          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-          <ScalarProperty Name="Discount" ColumnName="Discount" />
-          <ScalarProperty Name="Rate" ColumnName="Rate" />
-          <ScalarProperty Name="MdrNegotiationId" ColumnName="MdrNegotiationId" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
     <EntitySetMapping Name="MdrType">
       <EntityTypeMapping TypeName="SplitDataModel.MdrType">
         <MappingFragment StoreEntitySet="MdrType">
@@ -1780,6 +2013,7 @@
     <EntitySetMapping Name="MerchantBalance">
       <EntityTypeMapping TypeName="SplitDataModel.MerchantBalance">
         <MappingFragment StoreEntitySet="MerchantBalance">
+          <ScalarProperty Name="ShopId" ColumnName="ShopId" />
           <ScalarProperty Name="BalanceFutureId" ColumnName="BalanceFutureId" />
           <ScalarProperty Name="Description" ColumnName="Description" />
           <ScalarProperty Name="MovementTypeId" ColumnName="MovementTypeId" />
@@ -1814,6 +2048,7 @@
     <EntitySetMapping Name="MerchantBalanceFuture">
       <EntityTypeMapping TypeName="SplitDataModel.MerchantBalanceFuture">
         <MappingFragment StoreEntitySet="MerchantBalanceFuture">
+          <ScalarProperty Name="MovementTypeId" ColumnName="MovementTypeId" />
           <ScalarProperty Name="MerchantAccountId" ColumnName="MerchantAccountId" />
           <ScalarProperty Name="Released" ColumnName="Released" />
           <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
@@ -1892,6 +2127,7 @@
     <EntitySetMapping Name="MerchantCaptureMethod">
       <EntityTypeMapping TypeName="SplitDataModel.MerchantCaptureMethod">
         <MappingFragment StoreEntitySet="MerchantCaptureMethod">
+          <ScalarProperty Name="MinimumTariffAmount" ColumnName="MinimumTariffAmount" />
           <ScalarProperty Name="ShopId" ColumnName="ShopId" />
           <ScalarProperty Name="DaysForAntecipation" ColumnName="DaysForAntecipation" />
           <ScalarProperty Name="GuaranteeRate" ColumnName="GuaranteeRate" />
@@ -1941,10 +2177,23 @@
     <EntitySetMapping Name="MerchantDocument">
       <EntityTypeMapping TypeName="SplitDataModel.MerchantDocument">
         <MappingFragment StoreEntitySet="MerchantDocument">
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="TypeDocument" ColumnName="TypeDocument" />
           <ScalarProperty Name="Document" ColumnName="Document" />
           <ScalarProperty Name="DocumentName" ColumnName="DocumentName" />
           <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
           <ScalarProperty Name="MerchantDocumentId" ColumnName="MerchantDocumentId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MerchantExtraData">
+      <EntityTypeMapping TypeName="SplitDataModel.MerchantExtraData">
+        <MappingFragment StoreEntitySet="MerchantExtraData">
+          <ScalarProperty Name="ExtraDataPresetId" ColumnName="ExtraDataPresetId" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Key" ColumnName="Key" />
+          <ScalarProperty Name="ExtraDataId" ColumnName="ExtraDataId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -1956,6 +2205,14 @@
           <ScalarProperty Name="SendDate" ColumnName="SendDate" />
           <ScalarProperty Name="FileName" ColumnName="FileName" />
           <ScalarProperty Name="FileId" ColumnName="FileId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MerchantGroups">
+      <EntityTypeMapping TypeName="SplitDataModel.MerchantGroups">
+        <MappingFragment StoreEntitySet="MerchantGroups">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="MerchantGroupId" ColumnName="MerchantGroupId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -2012,39 +2269,6 @@
           <ScalarProperty Name="Amount" ColumnName="Amount" />
           <ScalarProperty Name="AccountID" ColumnName="AccountID" />
           <ScalarProperty Name="OperationId" ColumnName="OperationId" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="MerchantPaymentOperationSituation">
-      <EntityTypeMapping TypeName="SplitDataModel.MerchantPaymentOperationSituation">
-        <MappingFragment StoreEntitySet="MerchantPaymentOperationSituation">
-          <ScalarProperty Name="Description" ColumnName="Description" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
-          <ScalarProperty Name="MerchantPaymentOperationSituationId" ColumnName="MerchantPaymentOperationSituationId" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="MerchantPaymentOperationStatus">
-      <EntityTypeMapping TypeName="SplitDataModel.MerchantPaymentOperationStatus">
-        <MappingFragment StoreEntitySet="MerchantPaymentOperationStatus">
-          <ScalarProperty Name="Identifier" ColumnName="Identifier" />
-          <ScalarProperty Name="Positions" ColumnName="Positions" />
-          <ScalarProperty Name="Description" ColumnName="Description" />
-          <ScalarProperty Name="Status" ColumnName="Status" />
-          <ScalarProperty Name="MerchantPaymentOperationStatusId" ColumnName="MerchantPaymentOperationStatusId" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="MerchantPaymentOperationStatusHistory">
-      <EntityTypeMapping TypeName="SplitDataModel.MerchantPaymentOperationStatusHistory">
-        <MappingFragment StoreEntitySet="MerchantPaymentOperationStatusHistory">
-          <ScalarProperty Name="PaymentOperationReturnId" ColumnName="PaymentOperationReturnId" />
-          <ScalarProperty Name="MerchantPaymentOperationStatusId" ColumnName="MerchantPaymentOperationStatusId" />
-          <ScalarProperty Name="MerchantPaymentOperationSituationId" ColumnName="MerchantPaymentOperationSituationId" />
-          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
-          <ScalarProperty Name="PaymentOperationId" ColumnName="PaymentOperationId" />
-          <ScalarProperty Name="OperationId" ColumnName="OperationId" />
-          <ScalarProperty Name="MerchantPaymentOperationStatusHistoryId" ColumnName="MerchantPaymentOperationStatusHistoryId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -2190,7 +2414,6 @@
     <EntitySetMapping Name="PaymentGateway">
       <EntityTypeMapping TypeName="SplitDataModel.PaymentGateway">
         <MappingFragment StoreEntitySet="PaymentGateway">
-          <ScalarProperty Name="Default" ColumnName="Default" />
           <ScalarProperty Name="Code" ColumnName="Code" />
           <ScalarProperty Name="Name" ColumnName="Name" />
           <ScalarProperty Name="PaymentGatewayId" ColumnName="PaymentGatewayId" />
@@ -2200,8 +2423,10 @@
     <EntitySetMapping Name="PaymentGatewayTransaction">
       <EntityTypeMapping TypeName="SplitDataModel.PaymentGatewayTransaction">
         <MappingFragment StoreEntitySet="PaymentGatewayTransaction">
+          <ScalarProperty Name="AcquirerMerchantCodeId" ColumnName="AcquirerMerchantCodeId" />
+          <ScalarProperty Name="AcquirerCode" ColumnName="AcquirerCode" />
+          <ScalarProperty Name="AquirerLogical" ColumnName="AquirerLogical" />
           <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-          <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
           <ScalarProperty Name="Product" ColumnName="Product" />
           <ScalarProperty Name="InfoTransaction" ColumnName="InfoTransaction" />
           <ScalarProperty Name="CardNumber" ColumnName="CardNumber" />
@@ -2211,6 +2436,7 @@
           <ScalarProperty Name="CaptureMode" ColumnName="CaptureMode" />
           <ScalarProperty Name="AuthorizationCode" ColumnName="AuthorizationCode" />
           <ScalarProperty Name="InstallmentQtd" ColumnName="InstallmentQtd" />
+          <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
           <ScalarProperty Name="HostResponse" ColumnName="HostResponse" />
           <ScalarProperty Name="HostResponseId" ColumnName="HostResponseId" />
           <ScalarProperty Name="Date" ColumnName="Date" />
@@ -2258,18 +2484,6 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="PaymentOperationReturn">
-      <EntityTypeMapping TypeName="SplitDataModel.PaymentOperationReturn">
-        <MappingFragment StoreEntitySet="PaymentOperationReturn">
-          <ScalarProperty Name="ProcessedDate" ColumnName="ProcessedDate" />
-          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
-          <ScalarProperty Name="ReturnFileBlobUri" ColumnName="ReturnFileBlobUri" />
-          <ScalarProperty Name="FileName" ColumnName="FileName" />
-          <ScalarProperty Name="Processed" ColumnName="Processed" />
-          <ScalarProperty Name="PaymentOperationReturnId" ColumnName="PaymentOperationReturnId" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
     <EntitySetMapping Name="PhoneRegister">
       <EntityTypeMapping TypeName="SplitDataModel.PhoneRegister">
         <MappingFragment StoreEntitySet="PhoneRegister">
@@ -2281,6 +2495,50 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
+    <EntitySetMapping Name="Plan1_t_">
+      <EntityTypeMapping TypeName="SplitDataModel.Plan1_t_">
+        <MappingFragment StoreEntitySet="Plan1_t$">
+          <ScalarProperty Name="Ids" ColumnName="Ids" />
+          <ScalarProperty Name="F8" ColumnName="F8" />
+          <ScalarProperty Name="F7" ColumnName="F7" />
+          <ScalarProperty Name="F6" ColumnName="F6" />
+          <ScalarProperty Name="ID_CLIENTE" ColumnName="ID CLIENTE" />
+          <ScalarProperty Name="MARCA" ColumnName="MARCA" />
+          <ScalarProperty Name="ID_" ColumnName="ID " />
+          <ScalarProperty Name="SERIAL" ColumnName="SERIAL" />
+          <ScalarProperty Name="MODELO" ColumnName="MODELO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Plan1termin_">
+      <EntityTypeMapping TypeName="SplitDataModel.Plan1termin_">
+        <MappingFragment StoreEntitySet="Plan1termin$">
+          <ScalarProperty Name="IdVe" ColumnName="IdVe" />
+          <ScalarProperty Name="ID_CLIENTE" ColumnName="ID CLIENTE" />
+          <ScalarProperty Name="MARCA" ColumnName="MARCA" />
+          <ScalarProperty Name="ID_" ColumnName="ID " />
+          <ScalarProperty Name="SERIAL" ColumnName="SERIAL" />
+          <ScalarProperty Name="MODELO" ColumnName="MODELO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PlanConta_">
+      <EntityTypeMapping TypeName="SplitDataModel.PlanConta_">
+        <MappingFragment StoreEntitySet="PlanConta$">
+          <ScalarProperty Name="IdVe" ColumnName="IdVe" />
+          <ScalarProperty Name="Dig_1" ColumnName="Dig#1" />
+          <ScalarProperty Name="conta_poupança_" ColumnName="conta poupança " />
+          <ScalarProperty Name="dig_" ColumnName="dig#" />
+          <ScalarProperty Name="Conta_corrente" ColumnName="Conta corrente" />
+          <ScalarProperty Name="OP" ColumnName="OP" />
+          <ScalarProperty Name="F5" ColumnName="F5" />
+          <ScalarProperty Name="Ag_" ColumnName="Ag#" />
+          <ScalarProperty Name="Nº_banco" ColumnName="Nº banco" />
+          <ScalarProperty Name="Banco" ColumnName="Banco" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
     <EntitySetMapping Name="PlataformType">
       <EntityTypeMapping TypeName="SplitDataModel.PlataformType">
         <MappingFragment StoreEntitySet="PlataformType">
@@ -2288,6 +2546,29 @@
           <ScalarProperty Name="Active" ColumnName="Active" />
           <ScalarProperty Name="Name" ColumnName="Name" />
           <ScalarProperty Name="PlataformTypeId" ColumnName="PlataformTypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="precos_importacao">
+      <EntityTypeMapping TypeName="SplitDataModel.precos_importacao">
+        <MappingFragment StoreEntitySet="precos_importacao">
+          <ScalarProperty Name="taxa_final_7a12" ColumnName="taxa_final_7a12" />
+          <ScalarProperty Name="taxa_crdito_7a12" ColumnName="taxa_crdito_7a12" />
+          <ScalarProperty Name="taxa_final_2a6" ColumnName="taxa_final_2a6" />
+          <ScalarProperty Name="taxa_credito_2a6" ColumnName="taxa_credito_2a6" />
+          <ScalarProperty Name="taxa_final_credito" ColumnName="taxa_final_credito" />
+          <ScalarProperty Name="taxa_credito_avista" ColumnName="taxa_credito_avista" />
+          <ScalarProperty Name="taxa_final_debito" ColumnName="taxa_final_debito" />
+          <ScalarProperty Name="taxa_debito" ColumnName="taxa_debito" />
+          <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
+          <ScalarProperty Name="taxa_antecipacao_pontual" ColumnName="taxa_antecipacao_pontual" />
+          <ScalarProperty Name="taxa_antecipacao_automatica" ColumnName="taxa_antecipacao_automatica" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="TaxId" ColumnName="TaxId" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="AddrLine2" ColumnName="AddrLine2" />
+          <ScalarProperty Name="AddrLine1" ColumnName="AddrLine1" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -2390,33 +2671,6 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="RentalRanges">
-      <EntityTypeMapping TypeName="SplitDataModel.RentalRanges">
-        <MappingFragment StoreEntitySet="RentalRanges">
-          <ScalarProperty Name="Description" ColumnName="Description" />
-          <ScalarProperty Name="Unit" ColumnName="Unit" />
-          <ScalarProperty Name="Active" ColumnName="Active" />
-          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
-          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-          <ScalarProperty Name="DiscountPercentage" ColumnName="DiscountPercentage" />
-          <ScalarProperty Name="MinVolume" ColumnName="MinVolume" />
-          <ScalarProperty Name="MaxVolume" ColumnName="MaxVolume" />
-          <ScalarProperty Name="RentalRangeId" ColumnName="RentalRangeId" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="Rentals">
-      <EntityTypeMapping TypeName="SplitDataModel.Rentals">
-        <MappingFragment StoreEntitySet="Rentals">
-          <ScalarProperty Name="TerminalModelId" ColumnName="TerminalModelId" />
-          <ScalarProperty Name="Active" ColumnName="Active" />
-          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
-          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-          <ScalarProperty Name="Amount" ColumnName="Amount" />
-          <ScalarProperty Name="RentalId" ColumnName="RentalId" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
     <EntitySetMapping Name="RentalType">
       <EntityTypeMapping TypeName="SplitDataModel.RentalType">
         <MappingFragment StoreEntitySet="RentalType">
@@ -2445,11 +2699,13 @@
     <EntitySetMapping Name="Sale">
       <EntityTypeMapping TypeName="SplitDataModel.Sale">
         <MappingFragment StoreEntitySet="Sale">
+          <ScalarProperty Name="TradeRepresentativeId" ColumnName="TradeRepresentativeId" />
+          <ScalarProperty Name="AcquirerMerchantCodeId" ColumnName="AcquirerMerchantCodeId" />
           <ScalarProperty Name="GatewayTransactionId" ColumnName="GatewayTransactionId" />
           <ScalarProperty Name="SaleAcquirerId" ColumnName="SaleAcquirerId" />
-          <ScalarProperty Name="AcquirerAntecipatedAmount" ColumnName="AcquirerAntecipatedAmount" />
           <ScalarProperty Name="RefundDate" ColumnName="RefundDate" />
           <ScalarProperty Name="AuthorizedDate" ColumnName="AuthorizedDate" />
+          <ScalarProperty Name="AcquirerAntecipatedAmount" ColumnName="AcquirerAntecipatedAmount" />
           <ScalarProperty Name="IsFraud" ColumnName="IsFraud" />
           <ScalarProperty Name="SaleOrigemId" ColumnName="SaleOrigemId" />
           <ScalarProperty Name="Metadata" ColumnName="Metadata" />
@@ -2574,8 +2830,8 @@
         <MappingFragment StoreEntitySet="SaleInstallment">
           <ScalarProperty Name="AcquirerAntecipatedAmount" ColumnName="AcquirerAntecipatedAmount" />
           <ScalarProperty Name="AcquirerPrevisionDate" ColumnName="AcquirerPrevisionDate" />
-          <ScalarProperty Name="AuthorizationCode" ColumnName="AuthorizationCode" />
           <ScalarProperty Name="nsu" ColumnName="nsu" />
+          <ScalarProperty Name="AuthorizationCode" ColumnName="AuthorizationCode" />
           <ScalarProperty Name="CashbackAmount" ColumnName="CashbackAmount" />
           <ScalarProperty Name="AcquirerPaymentDate" ColumnName="AcquirerPaymentDate" />
           <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
@@ -2603,12 +2859,11 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="SalesInBankFile">
-      <EntityTypeMapping TypeName="SplitDataModel.SalesInBankFile">
-        <MappingFragment StoreEntitySet="SalesInBankFile">
-          <ScalarProperty Name="InstallmentId" ColumnName="InstallmentId" />
-          <ScalarProperty Name="BankFileId" ColumnName="BankFileId" />
-          <ScalarProperty Name="SalesInBankFileId" ColumnName="SalesInBankFileId" />
+    <EntitySetMapping Name="SaleOrigem">
+      <EntityTypeMapping TypeName="SplitDataModel.SaleOrigem">
+        <MappingFragment StoreEntitySet="SaleOrigem">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="SaleOrigemId" ColumnName="SaleOrigemId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -2686,6 +2941,42 @@
           <ScalarProperty Name="CommandKey" ColumnName="CommandKey" />
           <ScalarProperty Name="Command" ColumnName="Command" />
           <ScalarProperty Name="ScheduleCommandId" ColumnName="ScheduleCommandId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sp_ecs_ex">
+      <EntityTypeMapping TypeName="SplitDataModel.sp_ecs_ex">
+        <MappingFragment StoreEntitySet="sp_ecs_ex">
+          <ScalarProperty Name="BANCO" ColumnName="BANCO" />
+          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
+          <ScalarProperty Name="CONTA" ColumnName="CONTA" />
+          <ScalarProperty Name="AGÊNCIA" ColumnName="AGÊNCIA" />
+          <ScalarProperty Name="SN_TERMINAL" ColumnName="SN TERMINAL" />
+          <ScalarProperty Name="E_MAIL" ColumnName="E-MAIL" />
+          <ScalarProperty Name="ENDEREÇO" ColumnName="ENDEREÇO" />
+          <ScalarProperty Name="TELEFONE" ColumnName="TELEFONE" />
+          <ScalarProperty Name="NOME_FANTASIA" ColumnName="NOME FANTASIA" />
+          <ScalarProperty Name="RAZÃO_SOCIAL" ColumnName="RAZÃO SOCIAL" />
+          <ScalarProperty Name="CNPJ_CPF" ColumnName="CNPJ/CPF" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sp_lista_ecs">
+      <EntityTypeMapping TypeName="SplitDataModel.sp_lista_ecs">
+        <MappingFragment StoreEntitySet="sp_lista_ecs">
+          <ScalarProperty Name="Conta" ColumnName="Conta" />
+          <ScalarProperty Name="Agência" ColumnName="Agência" />
+          <ScalarProperty Name="Nome_Banco" ColumnName="Nome Banco" />
+          <ScalarProperty Name="Código_Banco" ColumnName="Código Banco" />
+          <ScalarProperty Name="Crédito_7x_a_12x" ColumnName="Crédito 7x a 12x" />
+          <ScalarProperty Name="Crédito_2x_a_6x" ColumnName="Crédito 2x a 6x" />
+          <ScalarProperty Name="Crédito_à_vista" ColumnName="Crédito à vista" />
+          <ScalarProperty Name="Débito" ColumnName="Débito" />
+          <ScalarProperty Name="Situação" ColumnName="Situação" />
+          <ScalarProperty Name="Segmento" ColumnName="Segmento" />
+          <ScalarProperty Name="Representante" ColumnName="Representante" />
+          <ScalarProperty Name="CPF_CNPJ" ColumnName="CPF/CNPJ" />
+          <ScalarProperty Name="Nome_Razão_Social" ColumnName="Nome/Razão Social" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -2882,6 +3173,10 @@
     <EntitySetMapping Name="TradeRepresentative">
       <EntityTypeMapping TypeName="SplitDataModel.TradeRepresentative">
         <MappingFragment StoreEntitySet="TradeRepresentative">
+          <ScalarProperty Name="AllowedColumns" ColumnName="AllowedColumns" />
+          <ScalarProperty Name="SaltPassword" ColumnName="SaltPassword" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="TradeRepresentativeGroupId" ColumnName="TradeRepresentativeGroupId" />
           <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
           <ScalarProperty Name="Complement" ColumnName="Complement" />
           <ScalarProperty Name="Number" ColumnName="Number" />
@@ -2914,21 +3209,12 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="transacoes_naop1">
-      <EntityTypeMapping TypeName="SplitDataModel.transacoes_naop1">
-        <MappingFragment StoreEntitySet="transacoes_naop1">
-          <ScalarProperty Name="ID" ColumnName="ID" />
-          <ScalarProperty Name="DATA_DO_ÚLTIMO_STATUS" ColumnName="DATA DO ÚLTIMO STATUS" />
-          <ScalarProperty Name="ÚLTIMO_STATUS" ColumnName="ÚLTIMO STATUS" />
-          <ScalarProperty Name="SERIAL_NUMBER" ColumnName="SERIAL NUMBER" />
-          <ScalarProperty Name="N__CARTÃO" ColumnName="N° CARTÃO" />
-          <ScalarProperty Name="VALOR_LÍQUIDO" ColumnName="VALOR LÍQUIDO" />
-          <ScalarProperty Name="VALOR_BRUTO" ColumnName="VALOR BRUTO" />
-          <ScalarProperty Name="STONE_ID" ColumnName="STONE ID" />
-          <ScalarProperty Name="MEIO_DE_CAPTURA" ColumnName="MEIO DE CAPTURA" />
-          <ScalarProperty Name="BANDEIRA" ColumnName="BANDEIRA" />
-          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
-          <ScalarProperty Name="HORA_DA_VENDA" ColumnName="HORA DA VENDA" />
+    <EntitySetMapping Name="TradeRepresentativeGroup">
+      <EntityTypeMapping TypeName="SplitDataModel.TradeRepresentativeGroup">
+        <MappingFragment StoreEntitySet="TradeRepresentativeGroup">
+          <ScalarProperty Name="ID_Usuario" ColumnName="ID_Usuario" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="TradeRepresentativeGroupId" ColumnName="TradeRepresentativeGroupId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
@@ -2984,113 +3270,262 @@
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="MdrNegotiation_AJustes">
-      <EntityTypeMapping TypeName="SplitDataModel.MdrNegotiation_AJustes">
-        <MappingFragment StoreEntitySet="MdrNegotiation_AJustes">
-          <ScalarProperty Name="AntecipationFlatRate" ColumnName="AntecipationFlatRate" />
-          <ScalarProperty Name="AdmFlatRate" ColumnName="AdmFlatRate" />
-          <ScalarProperty Name="AdmDiscount" ColumnName="AdmDiscount" />
-          <ScalarProperty Name="AntecipationDiscount" ColumnName="AntecipationDiscount" />
-          <ScalarProperty Name="EndDate" ColumnName="EndDate" />
-          <ScalarProperty Name="StartDate" ColumnName="StartDate" />
-          <ScalarProperty Name="MinimumDiscountAmount" ColumnName="MinimumDiscountAmount" />
-          <ScalarProperty Name="FlatRate" ColumnName="FlatRate" />
-          <ScalarProperty Name="MdrId" ColumnName="MdrId" />
+    <EntitySetMapping Name="boleto_certo_">
+      <EntityTypeMapping TypeName="SplitDataModel.boleto_certo_">
+        <MappingFragment StoreEntitySet="boleto_certo$">
+          <ScalarProperty Name="idd_" ColumnName="idd_" />
+          <ScalarProperty Name="id_veripag" ColumnName="id_veripag" />
+          <ScalarProperty Name="id_pboleto" ColumnName="id_pboleto" />
+          <ScalarProperty Name="id_usuarios" ColumnName="id_usuarios" />
+          <ScalarProperty Name="valorw" ColumnName="valorw" />
+          <ScalarProperty Name="expiration_datew" ColumnName="expiration_datew" />
+          <ScalarProperty Name="boleto_urlw" ColumnName="boleto_urlw" />
+          <ScalarProperty Name="C_transaction_statew" ColumnName="'transaction_statew" />
+          <ScalarProperty Name="transaction_timew" ColumnName="transaction_timew" />
+          <ScalarProperty Name="transaction_idw" ColumnName="transaction_idw" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CaptureMethodTerminals_bkp">
+      <EntityTypeMapping TypeName="SplitDataModel.CaptureMethodTerminals_bkp">
+        <MappingFragment StoreEntitySet="CaptureMethodTerminals_bkp">
+          <ScalarProperty Name="PlataformId" ColumnName="PlataformId" />
+          <ScalarProperty Name="DeactivateDate" ColumnName="DeactivateDate" />
+          <ScalarProperty Name="LogicalNumberId" ColumnName="LogicalNumberId" />
+          <ScalarProperty Name="Subkey" ColumnName="Subkey" />
+          <ScalarProperty Name="Active" ColumnName="Active" />
+          <ScalarProperty Name="ActivationDate" ColumnName="ActivationDate" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+          <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
           <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
-          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
-          <ScalarProperty Name="Discount" ColumnName="Discount" />
-          <ScalarProperty Name="Rate" ColumnName="Rate" />
-          <ScalarProperty Name="MdrNegotiationId" ColumnName="MdrNegotiationId" />
+          <ScalarProperty Name="TerminalId" ColumnName="TerminalId" />
+          <ScalarProperty Name="MobileSimCardId" ColumnName="MobileSimCardId" />
+          <ScalarProperty Name="CaptureMethodTerminalsId" ColumnName="CaptureMethodTerminalsId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>
-    <EntitySetMapping Name="C_Sheet_1__">
-      <EntityTypeMapping TypeName="SplitDataModel.C_Sheet_1__">
-        <MappingFragment StoreEntitySet="'Sheet 1$'">
-          <ScalarProperty Name="id" ColumnName="id" />
-          <ScalarProperty Name="DATA_DO_ÚLTIMO_STATUS" ColumnName="DATA DO ÚLTIMO STATUS" />
-          <ScalarProperty Name="ÚLTIMO_STATUS" ColumnName="ÚLTIMO STATUS" />
-          <ScalarProperty Name="SERIAL_NUMBER" ColumnName="SERIAL NUMBER" />
-          <ScalarProperty Name="N__CARTÃO" ColumnName="N° CARTÃO" />
-          <ScalarProperty Name="VALOR_LÍQUIDO" ColumnName="VALOR LÍQUIDO" />
-          <ScalarProperty Name="VALOR_BRUTO" ColumnName="VALOR BRUTO" />
-          <ScalarProperty Name="STONE_ID" ColumnName="STONE ID" />
-          <ScalarProperty Name="MEIO_DE_CAPTURA" ColumnName="MEIO DE CAPTURA" />
-          <ScalarProperty Name="BANDEIRA" ColumnName="BANDEIRA" />
-          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
-          <ScalarProperty Name="HORA_DA_VENDA" ColumnName="HORA DA VENDA" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="C_Sheet_1____">
-      <EntityTypeMapping TypeName="SplitDataModel.C_Sheet_1____">
-        <MappingFragment StoreEntitySet="'Sheet 1$'__">
-          <ScalarProperty Name="id" ColumnName="id" />
-          <ScalarProperty Name="DATA_DO_ÚLTIMO_STATUS" ColumnName="DATA DO ÚLTIMO STATUS" />
-          <ScalarProperty Name="ÚLTIMO_STATUS" ColumnName="ÚLTIMO STATUS" />
-          <ScalarProperty Name="SERIAL_NUMBER" ColumnName="SERIAL NUMBER" />
-          <ScalarProperty Name="N__CARTÃO" ColumnName="N° CARTÃO" />
-          <ScalarProperty Name="VALOR_LÍQUIDO" ColumnName="VALOR LÍQUIDO" />
-          <ScalarProperty Name="VALOR_BRUTO" ColumnName="VALOR BRUTO" />
-          <ScalarProperty Name="STONE_ID" ColumnName="STONE ID" />
-          <ScalarProperty Name="MEIO_DE_CAPTURA" ColumnName="MEIO DE CAPTURA" />
-          <ScalarProperty Name="BANDEIRA" ColumnName="BANDEIRA" />
-          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
-          <ScalarProperty Name="HORA_DA_VENDA" ColumnName="HORA DA VENDA" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="C_Sheet_1_______">
-      <EntityTypeMapping TypeName="SplitDataModel.C_Sheet_1_______">
-        <MappingFragment StoreEntitySet="'Sheet 1$'_____">
-          <ScalarProperty Name="id" ColumnName="id" />
-          <ScalarProperty Name="DATA_DO_ÚLTIMO_STATUS" ColumnName="DATA DO ÚLTIMO STATUS" />
-          <ScalarProperty Name="ÚLTIMO_STATUS" ColumnName="ÚLTIMO STATUS" />
-          <ScalarProperty Name="SERIAL_NUMBER" ColumnName="SERIAL NUMBER" />
-          <ScalarProperty Name="N__CARTÃO" ColumnName="N° CARTÃO" />
-          <ScalarProperty Name="VALOR_LÍQUIDO" ColumnName="VALOR LÍQUIDO" />
-          <ScalarProperty Name="VALOR_BRUTO" ColumnName="VALOR BRUTO" />
-          <ScalarProperty Name="STONE_ID" ColumnName="STONE ID" />
-          <ScalarProperty Name="MEIO_DE_CAPTURA" ColumnName="MEIO DE CAPTURA" />
-          <ScalarProperty Name="BANDEIRA" ColumnName="BANDEIRA" />
-          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
-          <ScalarProperty Name="HORA_DA_VENDA" ColumnName="HORA DA VENDA" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="C_Sheet_1___de">
-      <EntityTypeMapping TypeName="SplitDataModel.C_Sheet_1___de">
-        <MappingFragment StoreEntitySet="'Sheet 1$'_de">
-          <ScalarProperty Name="id" ColumnName="id" />
-          <ScalarProperty Name="DATA_DO_ÚLTIMO_STATUS" ColumnName="DATA DO ÚLTIMO STATUS" />
-          <ScalarProperty Name="ÚLTIMO_STATUS" ColumnName="ÚLTIMO STATUS" />
-          <ScalarProperty Name="SERIAL_NUMBER" ColumnName="SERIAL NUMBER" />
-          <ScalarProperty Name="N__CARTÃO" ColumnName="N° CARTÃO" />
-          <ScalarProperty Name="VALOR_LÍQUIDO" ColumnName="VALOR LÍQUIDO" />
-          <ScalarProperty Name="VALOR_BRUTO" ColumnName="VALOR BRUTO" />
-          <ScalarProperty Name="STONE_ID" ColumnName="STONE ID" />
-          <ScalarProperty Name="MEIO_DE_CAPTURA" ColumnName="MEIO DE CAPTURA" />
-          <ScalarProperty Name="BANDEIRA" ColumnName="BANDEIRA" />
-          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
-          <ScalarProperty Name="HORA_DA_VENDA" ColumnName="HORA DA VENDA" />
-        </MappingFragment>
-      </EntityTypeMapping>
-    </EntitySetMapping>
-    <EntitySetMapping Name="transacoes_naop">
-      <EntityTypeMapping TypeName="SplitDataModel.transacoes_naop">
-        <MappingFragment StoreEntitySet="transacoes_naop">
+    <EntitySetMapping Name="Plan1_">
+      <EntityTypeMapping TypeName="SplitDataModel.Plan1_">
+        <MappingFragment StoreEntitySet="Plan1$">
+          <ScalarProperty Name="idVp" ColumnName="idVp" />
+          <ScalarProperty Name="F74" ColumnName="F74" />
+          <ScalarProperty Name="F73" ColumnName="F73" />
+          <ScalarProperty Name="TERMINAL_3" ColumnName="TERMINAL_3" />
+          <ScalarProperty Name="ID_TERMINAL_3" ColumnName="ID_TERMINAL_3" />
+          <ScalarProperty Name="TERMINAL_2" ColumnName="TERMINAL_2" />
+          <ScalarProperty Name="ID_TERMINAL_2" ColumnName="ID_TERMINAL_2" />
+          <ScalarProperty Name="TERMINAL_1" ColumnName="TERMINAL_1" />
+          <ScalarProperty Name="ID_TERMINAL_1" ColumnName="ID_TERMINAL_1" />
+          <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+          <ScalarProperty Name="RECEBIMENTO" ColumnName="RECEBIMENTO" />
+          <ScalarProperty Name="DATA_CAD" ColumnName="DATA_CAD" />
+          <ScalarProperty Name="CC" ColumnName="CC" />
+          <ScalarProperty Name="AG" ColumnName="AG" />
+          <ScalarProperty Name="BANCO" ColumnName="BANCO" />
+          <ScalarProperty Name="DOC" ColumnName="DOC" />
+          <ScalarProperty Name="UF" ColumnName="UF" />
+          <ScalarProperty Name="CIDADE" ColumnName="CIDADE" />
+          <ScalarProperty Name="COMPLEMENTO" ColumnName="COMPLEMENTO" />
+          <ScalarProperty Name="BAIRRO" ColumnName="BAIRRO" />
+          <ScalarProperty Name="CEP" ColumnName="CEP" />
+          <ScalarProperty Name="NUMERO" ColumnName="NUMERO" />
+          <ScalarProperty Name="LOGRADOURO" ColumnName="LOGRADOURO" />
+          <ScalarProperty Name="TELEFONE" ColumnName="TELEFONE" />
+          <ScalarProperty Name="CELULAR" ColumnName="CELULAR" />
+          <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+          <ScalarProperty Name="Quant" ColumnName="Quant" />
+          <ScalarProperty Name="C12" ColumnName="12" />
+          <ScalarProperty Name="C11" ColumnName="11" />
+          <ScalarProperty Name="C10" ColumnName="10" />
+          <ScalarProperty Name="C9" ColumnName="9" />
+          <ScalarProperty Name="C8" ColumnName="8" />
+          <ScalarProperty Name="C7" ColumnName="7" />
+          <ScalarProperty Name="C6" ColumnName="6" />
+          <ScalarProperty Name="C5" ColumnName="5" />
+          <ScalarProperty Name="C4" ColumnName="4" />
+          <ScalarProperty Name="C3" ColumnName="3" />
+          <ScalarProperty Name="C2" ColumnName="2" />
+          <ScalarProperty Name="C1" ColumnName="1" />
+          <ScalarProperty Name="ANTECIPAÇÃO" ColumnName="ANTECIPAÇÃO" />
+          <ScalarProperty Name="R__por_transação" ColumnName="R$ por transação" />
+          <ScalarProperty Name="C__30_transações1" ColumnName="&gt; 30 transações" />
+          <ScalarProperty Name="C__30_transações" ColumnName="&lt; 30 transações" />
+          <ScalarProperty Name="R_____30_transações" ColumnName="R$/ &gt; 30 transações" />
+          <ScalarProperty Name="R____30_transações" ColumnName="R$/&lt; 30 transações" />
+          <ScalarProperty Name="Taxa_ADM" ColumnName="Taxa ADM" />
+          <ScalarProperty Name="R____30_BOLETOS" ColumnName="R$ &gt; 30 BOLETOS" />
+          <ScalarProperty Name="R___30_BOLETOS" ColumnName="R$ &lt;30 BOLETOS" />
+          <ScalarProperty Name="CRED2_7A12" ColumnName="CRED2_7A12" />
+          <ScalarProperty Name="CRED2_2A6" ColumnName="CRED2_2A6" />
+          <ScalarProperty Name="CREDITO_2" ColumnName="CREDITO_2" />
+          <ScalarProperty Name="DEBITO_2" ColumnName="DEBITO_2" />
+          <ScalarProperty Name="INSTALAÇÃO" ColumnName="INSTALAÇÃO" />
+          <ScalarProperty Name="ALUGUEL" ColumnName="ALUGUEL" />
+          <ScalarProperty Name="CRED_7A12" ColumnName="CRED_7A12" />
+          <ScalarProperty Name="CRED_2A6" ColumnName="CRED_2A6" />
+          <ScalarProperty Name="CREDITO" ColumnName="CREDITO" />
+          <ScalarProperty Name="DEBITO" ColumnName="DEBITO" />
+          <ScalarProperty Name="CONTRATO" ColumnName="CONTRATO" />
           <ScalarProperty Name="ID" ColumnName="ID" />
-          <ScalarProperty Name="DATA_DO_ÚLTIMO_STATUS" ColumnName="DATA DO ÚLTIMO STATUS" />
-          <ScalarProperty Name="ÚLTIMO_STATUS" ColumnName="ÚLTIMO STATUS" />
-          <ScalarProperty Name="SERIAL_NUMBER" ColumnName="SERIAL NUMBER" />
-          <ScalarProperty Name="N__CARTÃO" ColumnName="N° CARTÃO" />
-          <ScalarProperty Name="VALOR_LÍQUIDO" ColumnName="VALOR LÍQUIDO" />
-          <ScalarProperty Name="VALOR_BRUTO" ColumnName="VALOR BRUTO" />
-          <ScalarProperty Name="STONE_ID" ColumnName="STONE ID" />
-          <ScalarProperty Name="MEIO_DE_CAPTURA" ColumnName="MEIO DE CAPTURA" />
-          <ScalarProperty Name="BANDEIRA" ColumnName="BANDEIRA" />
-          <ScalarProperty Name="TIPO" ColumnName="TIPO" />
-          <ScalarProperty Name="HORA_DA_VENDA" ColumnName="HORA DA VENDA" />
+          <ScalarProperty Name="CONTATO" ColumnName="CONTATO" />
+          <ScalarProperty Name="POS" ColumnName="POS" />
+          <ScalarProperty Name="PDV" ColumnName="PDV" />
+          <ScalarProperty Name="MARKTPLACE" ColumnName="MARKTPLACE" />
+          <ScalarProperty Name="LINK" ColumnName="LINK" />
+          <ScalarProperty Name="ECOMMERCE" ColumnName="ECOMMERCE" />
+          <ScalarProperty Name="ANDROID_CHIP_PIN" ColumnName="ANDROID_CHIP_PIN" />
+          <ScalarProperty Name="ANDROID_DIGITADO" ColumnName="ANDROID_DIGITADO" />
+          <ScalarProperty Name="RG" ColumnName="RG" />
+          <ScalarProperty Name="INSCRIÇÃO_MUNICIPAL" ColumnName="INSCRIÇÃO_MUNICIPAL" />
+          <ScalarProperty Name="INSCRICAO_ESTADUAL" ColumnName="INSCRICAO_ESTADUAL" />
+          <ScalarProperty Name="CNPJ" ColumnName="CNPJ" />
+          <ScalarProperty Name="NOME" ColumnName="NOME" />
+          <ScalarProperty Name="RAZAO_SOCIAL" ColumnName="RAZAO_SOCIAL" />
+          <ScalarProperty Name="TIPO_EC" ColumnName="TIPO_EC" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Planilha1_">
+      <EntityTypeMapping TypeName="SplitDataModel.Planilha1_">
+        <MappingFragment StoreEntitySet="Planilha1$">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="taxa_final_7a12" ColumnName="taxa_final_7a12" />
+          <ScalarProperty Name="taxa_crdito_7a12" ColumnName="taxa_crdito_7a12" />
+          <ScalarProperty Name="taxa_final_2a6" ColumnName="taxa_final_2a6" />
+          <ScalarProperty Name="taxa_credito_2a6" ColumnName="taxa_credito_2a6" />
+          <ScalarProperty Name="taxa_final_credito" ColumnName="taxa_final_credito" />
+          <ScalarProperty Name="taxa_credito_avista" ColumnName="taxa_credito_avista" />
+          <ScalarProperty Name="taxa_final_debito" ColumnName="taxa_final_debito" />
+          <ScalarProperty Name="taxa_debito" ColumnName="taxa_debito" />
+          <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
+          <ScalarProperty Name="taxa_antecipacao_pontual" ColumnName="taxa_antecipacao_pontual" />
+          <ScalarProperty Name="taxa_antecipacao_automatica" ColumnName="taxa_antecipacao_automatica" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="TaxId" ColumnName="TaxId" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="AddrLine2" ColumnName="AddrLine2" />
+          <ScalarProperty Name="AddrLine1" ColumnName="AddrLine1" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="presage_tran">
+      <EntityTypeMapping TypeName="SplitDataModel.presage_tran">
+        <MappingFragment StoreEntitySet="presage_tran">
+          <ScalarProperty Name="nsu" ColumnName="nsu" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Sale_bk">
+      <EntityTypeMapping TypeName="SplitDataModel.Sale_bk">
+        <MappingFragment StoreEntitySet="Sale_bk">
+          <ScalarProperty Name="ConciliationId" ColumnName="ConciliationId" />
+          <ScalarProperty Name="AcquirerCodeId" ColumnName="AcquirerCodeId" />
+          <ScalarProperty Name="ExpirationDate" ColumnName="ExpirationDate" />
+          <ScalarProperty Name="Spread" ColumnName="Spread" />
+          <ScalarProperty Name="Fee" ColumnName="Fee" />
+          <ScalarProperty Name="OperationId" ColumnName="OperationId" />
+          <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+          <ScalarProperty Name="NetAmount" ColumnName="NetAmount" />
+          <ScalarProperty Name="MdrNegotiationId" ColumnName="MdrNegotiationId" />
+          <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
+          <ScalarProperty Name="CaptureMethodTerminalsId" ColumnName="CaptureMethodTerminalsId" />
+          <ScalarProperty Name="SaleTypeId" ColumnName="SaleTypeId" />
+          <ScalarProperty Name="SaleStatusId" ColumnName="SaleStatusId" />
+          <ScalarProperty Name="OldTransactionId" ColumnName="OldTransactionId" />
+          <ScalarProperty Name="AdmAmount" ColumnName="AdmAmount" />
+          <ScalarProperty Name="AcquirerConfirmed" ColumnName="AcquirerConfirmed" />
+          <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="AcquirerPayDate" ColumnName="AcquirerPayDate" />
+          <ScalarProperty Name="AcquirerAmount" ColumnName="AcquirerAmount" />
+          <ScalarProperty Name="CashbackAmount" ColumnName="CashbackAmount" />
+          <ScalarProperty Name="CapturedAmount" ColumnName="CapturedAmount" />
+          <ScalarProperty Name="AuthorizedAmount" ColumnName="AuthorizedAmount" />
+          <ScalarProperty Name="International" ColumnName="International" />
+          <ScalarProperty Name="AcquirerTransactionKey" ColumnName="AcquirerTransactionKey" />
+          <ScalarProperty Name="CardNumber" ColumnName="CardNumber" />
+          <ScalarProperty Name="InstallmentQtd" ColumnName="InstallmentQtd" />
+          <ScalarProperty Name="CardExpirationDate" ColumnName="CardExpirationDate" />
+          <ScalarProperty Name="FirstDigits" ColumnName="FirstDigits" />
+          <ScalarProperty Name="LastDigits" ColumnName="LastDigits" />
+          <ScalarProperty Name="HolderName" ColumnName="HolderName" />
+          <ScalarProperty Name="FinishedAt" ColumnName="FinishedAt" />
+          <ScalarProperty Name="StartedAt" ColumnName="StartedAt" />
+          <ScalarProperty Name="AuthorizationCode" ColumnName="AuthorizationCode" />
+          <ScalarProperty Name="StatusReason" ColumnName="StatusReason" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="TerminalNsu" ColumnName="TerminalNsu" />
+          <ScalarProperty Name="SaleId" ColumnName="SaleId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="sale_teste">
+      <EntityTypeMapping TypeName="SplitDataModel.sale_teste">
+        <MappingFragment StoreEntitySet="sale_teste">
+          <ScalarProperty Name="ConciliationId" ColumnName="ConciliationId" />
+          <ScalarProperty Name="AcquirerCodeId" ColumnName="AcquirerCodeId" />
+          <ScalarProperty Name="ExpirationDate" ColumnName="ExpirationDate" />
+          <ScalarProperty Name="Spread" ColumnName="Spread" />
+          <ScalarProperty Name="Fee" ColumnName="Fee" />
+          <ScalarProperty Name="OperationId" ColumnName="OperationId" />
+          <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+          <ScalarProperty Name="NetAmount" ColumnName="NetAmount" />
+          <ScalarProperty Name="MdrNegotiationId" ColumnName="MdrNegotiationId" />
+          <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
+          <ScalarProperty Name="CaptureMethodTerminalsId" ColumnName="CaptureMethodTerminalsId" />
+          <ScalarProperty Name="SaleTypeId" ColumnName="SaleTypeId" />
+          <ScalarProperty Name="SaleStatusId" ColumnName="SaleStatusId" />
+          <ScalarProperty Name="OldTransactionId" ColumnName="OldTransactionId" />
+          <ScalarProperty Name="AdmAmount" ColumnName="AdmAmount" />
+          <ScalarProperty Name="AcquirerConfirmed" ColumnName="AcquirerConfirmed" />
+          <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
+          <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
+          <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+          <ScalarProperty Name="TransactionDate" ColumnName="TransactionDate" />
+          <ScalarProperty Name="AcquirerPayDate" ColumnName="AcquirerPayDate" />
+          <ScalarProperty Name="AcquirerAmount" ColumnName="AcquirerAmount" />
+          <ScalarProperty Name="CashbackAmount" ColumnName="CashbackAmount" />
+          <ScalarProperty Name="CapturedAmount" ColumnName="CapturedAmount" />
+          <ScalarProperty Name="AuthorizedAmount" ColumnName="AuthorizedAmount" />
+          <ScalarProperty Name="International" ColumnName="International" />
+          <ScalarProperty Name="AcquirerTransactionKey" ColumnName="AcquirerTransactionKey" />
+          <ScalarProperty Name="CardNumber" ColumnName="CardNumber" />
+          <ScalarProperty Name="InstallmentQtd" ColumnName="InstallmentQtd" />
+          <ScalarProperty Name="CardExpirationDate" ColumnName="CardExpirationDate" />
+          <ScalarProperty Name="FirstDigits" ColumnName="FirstDigits" />
+          <ScalarProperty Name="LastDigits" ColumnName="LastDigits" />
+          <ScalarProperty Name="HolderName" ColumnName="HolderName" />
+          <ScalarProperty Name="FinishedAt" ColumnName="FinishedAt" />
+          <ScalarProperty Name="StartedAt" ColumnName="StartedAt" />
+          <ScalarProperty Name="AuthorizationCode" ColumnName="AuthorizationCode" />
+          <ScalarProperty Name="StatusReason" ColumnName="StatusReason" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="TerminalNsu" ColumnName="TerminalNsu" />
+          <ScalarProperty Name="SaleId" ColumnName="SaleId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SaleInstallment_bk">
+      <EntityTypeMapping TypeName="SplitDataModel.SaleInstallment_bk">
+        <MappingFragment StoreEntitySet="SaleInstallment_bk">
+          <ScalarProperty Name="CashbackAmount" ColumnName="CashbackAmount" />
+          <ScalarProperty Name="AcquirerPaymentDate" ColumnName="AcquirerPaymentDate" />
+          <ScalarProperty Name="PaymentDate" ColumnName="PaymentDate" />
+          <ScalarProperty Name="AntecipationDate" ColumnName="AntecipationDate" />
+          <ScalarProperty Name="AntecipatedAmount" ColumnName="AntecipatedAmount" />
+          <ScalarProperty Name="SaleStatusId" ColumnName="SaleStatusId" />
+          <ScalarProperty Name="InstalmentNumber" ColumnName="InstalmentNumber" />
+          <ScalarProperty Name="AcquirerAmount" ColumnName="AcquirerAmount" />
+          <ScalarProperty Name="SaleId" ColumnName="SaleId" />
+          <ScalarProperty Name="PrevisionPaymentDate" ColumnName="PrevisionPaymentDate" />
+          <ScalarProperty Name="NetAmount" ColumnName="NetAmount" />
+          <ScalarProperty Name="GrossAmount" ColumnName="GrossAmount" />
+          <ScalarProperty Name="InstallmentId" ColumnName="InstallmentId" />
         </MappingFragment>
       </EntityTypeMapping>
     </EntitySetMapping>

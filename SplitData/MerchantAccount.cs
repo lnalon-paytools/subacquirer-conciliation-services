@@ -26,9 +26,9 @@ namespace SplitData
         }
     
         public int MerchantAccountId { get; set; }
-        public decimal WaitingFunds { get; set; }
-        public decimal Available { get; set; }
-        public decimal Transferred { get; set; }
+        public Nullable<decimal> WaitingFunds { get; set; }
+        public Nullable<decimal> Available { get; set; }
+        public Nullable<decimal> Transferred { get; set; }
         public string ClientMerchantId { get; set; }
     
         public virtual ClientMerchants ClientMerchants { get; set; }

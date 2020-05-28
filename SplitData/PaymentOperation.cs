@@ -18,7 +18,6 @@ namespace SplitData
         public PaymentOperation()
         {
             this.MerchantPaymentOperation = new HashSet<MerchantPaymentOperation>();
-            this.MerchantPaymentOperationStatusHistory = new HashSet<MerchantPaymentOperationStatusHistory>();
         }
     
         public int PaymentOperationId { get; set; }
@@ -31,7 +30,5 @@ namespace SplitData
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantPaymentOperation> MerchantPaymentOperation { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<MerchantPaymentOperationStatusHistory> MerchantPaymentOperationStatusHistory { get; set; }
     }
 }

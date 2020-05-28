@@ -33,6 +33,7 @@ namespace SplitData
         public int MovementTypeId { get; set; }
         public string Description { get; set; }
         public Nullable<int> BalanceFutureId { get; set; }
+        public Nullable<int> ShopId { get; set; }
     
         public virtual ClientMerchants ClientMerchants { get; set; }
         public virtual MerchantAccount MerchantAccount { get; set; }

@@ -29,7 +29,7 @@ namespace SplitData
     
         public int SaleId { get; set; }
         public string TerminalNsu { get; set; }
-        public decimal Amount { get; set; }
+        public Nullable<decimal> Amount { get; set; }
         public string StatusReason { get; set; }
         public string AuthorizationCode { get; set; }
         public System.DateTime StartedAt { get; set; }
@@ -75,14 +75,17 @@ namespace SplitData
         public string Metadata { get; set; }
         public Nullable<int> SaleOrigemId { get; set; }
         public bool IsFraud { get; set; }
+        public Nullable<decimal> AcquirerAntecipatedAmount { get; set; }
         public Nullable<System.DateTime> AuthorizedDate { get; set; }
         public Nullable<System.DateTime> RefundDate { get; set; }
-        public Nullable<decimal> AcquirerAntecipatedAmount { get; set; }
         public Nullable<int> SaleAcquirerId { get; set; }
         public Nullable<int> GatewayTransactionId { get; set; }
+        public Nullable<int> AcquirerMerchantCodeId { get; set; }
+        public Nullable<int> TradeRepresentativeId { get; set; }
     
         public virtual Acquirer Acquirer { get; set; }
         public virtual AcquirerCode AcquirerCode { get; set; }
+        public virtual AcquirerMerchantCode AcquirerMerchantCode { get; set; }
         public virtual Brand Brand { get; set; }
         public virtual CaptureMethodTerminals CaptureMethodTerminals { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -98,7 +101,9 @@ namespace SplitData
         public virtual ICollection<MerchantBalanceOperationSale> MerchantBalanceOperationSale { get; set; }
         public virtual MerchantCaptureMethod MerchantCaptureMethod { get; set; }
         public virtual PaymentGateway PaymentGateway { get; set; }
+        public virtual PaymentGatewayTransaction PaymentGatewayTransaction { get; set; }
         public virtual SaleAcquirer SaleAcquirer { get; set; }
+        public virtual SaleOrigem SaleOrigem { get; set; }
         public virtual SaleStatus SaleStatus { get; set; }
         public virtual SaleType SaleType { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

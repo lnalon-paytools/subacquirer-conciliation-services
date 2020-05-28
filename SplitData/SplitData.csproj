@@ -65,10 +65,10 @@
     <Compile Include="AcquirerHostResponse.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="AlertFor.cs">
+    <Compile Include="AcquirerMerchantCode.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="Alerts.cs">
+    <Compile Include="aeeeecs.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="AntecipationRequest.cs">
@@ -81,6 +81,12 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="AppsCaptureType.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Asl.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="a_historico_pos.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Bank.cs">
@@ -102,6 +108,9 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="BoletoNegotiation.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="boleto_certo_.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Brand.cs">
@@ -219,7 +228,22 @@
     <Compile Include="Client.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="ClientMerchantGroups.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientMerchantGroupUsers.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="ClientMerchantPartner.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientMerchantPortalUsers.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientMerchantReceiverBanckAccount.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientMerchantReceivers.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="ClientMerchants.cs">
@@ -247,6 +271,12 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="ClientMerchantsPartners.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientMerchantSplitReceivers.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientMerchantSplitRules.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="ClientMerchantsProducts.cs">
@@ -286,6 +316,9 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="ClientMerchantsUser.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="clisp.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="CloudWalkCalback.cs">
@@ -333,18 +366,6 @@
     <Compile Include="CustumersComments.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="C_Sheet_1__.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="C_Sheet_1___de.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="C_Sheet_1____.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="C_Sheet_1_______.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="DashboardAccess.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -360,10 +381,16 @@
     <Compile Include="EstablishmenTypes.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="ExtraDataPreset.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Flags.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="GatewayStatus.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="importacao_antecipação.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Installations.cs">
@@ -414,12 +441,6 @@
     <Compile Include="MdrNegotiation.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="MdrNegotiation_AJustes.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MdrNegotiation_bk.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="MdrType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -459,7 +480,13 @@
     <Compile Include="MerchantDocument.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="MerchantExtraData.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="MerchantFile.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MerchantGroups.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="MerchantPayment.cs">
@@ -469,15 +496,6 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="MerchantPaymentOperation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPaymentOperationSituation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPaymentOperationStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPaymentOperationStatusHistory.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="MerchantPaymentPeriod.cs">
@@ -543,13 +561,31 @@
     <Compile Include="PaymentOperation.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="PaymentOperationReturn.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="PhoneRegister.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Plan1termin_.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Plan1_.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Plan1_t_.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PlanConta_.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planilha1_.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="PlataformType.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="precos_importacao.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="presage_tran.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Product.cs">
@@ -577,12 +613,6 @@
     <Compile Include="RentalRange.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="RentalRanges.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Rentals.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="RentalType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -607,10 +637,13 @@
     <Compile Include="SaleInstallment.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="SaleInstallment_bk.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="SaleMetadata.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="SalesInBankFile.cs">
+    <Compile Include="SaleOrigem.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="SaleStatus.cs">
@@ -628,7 +661,19 @@
     <Compile Include="SaleWithoutECInstallment.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Sale_bk.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sale_teste.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="ScheduleCommand.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_ecs_ex.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sp_lista_ecs.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Square.cs">
@@ -682,10 +727,7 @@
     <Compile Include="TradeRepresentativeClients.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="transacoes_naop.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="transacoes_naop1.cs">
+    <Compile Include="TradeRepresentativeGroup.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="TransactionProfile.cs">

@@ -72,7 +72,7 @@ namespace BaseReader.Serializers.Conciliation
                 //var serializerw = new NewtonsoftSerializer();
                 //var cacheClient = new StackExchangeRedisCacheClient(redis, serializerw, 0);
 
-                var brand = db.Brand.Include("BrandAcquirer").FromCache().FirstOrDefault(b => b.BrandAcquirer.Any(a => a.Code == intValue.ToString() && a.AcquirerId== 8));
+                var brand = db.Brand.Include("BrandAcquirer").FromCache().FirstOrDefault(b => b.BrandAcquirer.Any(a => a.Code == intValue.ToString() && a.AcquirerId== 1012));
 
                 if (brand == null)
                 {

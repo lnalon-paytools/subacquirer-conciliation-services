@@ -37,6 +37,8 @@ namespace PhoebusImport
         public bool Running { get; set; }
         public bool Error { get; set; }
 
+        public string Str = "";
+
         public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId)
         {
             _phoebusApi = phoebusApi;
@@ -107,17 +109,17 @@ namespace PhoebusImport
             {
                 for (var i = 1; i < result.TotalPages + 1; i++)
                 {
-                    try
-                    {
-                        result = _phoebusApi.GetPaymentsNew(header, date.ToString("yyyy-MM-dd"), initTime.ToString(@"hh\:mm\:ss"), finishTime.ToString(@"hh\:mm\:ss"), PageSize, i).Result;
+                    //try
+                    //{
+                    result = _phoebusApi.GetPaymentsNew(header, date.ToString("yyyy-MM-dd"), initTime.ToString(@"hh\:mm\:ss"), finishTime.ToString(@"hh\:mm\:ss"), PageSize, i).Result;
 
-                        SaveResult(result, date, companyId);
-                    }
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine(ex.Message);
+                    SaveResult(result, date, companyId);
+                    //}
+                    //catch (Exception ex)
+                    //{
+                    //    Console.WriteLine(ex.Message);
 
-                    }
+                    //}
                 }
             }
 
@@ -127,22 +129,22 @@ namespace PhoebusImport
 
         }
 
-        private int GetStaysByGatewayCode(int gatewayCode, int defaultStatusCode)
+        private int GetStaysByGatewayCode(string gatewayCode, int defaultStatusCode)
         {
             int status = 1;
 
             switch (gatewayCode)
             {
-                case 1:
+                case "1":
                     status = defaultStatusCode;
                     break;
-                case 0:
-                    status = 16;
+                case "0":
+                    status = 20;
                     break;
-                case 3:
+                case "3":
                     status = 7;
                     break;
-                case 2:
+                case "2":
                     status = 4;
                     break;
             }
@@ -156,7 +158,7 @@ namespace PhoebusImport
             var baseDb = new BaseReader.Context.new_conciliationEntities();
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
 
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=veripag-split-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=veripag;password=JaiQfOc^yM3p;MultipleActiveResultSets=True;App=PhoebusService\"";
+            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var db = new SplitData.SplitDataEntities(connectionString);
 
             var list = new List<SplitData.PaymentGatewayTransaction>();
@@ -195,13 +197,13 @@ namespace PhoebusImport
                 //    var teste = "e";
                 //}
 
-                if (item.Nsu == "189187351")
+                if (item.AcquirerNsu == "000044549107")
                 {
                     var teste = "e";
                 }
 
 
-                if (!saleExists && !list.Any(s => s.AcquirerNsu == item.AcquirerNsu))
+                if ((!saleExists) && !list.Any(s => s.AcquirerNsu == item.AcquirerNsu))
                 {
                     var productType = "";
 
@@ -299,7 +301,7 @@ namespace PhoebusImport
 
                     list.Add(clientTransaction);
 
-                    if (item.AcquirerNsu != null)
+                    if (item.AcquirerNsu != null && !saleTransactionExists)
                     {
                         var sale = saleService.CreateSale(new SaleModel()
                         {
@@ -350,7 +352,7 @@ namespace PhoebusImport
 
                             }
                         },
-                        GetStaysByGatewayCode(status.GatewayStatusId, Convert.ToInt32(afiliationGateway.DefaultCode)), db, false, true);
+                        GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true);
 
                         if (sale != null)
                         {
@@ -394,6 +396,12 @@ namespace PhoebusImport
                 var transaction = dbSales.FirstOrDefault(t => t.Nsu == item.OriginalNsu);
                 var saleTrans = dbSaleTransaction.FirstOrDefault(t => t.TerminalNsu == item.OriginalNsu);
 
+                if (item.AcquirerNsu == "000037635902")
+                {
+                    var TESTE = "";
+                }
+
+
                 if (transaction != null)
                 {
                     transaction.GatewayStatusId = 5;
@@ -431,7 +439,7 @@ namespace PhoebusImport
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
             var afiliationGateway = baseDb.AfiliationGateway.FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
 
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=veripag-split-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=veripag;password=JaiQfOc^yM3p;MultipleActiveResultSets=True;App=PhoebusService\"";
+            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var db = new SplitData.SplitDataEntities(connectionString);
 
             if (Convert.ToInt32(afiliationGateway.DefaultCode) == 2)
@@ -508,7 +516,7 @@ namespace PhoebusImport
             var baseDb = new BaseReader.Context.new_conciliationEntities();
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
 
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=veripag-split-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=veripag;password=JaiQfOc^yM3p;MultipleActiveResultSets=True;App=PhoebusService\"";
+            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var db = new SplitData.SplitDataEntities(connectionString);
 
             var gatewayStatus = db.GatewayStatus.ToList();
@@ -516,9 +524,9 @@ namespace PhoebusImport
             var finishTime = EndOfDay(lastDate);
             var afiliationGateway = baseDb.AfiliationGateway.FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
 
-            var dbSales = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day) && new List<string> { "0", "1", "2", "3" }.Contains(t.GatewayStatus.PaymentGatewayCode) && t.PaymentGatewayId == GatewayId).ToList();
-            var dbSaleTransaction = db.Sale.Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day) && t.SaleInstallment.Any(i => i.SaleStatusId == 16 || i.SaleStatusId == 1)).ToList();
-            var dbSaleInstallment = db.SaleInstallment.Where(t => (t.Sale.TransactionDate.Value.Year == date.Date.Year && t.Sale.TransactionDate.Value.Month == date.Date.Month && t.Sale.TransactionDate.Value.Day == date.Date.Day) && (t.SaleStatusId == 16 || t.SaleStatusId == 1)).ToList();
+            var dbSales = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day) && t.PaymentGatewayId == GatewayId).ToList();
+            var dbSaleTransaction = db.Sale.Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            var dbSaleInstallment = db.SaleInstallment.Where(t => (t.Sale.TransactionDate.Value.Year == date.Date.Year && t.Sale.TransactionDate.Value.Month == date.Date.Month && t.Sale.TransactionDate.Value.Day == date.Date.Day)).ToList();
 
             var header = $"Bearer {token}";
 
@@ -544,12 +552,12 @@ namespace PhoebusImport
             {
                 Console.WriteLine(item.Nsu);
 
-                if (item.Nsu == "189187351")
+                if (item.AcquirerNsu == "191577")
                 {
                     var teste = "";
                 }
 
-                var sale = listTransactions.FirstOrDefault(t => t.Nsu == item.Nsu);
+                var sale = listTransactions.FirstOrDefault(t => t.Nsu == item.Nsu && t.AcquirerNsu == item.AcquirerNsu);
 
                 var payStatus = sale.Status.ToString();
                 var status = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == payStatus && s.PaymentGatewayId == GatewayId);
@@ -565,12 +573,12 @@ namespace PhoebusImport
                         if (sale != null && saleTrans != null)
                         {
 
-                            saleTrans.SaleStatusId = GetStaysByGatewayCode(status.GatewayStatusId, Convert.ToInt32(afiliationGateway.DefaultCode));
+                            saleTrans.SaleStatusId = GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode));
 
                             var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
                             foreach (var parcel in installments)
                             {
-                                parcel.SaleStatusId = GetStaysByGatewayCode(status.GatewayStatusId, Convert.ToInt32(afiliationGateway.DefaultCode));
+                                parcel.SaleStatusId = GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode));
 
                                 updateSaleInstallment.Add(parcel);
                             }
@@ -581,7 +589,7 @@ namespace PhoebusImport
                         }
                     }
 
-                    updateGatewayTransaction.Add(item); 
+                    updateGatewayTransaction.Add(item);
                 }
             }
 
@@ -637,7 +645,6 @@ namespace PhoebusImport
                         }
 
                         var gatewayService = new GatewayService();
-
                         var tokens = gatewayService.GetTokenByGatewayId(GatewayId).ToList();
 
                         foreach (var token in tokens)
@@ -657,11 +664,20 @@ namespace PhoebusImport
                         ImporterService.WriteRunDate(Importer.ImporterId, runDate);
                         ImporterService.WriteHistory(Importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
 
-                        System.Threading.Thread.Sleep(15000);
+                        System.Threading.Thread.Sleep(600000);
                     }
+                    //catch (Exception ex)
+                    //{
+                    //    ImporterService.WriteError(Importer.ImporterId, "ERROR", ex.Message, ex.InnerException?.Message, ex.StackTrace);
+                    //}
                     catch (Exception ex)
                     {
-                        ImporterService.WriteError(Importer.ImporterId, "ERROR", ex.Message, ex.InnerException?.Message, ex.StackTrace);
+                        Console.WriteLine(ex.Message);
+
+                        if (ex.InnerException != null)
+                        {
+                            Console.WriteLine(ex.InnerException.Message);
+                        }
                     }
                 }
             }

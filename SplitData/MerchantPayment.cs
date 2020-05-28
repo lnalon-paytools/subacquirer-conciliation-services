@@ -48,8 +48,8 @@ namespace SplitData
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantBalanceBlocked> MerchantBalanceBlocked { get; set; }
         public virtual MerchantBankAccount MerchantBankAccount { get; set; }
+        public virtual MerchantPaymentType MerchantPaymentType { get; set; }
         public virtual MerchantPaymentPeriod MerchantPaymentPeriod { get; set; }
         public virtual MerchantPaymentStatus MerchantPaymentStatus { get; set; }
-        public virtual MerchantPaymentType MerchantPaymentType { get; set; }
     }
 }

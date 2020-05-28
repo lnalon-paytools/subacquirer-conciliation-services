@@ -29,7 +29,7 @@ namespace SplitData
         public Nullable<int> TerminalStatusId { get; set; }
         public Nullable<int> PlataformTypeId { get; set; }
         public string PlataformId { get; set; }
-        public bool IsBought { get; set; }
+        public Nullable<bool> IsBought { get; set; }
         public string OBS { get; set; }
         public Nullable<int> StockId { get; set; }
         public Nullable<int> DepartmentId { get; set; }

@@ -97,51 +97,32 @@ namespace GSurfService
 
                     var gatewayService = new GatewayService();
 
-                    var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).Where(c=>c.CompanyId== "c4241082-142c-4ecb-b777-1f13d48252c2").ToList();
-                    var datIni = new DateTime(2020, 03, 04);
-                    var dtHoje = new DateTime(2020, 03, 07);
-                    var listDate = new List<DateTime>();
+                    var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).ToList();
+                    //var datIni = new DateTime(2020, 03, 21);
+                    //var dtHoje = new DateTime(2020, 03, 23);
+                    //var listDate = new List<DateTime>();
 
-                    for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
-                    {
-                        listDate.Add(datIni.AddDays(i));
-                    }
-
-                    //////listDate.Add(new DateTime(2020, 01, 05));
-                    //////listDate.Add(new DateTime(2020, 01, 15));
-                    //////listDate.Add(new DateTime(2020, 01, 16));
-                    //////listDate.Add(new DateTime(2020, 01, 17));
-                    //////listDate.Add(new DateTime(2020, 01, 18));
-
-                    //////listDate.Add(new DateTime(2020, 01, 19));
-                    //////listDate.Add(new DateTime(2020, 01, 21));
-                    //////listDate.Add(new DateTime(2020, 01, 22));
-                    //////listDate.Add(new DateTime(2020, 01, 25));
-                    //////listDate.Add(new DateTime(2020, 01, 26));
-
-                    //////listDate.Add(new DateTime(2020, 01, 27));
-                    //////listDate.Add(new DateTime(2020, 01, 28));
-                    //////listDate.Add(new DateTime(2020, 01, 29));
-
-                    var token = tokens.FirstOrDefault();
-
-                    foreach (var item in listDate)
-                    {
-                        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(item), item, _gatewayId, true);
-
-                        _threadProcess.Add(process);
-                    }
-
-                    //foreach (var token in tokens)
+                    //for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
                     //{
-                    //    //var companyKey = companyDb.CompanyApiKey.Where(c => c.Company.Code == token.CompanyId && c.Type == "api_key" && c.Mode == "live").FirstOrDefault();
+                    //    listDate.Add(datIni.AddDays(i));
+                    //}
 
-                    //    // hubContext.Clients.All.addMessage("server", $"CompanyId:{token.CompanyId}");
 
-                    //    var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId);
+                    //var token = tokens.FirstOrDefault();
+
+                    //foreach (var item in listDate)
+                    //{
+                    //    var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(item), item, _gatewayId, true);
 
                     //    _threadProcess.Add(process);
                     //}
+
+                    foreach (var token in tokens)
+                    {
+                        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId);
+
+                        _threadProcess.Add(process);
+                    }
 
                     while (_threadProcess.Any(r => r.Running))
                     {
@@ -150,8 +131,8 @@ namespace GSurfService
                         System.Threading.Thread.Sleep(150000);
                     }
 
-                    Console.WriteLine("Acabou essa merda...");
-                    Console.Read();
+                    //Console.WriteLine("Acabou essa merda...");
+                    //Console.Read();
 
 
                     _importerService.WriteRunDate(_importer.ImporterId, runDate);

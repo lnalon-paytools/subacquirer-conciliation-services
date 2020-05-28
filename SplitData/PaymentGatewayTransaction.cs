@@ -14,6 +14,12 @@ namespace SplitData
     
     public partial class PaymentGatewayTransaction
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public PaymentGatewayTransaction()
+        {
+            this.Sale = new HashSet<Sale>();
+        }
+    
         public int GatewayTransactionId { get; set; }
         public string Nsu { get; set; }
         public string AcquirerNsu { get; set; }
@@ -29,6 +35,7 @@ namespace SplitData
         public Nullable<System.DateTime> Date { get; set; }
         public Nullable<int> HostResponseId { get; set; }
         public string HostResponse { get; set; }
+        public Nullable<int> AcquirersId { get; set; }
         public Nullable<int> InstallmentQtd { get; set; }
         public string AuthorizationCode { get; set; }
         public string CaptureMode { get; set; }
@@ -38,13 +45,18 @@ namespace SplitData
         public string CardNumber { get; set; }
         public string InfoTransaction { get; set; }
         public string Product { get; set; }
-        public Nullable<int> AcquirersId { get; set; }
         public Nullable<int> BrandId { get; set; }
+        public string AquirerLogical { get; set; }
+        public string AcquirerCode { get; set; }
+        public Nullable<int> AcquirerMerchantCodeId { get; set; }
     
         public virtual Acquirer Acquirer1 { get; set; }
         public virtual AcquirerHostResponse AcquirerHostResponse { get; set; }
+        public virtual AcquirerMerchantCode AcquirerMerchantCode { get; set; }
         public virtual Brand Brand { get; set; }
         public virtual GatewayStatus GatewayStatus { get; set; }
         public virtual PaymentGateway PaymentGateway { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Sale> Sale { get; set; }
     }
 }

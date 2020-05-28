@@ -19,6 +19,7 @@ using ServiceStack.OrmLite;
 using SplitData;
 using SplitService;
 using SplitCommon.Models;
+using System.Data.Entity.Validation;
 
 //using SplitData;
 
@@ -68,6 +69,11 @@ namespace GSurfReader
         }
 
         void Run()
+
+
+
+
+
         {
             //Licensing.RegisterLicense("6813-e1JlZjo2ODEzLE5hbWU6R2l6bWluIGdyb3VwLFR5cGU6SW5kaWUsTWV0YTowLEhhc2g6dEszQ21Uc3FaRjU1enFGT0ppa1g3ZG01Yk1RRm1CL2ZBcnRjaE01ditWOVhHcWRQZGZRVnJjRXVWaDI4dXgrLzJtR3Z0RnFsa1g3RzVjV3h4UmJaZi95Yk14OFpYeFl3UkJSRWhnakE5MndIUmE5M3h5ZlA2YmVJYjdNaW5CS0w1UWdNdnVSTjJVUUtKQ1NMdkhycStjQU5Oa1lKcWlJUnFEb0I4M3huUGJzPSxFeHBpcnk6MjAxOS0xMi0zMH0=");
             //var transactionService = new TransactionService();
@@ -78,7 +84,7 @@ namespace GSurfReader
 
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == CompanyId);
 
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=veripag-split-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=veripag;password=JaiQfOc^yM3p;MultipleActiveResultSets=True;App=GersetService\"";
+            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var db = new SplitData.SplitDataEntities(connectionString);
             db.Database.CommandTimeout = 0;
 
@@ -100,6 +106,10 @@ namespace GSurfReader
                         //{
                         var afiliationGateway = baseDb.AfiliationGateway.FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == CompanyId);
                         var statusResponse = db.AcquirerHostResponse.ToList();
+                        var tronco = db.AcquirerMerchantCode.ToList();
+
+
+
                         //var ids = elements.transacoes.Select(s => s.nsuHost).ToList();
                         var gatewayStatus = db.GatewayStatus.ToList();
                         var saletypes = baseDb.SaleType.ToList();
@@ -118,12 +128,6 @@ namespace GSurfReader
 
                         foreach (var item in elements.transacoes)
                         {
-                            if (item.nsuHost == "000254676430")
-                            {
-                                var teste = "";
-                            }
-
-
                             var dateA = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
 
                             if (!string.IsNullOrEmpty(item.nsuHost) && item.infoTransacao != "Abertura Pdv" && !item.infoTransacao.Contains("Estorno") && dateA.Date == LastDate.Date)
@@ -244,12 +248,19 @@ namespace GSurfReader
                                     continue;
                                 }
 
+                                var troncoFir = tronco.Where(t => t.Logical == item.codLojaSitef && t.Code == item.codEstabelecimento).FirstOrDefault();
+
+                                if (troncoFir == null)
+                                {
+                                    continue;
+                                }
+
                                 var st = ((int)transactionStatus).ToString();
                                 var statusGateway = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == st && s.PaymentGatewayId == GatewayId);
                                 var saletype = saletypes.FirstOrDefault(c => c.Code == productType);
 
-                                var saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
-                                var saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerTransactionKey == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
+                                var saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
+                                var saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId==troncoFir.AcquirerMerchantCodeId && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
 
                                 if (saleGatewayExsts == null && saleExists == null)
                                 {
@@ -279,7 +290,10 @@ namespace GSurfReader
                                         InfoTransaction = $"{item.produto}-{item.infoTransacao}".ToLower(),
                                         Mid = item.idCliente,
                                         Product = item.produto,
-                                        TaxId = item.cnpj
+                                        TaxId = item.cnpj,
+                                        AquirerLogical= item.codLojaSitef,
+                                        AcquirerCode= item.codEstabelecimento,
+                                        AcquirerMerchantCodeId = troncoFir.AcquirerMerchantCodeId
                                     };
 
                                     insertBuck.Add(transaction);
@@ -322,7 +336,7 @@ namespace GSurfReader
                                             SaleOrigemId = null,
                                             SaleTypeId = saletype.SaleTypeId,
                                             StartedAt = cstTime,
-                                            StatusReason = item.codResp,
+                                            StatusReason = !string.IsNullOrEmpty(item.codResp) ? item.codResp : "-",
                                             TerminalNsu = item.nsuSitef,
                                             Tid = "",
                                             Terminal = new TerminalLogical()
@@ -335,8 +349,11 @@ namespace GSurfReader
                                             {
                                                 AcquirerName = acquirerDb.Acquirer.Name
 
-                                            }
-                                        }, GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
+                                            },
+                                            AquirerLogical = troncoFir,
+                                           
+                                        },
+                                        GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
 
                                         if (sale != null)
                                         {
@@ -360,8 +377,8 @@ namespace GSurfReader
 
 
                                     //var transaction = _CacheClient.Get<Transaco>(hashCache);
-                                    var transaction = salesdbList.FirstOrDefault(t => t.AcquirerNsu == item.nsuHost && t.AcquirerNsu == item.nsuHost);
-                                    var saleTrans = salesSdbList.FirstOrDefault(t => t.TerminalNsu == item.nsuSitef && t.AcquirerTransactionKey == item.nsuHost);
+                                    var transaction = salesdbList.FirstOrDefault(t => t.AcquirerNsu == item.nsuHost && t.Nsu == item.nsuSitef );
+                                    var saleTrans = salesSdbList.FirstOrDefault(t => t.TerminalNsu == item.nsuSitef && t.AcquirerTransactionKey == item.nsuHost && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId);
 
                                     //var oldStatus = GetStatus();
                                     var status = GetStatus(item.estado);
@@ -381,22 +398,28 @@ namespace GSurfReader
 
                                                 if (saleTrans != null)
                                                 {
-                                                    saleTrans.SaleStatusId = salstatus;
-
-                                                    #region installments
-
-                                                    var installments = dbSaleInstallment
-                                                        .Where(s => s.SaleId == saleTrans.SaleId).ToList();
-                                                    foreach (var parcel in installments)
+                                                    if (saleTrans.SaleStatusId != 5 && saleTrans.SaleStatusId != 9)
                                                     {
-                                                        parcel.SaleStatusId = salstatus;
+                                                        saleTrans.SaleStatusId = salstatus;
 
-                                                        updateSaleInstallment.Add(parcel);
+                                                        #region installments
+
+                                                        var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
+
+                                                        foreach (var parcel in installments)
+                                                        {
+                                                            if (parcel.SaleStatusId != 5 && parcel.SaleStatusId != 9)
+                                                            {
+                                                                parcel.SaleStatusId = salstatus;
+
+                                                                updateSaleInstallment.Add(parcel);
+                                                            }
+                                                        }
+
+                                                        #endregion
+
+                                                        updateSale.Add(saleTrans);
                                                     }
-
-                                                    #endregion
-
-                                                    updateSale.Add(saleTrans);
                                                 }
 
                                                 insertBuckUpdate.Add(transaction);
@@ -412,8 +435,7 @@ namespace GSurfReader
 
                         foreach (var item in listSale)
                         {
-                            var gatewayTransaction = insertBuck.FirstOrDefault(t =>
-                                t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                            var gatewayTransaction = insertBuck.FirstOrDefault(t => t.AcquirerMerchantCodeId== item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
 
                             item.GatewayTransactionId = gatewayTransaction.GatewayTransactionId;
                         }
@@ -432,6 +454,20 @@ namespace GSurfReader
 
                         Console.WriteLine($"RUN:{CompanyId} -{elements.transacoes.Count}");
                     }
+                    //catch (DbEntityValidationException e)
+                    //{
+                    //    foreach (var eve in e.EntityValidationErrors)
+                    //    {
+                    //        Console.WriteLine("Entidade do tipo \"{0}\" no estado \"{1}\" tem os seguintes erros de validação:",
+                    //            eve.Entry.Entity.GetType().Name, eve.Entry.State);
+                    //        foreach (var ve in eve.ValidationErrors)
+                    //        {
+                    //            Console.WriteLine("- Property: \"{0}\", Erro: \"{1}\"",
+                    //                ve.PropertyName, ve.ErrorMessage);
+                    //        }
+                    //    }
+                    //    throw;
+                    //}
                     catch (Exception ex)
                     {
                         Console.WriteLine(dataBase.Name);
@@ -460,7 +496,7 @@ namespace GSurfReader
 
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == CompanyId);
 
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=veripag-split-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=veripag;password=JaiQfOc^yM3p;MultipleActiveResultSets=True;App=GsurfService\"";
+            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var db = new SplitData.SplitDataEntities(connectionString);
             db.Database.CommandTimeout = 0;
 
@@ -724,9 +760,7 @@ namespace GSurfReader
 
                                         }
                                     },
-                                        GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode),
-                                            Convert.ToInt32(afiliationGateway.DefaultCode)), db,
-                                        afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
+                                        GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
 
                                     if (sale != null)
                                     {
@@ -857,7 +891,7 @@ namespace GSurfReader
                     status = defaultStatusCode;
                     break;
                 case 2:
-                    status = 16;
+                    status = 20;
                     break;
                 case 3:
                     status = 7;

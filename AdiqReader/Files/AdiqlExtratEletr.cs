@@ -38,12 +38,12 @@ namespace AdiqReader.Files
             var affiliationAcquirer = db.AcquirerAffiliation.FirstOrDefault(f => f.Code == Header.Model.IdentificacaoDestinario);
 
             var dataBase = db.Company.FirstOrDefault(c => c.Code == affiliationAcquirer.CompanyId);
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=veripag-split-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=veripag;password=JaiQfOc^yM3p;MultipleActiveResultSets=True;App=AdiqImport\"";
+            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var companyDb = new SplitData.SplitDataEntities(connectionString);
 
             Console.WriteLine("CONCILIANDO - " + dataBase.Name);
 
-            var tipoLiquidacao = Cvs.GroupBy(g => new { g.Model.TipoLancamento }).Select(s => new { s.Key.TipoLancamento, total = s.Count() }).ToList();
+            ///var tipoLiquidacao = Cvs.GroupBy(g => new { g.Model.TipoLancamento }).Select(s => new { s.Key.TipoLancamento, total = s.Count() }).ToList();
 
             var salesNsu = Cvs.Select(s => s.Model.NsuHostTransacao).ToList();
 
@@ -176,13 +176,14 @@ namespace AdiqReader.Files
             listSaleInsert.AddRange(salesAcquirer);
 
 
-            #region Autorização de débito
+                #region Autorização de débito
 
+            
             Console.WriteLine("AUTORIZAÇÃO DE DÉBITO - " + dataBase.Name);
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "1" && c.Model.TipoProduto.SaleTypeId == 1 && c.Model.NumeroParcela == 1).ToList())
             {
-                if (item.Model.NsuHostTransacao == "000020633749")
+                if (item.Model.NsuHostTransacao == "000043689186")
                 {
                     var teste = "";
                 }
@@ -212,7 +213,7 @@ namespace AdiqReader.Files
 
                     #region Autorização
 
-                    if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16)
+                    if (sale.SaleStatusId == 1 || sale.SaleStatusId == 20)
                     {
                         sale.SaleStatusId = 2;
                     }
@@ -238,7 +239,7 @@ namespace AdiqReader.Files
 
                         #region Autorização
 
-                        if (installment.SaleStatusId == 1 || installment.SaleStatusId == 16)
+                        if (installment.SaleStatusId == 1 || installment.SaleStatusId == 20)
                         {
                             installment.SaleStatusId = 2;
                         }
@@ -338,7 +339,7 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "0" && c.Model.TipoProduto.SaleTypeId == 2 && c.Model.NumeroParcela == 1).ToList())
             {
-                if (item.Model.NsuHostTransacao == "000020633749")
+                if (item.Model.NsuHostTransacao == "000043689186")
                 {
                     var teste = "";
                 }
@@ -368,7 +369,7 @@ namespace AdiqReader.Files
 
                     #region Autorização
 
-                    if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16)
+                    if (sale.SaleStatusId == 1 || sale.SaleStatusId == 20)
                     {
                         sale.SaleStatusId = 2;
                     }
@@ -401,7 +402,7 @@ namespace AdiqReader.Files
 
                         #region Autorização
 
-                        if (installment.SaleStatusId == 1 || installment.SaleStatusId == 16)
+                        if (installment.SaleStatusId == 1 || installment.SaleStatusId == 20)
                         {
                             installment.SaleStatusId = 2;
                         }

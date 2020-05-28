@@ -87,6 +87,7 @@ namespace AdiqImporter
                     var fileDecoded = ediAdiq.DecodeFileNew(typeFile, item.InfoFile.Name, reader);
 
                     fileDecoded.Import(baseDb);
+
                 }
             }
         }

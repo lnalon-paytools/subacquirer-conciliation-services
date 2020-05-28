@@ -25,7 +25,6 @@ namespace SplitData
         public int PaymentGatewayId { get; set; }
         public string Name { get; set; }
         public string Code { get; set; }
-        public Nullable<bool> Default { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GatewayStatus> GatewayStatus { get; set; }

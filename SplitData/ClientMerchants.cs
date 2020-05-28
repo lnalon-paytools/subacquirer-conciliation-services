@@ -17,13 +17,16 @@ namespace SplitData
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public ClientMerchants()
         {
-            this.AlertFor = new HashSet<AlertFor>();
             this.AntecipationRequest = new HashSet<AntecipationRequest>();
             this.BoletoNegotiation = new HashSet<BoletoNegotiation>();
             this.CashBackAccountTransactionMerchant = new HashSet<CashBackAccountTransactionMerchant>();
             this.CashBackDailyTransactionByCustomer = new HashSet<CashBackDailyTransactionByCustomer>();
             this.CashbackVoucher = new HashSet<CashbackVoucher>();
+            this.ClientMerchantGroups = new HashSet<ClientMerchantGroups>();
             this.ClientMerchantPartner = new HashSet<ClientMerchantPartner>();
+            this.ClientMerchantPortalUsers = new HashSet<ClientMerchantPortalUsers>();
+            this.ClientMerchantReceivers = new HashSet<ClientMerchantReceivers>();
+            this.ClientMerchantSplitRules = new HashSet<ClientMerchantSplitRules>();
             this.MerchantDocument = new HashSet<MerchantDocument>();
             this.ClientMerchantsAttributes = new HashSet<ClientMerchantsAttributes>();
             this.ClientMerchantsBranch = new HashSet<ClientMerchantsBranch>();
@@ -51,10 +54,10 @@ namespace SplitData
             this.MerchantBankAccount = new HashSet<MerchantBankAccount>();
             this.MerchantCaptureMethod1 = new HashSet<MerchantCaptureMethod>();
             this.MerchantCaptureMethodAntecipation = new HashSet<MerchantCaptureMethodAntecipation>();
+            this.MerchantExtraData = new HashSet<MerchantExtraData>();
             this.MerchantFile = new HashSet<MerchantFile>();
             this.MerchantPayment = new HashSet<MerchantPayment>();
             this.MerchantPaymentFrequency = new HashSet<MerchantPaymentFrequency>();
-            this.MerchantPaymentOperationStatusHistory = new HashSet<MerchantPaymentOperationStatusHistory>();
             this.MobileSimCardHistorical = new HashSet<MobileSimCardHistorical>();
             this.Rental = new HashSet<Rental>();
             this.RentalConfiguration = new HashSet<RentalConfiguration>();
@@ -131,8 +134,8 @@ namespace SplitData
         public string DayOfPaymentCron { get; set; }
         public Nullable<decimal> MinValueLiquidation { get; set; }
         public string RefCode { get; set; }
-        public string LiquidationType { get; set; }
         public string ContractNumber { get; set; }
+        public string LiquidationType { get; set; }
         public Nullable<bool> ShowExtract { get; set; }
         public string PortalAcceptedLocation { get; set; }
         public Nullable<System.DateTime> PortalAcceptedDate { get; set; }
@@ -142,9 +145,12 @@ namespace SplitData
         public string PortalAcceptedTaxId { get; set; }
         public Nullable<bool> PortalAccepted { get; set; }
         public string PortalAcceptedBrowser { get; set; }
+        public Nullable<bool> BlockTaxBankAccount { get; set; }
+        public Nullable<decimal> DefaultValueLiquidation { get; set; }
+        public Nullable<bool> ShowBoleto { get; set; }
+        public Nullable<bool> ShowLogistica { get; set; }
+        public Nullable<decimal> DefaultMinimumTariffAmount { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<AlertFor> AlertFor { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AntecipationRequest> AntecipationRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -156,7 +162,15 @@ namespace SplitData
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CashbackVoucher> CashbackVoucher { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ClientMerchantGroups> ClientMerchantGroups { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ClientMerchantPartner> ClientMerchantPartner { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ClientMerchantPortalUsers> ClientMerchantPortalUsers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ClientMerchantReceivers> ClientMerchantReceivers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ClientMerchantSplitRules> ClientMerchantSplitRules { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantDocument> MerchantDocument { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -214,13 +228,13 @@ namespace SplitData
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantCaptureMethodAntecipation> MerchantCaptureMethodAntecipation { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<MerchantExtraData> MerchantExtraData { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantFile> MerchantFile { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantPayment> MerchantPayment { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantPaymentFrequency> MerchantPaymentFrequency { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<MerchantPaymentOperationStatusHistory> MerchantPaymentOperationStatusHistory { get; set; }
         public virtual Mcc Mcc { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MobileSimCardHistorical> MobileSimCardHistorical { get; set; }
