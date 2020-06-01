@@ -116,27 +116,44 @@ namespace SplitCommon.Services
 
             var capture = db.CaptureMethodTerminals.AsQueryable();
 
-            if (model.AcquirersId != 1)
+
+            if (findWithLoginal && !findWithSerial)
             {
-                if (findWithLoginal)
-                {
-                    capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
-                   
-                }
+                capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
+
             }
             else
+            if (findWithSerial && !findWithLoginal)
             {
-                if (findWithSerial)
-                {
-                    capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
-                }
-
-                //if (findWithLoginal && )
-                //{
-                //    capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
-
-                //}
+                capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber);
             }
+            else
+            if (findWithSerial && findWithLoginal)
+            {
+                capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
+            }
+
+            //if (model.AcquirersId != 1)
+            //{
+            //    if (findWithLoginal)
+            //    {
+            //        capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
+
+            //    }
+            //}
+            //else
+            //{
+            //    if (findWithSerial)
+            //    {
+            //        capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
+            //    }
+
+            //    //if (findWithLoginal && )
+            //    //{
+            //    //    capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
+
+            //    //}
+            //}
 
             var terminal = capture.FirstOrDefault(t => t.Active == true && t.DeactivateDate == null);
 
