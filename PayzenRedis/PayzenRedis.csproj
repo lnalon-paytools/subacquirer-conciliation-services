@@ -106,11 +106,11 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="D:\VeripagCheck\SplitCommon\SplitCommon.csproj">
+    <ProjectReference Include="..\SplitCommon\SplitCommon.csproj">
       <Project>{a206c9b5-c60f-4ffc-9173-f8e11af4845b}</Project>
       <Name>SplitCommon</Name>
     </ProjectReference>
-    <ProjectReference Include="D:\VeripagCheck\SplitData\SplitData.csproj">
+    <ProjectReference Include="..\SplitData\SplitData.csproj">
       <Project>{53fd6ff9-aac7-4804-80d5-5669436e8b38}</Project>
       <Name>SplitData</Name>
     </ProjectReference>

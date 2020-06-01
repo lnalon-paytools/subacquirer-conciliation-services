@@ -430,3 +430,16 @@ G:\bkppppp\OLD_P\VeripagCheck\BaseReader\bin\Debug\BaseReader.Data.dll.config
 G:\bkppppp\OLD_P\VeripagCheck\BaseReader\obj\Debug\BaseReader.csprojAssemblyReference.cache
 G:\bkppppp\OLD_P\VeripagCheck\BaseReader\obj\Debug\BaseReader.csproj.CoreCompileInputs.cache
 G:\bkppppp\OLD_P\VeripagCheck\BaseReader\obj\Debug\BaseReader.csproj.CopyComplete
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\bin\Debug\BaseReader.dll.config
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\bin\Debug\BaseReader.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\bin\Debug\BaseReader.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\bin\Debug\BaseReader.Data.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\bin\Debug\MongoDB.Bson.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\bin\Debug\BaseReader.Data.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\bin\Debug\BaseReader.Data.dll.config
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\bin\Debug\MongoDB.Bson.xml
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\obj\Debug\BaseReader.csprojAssemblyReference.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\obj\Debug\BaseReader.csproj.CoreCompileInputs.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\obj\Debug\BaseReader.csproj.CopyComplete
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\obj\Debug\BaseReader.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader\obj\Debug\BaseReader.pdb

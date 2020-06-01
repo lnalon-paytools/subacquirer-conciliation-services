@@ -12459,8 +12459,8 @@
   "projectFileDependencyGroups": {
     ".NETCoreApp,Version=v2.1": [
       "BaseReader >= 1.0.0",
-      "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj",
-      "D:\\VeripagCheck\\SplitData\\SplitData.csproj",
+      "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitCommon\\SplitCommon.csproj",
+      "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitData\\SplitData.csproj",
       "EntityFramework >= 6.2.0",
       "Microsoft.ApplicationInsights.AspNetCore >= 2.1.1",
       "Microsoft.AspNetCore.App >= 2.1.1",
@@ -12474,27 +12474,20 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Administrator\\.nuget\\packages\\": {},
-    "C:\\Microsoft\\Xamarin\\NuGet\\": {},
-    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
+    "C:\\Users\\Lucas\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj",
+      "projectUniqueName": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenBroadcaster\\Broadcaster.csproj",
       "projectName": "Broadcaster",
-      "projectPath": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj",
-      "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-      "outputPath": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\obj\\",
+      "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenBroadcaster\\Broadcaster.csproj",
+      "packagesPath": "C:\\Users\\Lucas\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenBroadcaster\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Microsoft\\Xamarin\\NuGet\\",
-        "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
-      ],
       "configFilePaths": [
-        "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+        "C:\\Users\\Lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "netcoreapp2.1"
@@ -12506,17 +12499,17 @@
       "frameworks": {
         "netcoreapp2.1": {
           "projectReferences": {
-            "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj": {
-              "projectPath": "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj"
+            "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj": {
+              "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj"
             },
-            "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj": {
-              "projectPath": "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj"
+            "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenRedis\\PayzenRedis.csproj": {
+              "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenRedis\\PayzenRedis.csproj"
             },
-            "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj": {
-              "projectPath": "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj"
+            "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitCommon\\SplitCommon.csproj": {
+              "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitCommon\\SplitCommon.csproj"
             },
-            "D:\\VeripagCheck\\SplitData\\SplitData.csproj": {
-              "projectPath": "D:\\VeripagCheck\\SplitData\\SplitData.csproj"
+            "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitData\\SplitData.csproj": {
+              "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitData\\SplitData.csproj"
             }
           }
         }
@@ -12582,7 +12575,7 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.101\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.201\\RuntimeIdentifierGraph.json"
       }
     }
   },
@@ -12590,8 +12583,8 @@
     {
       "code": "NU1104",
       "level": "Error",
-      "message": "Unable to find project 'D:\\VeripagCheck\\SplitData\\SplitData.csproj'. Check that the project reference is valid and that the project file exists.",
-      "libraryId": "D:\\VeripagCheck\\SplitData\\SplitData.csproj",
+      "message": "Unable to find project 'C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitData\\SplitData.csproj'. Check that the project reference is valid and that the project file exists.",
+      "libraryId": "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitData\\SplitData.csproj",
       "targetGraphs": [
         ".NETCoreApp,Version=v2.1"
       ]
@@ -12599,8 +12592,8 @@
     {
       "code": "NU1104",
       "level": "Error",
-      "message": "Unable to find project 'D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj'. Check that the project reference is valid and that the project file exists.",
-      "libraryId": "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj",
+      "message": "Unable to find project 'C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitCommon\\SplitCommon.csproj'. Check that the project reference is valid and that the project file exists.",
+      "libraryId": "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitCommon\\SplitCommon.csproj",
       "targetGraphs": [
         ".NETCoreApp,Version=v2.1"
       ]

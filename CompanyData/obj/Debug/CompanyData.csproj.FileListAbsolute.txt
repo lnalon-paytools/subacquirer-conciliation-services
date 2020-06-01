@@ -68,3 +68,15 @@ F:\bkppppp\OLD_P\VeripagCheck\CompanyData\obj\Debug\CompanyData.csproj.CoreCompi
 F:\bkppppp\OLD_P\VeripagCheck\CompanyData\obj\Debug\CompanyData.csproj.CopyComplete
 F:\bkppppp\OLD_P\VeripagCheck\CompanyData\obj\Debug\CompanyData.dll
 F:\bkppppp\OLD_P\VeripagCheck\CompanyData\obj\Debug\CompanyData.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\CompanyData.dll.config
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\CompanyData.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\CompanyData.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\EntityFramework.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\EntityFramework.xml
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.csprojAssemblyReference.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.csproj.CoreCompileInputs.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.csproj.CopyComplete
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.pdb

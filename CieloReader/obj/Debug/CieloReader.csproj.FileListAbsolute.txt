@@ -474,3 +474,7 @@ F:\new_ba-ck\e\BKO_NEW\Pagtrue\Source\conciliation\CieloReader\bin\Debug\Z.Entit
 D:\VeripagCheck\CieloReader\obj\Debug\CieloReader.csprojAssemblyReference.cache
 D:\VeripagCheck\CieloReader\obj\Debug\CieloReader.exe
 D:\VeripagCheck\CieloReader\obj\Debug\CieloReader.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CieloReader\obj\Debug\CieloReader.csprojAssemblyReference.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CieloReader\obj\Debug\CieloReader.csproj.CoreCompileInputs.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CieloReader\obj\Debug\CieloReader.exe
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CieloReader\obj\Debug\CieloReader.pdb

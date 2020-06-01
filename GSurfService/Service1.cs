@@ -100,13 +100,16 @@ namespace GSurfService
                     var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).ToList();
                     //var datIni = new DateTime(2020, 03, 21);
                     //var dtHoje = new DateTime(2020, 03, 23);
-                    //var listDate = new List<DateTime>();
+                    var listDate = new List<DateTime>();
 
                     //for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
                     //{
                     //    listDate.Add(datIni.AddDays(i));
                     //}
 
+                    listDate.Add(new DateTime(2020, 05, 27));
+                    listDate.Add(new DateTime(2020, 05, 28));
+                    //listDate.Add(new DateTime(2020, 05, 31));
 
                     //var token = tokens.FirstOrDefault();
 
@@ -116,22 +119,27 @@ namespace GSurfService
 
                     //    _threadProcess.Add(process);
                     //}
-
-                    foreach (var token in tokens)
+                    foreach (var date in listDate)
                     {
-                        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId);
 
-                        _threadProcess.Add(process);
+                        foreach (var token in tokens)
+                        {
+                            var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId,true);
+
+                            _threadProcess.Add(process);
+                            while (_threadProcess.Any(r => r.Running))
+                            {
+                                Console.WriteLine(@"Aguardando process....");
+
+                                System.Threading.Thread.Sleep(15000);
+                            }
+                        }
+
                     }
 
-                    while (_threadProcess.Any(r => r.Running))
-                    {
-                        Console.WriteLine(@"Aguardando process....");
 
-                        System.Threading.Thread.Sleep(150000);
-                    }
 
-                    //Console.WriteLine("Acabou essa merda...");
+                    Console.WriteLine("Acabou essa merda...");
                     //Console.Read();
 
 

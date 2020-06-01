@@ -56,3 +56,15 @@ F:\bkppppp\OLD_P\VeripagCheck\SplitData\obj\Debug\SplitData.pdb
 G:\bkppppp\OLD_P\VeripagCheck\SplitData\obj\Debug\SplitData.csprojAssemblyReference.cache
 G:\bkppppp\OLD_P\VeripagCheck\SplitData\obj\Debug\SplitData.csproj.CoreCompileInputs.cache
 G:\bkppppp\OLD_P\VeripagCheck\SplitData\obj\Debug\SplitData.csproj.CopyComplete
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\SplitData.dll.config
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\SplitData.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\SplitData.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\EntityFramework.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\EntityFramework.SqlServer.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\EntityFramework.xml
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\EntityFramework.SqlServer.xml
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csprojAssemblyReference.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csproj.CoreCompileInputs.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csproj.CopyComplete
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.dll
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.pdb
