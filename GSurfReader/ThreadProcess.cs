@@ -665,8 +665,12 @@ namespace GSurfReader
                             var statusGateway = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == st && s.PaymentGatewayId == GatewayId);
                             var saletype = saletypes.FirstOrDefault(c => c.Code == productType);
 
-                            var saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
-                            var saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
+                            //var saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
+                            var saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AuthorizationNumber == item.codAutorizacao && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
+                            //var saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
+
+                            var aucod = item.codAutorizacao == null ? "-" : item.codAutorizacao;
+                            var saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AuthorizationCode == aucod &&  t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
 
                             if (item.nsuHost == "000044919916")
                             {
@@ -864,9 +868,9 @@ namespace GSurfReader
 
                         if(gatewayTransaction==null)
                         {
-                            
-gatewayTransaction = salesdbList.FirstOrDefault(t =>
-                            t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu && item.AuthorizationCode=="-" ? t.AuthorizationCode == null :   t.AuthorizationCode==item.AuthorizationCode && t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId);
+
+                            gatewayTransaction = salesdbList.FirstOrDefault(t =>
+                                                        t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu && item.AuthorizationCode == "-" ? t.AuthorizationCode == null : t.AuthorizationCode == item.AuthorizationCode);// && t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId);
 
                         }
 

@@ -107,8 +107,9 @@ namespace GSurfService
                     //    listDate.Add(datIni.AddDays(i));
                     //}
 
-                    listDate.Add(new DateTime(2020, 05, 27));
-                    listDate.Add(new DateTime(2020, 05, 28));
+                    listDate.Add(new DateTime(2020, 06, 01));
+                    listDate.Add(new DateTime(2020, 06, 02));
+                    //listDate.Add(new DateTime(2020, 05, 28));
                     //listDate.Add(new DateTime(2020, 05, 31));
 
                     //var token = tokens.FirstOrDefault();
@@ -119,6 +120,8 @@ namespace GSurfService
 
                     //    _threadProcess.Add(process);
                     //}
+
+
                     foreach (var date in listDate)
                     {
 

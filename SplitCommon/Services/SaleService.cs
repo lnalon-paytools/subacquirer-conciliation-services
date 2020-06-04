@@ -60,6 +60,8 @@ namespace SplitCommon.Services
         {
             //var db = new SplitData.SplitDataEntities();
 
+            int? nullInt = null;
+            
             var sale = new Sale
             {
                 TerminalNsu = model.TerminalNsu,
@@ -89,7 +91,7 @@ namespace SplitCommon.Services
                 BrandId = model.BrandId,
                 SaleStatusId = status,
                 
-                AcquirerMerchantCodeId = model.AquirerLogical.AcquirerMerchantCodeId
+                AcquirerMerchantCodeId = model.PaymentGatewayId == 6 ? nullInt : model.AquirerLogical.AcquirerMerchantCodeId
             };
 
             if (!string.IsNullOrEmpty(model.CardNumber))

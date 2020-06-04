@@ -125,8 +125,8 @@ C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\bin\Debug\Mon
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\bin\Debug\MongoDB.Driver.xml
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\bin\Debug\MongoDB.Driver.Core.xml
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\bin\Debug\Newtonsoft.Json.xml
-C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.csprojAssemblyReference.cache
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.csproj.CoreCompileInputs.cache
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.csproj.CopyComplete
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.dll
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.csprojAssemblyReference.cache

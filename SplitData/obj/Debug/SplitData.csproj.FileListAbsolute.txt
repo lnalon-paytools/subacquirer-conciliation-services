@@ -63,8 +63,8 @@ C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\EntityFra
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\EntityFramework.SqlServer.dll
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\EntityFramework.xml
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\bin\Debug\EntityFramework.SqlServer.xml
-C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csprojAssemblyReference.cache
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csproj.CoreCompileInputs.cache
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csproj.CopyComplete
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.dll
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csprojAssemblyReference.cache
