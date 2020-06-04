@@ -37,9 +37,13 @@ namespace PhoebusImport
         public bool Running { get; set; }
         public bool Error { get; set; }
 
+        public bool _retroative { get; set; }
+        public bool _retroativeMinutes { get; set; }
+
+
         public string Str = "";
 
-        public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId)
+        public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId, bool retroative = false, bool retroativeMinutes =false)
         {
             _phoebusApi = phoebusApi;
             CompanyId = companyId;
@@ -47,11 +51,14 @@ namespace PhoebusImport
             LastDate = lastDate;
             RunDate = runDate;
             GatewayId = gatewayId;
-            Thrd = new Thread(this.Run)
-            {
-                Name = companyId
-            };
+            _retroativeMinutes = retroativeMinutes;
 
+
+                Thrd = new Thread(this.Run)
+                {
+                    Name = companyId
+                };
+          
             Running = true;
 
             Thrd.Start();
@@ -90,9 +97,11 @@ namespace PhoebusImport
 
             var elements = ImportPayments(Token, CompanyId, runDate, lastDate.TimeOfDay, runDate.TimeOfDay);
 
-            PendingTransactions(Token, CompanyId, LastDate);
-
-            CalculateWaiting(CompanyId);
+            if (!_retroativeMinutes)
+            {
+                PendingTransactions(Token, CompanyId, LastDate);
+                CalculateWaiting(CompanyId);
+            }
 
             Console.WriteLine($"RUN:{CompanyId} -{elements}");
         }
@@ -644,6 +653,8 @@ namespace PhoebusImport
                             runDate = nowDate;
                         }
 
+                        var last10Min = Convert.ToDateTime(lastRunDate).AddMinutes(-15);
+
                         var gatewayService = new GatewayService();
                         var tokens = gatewayService.GetTokenByGatewayId(GatewayId).ToList();
 
@@ -651,18 +662,42 @@ namespace PhoebusImport
                         {
                             Console.WriteLine($"Company: {token.CompanyId}");
 
-                            var process = new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, GatewayId);
+                            var process = new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, GatewayId,false,false);
 
                             threadProcess.Add(process);
+
+                            while (threadProcess.Any(r => r.Running))
+                            {
+                                System.Threading.Thread.Sleep(15000);
+                            }
+
+                            threadProcess.Remove(process);
+
+                            Console.WriteLine($"Company: {token.CompanyId} - REPROCESS");
+
+                          var  process2 = new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, last10Min, runDate, GatewayId,true, true);
+
+                            threadProcess.Add(process2);
+
+                            while (threadProcess.Any(r => r.Running))
+                            {
+                                System.Threading.Thread.Sleep(15000);
+                            }
+
+                            threadProcess.Remove(process2);
+
+
+
                         }
 
-                        while (threadProcess.Any(r => r.Running))
-                        {
-                            System.Threading.Thread.Sleep(15000);
-                        }
+                        //while (threadProcess.Any(r => r.Running))
+                        //{
+                        //    System.Threading.Thread.Sleep(15000);
+                        //}
 
                         ImporterService.WriteRunDate(Importer.ImporterId, runDate);
                         ImporterService.WriteHistory(Importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
+                        Console.WriteLine($"Proxima execução as: {DateTime.Now.AddMilliseconds(600000)}");
 
                         System.Threading.Thread.Sleep(600000);
                     }

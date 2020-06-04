@@ -494,3 +494,7 @@ F:\new_ba-ck\e\BKO_NEW\Pagtrue\Source\conciliation\CieloImporter\bin\Debug\Z.Ent
 D:\VeripagCheck\CieloImporter\obj\Debug\CieloImporter.csprojAssemblyReference.cache
 D:\VeripagCheck\CieloImporter\obj\Debug\CieloImporter.exe
 D:\VeripagCheck\CieloImporter\obj\Debug\CieloImporter.pdb
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CieloImporter\obj\Debug\CieloImporter.csprojAssemblyReference.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CieloImporter\obj\Debug\CieloImporter.csproj.CoreCompileInputs.cache
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CieloImporter\obj\Debug\CieloImporter.exe
+C:\Users\Lucas\Documents\Source\Repos\conciliation\CieloImporter\obj\Debug\CieloImporter.pdb

@@ -1,31 +1,31 @@
 {
   "format": 1,
   "restore": {
-    "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj": {}
+    "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenBroadcaster\\Broadcaster.csproj": {}
   },
   "projects": {
-    "D:\\OLD_P\\VeripagCheck\\BaseReader.Data\\BaseReader.Data.csproj": {
+    "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader.Data\\BaseReader.Data.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\OLD_P\\VeripagCheck\\BaseReader.Data\\BaseReader.Data.csproj",
+        "projectUniqueName": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader.Data\\BaseReader.Data.csproj",
         "projectName": "BaseReader.Data",
-        "projectPath": "D:\\OLD_P\\VeripagCheck\\BaseReader.Data\\BaseReader.Data.csproj"
+        "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader.Data\\BaseReader.Data.csproj"
       },
       "frameworks": {
         "net452": {}
       }
     },
-    "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj": {
+    "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj",
+        "projectUniqueName": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj",
         "projectName": "BaseReader",
-        "projectPath": "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj",
+        "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj",
         "frameworks": {
           "net461": {
             "projectReferences": {
-              "D:\\OLD_P\\VeripagCheck\\BaseReader.Data\\BaseReader.Data.csproj": {
-                "projectPath": "D:\\OLD_P\\VeripagCheck\\BaseReader.Data\\BaseReader.Data.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader.Data\\BaseReader.Data.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader.Data\\BaseReader.Data.csproj"
               }
             }
           }
@@ -35,23 +35,18 @@
         "net461": {}
       }
     },
-    "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj": {
+    "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenBroadcaster\\Broadcaster.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj",
+        "projectUniqueName": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenBroadcaster\\Broadcaster.csproj",
         "projectName": "Broadcaster",
-        "projectPath": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\Broadcaster.csproj",
-        "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "D:\\OLD_P\\VeripagCheck\\PayzenBroadcaster\\obj\\",
+        "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenBroadcaster\\Broadcaster.csproj",
+        "packagesPath": "C:\\Users\\Lucas\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenBroadcaster\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Microsoft\\Xamarin\\NuGet\\",
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Xamarin.Offline.config"
+          "C:\\Users\\Lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "netcoreapp2.1"
@@ -63,17 +58,17 @@
         "frameworks": {
           "netcoreapp2.1": {
             "projectReferences": {
-              "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj": {
-                "projectPath": "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj"
               },
-              "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj": {
-                "projectPath": "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenRedis\\PayzenRedis.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenRedis\\PayzenRedis.csproj"
               },
-              "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj": {
-                "projectPath": "D:\\VeripagCheck\\SplitCommon\\SplitCommon.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitCommon\\SplitCommon.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitCommon\\SplitCommon.csproj"
               },
-              "D:\\VeripagCheck\\SplitData\\SplitData.csproj": {
-                "projectPath": "D:\\VeripagCheck\\SplitData\\SplitData.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitData\\SplitData.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\VeripagCheck\\SplitData\\SplitData.csproj"
               }
             }
           }
@@ -139,27 +134,27 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.101\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.201\\RuntimeIdentifierGraph.json"
         }
       }
     },
-    "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj": {
+    "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenRedis\\PayzenRedis.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj",
+        "projectUniqueName": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenRedis\\PayzenRedis.csproj",
         "projectName": "PayzenRedis",
-        "projectPath": "D:\\OLD_P\\VeripagCheck\\PayzenRedis\\PayzenRedis.csproj",
+        "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\PayzenRedis\\PayzenRedis.csproj",
         "frameworks": {
           "net472": {
             "projectReferences": {
-              "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj": {
-                "projectPath": "D:\\OLD_P\\VeripagCheck\\BaseReader\\BaseReader.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\BaseReader\\BaseReader.csproj"
               },
-              "D:\\OLD_P\\VeripagCheck\\SplitCommon\\SplitCommon.csproj": {
-                "projectPath": "D:\\OLD_P\\VeripagCheck\\SplitCommon\\SplitCommon.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitCommon\\SplitCommon.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitCommon\\SplitCommon.csproj"
               },
-              "D:\\OLD_P\\VeripagCheck\\SplitData\\SplitData.csproj": {
-                "projectPath": "D:\\OLD_P\\VeripagCheck\\SplitData\\SplitData.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitData\\SplitData.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitData\\SplitData.csproj"
               }
             }
           }
@@ -169,17 +164,17 @@
         "net472": {}
       }
     },
-    "D:\\OLD_P\\VeripagCheck\\SplitCommon\\SplitCommon.csproj": {
+    "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitCommon\\SplitCommon.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\OLD_P\\VeripagCheck\\SplitCommon\\SplitCommon.csproj",
+        "projectUniqueName": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitCommon\\SplitCommon.csproj",
         "projectName": "SplitCommon",
-        "projectPath": "D:\\OLD_P\\VeripagCheck\\SplitCommon\\SplitCommon.csproj",
+        "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitCommon\\SplitCommon.csproj",
         "frameworks": {
           "net461": {
             "projectReferences": {
-              "D:\\OLD_P\\VeripagCheck\\SplitData\\SplitData.csproj": {
-                "projectPath": "D:\\OLD_P\\VeripagCheck\\SplitData\\SplitData.csproj"
+              "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitData\\SplitData.csproj": {
+                "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitData\\SplitData.csproj"
               }
             }
           }
@@ -189,12 +184,12 @@
         "net461": {}
       }
     },
-    "D:\\OLD_P\\VeripagCheck\\SplitData\\SplitData.csproj": {
+    "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitData\\SplitData.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\OLD_P\\VeripagCheck\\SplitData\\SplitData.csproj",
+        "projectUniqueName": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitData\\SplitData.csproj",
         "projectName": "SplitData",
-        "projectPath": "D:\\OLD_P\\VeripagCheck\\SplitData\\SplitData.csproj"
+        "projectPath": "C:\\Users\\Lucas\\Documents\\Source\\Repos\\conciliation\\SplitData\\SplitData.csproj"
       },
       "frameworks": {
         "net461": {}
