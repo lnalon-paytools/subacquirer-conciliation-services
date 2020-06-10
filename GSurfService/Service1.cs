@@ -107,8 +107,8 @@ namespace GSurfService
                     //    listDate.Add(datIni.AddDays(i));
                     //}
 
-                    listDate.Add(new DateTime(2020, 06, 01));
-                    listDate.Add(new DateTime(2020, 06, 02));
+                    //listDate.Add(new DateTime(2020, 06, 01));
+                    listDate.Add(new DateTime(2020, 06, 03));
                     //listDate.Add(new DateTime(2020, 05, 28));
                     //listDate.Add(new DateTime(2020, 05, 31));
 
