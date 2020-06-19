@@ -24,23 +24,12 @@
             <param name="query">The query to get the ObjectQuery from.</param>
             <returns>The ObjectQuery from the query.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.InternalExtensions.GetObjectQuery(System.Linq.IQueryable)">
-            <summary>An IQueryable&lt;TEntity&gt; extension method that get the ObjectQuery from the query.</summary>
-            <param name="query">The query to get the ObjectQuery from.</param>
-            <returns>The ObjectQuery from the query.</returns>
-        </member>
         <member name="M:Z.EntityFramework.Plus.InternalExtensions.SelectByName``1(System.Linq.IQueryable{``0},System.Collections.Generic.List{System.String})">
             <summary>Select from the query all names.</summary>
             <typeparam name="T">Generic type parameter.</typeparam>
             <param name="query">The query to select name from.</param>
             <param name="names">The name to select.</param>
             <returns>An IQueryable with the name selected.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.InternalExtensions.GetObjectQuery``1(System.Linq.IQueryable{``0})">
-            <summary>An IQueryable&lt;TEntity&gt; extension method that get the ObjectQuery from the query.</summary>
-            <typeparam name="T">The type of elements of the query.</typeparam>
-            <param name="query">The query to get the ObjectQuery from.</param>
-            <returns>The ObjectQuery from the query.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.InternalExtensions.CreateStoreCommand(System.Data.Entity.Core.Objects.ObjectContext)">
             <summary>An ObjectContext extension method that creates store command .</summary>
@@ -111,13 +100,20 @@
             <param name="parameterExpression">The parameter @this.</param>
             <returns>The property or field access from the expression.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.InternalExtensions.DeserializeXml``1(System.String)">
-            <summary>
-                A string extension method that deserialize XML.
-            </summary>
-            <typeparam name="T">Generic type parameter.</typeparam>
-            <param name="this">The @this to act on.</param>
-            <returns>A T.</returns>
+        <member name="M:Z.EntityFramework.Plus.PublicInternalExtensions.GetObjectQuery(System.Linq.IQueryable)">
+            <summary>An IQueryable&lt;TEntity&gt; extension method that get the ObjectQuery from the query.</summary>
+            <param name="query">The query to get the ObjectQuery from.</param>
+            <returns>The ObjectQuery from the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.PublicInternalExtensions.GetObjectQuery``1(System.Linq.IQueryable{``0})">
+            <summary>An IQueryable&lt;TEntity&gt; extension method that get the ObjectQuery from the query.</summary>
+            <typeparam name="T">The type of elements of the query.</typeparam>
+            <param name="query">The query to get the ObjectQuery from.</param>
+            <returns>The ObjectQuery from the query.</returns>
+        </member>
+        <member name="P:Z.EntityFramework.Plus.EntityFrameworkPlusManager.IsCommunity">
+            <summary>Gets or sets a value indicating whether the library is in community mode (automatically throw an error for all paid features in EF Extensions and C# Eval Expression).</summary>
+            <value>True if the library is in community mode (automatically throw an error for all paid features in EF Extensions and C# Eval Expression).</value>
         </member>
         <member name="M:Z.EntityFramework.Plus.PropertyOrFieldAccessor.#ctor(System.Collections.ObjectModel.ReadOnlyCollection{System.Reflection.MemberInfo})">
             <summary>Constructor.</summary>
@@ -162,870 +158,6 @@
                 Returns a string that represents the current object.
             </summary>
             <returns>A string that represents the current object.</returns>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Infrastructure.DbModelPlus">
-            <summary>A data Model for the database.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Infrastructure.DbModelPlus.ConceptualModel">
-            <summary>Gets or sets the conceptual model.</summary>
-            <value>The conceptual model.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Infrastructure.DbModelPlus.StoreModel">
-            <summary>Gets or sets the store model.</summary>
-            <value>The store model.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Infrastructure.DbModelPlus.MappingModel">
-            <summary>Gets or sets the mapping model.</summary>
-            <value>The mapping model.</value>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Core.Infrastructure.DbModelPlus.Entity``1">
-            <summary>Gets the entity.</summary>
-            <typeparam name="T">Generic type parameter.</typeparam>
-            <returns>A T.</returns>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Mapping.ComplexPropertyMapping">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ComplexPropertyMapping.ComplexEntityType">
-            <summary>Gets or sets the type of the complex entity.</summary>
-            <value>The type of the complex entity.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ComplexPropertyMapping.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ComplexPropertyMapping.TypeName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the type.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ComplexPropertyMapping.ScalarProperties">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The scalar properties.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ComplexPropertyMapping.ComplexProperties">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The complex properties.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Mapping.ConditionPropertyMapping">
-            <summary>A condition property mapping.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ConditionPropertyMapping.Value">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The value.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ConditionPropertyMapping.ColumnName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the column.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Mapping.EntityContainerMapping">
-            <summary>An entity container mapping.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.EntityContainerMapping.EntitySetMappings">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The entity set mappings.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Mapping.EntitySetMapping">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.EntitySetMapping.ConceptualSet">
-            <summary>Gets or sets the set the conceptual belongs to.</summary>
-            <value>The conceptual set.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.EntitySetMapping.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.EntitySetMapping.EntityTypeMappings">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The entity type mappings.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Mapping.EntityTypeMapping">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.EntityTypeMapping.EntityType">
-            <summary>Gets or sets the type of the entity.</summary>
-            <value>The type of the entity.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.EntityTypeMapping.TypeName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the type.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.EntityTypeMapping.MappingFragment">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The mapping fragment.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Mapping.MappingFragment">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Core.Mapping.MappingFragment.#ctor">
-            <summary>Default constructor.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.MappingFragment.StoreEntitySet">
-            <summary>Gets or sets the set the store entity belongs to.</summary>
-            <value>The store entity set.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.MappingFragment.ScalarAccessors">
-            <summary>Gets or sets the scalar accessors.</summary>
-            <value>The scalar accessors.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.MappingFragment.StoreEntitySetName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the store entity set.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.MappingFragment.ScalarProperties">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The scalar properties.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.MappingFragment.ComplexProperties">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The complex properties.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.MappingFragment.Conditions">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The conditions.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Mapping.ScalarPropertyMapping">
-            <summary>A scalar property mapping.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ScalarPropertyMapping.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.ScalarPropertyMapping.ColumnName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the column.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.Mapping.SchemaMapping">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.Mapping.SchemaMapping.EntityContainerMappings">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399202(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The entity container mapping.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainer">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainer.Index_EntitySets_Name">
-            <summary>Gets or sets the name of the index entity sets.</summary>
-            <value>The name of the index entity sets.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainer.EntitySets">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The entity sets.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.EntityType">
-            <summary>Gets or sets the type of the entity.</summary>
-            <value>The type of the entity.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.IsTPC">
-            <summary>Gets or sets a value indicating whether this object is tpc.</summary>
-            <value>true if this object is tpc, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.IsTPH">
-            <summary>Gets or sets a value indicating whether this object is tph.</summary>
-            <value>true if this object is tph, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.IsTPT">
-            <summary>Gets or sets a value indicating whether this object is tpt.</summary>
-            <value>true if this object is tpt, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.EntitySetMapping">
-            <summary>Gets or sets the entity set mapping.</summary>
-            <value>The entity set mapping.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.EntityTypeName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the entity type.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.Schema">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The schema.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityContainerEntitySet.Table">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The table.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityKeyElement">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.EntityKeyElement.PropertyRefs">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The property references.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.ParentEntity">
-            <summary>Gets or sets the parent entity.</summary>
-            <value>The parent entity.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.IsConcurrency">
-            <summary>Gets or sets the is concurrency.</summary>
-            <value>The is concurrency.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.IsComplex">
-            <summary>Gets or sets a value indicating whether this object is complex.</summary>
-            <value>true if this object is complex, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.ComplexType">
-            <summary>Gets or sets the type of the complex.</summary>
-            <value>The type of the complex.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.IsEnum">
-            <summary>Gets or sets a value indicating whether this object is enum.</summary>
-            <value>true if this object is enum, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.EnumType">
-            <summary>Gets or sets the type of the enum.</summary>
-            <value>The type of the enum.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.Type">
-            <summary>Gets or sets the type.</summary>
-            <value>The type.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.IsPrimaryKey">
-            <summary>Gets or sets a value indicating whether this object is primary key.</summary>
-            <value>true if this object is primary key, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.IsComputed">
-            <summary>Gets or sets a value indicating whether this object is computed.</summary>
-            <value>true if this object is computed, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.TypeName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the type.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.Nullable">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>true if nullable, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.StoreGeneratedPattern">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The store generated pattern.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.Unicode">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>true if unicode, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.FixedLength">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>true if fixed length, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.MaxLength">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The length of the maximum.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.Precision">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The precision.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.Scale">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The scale.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Property.ConcurrencyMode">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The concurrency mode.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.PropertyRefElement">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.PropertyRefElement.Property">
-            <summary>Gets or sets the property.</summary>
-            <value>The property.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.PropertyRefElement.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema">
-            <summary>A schema.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema.Index_ComplexTypes_Name">
-            <summary>Gets or sets the name of the index complex types.</summary>
-            <value>The name of the index complex types.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema.Index_EntityTypes_Name">
-            <summary>Gets or sets the name of the index entity types.</summary>
-            <value>The name of the index entity types.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema.Index_EnumTypes_Name">
-            <summary>Gets or sets the name of the index enum types.</summary>
-            <value>The name of the index enum types.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema.Alias">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The alias.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema.EntityTypes">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>A list of types of the entities.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema.ComplexTypes">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>A list of types of the complexes.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema.EnumTypes">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>A list of types of the enums.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Schema.EntityContainers">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The entity container.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.IsTPC">
-            <summary>Gets or sets a value indicating whether this object is tpc.</summary>
-            <value>true if this object is tpc, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.IsTPT">
-            <summary>Gets or sets a value indicating whether this object is tpt.</summary>
-            <value>true if this object is tpt, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.IsTPH">
-            <summary>Gets or sets a value indicating whether this object is tph.</summary>
-            <value>true if this object is tph, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.Index_Properties_Name">
-            <summary>Gets or sets the name of the index properties.</summary>
-            <value>The name of the index properties.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.EntityTypeMapping">
-            <summary>Gets or sets the entity type mapping.</summary>
-            <value>The entity type mapping.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.EntitySet">
-            <summary>Gets or sets the set the entity belongs to.</summary>
-            <value>The entity set.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.GenericEntitySetMapping">
-            <summary>Gets or sets the generic entity set mapping.</summary>
-            <value>The generic entity set mapping.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.BaseType">
-            <summary>Gets or sets the type of the base.</summary>
-            <value>The type of the base.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.Key">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The key.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.Properties">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The properties.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType.BaseTypeName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the base type.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType`1">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType`1.Info">
-            <summary>Gets or sets the entity.</summary>
-            <value>The entity.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumMember">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumMember.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumMember.Value">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The value.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumType">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumType.Type">
-            <summary>Gets or sets the type.</summary>
-            <value>The type.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumType.Name">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumType.IsFlags">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>true if this object is flags, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumType.UnderlyingTypeName">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The name of the underlying type.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEnumType.Members">
-            <summary>
-                Please visit the
-                <see href="http://msdn.microsoft.com/en-us/library/vstudio/bb399292(v=vs.100).aspx">
-                    Microsoft documentation
-                </see>
-                for more detail.
-            </summary>
-            <value>The members.</value>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.Utility.CreateGetFunc(System.Type,System.String)">
-            <summary>
-                Creates get function.
-            </summary>
-            <param name="type">The type.</param>
-            <param name="propertyName">Name of the property.</param>
-            <returns>The new get function.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Model.GetCodeFirstModel(System.Data.Entity.DbContext)">
-            <summary>
-                A DbContext extension method that gets database first model.
-            </summary>
-            <param name="context">The @this to act on.</param>
-            <returns>The database first model.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Model.GetConceptualModelString(System.Data.Entity.DbContext,System.String)">
-            <summary>
-                A DbContext extension method that gets conceptual model string.
-            </summary>
-            <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
-            <param name="this">The @this to act on.</param>
-            <returns>The conceptual model string.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Model.GetDatabaseFirst(System.Data.Entity.DbContext)">
-            <summary>
-                A DbContext extension method that gets database first model.
-            </summary>
-            <param name="context">The @this to act on.</param>
-            <returns>The database first model.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Model.GetMappingModelString(System.Data.Entity.DbContext,System.String)">
-            <summary>
-                A DbContext extension method that gets mapping model string.
-            </summary>
-            <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
-            <param name="this">The @this to act on.</param>
-            <returns>The mapping model string.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Model.GetModelName(System.Data.Entity.DbContext)">
-            <summary>
-                A DbContext extension method that gets model name.
-            </summary>
-            <param name="this">The @this to act on.</param>
-            <returns>The model name.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Model.GetModelNames(System.Data.Entity.DbContext)">
-            <summary>
-                A DbContext extension method that gets model name.
-            </summary>
-            <param name="this">The @this to act on.</param>
-            <returns>The model name.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Model.GetModelXDocument(System.Data.Entity.DbContext)">
-            <summary>
-                A DbContext extension method that gets model x coordinate document.
-            </summary>
-            <param name="db">The db to act on.</param>
-            <returns>The model x coordinate document.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.Internal.Model.GetStorageModelString(System.Data.Entity.DbContext,System.String)">
-            <summary>
-                A DbContext extension method that gets storage model string.
-            </summary>
-            <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
-            <param name="this">The @this to act on.</param>
-            <returns>The storage model string.</returns>
         </member>
         <member name="T:Z.EntityFramework.Plus.Audit">
             <summary>An audit.</summary>
@@ -1092,7 +224,7 @@
             <param name="audit">The audit to use to add changes made to the context.</param>
             <param name="entry">The entry.</param>
             <param name="objectStateEntry">The object state entry.</param>
-            <param name="orginalRecord">The orginal record.</param>
+            <param name="orginalRecord">The original record.</param>
             <param name="currentRecord">The current record.</param>
             <param name="prefix">The prefix.</param>
         </member>
@@ -1165,6 +297,10 @@
             <summary>Gets or sets a value indicating whether the ignore entity soft deleted.</summary>
             <value>true if ignore entity soft deleted, false if not.</value>
         </member>
+        <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnoreEntityAddedDefaultValue">
+            <summary>Gets or sets if default value should be considered as null.</summary>
+            <value>true if default value should be considered as null.</value>
+        </member>
         <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnoreRelationshipAdded">
             <summary>Gets or sets a value indicating whether the association with Added state are audited.</summary>
             <value>true if association with Added state are audited, false if not.</value>
@@ -1176,6 +312,14 @@
         <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnorePropertyUnchanged">
             <summary>Gets or sets a value indicating whether all unchanged property of a modified entity are audited.</summary>
             <value>true if unchanged property of a modified entity are audited, false if not.</value>
+        </member>
+        <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnorePropertyAdded">
+            <summary>Gets or sets a value indicating whether the property for entity with Added state are audited.</summary>
+            <value>true if the property for entity with Added state are audited, false if not.</value>
+        </member>
+        <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnoreEntityUnchanged">
+            <summary>Gets or sets a value indicating whether an entity with no modified property is audited.</summary>
+            <value>true if an entity with no modified property should be ignored.</value>
         </member>
         <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IsAuditedDictionary">
             <summary>Gets or sets a dictionary indicating if an entity type or a property name is audited.</summary>
@@ -1198,6 +342,10 @@
             Gets or sets a value indicating whether the exclude relationship if one excluded.
             </summary>
             <value>True if exclude relationship if one excluded, false if not.</value>
+        </member>
+        <member name="P:Z.EntityFramework.Plus.AuditConfiguration.UseUtcDateTime">
+            <summary>Gets or sets a value determining if Coordinated Universal Time (UTC) should be used instead of local time.</summary>
+            <value>true if UTC, false if local</value>
         </member>
         <member name="P:Z.EntityFramework.Plus.AuditConfiguration.UseNullForDBNullValue">
             <summary>
@@ -1347,7 +495,7 @@
             <value>Describes who created this object.</value>
         </member>
         <member name="P:Z.EntityFramework.Plus.AuditEntry.CreatedDate">
-            <summary>Gets or sets the the date of the changes.</summary>
+            <summary>Gets or sets the date of the changes.</summary>
             <value>The date of the changes.</value>
         </member>
         <member name="P:Z.EntityFramework.Plus.AuditEntry.DelayedKey">
@@ -1495,61 +643,6 @@
                 to the underlying database
             </returns>
         </member>
-        <member name="T:Z.EntityFramework.Plus.BatchDelete">
-            <summary>Class to batch delete.</summary>
-        </member>
-        <member name="F:Z.EntityFramework.Plus.BatchDelete.CommandTextTemplate">
-            <summary>The command text template.</summary>
-        </member>
-        <member name="F:Z.EntityFramework.Plus.BatchDelete.CommandTextPostgreSQLTemplate">
-            <summary>The command text postgre SQL template.</summary>
-        </member>
-        <member name="F:Z.EntityFramework.Plus.BatchDelete.CommandTextTemplate_MySql">
-            <summary>The command text MySQL template.</summary>
-        </member>
-        <member name="F:Z.EntityFramework.Plus.BatchDelete.CommandTextTemplate_Hana">
-            <summary>The command text Hana template.</summary>
-        </member>
-        <member name="F:Z.EntityFramework.Plus.BatchDelete.CommandTextWhileTemplate">
-            <summary>The command text template with WHILE loop.</summary>
-        </member>
-        <member name="F:Z.EntityFramework.Plus.BatchDelete.CommandTextWhileDelayTemplate">
-            <summary>The command text template with DELAY and WHILE loop</summary>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.BatchDelete.#ctor">
-            <summary>Default constructor.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchDelete.BatchSize">
-            <summary>Gets or sets the size of the batch.</summary>
-            <value>The size of the batch.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchDelete.BatchDelayInterval">
-            <summary>Gets or sets the batch delay interval in milliseconds (The wait time between batch).</summary>
-            <value>The batch delay interval in milliseconds (The wait time between batch).</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchDelete.UseTableLock">
-            <summary>Gets or sets a value indicating whether the query use table lock.</summary>
-            <value>True if use table lock, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchDelete.Executing">
-            <summary>Gets or sets the DbCommand before being executed.</summary>
-            <value>The DbCommand before being executed.</value>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.BatchDelete.Execute``1(System.Linq.IQueryable{``0})">
-            <summary>Executes the batch delete operation.</summary>
-            <typeparam name="T">The type of elements of the query.</typeparam>
-            <param name="query">The query used to execute the batch operation.</param>
-            <returns>The number of rows affected.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.BatchDelete.CreateCommand``1(System.Data.Entity.Core.Objects.ObjectQuery,Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType{``0})">
-            <summary>Creates a command to execute the batch operation.</summary>
-            <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
-            <typeparam name="T">Generic type parameter.</typeparam>
-            <param name="query">The query.</param>
-            <param name="entity">The schema entity.</param>
-            <param name="visitor">The visitor.</param>
-            <returns>The new command to execute the batch operation.</returns>
-        </member>
         <member name="T:Z.EntityFramework.Plus.BatchDeleteManager">
             <summary>Manage EF+ Batch Delete Configuration.</summary>
         </member>
@@ -1557,36 +650,15 @@
             <summary>Gets or sets the batch delete builder to change default configuration.</summary>
             <value>The batch delete builder to change default configuration.</value>
         </member>
+        <member name="P:Z.EntityFramework.Plus.BatchDeleteManager.UseMySqlSchema">
+            <summary>Gets or sets a value indicating whether this object use schema for MySQL provider.</summary>
+            <value>True if use schema for MySQL provider, false if not.</value>
+        </member>
         <member name="P:Z.EntityFramework.Plus.BatchDeleteManager.IsInMemoryQuery">
             <summary>
             Gets or sets a value indicating whether this object is in memory query.
             </summary>
             <value>True if this object is in memory query, false if not.</value>
-        </member>
-        <member name="T:Z.EntityFramework.Plus.BatchDeleteVisitor">
-            <summary>A batch delete visitor.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchDeleteVisitor.HasOrderBy">
-            <summary>Gets or sets a value indicating whether the expression contains an OrderBy method.</summary>
-            <value>true if the expression contains an OrderBy metho has order by, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchDeleteVisitor.HasSkip">
-            <summary>Gets or sets a value indicating whether the expression contains an Skip method.</summary>
-            <value>true if the expression contains an Skip metho has order by, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchDeleteVisitor.HasTake">
-            <summary>Gets or sets a value indicating whether the expression contains an Take method.</summary>
-            <value>true if the expression contains an Take metho has order by, false if not.</value>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.BatchDeleteVisitor.VisitMethodCall(System.Linq.Expressions.MethodCallExpression)">
-            <summary>
-                Visits the children of the <see cref="T:System.Linq.Expressions.MethodCallExpression" />.
-            </summary>
-            <param name="node">The expression to visit.</param>
-            <returns>
-                The modified expression, if it or any subexpression was modified; otherwise, returns the
-                original expression.
-            </returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.BatchDeleteExtensions.Delete``1(System.Linq.IQueryable{``0})">
             <summary>
@@ -1597,7 +669,7 @@
             <param name="query">The query to delete rows from without retrieving entities.</param>
             <returns>The number of rows affected.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.BatchDeleteExtensions.Delete``1(System.Linq.IQueryable{``0},System.Action{Z.EntityFramework.Plus.BatchDelete})">
+        <member name="M:Z.EntityFramework.Plus.BatchDeleteExtensions.Delete``1(System.Linq.IQueryable{``0},System.Action{Z.EntityFramework.Extensions.BatchDelete})">
             <summary>
                 An IQueryable&lt;T&gt; extension method that deletes all rows from the query without
                 retrieving entities.
@@ -1617,7 +689,7 @@
             <param name="cancellationToken">The cancellation token.</param>
             <returns>A task with the number of rows affected.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.BatchDeleteExtensions.DeleteAsync``1(System.Linq.IQueryable{``0},System.Action{Z.EntityFramework.Plus.BatchDelete},System.Threading.CancellationToken)">
+        <member name="M:Z.EntityFramework.Plus.BatchDeleteExtensions.DeleteAsync``1(System.Linq.IQueryable{``0},System.Action{Z.EntityFramework.Extensions.BatchDelete},System.Threading.CancellationToken)">
             <summary>
                 An IQueryable&lt;T&gt; extension method that deletes all rows from the query without
                 retrieving entities.
@@ -1628,33 +700,6 @@
             <param name="cancellationToken">The cancellation token.</param>
             <returns>A task with the number of rows affected.</returns>
         </member>
-        <member name="T:Z.EntityFramework.Plus.BatchUpdate">
-            <summary>Class to batch delete.</summary>
-        </member>
-        <member name="F:Z.EntityFramework.Plus.BatchUpdate.CommandTextTemplate">
-            <summary>The command text template.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchUpdate.Executing">
-            <summary>Gets or sets the DbCommand before being executed.</summary>
-            <value>The DbCommand before being executed.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchUpdate.UseTableLock">
-            <summary>Gets or sets a value indicating whether the query use table lock.</summary>
-            <value>True if use table lock, false if not.</value>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.BatchUpdate.Execute``1(System.Linq.IQueryable{``0},System.Linq.Expressions.Expression{System.Func{``0,``0}})">
-            <summary>Executes the batch delete operation.</summary>
-            <typeparam name="T">The type of elements of the query.</typeparam>
-            <param name="query">The query used to execute the batch operation.</param>
-            <param name="updateFactory">The update factory.</param>
-            <returns>The number of rows affected.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.BatchUpdate.CreateCommand``1(System.Data.Entity.Core.Objects.ObjectQuery,Z.EntityFramework.Plus.Internal.Core.SchemaObjectModel.SchemaEntityType{``0},System.Collections.Generic.List{System.Tuple{System.String,System.Object}})">
-            <summary>Creates a command to execute the batch operation.</summary>
-            <param name="query">The query.</param>
-            <param name="entity">The schema entity.</param>
-            <returns>The new command to execute the batch operation.</returns>
-        </member>
         <member name="T:Z.EntityFramework.Plus.BatchUpdateManager">
             <summary>Manage EF+ Batch Update Configuration.</summary>
         </member>
@@ -1662,28 +707,19 @@
             <summary>Gets or sets the batch update builder to change default configuration.</summary>
             <value>The batch update builder to change default configuration.</value>
         </member>
+        <member name="P:Z.EntityFramework.Plus.BatchUpdateManager.UseMySqlSchema">
+            <summary>Gets or sets a value indicating whether this object use schema for MySQL provider.</summary>
+            <value>True if use schema for MySQL provider, false if not.</value>
+        </member>
         <member name="P:Z.EntityFramework.Plus.BatchUpdateManager.IsInMemoryQuery">
             <summary>
             Gets or sets a value indicating whether this object is in memory query.
             </summary>
             <value>True if this object is in memory query, false if not.</value>
         </member>
-        <member name="T:Z.EntityFramework.Plus.BatchUpdateVisitor">
-            <summary>A batch update visitor.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Plus.BatchUpdateVisitor.HasOrderBy">
-            <summary>Gets or sets a value indicating whether the expression contains an OrderBy method.</summary>
-            <value>true if the expression contains an OrderBy metho has order by, false if not.</value>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.BatchUpdateVisitor.VisitMethodCall(System.Linq.Expressions.MethodCallExpression)">
-            <summary>
-                Visits the children of the <see cref="T:System.Linq.Expressions.MethodCallExpression" />.
-            </summary>
-            <param name="node">The expression to visit.</param>
-            <returns>
-                The modified expression, if it or any subexpression was modified; otherwise, returns the
-                original expression.
-            </returns>
+        <member name="M:Z.EntityFramework.Plus.BatchUpdateManager.Hook``1(System.Linq.Expressions.Expression{System.Func{``0,``0}})">
+            <summary>Adds a hook that will always happen when the BatchUpdate will be called for a specific type.</summary>
+            <param name="hook">The hook.</param>
         </member>
         <member name="M:Z.EntityFramework.Plus.BatchUpdateExtensions.Update``1(System.Linq.IQueryable{``0},System.Linq.Expressions.Expression{System.Func{``0,``0}})">
             <summary>
@@ -1695,7 +731,7 @@
             <param name="updateFactory">The update expression.</param>
             <returns>The number of rows affected.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.BatchUpdateExtensions.Update``1(System.Linq.IQueryable{``0},System.Linq.Expressions.Expression{System.Func{``0,``0}},System.Action{Z.EntityFramework.Plus.BatchUpdate})">
+        <member name="M:Z.EntityFramework.Plus.BatchUpdateExtensions.Update``1(System.Linq.IQueryable{``0},System.Linq.Expressions.Expression{System.Func{``0,``0}},System.Action{Z.EntityFramework.Extensions.BatchUpdate})">
             <summary>
                 An IQueryable&lt;T&gt; extension method that updates all rows from the query using an
                 expression without retrieving entities.
@@ -1717,7 +753,7 @@
             <param name="cancellationToken">The cancellation token.</param>
             <returns>A task with the number of rows affected.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.BatchUpdateExtensions.UpdateAsync``1(System.Linq.IQueryable{``0},System.Linq.Expressions.Expression{System.Func{``0,``0}},System.Action{Z.EntityFramework.Plus.BatchUpdate},System.Threading.CancellationToken)">
+        <member name="M:Z.EntityFramework.Plus.BatchUpdateExtensions.UpdateAsync``1(System.Linq.IQueryable{``0},System.Linq.Expressions.Expression{System.Func{``0,``0}},System.Action{Z.EntityFramework.Extensions.BatchUpdate},System.Threading.CancellationToken)">
             <summary>
                 An IQueryable&lt;T&gt; extension method that updates all rows from the query using an
                 expression  without retrieving entities.
@@ -1728,6 +764,70 @@
             <param name="batchUpdateBuilder">The batch delete builder to change default configuration.</param>
             <param name="cancellationToken">The cancellation token.</param>
             <returns>A task with the number of rows affected.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbRawSqlQuery{``0},System.Runtime.Caching.CacheItemPolicy,System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="policy">The eviction details for the cached result.</param>
+            <param name="tags">(Optional) The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbRawSqlQuery{``0},System.DateTimeOffset,System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="absoluteExpiration">The fixed date and time at which the cache entry will expire.</param>
+            <param name="tags">(Optional) The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbRawSqlQuery{``0},System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="tags">The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbSqlQuery{``0},System.Runtime.Caching.CacheItemPolicy,System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="policy">The eviction details for the cached result.</param>
+            <param name="tags">(Optional) The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbSqlQuery{``0},System.DateTimeOffset,System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="absoluteExpiration">The fixed date and time at which the cache entry will expire.</param>
+            <param name="tags">(Optional) The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbSqlQuery{``0},System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="tags">The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Linq.IQueryable{``0},System.Runtime.Caching.CacheItemPolicy,System.String[])">
             <summary>
@@ -2081,31 +1181,31 @@
             <param name="tags">A variable-length parameters list containing tags to create the cache key.</param>
             <returns>The cache key used to cache or retrieve a query from the QueryCacheManager.</returns>
         </member>
-        <member name="T:Z.EntityFramework.Plus.RedisObjectCacheBeta">
+        <member name="T:Z.EntityFramework.Plus.RedisObjectCache">
             <summary>The redis object cache.</summary>
         </member>
-        <member name="F:Z.EntityFramework.Plus.RedisObjectCacheBeta._deserializeCachedObject">
+        <member name="F:Z.EntityFramework.Plus.RedisObjectCache._deserializeCachedObject">
             <summary>The deserialize cached object.</summary>
         </member>
-        <member name="F:Z.EntityFramework.Plus.RedisObjectCacheBeta._redisDatabase">
+        <member name="F:Z.EntityFramework.Plus.RedisObjectCache._redisDatabase">
             <summary>The redis database.</summary>
         </member>
-        <member name="F:Z.EntityFramework.Plus.RedisObjectCacheBeta._serializeCachedObject">
+        <member name="F:Z.EntityFramework.Plus.RedisObjectCache._serializeCachedObject">
             <summary>The serialize cached object.</summary>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.#ctor(System.Object,System.Func{System.Object,System.String},System.Func{System.Type,System.String,System.Object})">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.#ctor(System.Object,System.Func{System.Object,System.String},System.Func{System.Type,System.String,System.Object})">
             <summary>Constructor.</summary>
             <param name="redisDatabase">The redis database.</param>
             <param name="serializeCachedObject">The serialize cached object.</param>
             <param name="deserializeCachedObject">The deserialize cached object.</param>
         </member>
-        <member name="P:Z.EntityFramework.Plus.RedisObjectCacheBeta.DefaultCacheCapabilities">
+        <member name="P:Z.EntityFramework.Plus.RedisObjectCache.DefaultCacheCapabilities">
             <inheritdoc/>
         </member>
-        <member name="P:Z.EntityFramework.Plus.RedisObjectCacheBeta.Name">
+        <member name="P:Z.EntityFramework.Plus.RedisObjectCache.Name">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.AddOrGetExisting(System.String,System.Object,System.DateTimeOffset,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.AddOrGetExisting(System.String,System.Object,System.DateTimeOffset,System.String)">
             <summary>Adds an or get existing.</summary>
             <param name="key">The key.</param>
             <param name="value">The value.</param>
@@ -2113,7 +1213,7 @@
             <param name="regionName">(Optional) Name of the region.</param>
             <returns>An object.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.AddOrGetExisting(System.String,System.Object,System.Runtime.Caching.CacheItemPolicy,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.AddOrGetExisting(System.String,System.Object,System.Runtime.Caching.CacheItemPolicy,System.String)">
             <summary>Adds an or get existing.</summary>
             <param name="key">The key.</param>
             <param name="value">The value.</param>
@@ -2121,7 +1221,7 @@
             <param name="regionName">(Optional) Name of the region.</param>
             <returns>An object.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Get(System.String,System.Type,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Get(System.String,System.Type,System.String)">
             <summary>Gets.</summary>
             <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
             <param name="key">The key.</param>
@@ -2129,7 +1229,7 @@
             <param name="regionName">(Optional) Name of the region.</param>
             <returns>An object.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.InternalRedisDatabaseAdd(System.String,System.Object,System.TimeSpan)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.InternalRedisDatabaseAdd(System.String,System.Object,System.TimeSpan)">
             <summary>Internal redis database add.</summary>
             <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
             <param name="key">The key.</param>
@@ -2137,7 +1237,7 @@
             <param name="timeSpan">The time span.</param>
             <returns>An object.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.ValidatePolicy(System.Runtime.Caching.CacheItemPolicy)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.ValidatePolicy(System.Runtime.Caching.CacheItemPolicy)">
             <summary>Validates the policy described by policy.</summary>
             <exception cref="T:System.NotSupportedException">Thrown when the requested operation is not supported.</exception>
             <exception cref="T:System.ArgumentException">
@@ -2150,43 +1250,43 @@
             </exception>
             <param name="policy">The policy.</param>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.AddOrGetExisting(System.Runtime.Caching.CacheItem,System.Runtime.Caching.CacheItemPolicy)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.AddOrGetExisting(System.Runtime.Caching.CacheItem,System.Runtime.Caching.CacheItemPolicy)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Get(System.String,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Get(System.String,System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.GetCacheItem(System.String,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.GetCacheItem(System.String,System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Set(System.String,System.Object,System.DateTimeOffset,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Set(System.String,System.Object,System.DateTimeOffset,System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Set(System.Runtime.Caching.CacheItem,System.Runtime.Caching.CacheItemPolicy)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Set(System.Runtime.Caching.CacheItem,System.Runtime.Caching.CacheItemPolicy)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Set(System.String,System.Object,System.Runtime.Caching.CacheItemPolicy,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Set(System.String,System.Object,System.Runtime.Caching.CacheItemPolicy,System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Remove(System.String,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Remove(System.String,System.String)">
             <inheritdoc/>
         </member>
-        <member name="P:Z.EntityFramework.Plus.RedisObjectCacheBeta.Item(System.String)">
+        <member name="P:Z.EntityFramework.Plus.RedisObjectCache.Item(System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.CreateCacheEntryChangeMonitor(System.Collections.Generic.IEnumerable{System.String},System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.CreateCacheEntryChangeMonitor(System.Collections.Generic.IEnumerable{System.String},System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.GetCount(System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.GetCount(System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.GetEnumerator">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.GetEnumerator">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.GetValues(System.Collections.Generic.IEnumerable{System.String},System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.GetValues(System.Collections.Generic.IEnumerable{System.String},System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Contains(System.String,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Contains(System.String,System.String)">
             <inheritdoc/>
         </member>
         <member name="T:Z.EntityFramework.Plus.QueryDeferred`1">
@@ -2211,13 +1311,13 @@
             <returns>The result of the deferred expression executed.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryDeferred`1.ExecuteAsync">
-            <summary>Execute asynchrounously the deferred expression and return the result.</summary>
-            <returns>The result of the deferred expression executed asynchrounously.</returns>
+            <summary>Execute asynchronously the deferred expression and return the result.</summary>
+            <returns>The result of the deferred expression executed asynchronously.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryDeferred`1.ExecuteAsync(System.Threading.CancellationToken)">
-            <summary>Execute asynchrounously the deferred expression and return the result.</summary>
+            <summary>Execute asynchronously the deferred expression and return the result.</summary>
             <param name="cancellationToken">The cancellation token.</param>
-            <returns>The result of the deferred expression executed asynchrounously.</returns>
+            <returns>The result of the deferred expression executed asynchronously.</returns>
         </member>
         <member name="T:Z.EntityFramework.Plus.BaseQueryFilterInterceptor">
             <summary>A base class for query filter.</summary>
@@ -2250,7 +1350,7 @@
             <summary>Disables this filter.</summary>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryFilterInterceptor.Disable``1">
-            <summary>Disables this filter on the speficied type.</summary>
+            <summary>Disables this filter on the specified type.</summary>
             <typeparam name="TType">Type of the element to disable the filter on.</typeparam>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryFilterInterceptor.Disable(System.Type[])">
@@ -2261,7 +1361,7 @@
             <summary>Enables this filter.</summary>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryFilterInterceptor.Enable``1">
-            <summary>Enables this filter on the speficied type.</summary>
+            <summary>Enables this filter on the specified type.</summary>
             <typeparam name="TType">Type of the element to enable the filter on.</typeparam>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryFilterInterceptor.Enable(System.Type[])">
@@ -2285,9 +1385,9 @@
             </summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="context">The context to filter.</param>
-            <param name="queryFilter">The query filter to apply to the the context.</param>
+            <param name="queryFilter">The query filter to apply to the context.</param>
             <param name="isEnabled">true if the filter is enabled.</param>
-            <returns>The filter created and added to the the context.</returns>
+            <returns>The filter created and added to the context.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryInterceptorFilterExtensions.Filter``1(System.Data.Entity.DbContext,System.Object,System.Func{System.Linq.IQueryable{``0},System.Linq.IQueryable{``0}},System.Boolean)">
             <summary>
@@ -2296,15 +1396,15 @@
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="context">The context filtered.</param>
             <param name="key">The filter key associated to the filter.</param>
-            <param name="queryFilter">The query filter to apply to the the context.</param>
+            <param name="queryFilter">The query filter to apply to the context.</param>
             <param name="isEnabled">true if the filter is enabled.</param>
-            <returns>The filter created and added to the the context.</returns>
+            <returns>The filter created and added to the context.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.QueryInterceptorFilterExtensions.AsNoFilter``1(System.Data.Entity.IDbSet{``0})">
-            <summary>Return the orginal query before the context was filtered.</summary>
+        <member name="M:Z.EntityFramework.Plus.QueryInterceptorFilterExtensions.AsNoFilter``1(System.Linq.IQueryable{``0})">
+            <summary>Return the original query before the context was filtered.</summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="query">The filtered query from which the original query should be retrieved.</param>
-            <returns>The orginal query before the context was filtered.</returns>
+            <returns>The original query before the context was filtered.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryInterceptorFilterExtensions.Filter``1(System.Data.Entity.IDbSet{``0},System.Object[])">
             <summary>
@@ -2565,9 +1665,9 @@
                 Creates and return a filter added for the context.
             </summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
-            <param name="queryFilter">The query filter to apply to the the context.</param>
+            <param name="queryFilter">The query filter to apply to the context.</param>
             <param name="isEnabled">true if the filter is enabled.</param>
-            <returns>The filter created and added to the the context.</returns>
+            <returns>The filter created and added to the context.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryFilterManager.Filter``1(System.Object,System.Func{System.Linq.IQueryable{``0},System.Linq.IQueryable{``0}},System.Boolean)">
             <summary>
@@ -2575,9 +1675,9 @@
             </summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="key">The filter key associated to the filter.</param>
-            <param name="queryFilter">The query filter to apply to the the context.</param>
+            <param name="queryFilter">The query filter to apply to the context.</param>
             <param name="isEnabled">true if the filter is enabled.</param>
-            <returns>The filter created and added to the the context.</returns>
+            <returns>The filter created and added to the context.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryFilterManager.AddOrGetFilterContext(System.Data.Entity.DbContext)">
             <summary>Adds or get the filter context associated with the context.</summary>
@@ -2592,7 +1692,7 @@
             <returns>An IQueryable&lt;T&gt;</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryFilterManager.InitilizeGlobalFilter(System.Data.Entity.DbContext)">
-            <summary>Initilize global filter in the context.</summary>
+            <summary>Initialize global filter in the context.</summary>
             <param name="context">The context to initialize global filter on.</param>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryFilterManager.ClearQueryCache(System.Data.Entity.DbContext)">
@@ -2651,7 +1751,7 @@
             <returns>The compiled the action to update the internal query.</returns>
         </member>
         <member name="T:Z.EntityFramework.Plus.BaseQueryFuture">
-            <summary>Interace for QueryFuture class.</summary>
+            <summary>Interface for QueryFuture class.</summary>
         </member>
         <member name="P:Z.EntityFramework.Plus.BaseQueryFuture.HasValue">
             <summary>Gets the value indicating whether the query future has a value.</summary>
@@ -2730,7 +1830,7 @@
         <member name="M:Z.EntityFramework.Plus.QueryFutureBatch.ExecuteQueries">
             <summary>Executes deferred query lists.</summary>
         </member>
-        <member name="M:Z.EntityFramework.Plus.QueryFutureBatch.ExecuteQueriesAsync">
+        <member name="M:Z.EntityFramework.Plus.QueryFutureBatch.ExecuteQueriesAsync(System.Threading.CancellationToken)">
             <summary>Executes deferred query lists.</summary>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryFutureBatch.CreateCommandCombined">
@@ -2802,7 +1902,7 @@
             <summary>Gets the value of the future query.</summary>
             <value>The value of the future query.</value>
         </member>
-        <member name="M:Z.EntityFramework.Plus.QueryFutureValue`1.ValueAsync">
+        <member name="M:Z.EntityFramework.Plus.QueryFutureValue`1.ValueAsync(System.Threading.CancellationToken)">
             <summary>Gets the value of the future query.</summary>
             <value>The value of the future query.</value>
         </member>
@@ -3267,13 +2367,13 @@
             <returns>The query cache unique key.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryIncludeOptimizedParentQueryable`1.System#Data#Entity#Infrastructure#IDbAsyncEnumerable{T}#GetAsyncEnumerator">
-            <summary>Gets the asynchrounously enumerator.</summary>
+            <summary>Gets the asynchronously enumerator.</summary>
             <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
-            <returns>The asynchrounously enumerator.</returns>
+            <returns>The asynchronously enumerator.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryIncludeOptimizedParentQueryable`1.GetAsyncEnumerator">
-            <summary>Gets the asynchrounously enumerator.</summary>
-            <returns>The asynchrounously enumerator.</returns>
+            <summary>Gets the asynchronously enumerator.</summary>
+            <returns>The asynchronously enumerator.</returns>
         </member>
         <member name="T:Z.EntityFramework.Plus.QueryIncludeOptimizedProvider`1">
             <summary>A class for query include optimized provider.</summary>
@@ -3492,13 +2592,13 @@
             <returns>The new queryable.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryIncludeFilterParentQueryable`1.System#Data#Entity#Infrastructure#IDbAsyncEnumerable{T}#GetAsyncEnumerator">
-            <summary>Gets the asynchrounously enumerator.</summary>
+            <summary>Gets the asynchronously enumerator.</summary>
             <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
-            <returns>The asynchrounously enumerator.</returns>
+            <returns>The asynchronously enumerator.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryIncludeFilterParentQueryable`1.GetAsyncEnumerator">
-            <summary>Gets the asynchrounously enumerator.</summary>
-            <returns>The asynchrounously enumerator.</returns>
+            <summary>Gets the asynchronously enumerator.</summary>
+            <returns>The asynchronously enumerator.</returns>
         </member>
         <member name="T:Z.EntityFramework.Plus.QueryIncludeFilterProvider`1">
             <summary>A class for query include filter provider.</summary>
@@ -3558,13 +2658,13 @@
         <member name="M:Z.EntityFramework.Plus.BaseQueryDbSetFilter.ApplyFilter``1(System.Object)">
             <summary>Apply the filter on the query and return the new filtered query.</summary>
             <param name="query">The query to filter.</param>
-            <returns>The new query filered query.</returns>
+            <returns>The new filtered query.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryDbSetFilter.Disable">
             <summary>Disables this filter.</summary>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryDbSetFilter.Disable``1">
-            <summary>Disables this filter on the speficied type.</summary>
+            <summary>Disables this filter on the specified type.</summary>
             <typeparam name="TType">Type of the element to disable the filter on.</typeparam>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryDbSetFilter.Disable(System.Type[])">
@@ -3575,7 +2675,7 @@
             <summary>Enables this filter.</summary>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryDbSetFilter.Enable``1">
-            <summary>Enables this filter on the speficied type.</summary>
+            <summary>Enables this filter on the specified type.</summary>
             <typeparam name="TType">Type of the element to enable the filter on.</typeparam>
         </member>
         <member name="M:Z.EntityFramework.Plus.BaseQueryDbSetFilter.Enable(System.Type[])">
@@ -3634,9 +2734,9 @@
             </summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="context">The context to filter.</param>
-            <param name="queryFilter">The query filter to apply to the the context.</param>
+            <param name="queryFilter">The query filter to apply to the context.</param>
             <param name="isEnabled">true if the filter is enabled.</param>
-            <returns>The filter created and added to the the context.</returns>
+            <returns>The filter created and added to the context.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterExtensions.DbSetFilter``1(System.Data.Entity.DbContext,System.Object,System.Func{System.Linq.IQueryable{``0},System.Linq.IQueryable{``0}},System.Boolean)">
             <summary>
@@ -3645,15 +2745,15 @@
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="context">The context filtered.</param>
             <param name="key">The filter key associated to the filter.</param>
-            <param name="queryFilter">The query filter to apply to the the context.</param>
+            <param name="queryFilter">The query filter to apply to the context.</param>
             <param name="isEnabled">true if the filter is enabled.</param>
-            <returns>The filter created and added to the the context.</returns>
+            <returns>The filter created and added to the context.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterExtensions.AsNoDbSetFilter``1(System.Data.Entity.IDbSet{``0})">
-            <summary>Return the orginal query before the context was filtered.</summary>
+        <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterExtensions.AsNoDbSetFilter``1(System.Linq.IQueryable{``0})">
+            <summary>Return the original query before the context was filtered.</summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="query">The filtered query from which the original query should be retrieved.</param>
-            <returns>The orginal query before the context was filtered.</returns>
+            <returns>The original query before the context was filtered.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterExtensions.DbSetFilter``1(System.Data.Entity.IDbSet{``0},System.Object[])">
             <summary>
@@ -3683,7 +2783,7 @@
         <member name="M:Z.EntityFramework.Plus.QueryDbSetFilter`1.ApplyFilter``1(System.Object)">
             <summary>Apply the filter on the query and return the new filtered query.</summary>
             <param name="query">The query to filter.</param>
-            <returns>The new query filered query.</returns>
+            <returns>The new filtered query.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryDbSetFilter`1.GetFilter">
             <summary>Gets the filter.</summary>
@@ -3819,9 +2919,9 @@
                 Creates and return a filter added for the context.
             </summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
-            <param name="queryFilter">The query filter to apply to the the context.</param>
+            <param name="queryFilter">The query filter to apply to the context.</param>
             <param name="isEnabled">true if the filter is enabled.</param>
-            <returns>The filter created and added to the the context.</returns>
+            <returns>The filter created and added to the context.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterManager.Filter``1(System.Object,System.Func{System.Linq.IQueryable{``0},System.Linq.IQueryable{``0}},System.Boolean)">
             <summary>
@@ -3829,12 +2929,12 @@
             </summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="key">The filter key associated to the filter.</param>
-            <param name="queryFilter">The query filter to apply to the the context.</param>
+            <param name="queryFilter">The query filter to apply to the context.</param>
             <param name="isEnabled">true if the filter is enabled.</param>
-            <returns>The filter created and added to the the context.</returns>
+            <returns>The filter created and added to the context.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterManager.InitilizeGlobalFilter(System.Data.Entity.DbContext)">
-            <summary>Initilize global filter in the context.</summary>
+            <summary>Initialize global filter in the context.</summary>
             <param name="context">The context to initialize global filter on.</param>
         </member>
         <member name="T:Z.EntityFramework.Plus.QueryDbSetFilterQueryable`1">
@@ -3882,7 +2982,7 @@
             <value>The compiled action to update the internal query.</value>
             <summary>Adds an or get a filter queryable from the context.</summary>
             <param name="context">The context to add or get a filter queryable.</param>
-            <returns>the filter queryable fromt the context.</returns>
+            <returns>the filter queryable from the context.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterSet.CompileCreateFilterQueryable">
             <summary>Compiles the function to create a new filter queryable.</summary>
@@ -3897,147 +2997,6 @@
             <summary>Compiles the action to update the internal query.</summary>
             <param name="dbSetProperty">The database set property.</param>
             <returns>The compiled the action to update the internal query.</returns>
-        </member>
-        <member name="T:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping">
-            <summary>A scalar accessor mapping.</summary>
-        </member>
-        <member name="F:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.GetValueFastGets">
-            <summary>The get value fast gets.</summary>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.IsFromAssociation">
-            <summary>Gets or sets a value indicating whether this object is from association.</summary>
-            <value>true if this object is from association, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.IsComputed">
-            <summary>Gets or sets a value indicating whether this object is computed.</summary>
-            <value>true if this object is computed, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.UseIsNullColumn">
-            <summary>Gets or sets a value indicating whether this object use is null column.</summary>
-            <value>true if use is null column, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.AccessorPath">
-            <summary>Gets or sets the full pathname of the accessor file.</summary>
-            <value>The full pathname of the accessor file.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.ColumnName">
-            <summary>Gets or sets the name of the column.</summary>
-            <value>The name of the column.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.Type">
-            <summary>Gets or sets the type.</summary>
-            <value>The type.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.IsStorageMapped">
-            <summary>Gets or sets a value indicating whether this object is storage mapped.</summary>
-            <value>true if this object is storage mapped, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.IsKey">
-            <summary>Gets or sets a value indicating whether this object is key.</summary>
-            <value>true if this object is key, false if not.</value>
-        </member>
-        <member name="P:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.ConstantValue">
-            <summary>Gets or sets the constant value.</summary>
-            <value>The constant value.</value>
-        </member>
-        <member name="M:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.GetValue(System.Object)">
-            <summary>Gets a value.</summary>
-            <param name="obj">The object.</param>
-            <returns>The value.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.SetValue(System.Object,System.Object)">
-            <summary>Sets a value.</summary>
-            <param name="obj">The object.</param>
-            <param name="valueItem">The value item.</param>
-        </member>
-        <member name="M:Z.EntityFramework.Extensions.Core.Mapping.ScalarAccessorMapping.GetValueFastGet(System.Object)">
-            <summary>Gets value fast get.</summary>
-            <param name="obj">The object.</param>
-            <returns>The value fast get.</returns>
-        </member>
-        <member name="M:Z.EF.Plus.BatchUpdate.Shared.Extensions.DbModelPlusExtentions.To``1(System.Object)">
-            <summary>
-                A System.Object extension method that toes the given this.
-            </summary>
-            <typeparam name="T">Generic type parameter.</typeparam>
-            <param name="this">this.</param>
-            <returns>A T.</returns>
-        </member>
-        <member name="M:Z.EF.Plus.BatchUpdate.Shared.Extensions.DbModelPlusExtentions.To(System.Object,System.Type)">
-            <summary>
-                A System.Object extension method that toes the given this.
-            </summary>
-            <param name="this">this.</param>
-            <param name="type">The type.</param>
-            <returns>An object.</returns>
-            <example>
-                <code>
-            using System;
-            using Microsoft.VisualStudio.TestTools.UnitTesting;
-            
-            
-            namespace ExtensionMethods.Examples
-            {
-            [TestClass]
-            public class System_Object_To
-            {
-            [TestMethod]
-            public void To()
-            {
-            string nullValue = null;
-            string value = &quot;1&quot;;
-            object dbNullValue = DBNull.Value;
-            
-            // Exemples
-            var result1 = value.To&lt;int&gt;(); // return 1;
-            var result2 = value.To&lt;int?&gt;(); // return 1;
-            var result3 = nullValue.To&lt;int?&gt;(); // return null;
-            var result4 = dbNullValue.To&lt;int?&gt;(); // return null;
-            
-            // Unit Test
-            Assert.AreEqual(1, result1);
-            Assert.AreEqual(1, result2.Value);
-            Assert.IsFalse(result3.HasValue);
-            Assert.IsFalse(result4.HasValue);
-            }
-            }
-            }
-            </code>
-            </example>
-            <example>
-                <code>
-            using System;
-            using Microsoft.VisualStudio.TestTools.UnitTesting;
-            
-            
-            namespace ExtensionMethods.Examples
-            {
-            [TestClass]
-            public class System_Object_To
-            {
-            [TestMethod]
-            public void To()
-            {
-            string nullValue = null;
-            string value = &quot;1&quot;;
-            object dbNullValue = DBNull.Value;
-            
-            // Exemples
-            var result1 = value.To&lt;int&gt;(); // return 1;
-            var result2 = value.To&lt;int?&gt;(); // return 1;
-            var result3 = nullValue.To&lt;int?&gt;(); // return null;
-            var result4 = dbNullValue.To&lt;int?&gt;(); // return null;
-            
-            // Unit Test
-            Assert.AreEqual(1, result1);
-            Assert.AreEqual(1, result2.Value);
-            Assert.IsFalse(result3.HasValue);
-            Assert.IsFalse(result4.HasValue);
-            }
-            }
-            }
-            </code>
-            </example>
         </member>
     </members>
 </doc>

@@ -161,6 +161,15 @@ namespace BaseReader.Edi
             this.FinalPosition = pPosicaoInicial + this.FieldLength;
             this.Fill = pPreenchimento;
 
+
+
+
+
+            if (pNome == "data_prevista_pagamento")
+            {
+
+            }
+
             if (pNome != null)
             {
                 this.NameField = pNome;
@@ -653,6 +662,32 @@ namespace BaseReader.Edi
                         {
                             goto case TypeDataEdi.ediDataAAAAMMDD_________;
                         }
+                    case TypeDataEdi.ediDataAAMMDD___________:
+                        {
+                            var day = "";
+                            var month = "";
+                            var year = "";
+                            if (NameField == "data_apresentacao")
+                            {
+
+                            }
+                            if (!string.IsNullOrEmpty(this.FormatedValue))
+                            {
+
+
+                                year = this.FormatedValue.Substring(0, 2);
+                                month = this.FormatedValue.Substring(2, 2);
+                                day = this.FormatedValue.Substring(4, 2);
+
+
+                            }
+
+                            if (day == "00" || month == "00" || year == "00")
+                                this.NaturalValue = "";
+                            else
+                                this.NaturalValue = DateTime.Parse(day + "/" + month + "/" + year);
+                            break;
+                        }
                 }
             }
         }
@@ -664,7 +699,7 @@ namespace BaseReader.Edi
         #endregion
     }
 
-    
+
 
 
     /// <summary>
@@ -824,7 +859,7 @@ namespace BaseReader.Edi
 
             var o = JObject.FromObject(list);
 
-            var lineType = (LineTypeAttribute) this.GetType().GetCustomAttributes(true).FirstOrDefault();
+            var lineType = (LineTypeAttribute)this.GetType().GetCustomAttributes(true).FirstOrDefault();
 
             if (lineType != null && lineType.Model != null)
             {

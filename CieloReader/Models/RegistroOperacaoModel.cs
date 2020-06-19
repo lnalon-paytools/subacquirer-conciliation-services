@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BaseReader.Context;
+using BaseReader.Models;
 using BaseReader.Serializers;
 using BaseReader.Serializers.Conciliation;
 
@@ -16,8 +17,8 @@ namespace CieloReader.Models
         public string TipoRegistro { get; set; }
 
         [JsonProperty("estabelecimento_submissor")]
-        [JsonConverter(typeof(AffiliationConverter))]
-        public Affiliation EstabelecimentoSubmissor { get; set; }
+        //[JsonConverter(typeof(AffiliationConverter))]
+        public string EstabelecimentoSubmissor { get; set; }
 
         [JsonProperty("numero_ro")]
         public string NumeroRo { get; set; }
@@ -35,13 +36,13 @@ namespace CieloReader.Models
         public string TipoTransacao { get; set; }
 
         [JsonProperty("data_apresentacao")]
-        public string DataApresentacao { get; set; }
+        public DateTime? DataApresentacao { get; set; }
 
         [JsonProperty("data_prevista_pagamento")]
         public DateTime? DataPrevistaPagamento { get; set; }
 
         [JsonProperty("data_envio_banco")]
-        public string DataEnvioBanco { get; set; }
+        public DateTime? DataEnvioBanco { get; set; }
 
         [JsonProperty("sinal_valor_bruto")]
         public string SinalValorBruto { get; set; }
@@ -96,7 +97,7 @@ namespace CieloReader.Models
         public object IdentificadorRevendaAceleracao { get; set; }
 
         [JsonProperty("data_captura_transacao")]
-        public string DataCapturaTransacao { get; set; }
+        public DateTime? DataCapturaTransacao { get; set; }
 
         [JsonProperty("origem_ajuste")]
         public object OrigemAjuste { get; set; }
@@ -136,15 +137,15 @@ namespace CieloReader.Models
         public string TaxaGarantia { get; set; }
 
         [JsonProperty("meio_captura")]
-        [JsonConverter(typeof(CaptureMethodConverter))]
-        public CaptureMethod MeioCaptura { get; set; }
+        //[JsonConverter(typeof(CaptureMethodConverter))]
+        public int? MeioCaptura { get; set; }
 
         [JsonProperty("numero_logico_terminal")]
         public string NumeroLogicoTerminal { get; set; }
 
         [JsonProperty("matriz_pagamento")]
-        [JsonConverter(typeof(AffiliationConverter))]
-        public Affiliation MatrizPagamento { get; set; }
+        //[JsonConverter(typeof(Affiliation))]
+        public string MatrizPagamento { get; set; }
 
         [JsonProperty("reenvio_Pagamento")]
         public string ReenvioPagamento { get; set; }

@@ -9,7 +9,7 @@ namespace BaseReader.Models
 {
     public class CreditCardModel
     {
-        public Context.Bins Bin { get; set; }
+        public Context.Bin Bin { get; set; }
         public string Number { get; set; }
     }
 }

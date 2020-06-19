@@ -24,23 +24,12 @@
             <param name="query">The query to get the ObjectQuery from.</param>
             <returns>The ObjectQuery from the query.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.InternalExtensions.GetObjectQuery(System.Linq.IQueryable)">
-            <summary>An IQueryable&lt;TEntity&gt; extension method that get the ObjectQuery from the query.</summary>
-            <param name="query">The query to get the ObjectQuery from.</param>
-            <returns>The ObjectQuery from the query.</returns>
-        </member>
         <member name="M:Z.EntityFramework.Plus.InternalExtensions.SelectByName``1(System.Linq.IQueryable{``0},System.Collections.Generic.List{System.String})">
             <summary>Select from the query all names.</summary>
             <typeparam name="T">Generic type parameter.</typeparam>
             <param name="query">The query to select name from.</param>
             <param name="names">The name to select.</param>
             <returns>An IQueryable with the name selected.</returns>
-        </member>
-        <member name="M:Z.EntityFramework.Plus.InternalExtensions.GetObjectQuery``1(System.Linq.IQueryable{``0})">
-            <summary>An IQueryable&lt;TEntity&gt; extension method that get the ObjectQuery from the query.</summary>
-            <typeparam name="T">The type of elements of the query.</typeparam>
-            <param name="query">The query to get the ObjectQuery from.</param>
-            <returns>The ObjectQuery from the query.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.InternalExtensions.CreateStoreCommand(System.Data.Entity.Core.Objects.ObjectContext)">
             <summary>An ObjectContext extension method that creates store command .</summary>
@@ -118,6 +107,17 @@
             <typeparam name="T">Generic type parameter.</typeparam>
             <param name="this">The @this to act on.</param>
             <returns>A T.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.PublicInternalExtensions.GetObjectQuery(System.Linq.IQueryable)">
+            <summary>An IQueryable&lt;TEntity&gt; extension method that get the ObjectQuery from the query.</summary>
+            <param name="query">The query to get the ObjectQuery from.</param>
+            <returns>The ObjectQuery from the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.PublicInternalExtensions.GetObjectQuery``1(System.Linq.IQueryable{``0})">
+            <summary>An IQueryable&lt;TEntity&gt; extension method that get the ObjectQuery from the query.</summary>
+            <typeparam name="T">The type of elements of the query.</typeparam>
+            <param name="query">The query to get the ObjectQuery from.</param>
+            <returns>The ObjectQuery from the query.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.PropertyOrFieldAccessor.#ctor(System.Collections.ObjectModel.ReadOnlyCollection{System.Reflection.MemberInfo})">
             <summary>Constructor.</summary>
@@ -1165,6 +1165,10 @@
             <summary>Gets or sets a value indicating whether the ignore entity soft deleted.</summary>
             <value>true if ignore entity soft deleted, false if not.</value>
         </member>
+        <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnoreEntityAddedDefaultValue">
+            <summary>Gets or sets if default value should be considered as null.</summary>
+            <value>true if default value should be considered as null.</value>
+        </member>
         <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnoreRelationshipAdded">
             <summary>Gets or sets a value indicating whether the association with Added state are audited.</summary>
             <value>true if association with Added state are audited, false if not.</value>
@@ -1176,6 +1180,10 @@
         <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnorePropertyUnchanged">
             <summary>Gets or sets a value indicating whether all unchanged property of a modified entity are audited.</summary>
             <value>true if unchanged property of a modified entity are audited, false if not.</value>
+        </member>
+        <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IgnorePropertyAdded">
+            <summary>Gets or sets a value indicating whether the property for entity with Added state are audited.</summary>
+            <value>true if the property for entity with Added state are audited, false if not.</value>
         </member>
         <member name="P:Z.EntityFramework.Plus.AuditConfiguration.IsAuditedDictionary">
             <summary>Gets or sets a dictionary indicating if an entity type or a property name is audited.</summary>
@@ -1198,6 +1206,10 @@
             Gets or sets a value indicating whether the exclude relationship if one excluded.
             </summary>
             <value>True if exclude relationship if one excluded, false if not.</value>
+        </member>
+        <member name="P:Z.EntityFramework.Plus.AuditConfiguration.UseUtcDateTime">
+            <summary>Gets or sets a value determining if Coordinated Universal Time (UTC) should be used instead of local time.</summary>
+            <value>true if UTC, false if local</value>
         </member>
         <member name="P:Z.EntityFramework.Plus.AuditConfiguration.UseNullForDBNullValue">
             <summary>
@@ -1557,6 +1569,10 @@
             <summary>Gets or sets the batch delete builder to change default configuration.</summary>
             <value>The batch delete builder to change default configuration.</value>
         </member>
+        <member name="P:Z.EntityFramework.Plus.BatchDeleteManager.UseMySqlSchema">
+            <summary>Gets or sets a value indicating whether this object use schema for MySQL provider.</summary>
+            <value>True if use schema for MySQL provider, false if not.</value>
+        </member>
         <member name="P:Z.EntityFramework.Plus.BatchDeleteManager.IsInMemoryQuery">
             <summary>
             Gets or sets a value indicating whether this object is in memory query.
@@ -1642,6 +1658,10 @@
             <summary>Gets or sets a value indicating whether the query use table lock.</summary>
             <value>True if use table lock, false if not.</value>
         </member>
+        <member name="P:Z.EntityFramework.Plus.BatchUpdate.UseRowLock">
+            <summary>Gets or sets a value indicating whether this object use row lock.</summary>
+            <value>True if use row lock, false if not.</value>
+        </member>
         <member name="M:Z.EntityFramework.Plus.BatchUpdate.Execute``1(System.Linq.IQueryable{``0},System.Linq.Expressions.Expression{System.Func{``0,``0}})">
             <summary>Executes the batch delete operation.</summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
@@ -1661,6 +1681,10 @@
         <member name="P:Z.EntityFramework.Plus.BatchUpdateManager.BatchUpdateBuilder">
             <summary>Gets or sets the batch update builder to change default configuration.</summary>
             <value>The batch update builder to change default configuration.</value>
+        </member>
+        <member name="P:Z.EntityFramework.Plus.BatchUpdateManager.UseMySqlSchema">
+            <summary>Gets or sets a value indicating whether this object use schema for MySQL provider.</summary>
+            <value>True if use schema for MySQL provider, false if not.</value>
         </member>
         <member name="P:Z.EntityFramework.Plus.BatchUpdateManager.IsInMemoryQuery">
             <summary>
@@ -1728,6 +1752,70 @@
             <param name="batchUpdateBuilder">The batch delete builder to change default configuration.</param>
             <param name="cancellationToken">The cancellation token.</param>
             <returns>A task with the number of rows affected.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbRawSqlQuery{``0},System.Runtime.Caching.CacheItemPolicy,System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="policy">The eviction details for the cached result.</param>
+            <param name="tags">(Optional) The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbRawSqlQuery{``0},System.DateTimeOffset,System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="absoluteExpiration">The fixed date and time at which the cache entry will expire.</param>
+            <param name="tags">(Optional) The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbRawSqlQuery{``0},System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="tags">The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbSqlQuery{``0},System.Runtime.Caching.CacheItemPolicy,System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="policy">The eviction details for the cached result.</param>
+            <param name="tags">(Optional) The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbSqlQuery{``0},System.DateTimeOffset,System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="absoluteExpiration">The fixed date and time at which the cache entry will expire.</param>
+            <param name="tags">(Optional) The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
+        </member>
+        <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Data.Entity.Infrastructure.DbSqlQuery{``0},System.String[])">
+            <summary>
+                Return the result of the <paramref name="query" /> from the cache. If the query is not cached yet, the query
+                is materialized and cached before being returned.
+            </summary>
+            <typeparam name="T">The generic type of the query.</typeparam>
+            <param name="query">The query to cache the result.</param>
+            <param name="tags">The tag list that can be used to expire cached result.</param>
+            <returns>The result of the query.</returns>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryCacheExtensions.FromCache``1(System.Linq.IQueryable{``0},System.Runtime.Caching.CacheItemPolicy,System.String[])">
             <summary>
@@ -2081,31 +2169,31 @@
             <param name="tags">A variable-length parameters list containing tags to create the cache key.</param>
             <returns>The cache key used to cache or retrieve a query from the QueryCacheManager.</returns>
         </member>
-        <member name="T:Z.EntityFramework.Plus.RedisObjectCacheBeta">
+        <member name="T:Z.EntityFramework.Plus.RedisObjectCache">
             <summary>The redis object cache.</summary>
         </member>
-        <member name="F:Z.EntityFramework.Plus.RedisObjectCacheBeta._deserializeCachedObject">
+        <member name="F:Z.EntityFramework.Plus.RedisObjectCache._deserializeCachedObject">
             <summary>The deserialize cached object.</summary>
         </member>
-        <member name="F:Z.EntityFramework.Plus.RedisObjectCacheBeta._redisDatabase">
+        <member name="F:Z.EntityFramework.Plus.RedisObjectCache._redisDatabase">
             <summary>The redis database.</summary>
         </member>
-        <member name="F:Z.EntityFramework.Plus.RedisObjectCacheBeta._serializeCachedObject">
+        <member name="F:Z.EntityFramework.Plus.RedisObjectCache._serializeCachedObject">
             <summary>The serialize cached object.</summary>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.#ctor(System.Object,System.Func{System.Object,System.String},System.Func{System.Type,System.String,System.Object})">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.#ctor(System.Object,System.Func{System.Object,System.String},System.Func{System.Type,System.String,System.Object})">
             <summary>Constructor.</summary>
             <param name="redisDatabase">The redis database.</param>
             <param name="serializeCachedObject">The serialize cached object.</param>
             <param name="deserializeCachedObject">The deserialize cached object.</param>
         </member>
-        <member name="P:Z.EntityFramework.Plus.RedisObjectCacheBeta.DefaultCacheCapabilities">
+        <member name="P:Z.EntityFramework.Plus.RedisObjectCache.DefaultCacheCapabilities">
             <inheritdoc/>
         </member>
-        <member name="P:Z.EntityFramework.Plus.RedisObjectCacheBeta.Name">
+        <member name="P:Z.EntityFramework.Plus.RedisObjectCache.Name">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.AddOrGetExisting(System.String,System.Object,System.DateTimeOffset,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.AddOrGetExisting(System.String,System.Object,System.DateTimeOffset,System.String)">
             <summary>Adds an or get existing.</summary>
             <param name="key">The key.</param>
             <param name="value">The value.</param>
@@ -2113,7 +2201,7 @@
             <param name="regionName">(Optional) Name of the region.</param>
             <returns>An object.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.AddOrGetExisting(System.String,System.Object,System.Runtime.Caching.CacheItemPolicy,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.AddOrGetExisting(System.String,System.Object,System.Runtime.Caching.CacheItemPolicy,System.String)">
             <summary>Adds an or get existing.</summary>
             <param name="key">The key.</param>
             <param name="value">The value.</param>
@@ -2121,7 +2209,7 @@
             <param name="regionName">(Optional) Name of the region.</param>
             <returns>An object.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Get(System.String,System.Type,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Get(System.String,System.Type,System.String)">
             <summary>Gets.</summary>
             <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
             <param name="key">The key.</param>
@@ -2129,7 +2217,7 @@
             <param name="regionName">(Optional) Name of the region.</param>
             <returns>An object.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.InternalRedisDatabaseAdd(System.String,System.Object,System.TimeSpan)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.InternalRedisDatabaseAdd(System.String,System.Object,System.TimeSpan)">
             <summary>Internal redis database add.</summary>
             <exception cref="T:System.Exception">Thrown when an exception error condition occurs.</exception>
             <param name="key">The key.</param>
@@ -2137,7 +2225,7 @@
             <param name="timeSpan">The time span.</param>
             <returns>An object.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.ValidatePolicy(System.Runtime.Caching.CacheItemPolicy)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.ValidatePolicy(System.Runtime.Caching.CacheItemPolicy)">
             <summary>Validates the policy described by policy.</summary>
             <exception cref="T:System.NotSupportedException">Thrown when the requested operation is not supported.</exception>
             <exception cref="T:System.ArgumentException">
@@ -2150,43 +2238,43 @@
             </exception>
             <param name="policy">The policy.</param>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.AddOrGetExisting(System.Runtime.Caching.CacheItem,System.Runtime.Caching.CacheItemPolicy)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.AddOrGetExisting(System.Runtime.Caching.CacheItem,System.Runtime.Caching.CacheItemPolicy)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Get(System.String,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Get(System.String,System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.GetCacheItem(System.String,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.GetCacheItem(System.String,System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Set(System.String,System.Object,System.DateTimeOffset,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Set(System.String,System.Object,System.DateTimeOffset,System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Set(System.Runtime.Caching.CacheItem,System.Runtime.Caching.CacheItemPolicy)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Set(System.Runtime.Caching.CacheItem,System.Runtime.Caching.CacheItemPolicy)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Set(System.String,System.Object,System.Runtime.Caching.CacheItemPolicy,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Set(System.String,System.Object,System.Runtime.Caching.CacheItemPolicy,System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Remove(System.String,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Remove(System.String,System.String)">
             <inheritdoc/>
         </member>
-        <member name="P:Z.EntityFramework.Plus.RedisObjectCacheBeta.Item(System.String)">
+        <member name="P:Z.EntityFramework.Plus.RedisObjectCache.Item(System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.CreateCacheEntryChangeMonitor(System.Collections.Generic.IEnumerable{System.String},System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.CreateCacheEntryChangeMonitor(System.Collections.Generic.IEnumerable{System.String},System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.GetCount(System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.GetCount(System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.GetEnumerator">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.GetEnumerator">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.GetValues(System.Collections.Generic.IEnumerable{System.String},System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.GetValues(System.Collections.Generic.IEnumerable{System.String},System.String)">
             <inheritdoc/>
         </member>
-        <member name="M:Z.EntityFramework.Plus.RedisObjectCacheBeta.Contains(System.String,System.String)">
+        <member name="M:Z.EntityFramework.Plus.RedisObjectCache.Contains(System.String,System.String)">
             <inheritdoc/>
         </member>
         <member name="T:Z.EntityFramework.Plus.QueryDeferred`1">
@@ -2300,7 +2388,7 @@
             <param name="isEnabled">true if the filter is enabled.</param>
             <returns>The filter created and added to the the context.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.QueryInterceptorFilterExtensions.AsNoFilter``1(System.Data.Entity.IDbSet{``0})">
+        <member name="M:Z.EntityFramework.Plus.QueryInterceptorFilterExtensions.AsNoFilter``1(System.Linq.IQueryable{``0})">
             <summary>Return the orginal query before the context was filtered.</summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="query">The filtered query from which the original query should be retrieved.</param>
@@ -2730,7 +2818,7 @@
         <member name="M:Z.EntityFramework.Plus.QueryFutureBatch.ExecuteQueries">
             <summary>Executes deferred query lists.</summary>
         </member>
-        <member name="M:Z.EntityFramework.Plus.QueryFutureBatch.ExecuteQueriesAsync">
+        <member name="M:Z.EntityFramework.Plus.QueryFutureBatch.ExecuteQueriesAsync(System.Threading.CancellationToken)">
             <summary>Executes deferred query lists.</summary>
         </member>
         <member name="M:Z.EntityFramework.Plus.QueryFutureBatch.CreateCommandCombined">
@@ -2802,7 +2890,7 @@
             <summary>Gets the value of the future query.</summary>
             <value>The value of the future query.</value>
         </member>
-        <member name="M:Z.EntityFramework.Plus.QueryFutureValue`1.ValueAsync">
+        <member name="M:Z.EntityFramework.Plus.QueryFutureValue`1.ValueAsync(System.Threading.CancellationToken)">
             <summary>Gets the value of the future query.</summary>
             <value>The value of the future query.</value>
         </member>
@@ -3649,7 +3737,7 @@
             <param name="isEnabled">true if the filter is enabled.</param>
             <returns>The filter created and added to the the context.</returns>
         </member>
-        <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterExtensions.AsNoDbSetFilter``1(System.Data.Entity.IDbSet{``0})">
+        <member name="M:Z.EntityFramework.Plus.QueryDbSetFilterExtensions.AsNoDbSetFilter``1(System.Linq.IQueryable{``0})">
             <summary>Return the orginal query before the context was filtered.</summary>
             <typeparam name="T">The type of elements of the query.</typeparam>
             <param name="query">The filtered query from which the original query should be retrieved.</param>

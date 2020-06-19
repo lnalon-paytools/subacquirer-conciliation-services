@@ -113,32 +113,40 @@ namespace GSurfService
                     //listDate.Add(new DateTime(2020, 05, 31));
 
                     //var token = tokens.FirstOrDefault();
-
-                    //foreach (var item in listDate)
-                    //{
-                    //    var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(item), item, _gatewayId, true);
-
-                    //    _threadProcess.Add(process);
-                    //}
-
-
-                    foreach (var date in listDate)
+                    foreach (var token in tokens)
                     {
+                        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId);
 
-                        foreach (var token in tokens)
-                        {
-                            var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId,true);
-
-                            _threadProcess.Add(process);
-                            while (_threadProcess.Any(r => r.Running))
-                            {
-                                Console.WriteLine(@"Aguardando process....");
-
-                                System.Threading.Thread.Sleep(15000);
-                            }
-                        }
-
+                        _threadProcess.Add(process);
                     }
+
+                    while (_threadProcess.Any(r => r.Running))
+                    {
+                        Console.WriteLine(@"Aguardando process....");
+
+                        System.Threading.Thread.Sleep(150000);
+                    }
+
+
+
+
+                    //foreach (var date in listDate)
+                    //{
+
+                    //    foreach (var token in tokens)
+                    //    {
+                    //        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId,true);
+
+                    //        _threadProcess.Add(process);
+                    //        while (_threadProcess.Any(r => r.Running))
+                    //        {
+                    //            Console.WriteLine(@"Aguardando process....");
+
+                    //            System.Threading.Thread.Sleep(15000);
+                    //        }
+                    //    }
+
+                    //}
 
 
 

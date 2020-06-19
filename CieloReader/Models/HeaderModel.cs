@@ -15,8 +15,8 @@ namespace CieloReader.Models
         public string TipoRegistro { get; set; }
 
         [JsonProperty("estabelecimento_matriz")]
-        [JsonConverter(typeof(AffiliationConverter))]
-        public Affiliation EstabelecimentoMatriz { get; set; }
+        //[JsonConverter(typeof(AffiliationConverter))]
+        public string EstabelecimentoMatriz { get; set; }
 
         [JsonProperty("data_processamento")]
         public DateTime DataProcessamento { get; set; }
@@ -32,7 +32,7 @@ namespace CieloReader.Models
 
         [JsonProperty("empresa_adquirente")]
         [JsonConverter(typeof(AcquirerConverter))]
-        public Acquirers EmpresaAdquirente { get; set; }
+        public Acquirer EmpresaAdquirente { get; set; }
 
         [JsonProperty("opcao_extrato")]
         public string OpcaoExtrato { get; set; }

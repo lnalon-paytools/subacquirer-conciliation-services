@@ -91,7 +91,7 @@ namespace SplitCommon.Services
                 BrandId = model.BrandId,
                 SaleStatusId = status,
                 
-                AcquirerMerchantCodeId = model.PaymentGatewayId == 6 ? nullInt : model.AquirerLogical.AcquirerMerchantCodeId
+                AcquirerMerchantCodeId = model.AquirerLogical==null ? nullInt : model.AquirerLogical.AcquirerMerchantCodeId
             };
 
             if (!string.IsNullOrEmpty(model.CardNumber))

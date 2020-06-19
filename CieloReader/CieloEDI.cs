@@ -10,7 +10,8 @@ using BaseReader.Edi;
 
 namespace CieloReader
 {
-    [LineIdentifier(0, 1,"CIELO", "CIELO08|CIELO03|CIELO01|CIELO04|CIELO05|CIELO06|CIELO07")]
+    [LineIdentifier(0, 1,1, "CIELO08|CIELO03|CIELO01|CIELO04|CIELO05|CIELO06|CIELO07|CIELO10", "8|3|1|4|5|6|7|10")]
+    //[LineIdentifier(0, 1, "CIELO", "CIELO08|CIELO03|CIELO01|CIELO04|CIELO05|CIELO06|CIELO07")]
     public class CieloEdi : EdiFile, IEdiAcquirer
     {
         private readonly string _cieloFiles = "CIELO08|CIELO03|CIELO01|CIELO04|CIELO05|CIELO06|CIELO07";
@@ -44,7 +45,7 @@ namespace CieloReader
                 throw new Exception($"{EdiMaster.FileNumbers} not found in file.");
             }
 
-            return matchNumber.Value;
+            return matchFile.Value;
         }
     }
 }

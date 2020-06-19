@@ -68,7 +68,12 @@ namespace BaseReader.Serializers.Conciliation
 
         public string AdjustCard(string pan)
         {
-            return pan.ToCharArray()[0] == '0' ? AdjustCard(pan.Remove(0, 1)) : pan;
+            int a = 0;
+            var doIt = int.TryParse(pan, out a);
+
+
+            return doIt ? pan : (pan.ToCharArray()[0] == '0' ? AdjustCard(pan.Remove(0, 1)) : pan);
+
         }
 
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
@@ -88,7 +93,7 @@ namespace BaseReader.Serializers.Conciliation
                     if (creditCard.Number.IndexOf("*", StringComparison.Ordinal) != -1)
                     {
                         var intValue = float.Parse(creditCard.Number.Substring(0,creditCard.Number.IndexOf("*", StringComparison.Ordinal)));
-                        var captureMethods = db.Bins.FromCache().FirstOrDefault(b => b.Bin == intValue);
+                        var captureMethods = db.Bin.FromCache().FirstOrDefault(b => b.Bin1 == intValue);
 
                         creditCard.Bin = captureMethods;
                     }
@@ -96,7 +101,7 @@ namespace BaseReader.Serializers.Conciliation
                     {
                         var intValue = float.Parse(creditCard.Number.Substring(0, 6));
 
-                        var captureMethods = db.Bins.FromCache().FirstOrDefault(b => b.Bin == intValue);
+                        var captureMethods = db.Bin.FromCache().FirstOrDefault(b => b.Bin1 == intValue);
 
                         creditCard.Bin = captureMethods;
                     }

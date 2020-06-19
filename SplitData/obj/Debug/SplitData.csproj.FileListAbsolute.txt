@@ -67,4 +67,3 @@ C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csproj.CopyComplete
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.dll
 C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.pdb
-C:\Users\Lucas\Documents\Source\Repos\conciliation\SplitData\obj\Debug\SplitData.csprojAssemblyReference.cache
