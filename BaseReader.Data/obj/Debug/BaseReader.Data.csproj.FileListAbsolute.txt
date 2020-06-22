@@ -129,4 +129,3 @@ C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\Bas
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.csproj.CopyComplete
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.dll
 C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.pdb
-C:\Users\Lucas\Documents\Source\Repos\conciliation\BaseReader.Data\obj\Debug\BaseReader.Data.csprojAssemblyReference.cache

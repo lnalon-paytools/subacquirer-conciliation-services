@@ -986,6 +986,8 @@ namespace GSurfReader
                     trans.Commit();
 
                     Console.WriteLine($"RUN:{CompanyId} -{elements.transacoes.Count}");
+                    Console.WriteLine($"Total gateway inserido: {insertBuck.Count}");
+                    Console.WriteLine($"Total vendas inserida: {listSale.Count}");
                     //}
                     //catch (Exception ex)
                     //{
