@@ -47,7 +47,7 @@ namespace CieloReader.Lines
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 131, 002, 0, string.Empty, ' ', "Identificador do Produto", "identificador_produto"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 133, 006, 0, string.Empty, ' ', "Quantidades de CVs rejeitados", "quantidades_cvs_rejeitados"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 139, 001, 0, string.Empty, ' ', "Identificador de revenda/aceleração", "identificador_revenda_aceleracao"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 140, 006, 0, string.Empty, ' ', "Data da captura de transação", "data_captura_transacao"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediDataAAMMDD___________, 140, 006, 0, string.Empty, ' ', "Data da captura de transação", "data_captura_transacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 146, 002, 0, string.Empty, ' ', "Origem do ajuste", "origem_ajuste"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 148, 013, 0, string.Empty, ' ', "Valor complementar", "valor_complementar"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 161, 001, 0, string.Empty, ' ', "Identificador de Antecipação", "identificador_antecipacao"));

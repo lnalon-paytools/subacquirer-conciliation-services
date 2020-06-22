@@ -60,6 +60,8 @@ namespace SplitCommon.Services
         {
             //var db = new SplitData.SplitDataEntities();
 
+            int? nullInt = null;
+            
             var sale = new Sale
             {
                 TerminalNsu = model.TerminalNsu,
@@ -89,7 +91,7 @@ namespace SplitCommon.Services
                 BrandId = model.BrandId,
                 SaleStatusId = status,
                 
-                AcquirerMerchantCodeId = model.AquirerLogical.AcquirerMerchantCodeId
+                AcquirerMerchantCodeId = model.AquirerLogical==null ? nullInt : model.AquirerLogical.AcquirerMerchantCodeId
             };
 
             if (!string.IsNullOrEmpty(model.CardNumber))
@@ -115,7 +117,6 @@ namespace SplitCommon.Services
             #region Merchant id
 
             var capture = db.CaptureMethodTerminals.AsQueryable();
-
 
             if (findWithLoginal && !findWithSerial)
             {

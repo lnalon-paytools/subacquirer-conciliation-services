@@ -64,232 +64,232 @@ namespace CieloReader.Files
 
         public void Import(new_conciliationEntities db, Importer importer, int fileId)
         {
-            //var saleStatus = new List<string>()
+            ////var saleStatus = new List<string>()
+            ////{
+            ////    "01",
+            ////    ""
+            ////};
+
+            //var vendasList1 = Ros.Where(a => a.Model.TipoTransacao == "02").ToList();
+
+            //var vendasList2 = Ros.Where(a => a.Model.TipoTransacao == "03").ToList();
+
+            //var vendasList3 = Ros.Where(a => a.Model.TipoTransacao == "04").ToList();
+
+            //var vendasList4 = Ros.Where(a => a.Model.TipoTransacao == "05").ToList();
+
+
+            //var vendasList = Ros.Where(a => a.Model.TipoTransacao == "01").ToList();
+
+            //foreach (var ro in vendasList)
             //{
-            //    "01",
-            //    ""
-            //};
+            //    var transactions = Cvs.Where(t => t.Model.NumeroRo == ro.Model.NumeroRo).ToList();
+            //    var transactionsRo = Ros.Where(t => t.Model.NumeroRo == ro.Model.NumeroRo).ToList();
 
-            var vendasList1 = Ros.Where(a => a.Model.TipoTransacao == "02").ToList();
+            //    foreach (var venda in transactions)
+            //    {
+            //        var testeParcelas = Cvs.Where(y => y.Model.NumeroUnicoTransacao.Substring(0, 15) == venda.Model.NumeroUnicoTransacao.Substring(0, 15)).ToList();
+            //        var testeParcelasro = Ros.Where(y => y.Model.NumeroUnicoRo.Substring(0, 15) == venda.Model.NumeroUnicoTransacao.Substring(0, 15)).ToList();
 
-            var vendasList2 = Ros.Where(a => a.Model.TipoTransacao == "03").ToList();
-
-            var vendasList3 = Ros.Where(a => a.Model.TipoTransacao == "04").ToList();
-
-            var vendasList4 = Ros.Where(a => a.Model.TipoTransacao == "05").ToList();
-
-
-            var vendasList = Ros.Where(a => a.Model.TipoTransacao == "01").ToList();
-
-            foreach (var ro in vendasList)
-            {
-                var transactions = Cvs.Where(t => t.Model.NumeroRo == ro.Model.NumeroRo).ToList();
-                var transactionsRo = Ros.Where(t => t.Model.NumeroRo == ro.Model.NumeroRo).ToList();
-
-                foreach (var venda in transactions)
-                {
-                    var testeParcelas = Cvs.Where(y => y.Model.NumeroUnicoTransacao.Substring(0, 15) == venda.Model.NumeroUnicoTransacao.Substring(0, 15)).ToList();
-                    var testeParcelasro = Ros.Where(y => y.Model.NumeroUnicoRo.Substring(0, 15) == venda.Model.NumeroUnicoTransacao.Substring(0, 15)).ToList();
-
-                    var parcela = Cvs.Where(t => t.Model.Nsu == venda.Model.Nsu).ToList();
-                }
-            }
+            //        var parcela = Cvs.Where(t => t.Model.Nsu == venda.Model.Nsu).ToList();
+            //    }
+            //}
 
 
 
 
 
-            var fileService = new FileService();
-            var merchantService = new MerchantService();
+            //var fileService = new FileService();
+            //var merchantService = new MerchantService();
 
-            if (Header.Model.EstabelecimentoMatriz != null)
-            {
-                var companyId = Header.Model.EstabelecimentoMatriz.CompanyId;
+            //if (Header.Model.EstabelecimentoMatriz != null)
+            //{
+            //    var companyId = Header.Model.EstabelecimentoMatriz.CompanyId;
 
-                // Conta corrente
-                var account = db.Account.FirstOrDefault(a => a.CompanyId == companyId);
+            //    // Conta corrente
+            //    var account = db.Account.FirstOrDefault(a => a.CompanyId == companyId);
 
-                var merchantFile = new MerchantFile()
-                {
-                    FileId = fileId,
-                    FileVersion = Header.Model.VersaoLayout,
-                    MovementDate = Header.Model.DataProcessamento,
-                    Sequence = Convert.ToInt32(Header.Model.Sequencia),
-                    TotalRecords = Trailer.Model.TotalRegistros,
-                    AffiliationId = Header.Model.EstabelecimentoMatriz.AffiliationId,
-                    CompanyId = companyId
-                };
+            //    var merchantFile = new MerchantFile()
+            //    {
+            //        FileId = fileId,
+            //        //FileVersion = Header.Model.VersaoLayout,
+            //        //MovementDate = Header.Model.DataProcessamento,
+            //        //Sequence = Convert.ToInt32(Header.Model.Sequencia),
+            //        //TotalRecords = Trailer.Model.TotalRegistros,
+            //        //AffiliationId = Header.Model.EstabelecimentoMatriz.AffiliationId,
+            //        CompanyId = companyId
+            //    };
 
-                db.MerchantFile.Add(merchantFile);
-                db.SaveChanges();
+            //    db.MerchantFile.Add(merchantFile);
+            //    db.SaveChanges();
 
-                var teste = Ros.Where(r => r.Model.Parcela == "01").ToList();
+            //    var teste = Ros.Where(r => r.Model.Parcela == "01").ToList();
 
-                foreach (var resumo in teste)
-                {
-                    var vendas = Cvs.Where(c => c.Model.NumeroRo == resumo.Model.NumeroRo).ToList();
+            //    foreach (var resumo in teste)
+            //    {
+            //        var vendas = Cvs.Where(c => c.Model.NumeroRo == resumo.Model.NumeroRo).ToList();
 
-                    foreach (var item in vendas)
-                    {
-                        var tax = merchantService.GetAffiliationTax(Header.Model.EstabelecimentoMatriz.AffiliationId, resumo.Model.CodigoBandeira.BrandId, companyId, item.Model.TotalParcelas, item.Model.TotalParcelas);
+            //        foreach (var item in vendas)
+            //        {
+            //            var tax = merchantService.GetAffiliationTax(Header.Model.EstabelecimentoMatriz.AffiliationId, resumo.Model.CodigoBandeira.BrandId, companyId, item.Model.TotalParcelas, item.Model.TotalParcelas);
 
-                        var saleAmount = 0.00m;
+            //            var saleAmount = 0.00m;
 
-                        if (tax.Rate == 0)
-                        {
-                            tax.Rate = resumo.Model.TaxaComissao;
-                        }
+            //            if (tax.Rate == 0)
+            //            {
+            //                tax.Rate = resumo.Model.TaxaComissao;
+            //            }
 
-                        if (item.Model.ValorCompra != 0)
-                        {
-                            saleAmount = item.Model.ValorTotalVendaParcelado == 0 ? item.Model.ValorCompra : item.Model.ValorTotalVendaParcelado;
-                        }
-                        else
-                        {
-                            saleAmount = item.Model.ValorCompra;
-                        }
+            //            if (item.Model.ValorCompra != 0)
+            //            {
+            //                saleAmount = item.Model.ValorTotalVendaParcelado == 0 ? item.Model.ValorCompra : item.Model.ValorTotalVendaParcelado;
+            //            }
+            //            else
+            //            {
+            //                saleAmount = item.Model.ValorCompra;
+            //            }
 
-                        var searchAmount = TaxHelper.CalculateNetAMount(saleAmount, resumo.Model.TaxaComissao);
-                        var originalamount = TaxHelper.ApplyTax(saleAmount, tax.Rate);
+            //            var searchAmount = TaxHelper.CalculateNetAMount(saleAmount, resumo.Model.TaxaComissao);
+            //            var originalamount = TaxHelper.ApplyTax(saleAmount, tax.Rate);
 
-                        //TODO:CADASTRAR A TAXA QUE VEM DO ARUQIVO
+            //            //TODO:CADASTRAR A TAXA QUE VEM DO ARUQIVO
 
-                        var clientTransaction = db.ClientTransaction.FirstOrDefault(t => t.Nsu == item.Model.Nsu);
+            //            var clientTransaction = db.ClientTransaction.FirstOrDefault(t => t.Nsu == item.Model.Nsu);
 
-                        var sale = new Sale()
-                        {
-                            SalesId = Guid.NewGuid(),
-                            OrderId = "",
-                            CardNumber = item.Model.NumeroCartao.Number,
-                            IssueDate = item.Model.DataVendaAjuste.ToUniversalTime(),
-                            ParcelQtd = item.Model.TotalParcelas,
-                            Expiration = resumo.Model.DataPrevistaPagamento,
-                            TaxCouponNumber = "",
-                            UniqueTransactionNumber = Guid.NewGuid(),
-                            NsuDoc = item.Model.Nsu.ToString(),
-                            Tid = item.Model.Tid,
+            //            var sale = new Sale()
+            //            {
+            //                //SaleId = Guid.NewGuid(),
+            //                //OrderId = "",
+            //                //CardNumber = item.Model.NumeroCartao.Number,
+            //                //IssueDate = item.Model.DataVendaAjuste.ToUniversalTime(),
+            //                //ParcelQtd = item.Model.TotalParcelas,
+            //                //Expiration = resumo.Model.DataPrevistaPagamento,
+            //                //TaxCouponNumber = "",
+            //                //UniqueTransactionNumber = Guid.NewGuid(),
+            //                //NsuDoc = item.Model.Nsu.ToString(),
+            //                //Tid = item.Model.Tid,
 
-                            // Valor original caluclado pelo cadastro.
-                            OriginalGrossValue = originalamount.GrossAmount,
-                            OriginalTax = originalamount.Tax,
-                            OriginalValueTax = originalamount.TaxAmount,
-                            OriginalValueLiquid = originalamount.NetAmount,
+            //                //// Valor original caluclado pelo cadastro.
+            //                //OriginalGrossValue = originalamount.GrossAmount,
+            //                //OriginalTax = originalamount.Tax,
+            //                //OriginalValueTax = originalamount.TaxAmount,
+            //                //OriginalValueLiquid = originalamount.NetAmount,
 
-                            // Valor recebido pela adquirente
-                            GrossValueReceived = searchAmount.GrossAmount,
-                            ReceivedTax = searchAmount.Tax,
-                            ValueTaxReceived = searchAmount.TaxAmount,
-                            LiquidValueReceived = searchAmount.NetAmount,
-                            CurrencyId = 1,
-                            Reconciled = false,
-                            AuthorizationCode = item.Model.CodigoAutorizacao,
-                            AntecipationPlan = "",
-                            Rejected = "",
-                            PayValue = 0,
-                            ImportDate = DateTime.UtcNow,
-                            CaptureLocalDateTime = item.Model.DataVendaAjuste.ToUniversalTime(),
-                            CancellationCharges = 0,
-                            Cancellations = 0,
-                            Captures = 1,
-                            ChargebackRefunds = 0,
-                            Chargebacks = 0,
-                            Payments = 0,
-                            AdjustedAmount = 0,
-                            CompanyId = companyId,
-                            BinId = item.Model.NumeroCartao.Bin?.BinId,
-                            MerchantFileId = merchantFile.MerchantFileId,
-                            TransactionId = clientTransaction?.TransactionId,
-                            AcquirerId = 6,
-                            BrandId = resumo.Model.CodigoBandeira.BrandId,
-                            CaptureMethodId = resumo.Model.MeioCaptura.CaptureMethodId,
-                            TypeSaleId = 1,
-                            AffiliationId = Header.Model.EstabelecimentoMatriz.AffiliationId,
-                            ImporterId = importer.ImporterId,
-                            LastPaymentDate = null,
-                            LastStatusId = 1,
-                            PaymentGatewayid = 1,
-                            TerminalId = 1,
-                            ProductTypeId = 1,
-                            ResumeNumber = item.Model.NumeroRo,
-                            AccelerationIdentifier = ""
-                        };
+            //                //// Valor recebido pela adquirente
+            //                //GrossValueReceived = searchAmount.GrossAmount,
+            //                //ReceivedTax = searchAmount.Tax,
+            //                //ValueTaxReceived = searchAmount.TaxAmount,
+            //                //LiquidValueReceived = searchAmount.NetAmount,
+            //                //CurrencyId = 1,
+            //                //Reconciled = false,
+            //                //AuthorizationCode = item.Model.CodigoAutorizacao,
+            //                //AntecipationPlan = "",
+            //                //Rejected = "",
+            //                //PayValue = 0,
+            //                //ImportDate = DateTime.UtcNow,
+            //                //CaptureLocalDateTime = item.Model.DataVendaAjuste.ToUniversalTime(),
+            //                //CancellationCharges = 0,
+            //                //Cancellations = 0,
+            //                //Captures = 1,
+            //                //ChargebackRefunds = 0,
+            //                //Chargebacks = 0,
+            //                //Payments = 0,
+            //                //AdjustedAmount = 0,
+            //                //CompanyId = companyId,
+            //                //BinId = item.Model.NumeroCartao.Bin?.BinId,
+            //                //MerchantFileId = merchantFile.MerchantFileId,
+            //                //TransactionId = clientTransaction?.TransactionId,
+            //                //AcquirerId = 6,
+            //                //BrandId = resumo.Model.CodigoBandeira.BrandId,
+            //                //CaptureMethodId = resumo.Model.MeioCaptura.CaptureMethodId,
+            //                //TypeSaleId = 1,
+            //                //AffiliationId = Header.Model.EstabelecimentoMatriz.AffiliationId,
+            //                //ImporterId = importer.ImporterId,
+            //                //LastPaymentDate = null,
+            //                //LastStatusId = 1,
+            //                //PaymentGatewayid = 1,
+            //                //TerminalId = 1,
+            //                //ProductTypeId = 1,
+            //                //ResumeNumber = item.Model.NumeroRo,
+            //                //AccelerationIdentifier = ""
+            //            };
 
-                        var parcles = Cvs.Where(p => p.Model.Nsu == item.Model.Nsu).ToList();
+            //            var parcles = Cvs.Where(p => p.Model.Nsu == item.Model.Nsu).ToList();
 
-                        var amountinst = ReturnInstallmentAmount(saleAmount, item.Model.TotalParcelas);
+            //            var amountinst = ReturnInstallmentAmount(saleAmount, item.Model.TotalParcelas);
 
-                        var j = 0;
-                        for (int i = 1; i < item.Model.TotalParcelas + 1; i++)
-                        //foreach (var parcels in parcles)
-                        {
-                            var amountP = amountinst[j];
-                            var searchAmountP = TaxHelper.SearchTax(Convert.ToDecimal(amountP), (Convert.ToDecimal(amountP) - resumo.Model.ValorComissao));
-                            var originalamountP = TaxHelper.ApplyTax(Convert.ToDecimal(amountP), tax.Rate);
+            //            var j = 0;
+            //            for (int i = 1; i < item.Model.TotalParcelas + 1; i++)
+            //            //foreach (var parcels in parcles)
+            //            {
+            //                var amountP = amountinst[j];
+            //                var searchAmountP = TaxHelper.SearchTax(Convert.ToDecimal(amountP), (Convert.ToDecimal(amountP) - resumo.Model.ValorComissao));
+            //                var originalamountP = TaxHelper.ApplyTax(Convert.ToDecimal(amountP), tax.Rate);
 
-                            sale.SaleInstallment.Add(new SaleInstallment()
-                            {
-                                CompanyId = companyId,
-                                Expiration = resumo.Model.DataPrevistaPagamento,
-                                InstallmentNumber = i,
-                                IssueDate = item.Model.DataVendaAjuste.ToUniversalTime(),
-                                NsuDocInstallment = "",
-                                OriginalGrossValue = originalamountP.GrossAmount,
-                                OriginalTax = originalamountP.Tax,
-                                OriginalValueTax = originalamountP.TaxAmount,
-                                OriginalValueLiquid = originalamountP.NetAmount,
-                                GrossValueReceived = searchAmountP.GrossAmount,
-                                ReceivedTax = searchAmountP.Tax,
-                                ValueTaxReceived = searchAmountP.TaxAmount,
-                                LiquidValueReceived = searchAmountP.NetAmount,
-                                PayAmount = 0,
-                                PaymentDate = null,
-                                PrevisionPaymentDate = resumo.Model.DataPrevistaPagamento,
-                                StatusId = (int)StatusEnum.Agendado
-                            });
+            //                sale.SaleInstallment.Add(new SaleInstallment()
+            //                {
+            //                    CompanyId = companyId,
+            //                    Expiration = resumo.Model.DataPrevistaPagamento,
+            //                    InstallmentNumber = i,
+            //                    IssueDate = item.Model.DataVendaAjuste.ToUniversalTime(),
+            //                    NsuDocInstallment = "",
+            //                    OriginalGrossValue = originalamountP.GrossAmount,
+            //                    OriginalTax = originalamountP.Tax,
+            //                    OriginalValueTax = originalamountP.TaxAmount,
+            //                    OriginalValueLiquid = originalamountP.NetAmount,
+            //                    GrossValueReceived = searchAmountP.GrossAmount,
+            //                    ReceivedTax = searchAmountP.Tax,
+            //                    ValueTaxReceived = searchAmountP.TaxAmount,
+            //                    LiquidValueReceived = searchAmountP.NetAmount,
+            //                    PayAmount = 0,
+            //                    PaymentDate = null,
+            //                    PrevisionPaymentDate = resumo.Model.DataPrevistaPagamento,
+            //                    StatusId = (int)StatusEnum.Agendado
+            //                });
 
-                            i++;
-                        }
+            //                i++;
+            //            }
 
-                        //sale.Expiration = sale.SaleInstallment.Max(d => d.Expiration);
-                        //sale. = sale.SaleInstallment.Max(d => d.Expiration);
+            //            //sale.Expiration = sale.SaleInstallment.Max(d => d.Expiration);
+            //            //sale. = sale.SaleInstallment.Max(d => d.Expiration);
 
-                        db.Sale.Add(sale);
+            //            db.Sale.Add(sale);
 
-                        #region Conta corrente
-                        account.WaitingFunds += sale.LiquidValueReceived;
-                        #endregion
-
-
-                        var metadata = item.Model.ListProperties();
-
-                        foreach (var meta in metadata)
-                        {
-                            var metaData = new SaleMetadata()
-                            {
-                                CompanyId = companyId,
-                                Name = meta.Key,
-                            };
-
-                            if (meta.Value != null)
-                            {
-                                metaData.Value = meta.Value.ToString();
-                            }
-
-                            sale.SaleMetadata.Add(metaData);
-                        }
-
-                        Console.WriteLine(item.Model.Nsu);
-                    }
+            //            #region Conta corrente
+            //            account.WaitingFunds += sale.LiquidValueReceived;
+            //            #endregion
 
 
-                    //db.SaveChanges();
+            //            var metadata = item.Model.ListProperties();
 
-                }
-            }
-            else
-            {
-                fileService.UnprocessedFiles(1);
-            }
+            //            foreach (var meta in metadata)
+            //            {
+            //                var metaData = new SaleMetadata()
+            //                {
+            //                    CompanyId = companyId,
+            //                    Name = meta.Key,
+            //                };
+
+            //                if (meta.Value != null)
+            //                {
+            //                    metaData.Value = meta.Value.ToString();
+            //                }
+
+            //                sale.SaleMetadata.Add(metaData);
+            //            }
+
+            //            Console.WriteLine(item.Model.Nsu);
+            //        }
+
+
+            //        //db.SaveChanges();
+
+            //    }
+            //}
+            //else
+            //{
+            //    fileService.UnprocessedFiles(1);
+            //}
 
         }
 

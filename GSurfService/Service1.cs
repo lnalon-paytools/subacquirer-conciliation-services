@@ -14,6 +14,7 @@ using GSurfService.Dto;
 using Microsoft.AspNet.SignalR;
 using Microsoft.Owin.Hosting;
 using GSurfReader;
+using System.Windows.Forms;
 
 namespace GSurfService
 {
@@ -98,28 +99,8 @@ namespace GSurfService
                     var gatewayService = new GatewayService();
 
                     var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).ToList();
-                    //var datIni = new DateTime(2020, 03, 21);
-                    //var dtHoje = new DateTime(2020, 03, 23);
-                    var listDate = new List<DateTime>();
 
-                    //for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
-                    //{
-                    //    listDate.Add(datIni.AddDays(i));
-                    //}
-
-                    listDate.Add(new DateTime(2020, 06, 01));
-                    listDate.Add(new DateTime(2020, 06, 02));
-                    //listDate.Add(new DateTime(2020, 05, 28));
-                    //listDate.Add(new DateTime(2020, 05, 31));
-
-                    //var token = tokens.FirstOrDefault();
-
-                    //foreach (var item in listDate)
-                    //{
-                    //    var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(item), item, _gatewayId, true);
-
-                    //    _threadProcess.Add(process);
-                    //}
+                    ////var token = tokens.FirstOrDefault();
                     foreach (var token in tokens)
                     {
                         var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId);
@@ -134,6 +115,32 @@ namespace GSurfService
                         System.Threading.Thread.Sleep(150000);
                     }
 
+                    #region REPROCESSAR 
+
+
+                    //var frm = new frmRetroative();
+                    //var doit = true;
+                    //while (doit)
+                    //{
+                    //    frm.ShowDialog();
+                    //    if (frm._valid)
+                    //        doit = false;
+
+                    //}
+
+                    //var datIni = frm._dtIni;
+                    //var dtHoje = frm._dtFim;
+
+                    //var listDate = new List<DateTime>();
+
+                    //for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
+                    //{
+                    //    listDate.Add(datIni.AddDays(i));
+                    //}
+
+                    //////listDate.Add(new DateTime(2020, 06, 19));
+                    //////listDate.Add(new DateTime(2020, 06, 20));
+
 
 
                     //foreach (var date in listDate)
@@ -141,7 +148,7 @@ namespace GSurfService
 
                     //    foreach (var token in tokens)
                     //    {
-                    //        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId,true);
+                    //        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId, true);
 
                     //        _threadProcess.Add(process);
                     //        while (_threadProcess.Any(r => r.Running))
@@ -153,11 +160,13 @@ namespace GSurfService
                     //    }
 
                     //}
+                    //Console.WriteLine("Pressione qualquer tecla para sair...");
+                    //Console.ReadKey();
+                    //Environment.Exit(0);
 
+                    #endregion
 
-
-                    Console.WriteLine("Acabou essa merda...");
-                    //Console.Read();
+                    Console.WriteLine("Fim, aguarde a proxima execução...");
 
 
                     _importerService.WriteRunDate(_importer.ImporterId, runDate);

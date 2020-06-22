@@ -21,8 +21,8 @@ namespace CieloReader.Models
         public string TipoRegistro { get; set; }
 
         [JsonProperty("estabalecimento_submissor")]
-        [JsonConverter(typeof(AffiliationConverter))]
-        public Affiliation EstabalecimentoSubmissor { get; set; }
+        //[JsonConverter(typeof(AffiliationConverter))]
+        public string EstabalecimentoSubmissor { get; set; }
 
         [JsonProperty("numero_ro")]
         public string NumeroRo { get; set; }

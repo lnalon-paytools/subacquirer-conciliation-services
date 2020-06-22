@@ -75,7 +75,6 @@ C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\EntityF
 C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\EntityFramework.SqlServer.dll
 C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\EntityFramework.xml
 C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\bin\Debug\EntityFramework.SqlServer.xml
-C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.csprojAssemblyReference.cache
 C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.csproj.CoreCompileInputs.cache
 C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.csproj.CopyComplete
 C:\Users\Lucas\Documents\Source\Repos\conciliation\CompanyData\obj\Debug\CompanyData.dll
