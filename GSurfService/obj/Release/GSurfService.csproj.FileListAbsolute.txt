@@ -1,4 +1,0 @@
-D:\VeripagCheck\GSurfService\obj\Release\GSurfService.csprojAssemblyReference.cache
-D:\VeripagCheck\GSurfService\obj\Release\GSurfService.exe.config
-D:\VeripagCheck\GSurfService\obj\Release\GSurfService.ProjectInstaller.resources
-D:\VeripagCheck\GSurfService\obj\Release\GSurfService.csproj.GenerateResource.cache

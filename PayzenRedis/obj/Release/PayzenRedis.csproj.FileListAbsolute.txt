@@ -1,1 +1,0 @@
-C:\Users\Administrator\source\repos\PayzenRedis\PayzenRedis\obj\Release\PayzenRedis.csprojAssemblyReference.cache

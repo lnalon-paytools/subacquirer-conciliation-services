@@ -1,2 +1,0 @@
-D:\VeripagCheck\GersetService\obj\Release\GersetService.csprojAssemblyReference.cache
-D:\VeripagCheck\GersetService\obj\Release\GersetService.exe.config

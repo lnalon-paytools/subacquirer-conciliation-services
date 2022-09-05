@@ -1,2 +1,0 @@
-E:\new_ba-ck\e\BKO_NEW\Pagtrue\Source\conciliation\cielo-reader\CieloReader\PhoebusImport\obj\Release\PhoebusImport.csprojAssemblyReference.cache
-E:\new_ba-ck\e\BKO_NEW\Pagtrue\Source\conciliation\cielo-reader\CieloReader\PhoebusImport\obj\Release\PhoebusImport.exe.config
