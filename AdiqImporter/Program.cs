@@ -1,18 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using AdiqReader;
-using BaseReader.Batch;
-using BaseReader.Bus;
-using BaseReader.Context;
 using BaseReader.Importer;
-using BaseReader.Ultility;
 using Renci.SshNet;
-using Renci.SshNet.Sftp;
-using RollbarDotNet;
 using Exception = System.Exception;
 
 
@@ -22,7 +14,7 @@ namespace AdiqImporter
     {
         private static void Main(string[] args)
         {
-            Z.EntityFramework.Extensions.LicenseManager.AddLicense("3197;101-veripag.com.br", "6c860078-2c00-9dc6-f1c1-b1f119e7b60f");
+            Z.EntityFramework.Extensions.LicenseManager.AddLicense("5817;101-brcash", "5842088f-3223-16b1-ffe9-95b540341b4a");
 
             var startAt = DateTime.UtcNow;
 

@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using BaseReader.Context;
 using BaseReader.Notification;
 using BaseReader.Services;
-using RollbarDotNet;
 
 namespace BaseReader.Importer
 {

@@ -1,17 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using BaseReader.Context;
-using BaseReader.Data.Models;
 using BaseReader.Models;
 using Newtonsoft.Json;
-using ServiceStack.Redis;
-using StackExchange.Redis;
-using StackExchange.Redis.Extensions.Core;
-using StackExchange.Redis.Extensions.Newtonsoft;
 using Z.EntityFramework.Plus;
 
 

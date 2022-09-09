@@ -1,16 +1,10 @@
 ﻿
 using BaseReader.Context;
 using BaseReader.Models;
-using BaseReader.Storage;
 using BaseReader.Ultility;
-using Microsoft.WindowsAzure.Storage;
-using Microsoft.WindowsAzure.Storage.Blob;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BaseReader.Services
 {
@@ -19,11 +13,10 @@ namespace BaseReader.Services
     /// </summary>
     public class FileService : BaseService
     {
-        private readonly StorageFile _storageFile;
 
         public FileService()
         {
-            _storageFile = new StorageFile();
+            //_storageFile = new StorageFile();
         }
 
         /// <summary>
@@ -56,7 +49,7 @@ namespace BaseReader.Services
             file.RegistrationDate = DateTime.Now;
 
             // upload para azure storage.
-            file.BlobUri = _storageFile.UploadToStorage(bytes, acquirerFileModel.FileName, "application/text", acquirerFileModel.AcquirerName);
+            //file.BlobUri = _storageFile.UploadToStorage(bytes, acquirerFileModel.FileName, "application/text", acquirerFileModel.AcquirerName);
 
             Db.AcquirerFile.Add(file);
             Db.SaveChanges();

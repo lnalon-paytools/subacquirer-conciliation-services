@@ -51,7 +51,7 @@ namespace AdiqReader.Models
         public decimal ValorLiquidoVenda { get; set; }
 
         [JsonProperty("numero_cartao")]
-        //[JsonConverter(typeof(CreditCardConverter))]
+      //  [JsonConverter(typeof(CreditCardConverter))]
         public string NumeroCartao { get; set; }
 
         [JsonProperty("numero_parcela")]

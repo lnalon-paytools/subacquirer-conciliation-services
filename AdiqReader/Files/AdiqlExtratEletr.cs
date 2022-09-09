@@ -1,16 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.Entity.Validation;
 using System.Linq;
 using AdiqReader.Lines;
-using AdiqReader.Models;
-using BaseReader.Bus;
 using BaseReader.Context;
 using BaseReader.Edi;
-using BaseReader.Helpers;
-using BaseReader.Models;
-using BaseReader.Services;
 using SplitCommon.Models;
+using System.Data.Entity;
+using System.Security.Cryptography.X509Certificates;
 
 namespace AdiqReader.Files
 {
@@ -38,28 +34,32 @@ namespace AdiqReader.Files
             var affiliationAcquirer = db.AcquirerAffiliation.FirstOrDefault(f => f.Code == Header.Model.IdentificacaoDestinario);
 
             var dataBase = db.Company.FirstOrDefault(c => c.Code == affiliationAcquirer.CompanyId);
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
+            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=AdiqService\"";
+         //   var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
             var companyDb = new SplitData.SplitDataEntities(connectionString);
+            companyDb.Database.CommandTimeout = 0;
 
+            var aaa = companyDb.Bank.FirstOrDefault();
             Console.WriteLine("CONCILIANDO - " + dataBase.Name);
 
             ///var tipoLiquidacao = Cvs.GroupBy(g => new { g.Model.TipoLancamento }).Select(s => new { s.Key.TipoLancamento, total = s.Count() }).ToList();
 
             var salesNsu = Cvs.Select(s => s.Model.NsuHostTransacao).ToList();
+            var salesNsuCodigooPedido = Cvs.Select(s => s.Model.CodigoPedido).ToList();
 
-            
 
-            var sales = companyDb.Sale.Where(s => salesNsu.Contains(s.AcquirerTransactionKey)).ToList();
-            var salesgateway = companyDb.PaymentGatewayTransaction.Where(s => salesNsu.Contains(s.AcquirerNsu)).ToList();
-            var salesAcquirer = companyDb.SaleAcquirer.Where(s => salesNsu.Contains(s.AcquirerTransactionKey)).ToList();
+
+            var sales = companyDb.Sale.Include(x=>x.SaleInstallment).Where(s => salesNsu.Contains(s.AcquirerTransactionKey)|| salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
+            var salesgateway = companyDb.PaymentGatewayTransaction.Where(s => salesNsu.Contains(s.AcquirerNsu) || salesNsuCodigooPedido.Contains(s.AcquirerNsu)).ToList();
+            var salesAcquirer = companyDb.SaleAcquirer.Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
             var saleIds = sales.Select(s => s.SaleId).ToList();
-            var salesInstallments = companyDb.SaleInstallment.Where(s => saleIds.Contains(s.SaleId)).ToList();
+            var salesInstallments = sales.SelectMany(x=>x.SaleInstallment).ToList();
 
             var salesNsuCancaltion = Cancelations.Select(s => s.Model.NsuHostTransacao).ToList();
             var salesNsuAjustment = Ajustments.Select(s => s.Model.NsuHostTransacaoOriginal).ToList();
             var salesAjustmentsCancelation = companyDb.Sale.Where(s => salesNsuCancaltion.Contains(s.AcquirerTransactionKey) || salesNsuAjustment.Contains(s.AcquirerTransactionKey)).ToList();
             var saleIdsCancelation = salesAjustmentsCancelation.Select(s => s.SaleId).ToList();
-            var salesInstallmentsCancelation = companyDb.SaleInstallment.Where(s => saleIdsCancelation.Contains(s.SaleId)).ToList();
+            var salesInstallmentsCancelation = salesAjustmentsCancelation.SelectMany(x => x.SaleInstallment).ToList();
 
             var listSaleInsert = new List<SplitData.SaleAcquirer>();
 
@@ -86,7 +86,7 @@ namespace AdiqReader.Files
                 //}
 
 
-                if (!salesAcquirer.Any(a => a.AcquirerTransactionKey == item.Model.NsuHostTransacao))
+                if (!salesAcquirer.Any(a => a.AcquirerTransactionKey == item.Model.NsuHostTransacao || a.AcquirerTransactionKey == item.Model.CodigoPedido))
                 {
                     Console.WriteLine(item.Model.NsuHostTransacao);
 
@@ -134,8 +134,8 @@ namespace AdiqReader.Files
                 //{
                 //   // continue;
                 //}
-
-                if (!salesAcquirer.Any(a => a.AcquirerTransactionKey == item.Model.NsuHostTransacao))
+                
+                if (!salesAcquirer.Any(a => a.AcquirerTransactionKey == item.Model.NsuHostTransacao || a.AcquirerTransactionKey == item.Model.CodigoPedido))
                 {
                     Console.WriteLine(item.Model.NsuHostTransacao);
 
@@ -175,8 +175,7 @@ namespace AdiqReader.Files
 
             listSaleInsert.AddRange(salesAcquirer);
 
-
-                #region Autorização de débito
+            #region Autorização de débito
 
             
             Console.WriteLine("AUTORIZAÇÃO DE DÉBITO - " + dataBase.Name);
@@ -197,6 +196,14 @@ namespace AdiqReader.Files
                 var parcels = Cvs.Where(p => p.Model.NsuHostTransacao == item.Model.NsuHostTransacao).ToList();
 
                 var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
+
+                if (item.Model.MeioCaptura == "5")
+                {
+                    sale = sales.FirstOrDefault(s => (s.AcquirerTransactionKey == item.Model.NsuHostTransacao || s.AcquirerTransactionKey == item.Model.CodigoPedido)
+                    && s.AuthorizationCode == item.Model.CodigoAutorizacao               
+                    && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day)
+                                   );
+                }
 
                 if (sale != null)
                 {
@@ -255,7 +262,7 @@ namespace AdiqReader.Files
                 }
                 else
                 {
-                    if (affiliationAcquirer.GenerateSale && !listSalInsert.Any(a=>a.AcquirerTransactionKey ==item.Model.NsuHostTransacao))
+                    if (affiliationAcquirer.GenerateSale && !listSalInsert.Any(a => a.AcquirerTransactionKey == item.Model.NsuHostTransacao))
                     {
                         var acquierSale = listSaleInsert.FirstOrDefault(t => t.AcquirerTransactionKey == item.Model.NsuHostTransacao);
                         var saleGateway = salesgateway.FirstOrDefault(s => s.AcquirerNsu == item.Model.NsuHostTransacao && (s.Date.Value.Year == item.Model.DataTransacao.Date.Year && s.Date.Value.Month == item.Model.DataTransacao.Date.Month && s.Date.Value.Day == item.Model.DataTransacao.Date.Day));
@@ -331,6 +338,7 @@ namespace AdiqReader.Files
                     }
                 }
             }
+
             #endregion
 
             #region Autorização de crédito
@@ -339,27 +347,36 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "0" && c.Model.TipoProduto.SaleTypeId == 2 && c.Model.NumeroParcela == 1).ToList())
             {
-                if (item.Model.NsuHostTransacao == "000043689186")
-                {
+                if (item.Model.NsuHostTransacao == "000000053906" || item.Model.CodigoPedido == "000618103146")
+                 {
                     var teste = "";
                 }
                 else
                 {
-                    //continue;
+                //    continue;
                 }
 
                 Console.WriteLine(item.Model.NsuHostTransacao);
 
                 var parcels = Cvs.Where(p => p.Model.NsuHostTransacao == item.Model.NsuHostTransacao).ToList();
 
-                var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
+                var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao 
+                && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day)
+                );
+
+                if(item.Model.MeioCaptura=="5")
+                {
+                    sale = sales.FirstOrDefault(s => (s.AcquirerTransactionKey == item.Model.NsuHostTransacao || s.AcquirerTransactionKey == item.Model.CodigoPedido)
+                    && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                    && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
+                }
 
                 if (sale != null)
                 {
                     var installments = salesInstallments.Where(i => i.SaleId == sale.SaleId).ToList();
 
                     sale.AcquirerAmount = item.Model.ValorLiquidoVenda;
-                    sale.CardNumber = !string.IsNullOrEmpty(item.Model.NumeroCartao)? item.Model.NumeroCartao.Replace("X","*"):"";
+                    sale.CardNumber = !string.IsNullOrEmpty(item.Model.NumeroCartao)? item.Model.NumeroCartao.ToUpper().Replace("X","*"):"";
 
                     #region Spread
 
