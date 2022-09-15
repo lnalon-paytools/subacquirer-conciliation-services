@@ -16,7 +16,7 @@ namespace GSurfService
         /// </summary>
         static void Main()
         {
-            Z.EntityFramework.Extensions.LicenseManager.AddLicense("3197;101-veripag.com.br", "6c860078-2c00-9dc6-f1c1-b1f119e7b60f");
+            Z.EntityFramework.Extensions.LicenseManager.AddLicense("5817;101-brcash", "5842088f-3223-16b1-ffe9-95b540341b4a");
 
             //if (Importer.Active)
             //{
@@ -31,7 +31,7 @@ namespace GSurfService
             //    }
             //    else
             //    {
-                   new Service1(Importer, ImporterService).Debug();
+            new Service1(Importer, ImporterService).Debug();
             //    }
             //}
             //else

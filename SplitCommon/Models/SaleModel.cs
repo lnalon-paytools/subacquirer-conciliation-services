@@ -46,7 +46,7 @@ namespace SplitCommon.Models
         public string FirstDigits { get; set; }
         public string CardExpirationDate { get; set; }
         public int InstallmentQtd { get; set; }
-        public int SaleAcquirerId { get; set; }
+        public int? SaleAcquirerId { get; set; }
         public string CardNumber { get; set; }
         public string AcquirerTransactionKey { get; set; }
         public bool International { get; set; }

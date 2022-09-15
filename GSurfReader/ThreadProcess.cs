@@ -1,26 +1,16 @@
 ﻿
 using GSurfReader.Api;
 using GSurfReader.Models;
-using Microsoft.Rest;
-using StackExchange.Redis;
-using StackExchange.Redis.Extensions.Core;
-using StackExchange.Redis.Extensions.Newtonsoft;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.Remoting.Contexts;
-using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
-using Microsoft.AspNet.SignalR;
 using ServiceStack;
 using ServiceStack.OrmLite;
 using SplitData;
-using SplitService;
 using SplitCommon.Models;
-using System.Data.Entity.Validation;
-
+using System.Data.Entity;
 //using SplitData;
 
 namespace GSurfReader
@@ -57,7 +47,7 @@ namespace GSurfReader
             }
             else
             {
-                Thrd = new Thread(this.RunRetroactive)
+                Thrd = new Thread(this.Run)
                 {
                     Name = companyId
                 };
@@ -66,6 +56,8 @@ namespace GSurfReader
             Running = true;
 
             Thrd.Start();
+            Thrd.Join();
+            Thrd.Abort();
         }
 
         void Run()
@@ -83,475 +75,472 @@ namespace GSurfReader
             var db = new SplitData.SplitDataEntities(connectionString);
             db.Database.CommandTimeout = 0;
 
-
-            lock (this)
+            using (var trans = db.Database.BeginTransaction())
             {
-                using (var trans = db.Database.BeginTransaction())
+
+                try
                 {
+                    //var db = new SplitEntities();
+                    var elements = _gSurfApiService.SearchPayments(Token, LastDate);
 
-                    try
+                    var afiliationGateway = baseDb.AfiliationGateway.AsNoTracking().FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == CompanyId);
+                    var statusResponse = db.AcquirerHostResponse.AsNoTracking().ToList();
+                    var tronco = db.AcquirerMerchantCode.AsNoTracking().ToList();
+
+                    var gatewayStatus = db.GatewayStatus.AsNoTracking().ToList();
+                    var saletypes = baseDb.SaleType.AsNoTracking().ToList();
+                    var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
+                    var salesSdbList = db.Sale.Include(x => x.SaleInstallment).Where(t => t.TransactionDate.Value.Year == LastDate.Year && t.TransactionDate.Value.Month == LastDate.Month && t.TransactionDate.Value.Day == LastDate.Day).ToList();
+                    var dbSaleInstallment = salesSdbList.SelectMany(x => x.SaleInstallment);
+
+                    var brands = db.Brand.AsNoTracking().ToList();
+                    var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include(x => x.Acquirer).ToList();
+
+                    var insertBuck = new List<SplitData.PaymentGatewayTransaction>();
+                    var insertBuckUpdate = new List<SplitData.PaymentGatewayTransaction>();
+                    var updateSaleInstallment = new List<SplitData.SaleInstallment>();
+                    var updateSale = new List<SplitData.Sale>();
+                    var listSale = new List<SplitData.Sale>();
+
+                    foreach (var item in elements.transacoes)
                     {
-                        //var db = new SplitEntities();
-                        var elements = _gSurfApiService.SearchPayments(Token, LastDate);
+                        var dateA = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
 
-                        var afiliationGateway = baseDb.AfiliationGateway.FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == CompanyId);
-                        var statusResponse = db.AcquirerHostResponse.ToList();
-                        var tronco = db.AcquirerMerchantCode.ToList();
-
-                        var gatewayStatus = db.GatewayStatus.ToList();
-                        var saletypes = baseDb.SaleType.ToList();
-                        var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
-                        var salesSdbList = db.Sale.Where(t => t.TransactionDate.Value.Year == LastDate.Year && t.TransactionDate.Value.Month == LastDate.Month && t.TransactionDate.Value.Day == LastDate.Day).ToList();
-                        var dbSaleInstallment = db.SaleInstallment.Where(t => (t.Sale.TransactionDate.Value.Year == LastDate.Date.Year && t.Sale.TransactionDate.Value.Month == LastDate.Date.Month && t.Sale.TransactionDate.Value.Day == LastDate.Date.Day)).ToList();
-
-                        var brands = db.Brand.ToList();
-                        var acquirerPayment = baseDb.AcquirerPaymentGateway.Include("Acquirer").ToList();
-
-                        var insertBuck = new List<SplitData.PaymentGatewayTransaction>();
-                        var insertBuckUpdate = new List<SplitData.PaymentGatewayTransaction>();
-                        var updateSaleInstallment = new List<SplitData.SaleInstallment>();
-                        var updateSale = new List<SplitData.Sale>();
-                        var listSale = new List<SplitData.Sale>();
-
-                        foreach (var item in elements.transacoes)
+                        if (!string.IsNullOrEmpty(item.nsuHost) && item.infoTransacao != "Abertura Pdv" && !item.infoTransacao.Contains("Estorno") && dateA.Date == LastDate.Date)
                         {
-                            var dateA = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
+                            Console.WriteLine($"{item.nsuHost}");
 
-                            if (!string.IsNullOrEmpty(item.nsuHost) && item.infoTransacao != "Abertura Pdv" && !item.infoTransacao.Contains("Estorno") && dateA.Date == LastDate.Date)
+                            var time = DateTime.ParseExact(item.horaTrn, "HHmmss", CultureInfo.InvariantCulture);
+                            var date = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
+                            var amountSale = Convert.ToDecimal(item.valor) / 100;
+                            var transactionStatus = GetStatus(item.estado);
+                            var cstTime = date + time.TimeOfDay;
+
+                            var response = statusResponse.FirstOrDefault(s => s.Code == item.codResp);
+
+                            if (item.produto == null)
                             {
-                                Console.WriteLine($"{item.nsuHost}");
+                                continue;
+                            }
 
-                                var time = DateTime.ParseExact(item.horaTrn, "HHmmss", CultureInfo.InvariantCulture);
-                                var date = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
-                                var amountSale = Convert.ToDecimal(item.valor) / 100;
-                                var transactionStatus = GetStatus(item.estado);
-                                var cstTime = date + time.TimeOfDay;
+                            var brandSplit = item.produto.ToLower().Split(' ').ToList();
 
-                                var response = statusResponse.FirstOrDefault(s => s.Code == item.codResp);
-
-                                if (item.produto == null)
+                            foreach (var brandsItem in brandSplit)
+                            {
+                                if (!string.IsNullOrEmpty(brandsItem))
                                 {
-                                    continue;
-                                }
-
-                                var brandSplit = item.produto.ToLower().Split(' ').ToList();
-
-                                foreach (var brandsItem in brandSplit)
-                                {
-                                    if (!string.IsNullOrEmpty(brandsItem))
+                                    switch (item.produto.ToString().ToLower())
                                     {
-                                        switch (item.produto.ToString().ToLower())
-                                        {
-                                            case "maestro":
-                                                brandSplit.Add("mastercard");
-                                                break;
-                                        }
-
-                                        break;
+                                        case "maestro":
+                                            brandSplit.Add("mastercard");
+                                            break;
                                     }
+                                    break;
                                 }
+                            }
 
-                                if (item.produto.ToLower() == "consulta")
+                            if (item.produto.ToLower() == "consulta")
+                            {
+                                continue;
+                            }
+
+
+                            var brandDb = brands.FirstOrDefault(b => brandSplit.Contains(b.Name.ToLower()) && b.Active == true);
+
+                            if (brandDb == null)
+                            {
+                                brandDb = brands.FirstOrDefault(b => b.Name.ToLower() == item.produto.ToLower() && b.Active == true);
+                            }
+
+
+                            if (brandDb == null)
+                            {
+                                continue;
+                            }
+
+                            var productType = "";
+
+                            if (item.produto.ToLower().Contains("voucher") || item.infoTransacao.ToLower().Contains("voucher"))
+                            {
+                                continue;
+                            }
+
+                            switch (item.infoTransacao)
+                            {
+                                case "Credito Parcelado":
+                                    productType = "credit";
+                                    break;
+                                case "Debito a Vista":
+                                    productType = "debit";
+                                    break;
+                                case "Credito":
+                                    productType = "credit";
+                                    break;
+                                case "Credito a Vista":
+                                    productType = "credit";
+                                    break;
+                                case "Credito Parcelado sem Juros":
+                                    productType = "credit";
+                                    break;
+                                case "Compra Voucher":
+                                    productType = "voucher";
+                                    break;
+                                case "Credito Parcelado com juros":
+                                    productType = "credit";
+                                    break;
+                                case "Credito a Vista Off-line":
+                                    productType = "credit";
+                                    break;
+                                case "Pre Autorizacao":
+                                    productType = "credit";
+                                    break;
+                                case "Captura Pre Autorizacao":
+                                    productType = "credit";
+                                    break;
+                                default:
+                                    productType = "credit";
+                                    break;
+                            }
+
+                            if (productType == "voucher" || productType == "Desfazimento Eletronico")
+                            {
+                                continue;
+                            }
+
+                            if (item.infoTransacao == "Desfazimento Eletronico")
+                            {
+                                continue;
+                            }
+
+                            var acquirerDb = acquirerPayment.FirstOrDefault(a => a.PaymentGatewayid == GatewayId && a.Code == item.descrRede);
+
+                            if (acquirerDb == null)
+                            {
+                                continue;
+                            }
+
+                            var troncoFir = tronco.Where(t => t.Logical == item.codLojaSitef && t.Code == item.codEstabelecimento).FirstOrDefault();
+
+                            if (troncoFir == null && acquirerDb.AcquirerId == 1)
+                            {
+                                continue;
+                            }
+
+                            var st = ((int)transactionStatus).ToString();
+                            var statusGateway = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == st && s.PaymentGatewayId == GatewayId);
+                            var saletype = saletypes.FirstOrDefault(c => c.Code == productType);
+                            var saleGatewayExsts = new PaymentGatewayTransaction();
+                            var saleExists = new Sale();
+
+
+                            if (acquirerDb.AcquirerId == 1)
+                            {
+                                saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
+                                saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
+                            }
+                            else
+                            {
+                                var aucod = item.codAutorizacao == null ? "-" : item.codAutorizacao;
+                                saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
+                                saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AuthorizationCode == aucod && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
+                            }
+                            int? intNull = null;
+                            if (saleGatewayExsts == null && saleExists == null)
+                            {
+                                var transaction = new SplitData.PaymentGatewayTransaction()
                                 {
-                                    continue;
-                                }
+                                    Terminal = item.idCliente,
+                                    Acquirer = item.descrRede,
+                                    AcquirerNsu = item.nsuHost,
+                                    AuthorizationNumber = item.codAutorizacao,
+                                    Date = cstTime,
+                                    GatewayStatusId = statusGateway.GatewayStatusId,
+                                    Nsu = item.nsuSitef,
+                                    Parcels = Convert.ToInt32(item.numParcelas),
+                                    ResponseCode = item.codResp,
+                                    TerminalSerialNumber = item.numPdv,
+                                    Value = amountSale,
+                                    PaymentGatewayId = GatewayId,
+                                    HostResponse = item.codResp,
+                                    HostResponseId = response?.Id,
+                                    InstallmentQtd = Convert.ToInt32(item.numParcelas),
+                                    BrandId = brandDb.BrandId,
+                                    AcquirersId = acquirerDb.AcquirerId,
+                                    AuthorizationCode = item.codAutorizacao,
+                                    CaptureMode = item.tipo,
+                                    CardNumber = item.documento,
+                                    EstablishmentCode = item.idCliente,
+                                    InfoTransaction = $"{item.produto}-{item.infoTransacao}".ToLower(),
+                                    Mid = item.idCliente,
+                                    Product = item.produto,
+                                    TaxId = item.cnpj,
+                                    AquirerLogical = item.codLojaSitef,
+                                    AcquirerCode = item.codEstabelecimento,
+                                    AcquirerMerchantCodeId = troncoFir == null ? intNull : troncoFir.AcquirerMerchantCodeId
+                                };
 
+                                insertBuck.Add(transaction);
 
-                                var brandDb = brands.FirstOrDefault(b => brandSplit.Contains(b.Name.ToLower()) && b.Active == true);
+                                #region Sale
 
-                                if (brandDb == null)
+                                if (saleExists == null)
                                 {
-                                    brandDb = brands.FirstOrDefault(b => b.Name.ToLower() == item.produto.ToLower() && b.Active == true);
-                                }
-
-
-                                if (brandDb == null)
-                                {
-                                    continue;
-                                }
-
-                                var productType = "";
-
-                                if (item.produto.ToLower().Contains("voucher") || item.infoTransacao.ToLower().Contains("voucher"))
-                                {
-                                    continue;
-                                }
-
-                                switch (item.infoTransacao)
-                                {
-                                    case "Credito Parcelado":
-                                        productType = "credit";
-                                        break;
-                                    case "Debito a Vista":
-                                        productType = "debit";
-                                        break;
-                                    case "Credito":
-                                        productType = "credit";
-                                        break;
-                                    case "Credito a Vista":
-                                        productType = "credit";
-                                        break;
-                                    case "Credito Parcelado sem Juros":
-                                        productType = "credit";
-                                        break;
-                                    case "Compra Voucher":
-                                        productType = "voucher";
-                                        break;
-                                    case "Credito Parcelado com juros":
-                                        productType = "credit";
-                                        break;
-                                    case "Credito a Vista Off-line":
-                                        productType = "credit";
-                                        break;
-                                    case "Pre Autorizacao":
-                                        productType = "credit";
-                                        break;
-                                    case "Captura Pre Autorizacao":
-                                        productType = "credit";
-                                        break;
-                                    default:
-                                        productType = "credit";
-                                        break;
-                                }
-
-                                if (productType == "voucher" || productType == "Desfazimento Eletronico")
-                                {
-                                    continue;
-                                }
-
-                                if (item.infoTransacao == "Desfazimento Eletronico")
-                                {
-                                    continue;
-                                }
-
-                                var acquirerDb = acquirerPayment.FirstOrDefault(a => a.PaymentGatewayid == GatewayId && a.Code == item.descrRede);
-
-                                if (acquirerDb == null)
-                                {
-                                    continue;
-                                }
-
-                                var troncoFir = tronco.Where(t => t.Logical == item.codLojaSitef && t.Code == item.codEstabelecimento).FirstOrDefault();
-
-                                if (troncoFir == null && acquirerDb.AcquirerId == 1)
-                                {
-                                    continue;
-                                }
-
-                                var st = ((int)transactionStatus).ToString();
-                                var statusGateway = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == st && s.PaymentGatewayId == GatewayId);
-                                var saletype = saletypes.FirstOrDefault(c => c.Code == productType);
-                                var saleGatewayExsts = new PaymentGatewayTransaction();
-                                var saleExists = new Sale();
-
-
-                                if (acquirerDb.AcquirerId == 1)
-                                {
-                                    saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
-                                    saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
-                                }
-                                else
-                                {
-                                    var aucod = item.codAutorizacao == null ? "-" : item.codAutorizacao;
-                                    saleGatewayExsts = salesdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AcquirerNsu == item.nsuHost && t.AuthorizationCode == item.codAutorizacao && t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day);
-                                    saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AuthorizationCode == aucod && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
-                                }
-                                int? intNull = null;
-                                if (saleGatewayExsts == null && saleExists == null)
-                                {
-                                    var transaction = new SplitData.PaymentGatewayTransaction()
+                                    var sale = saleService.CreateSale(new SaleModel()
                                     {
-                                        Terminal = item.idCliente,
-                                        Acquirer = item.descrRede,
-                                        AcquirerNsu = item.nsuHost,
-                                        AuthorizationNumber = item.codAutorizacao,
-                                        Date = cstTime,
-                                        GatewayStatusId = statusGateway.GatewayStatusId,
-                                        Nsu = item.nsuSitef,
-                                        Parcels = Convert.ToInt32(item.numParcelas),
-                                        ResponseCode = item.codResp,
-                                        TerminalSerialNumber = item.numPdv,
-                                        Value = amountSale,
-                                        PaymentGatewayId = GatewayId,
-                                        HostResponse = item.codResp,
-                                        HostResponseId = response?.Id,
                                         InstallmentQtd = Convert.ToInt32(item.numParcelas),
-                                        BrandId = brandDb.BrandId,
+                                        AcquirerAmount = 0,
+                                        AcquirerAntecipatedAmount = 0,
+                                        AcquirerCodeId = null,
+                                        AcquirerConfirmed = false,
+                                        AcquirerPayDate = null,
+                                        AcquirerTransactionKey = item.nsuHost,
+                                        Amount = amountSale,
                                         AcquirersId = acquirerDb.AcquirerId,
-                                        AuthorizationCode = item.codAutorizacao,
-                                        CaptureMode = item.tipo,
+                                        AuthorizationCode = !string.IsNullOrEmpty(item.codAutorizacao) ? item.codAutorizacao : "-",
+                                        AuthorizedAmount = amountSale,
+                                        AuthorizedDate = cstTime,
+                                        BrandId = brandDb.BrandId,
+                                        CaptureMode = item.modoEntrada,
+                                        CapturedAmount = amountSale,
+                                        CardExpirationDate = "",
+                                        GatewayStatusId = statusGateway.GatewayStatusId,
                                         CardNumber = item.documento,
-                                        EstablishmentCode = item.idCliente,
-                                        InfoTransaction = $"{item.produto}-{item.infoTransacao}".ToLower(),
+                                        TransactionDate = cstTime,
+                                        CashbackAmount = 0,
+                                        FinishedAt = cstTime,
+                                        FirstDigits = "",
+                                        HolderName = "",
+                                        International = false,
+                                        IsFraud = false,
+                                        LastDigits = "",
                                         Mid = item.idCliente,
-                                        Product = item.produto,
-                                        TaxId = item.cnpj,
-                                        AquirerLogical = item.codLojaSitef,
-                                        AcquirerCode = item.codEstabelecimento,
-                                        AcquirerMerchantCodeId = troncoFir == null ? intNull : troncoFir.AcquirerMerchantCodeId
-                                    };
-
-                                    insertBuck.Add(transaction);
-
-                                    #region Sale
-
-                                    if (saleExists == null)
-                                    {
-                                        var sale = saleService.CreateSale(new SaleModel()
+                                        PaymentGatewayId = GatewayId,
+                                        RefundDate = null,
+                                        SaleOrigemId = null,
+                                        SaleTypeId = saletype.SaleTypeId,
+                                        StartedAt = cstTime,
+                                        StatusReason = !string.IsNullOrEmpty(item.codResp) ? item.codResp : "-",
+                                        TerminalNsu = item.nsuSitef,
+                                        Tid = "",
+                                        Terminal = new TerminalLogical()
                                         {
-                                            InstallmentQtd = Convert.ToInt32(item.numParcelas),
-                                            AcquirerAmount = 0,
-                                            AcquirerAntecipatedAmount = 0,
-                                            AcquirerCodeId = null,
-                                            AcquirerConfirmed = false,
-                                            AcquirerPayDate = null,
-                                            AcquirerTransactionKey = item.nsuHost,
-                                            Amount = amountSale,
-                                            AcquirersId = acquirerDb.AcquirerId,
-                                            AuthorizationCode = !string.IsNullOrEmpty(item.codAutorizacao) ? item.codAutorizacao : "-",
-                                            AuthorizedAmount = amountSale,
-                                            AuthorizedDate = cstTime,
-                                            BrandId = brandDb.BrandId,
-                                            CaptureMode = item.modoEntrada,
-                                            CapturedAmount = amountSale,
-                                            CardExpirationDate = "",
-                                            GatewayStatusId = statusGateway.GatewayStatusId,
-                                            CardNumber = item.documento,
-                                            TransactionDate = cstTime,
-                                            CashbackAmount = 0,
-                                            FinishedAt = cstTime,
-                                            FirstDigits = "",
-                                            HolderName = "",
-                                            International = false,
-                                            IsFraud = false,
-                                            LastDigits = "",
-                                            Mid = item.idCliente,
-                                            PaymentGatewayId = GatewayId,
-                                            RefundDate = null,
-                                            SaleOrigemId = null,
-                                            SaleTypeId = saletype.SaleTypeId,
-                                            StartedAt = cstTime,
-                                            StatusReason = !string.IsNullOrEmpty(item.codResp) ? item.codResp : "-",
-                                            TerminalNsu = item.nsuSitef,
-                                            Tid = "",
-                                            Terminal = new TerminalLogical()
-                                            {
-                                                LogicalNumber = item.idCliente,
-                                                SeriaNumber = item.numPdv,
-                                                TerminalType = item.tipo
-                                            },
-                                            Acquirer = new AcquirerModel()
-                                            {
-                                                AcquirerName = acquirerDb.Acquirer.Name
-
-                                            },
-                                            AquirerLogical = troncoFir,
+                                            LogicalNumber = item.idCliente,
+                                            SeriaNumber = item.numPdv,
+                                            TerminalType = item.tipo
+                                        },
+                                        Acquirer = new AcquirerModel()
+                                        {
+                                            AcquirerName = acquirerDb.Acquirer.Name
 
                                         },
-                                        GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
+                                        AquirerLogical = troncoFir,
 
-                                        if (sale != null)
-                                        {
-                                            listSale.Add(sale);
-                                        }
-                                        else
-                                        {
-                                            var teste = "";
-                                        }
+                                    },
+                                    GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
 
-                                        #endregion
-                                    }
-                                }
-                                else
-                                {
-                                    if (saleGatewayExsts!=null && saleExists == null)
+                                    if (sale != null)
                                     {
-                                        var sale = saleService.CreateSale(new SaleModel()
-                                        {
-                                            InstallmentQtd = Convert.ToInt32(item.numParcelas),
-                                            AcquirerAmount = 0,
-                                            AcquirerAntecipatedAmount = 0,
-                                            AcquirerCodeId = null,
-                                            AcquirerConfirmed = false,
-                                            AcquirerPayDate = null,
-                                            AcquirerTransactionKey = item.nsuHost,
-                                            Amount = amountSale,
-                                            AcquirersId = acquirerDb.AcquirerId,
-                                            AuthorizationCode = !string.IsNullOrEmpty(item.codAutorizacao) ? item.codAutorizacao : "-",
-                                            AuthorizedAmount = amountSale,
-                                            AuthorizedDate = cstTime,
-                                            BrandId = brandDb.BrandId,
-                                            CaptureMode = item.modoEntrada,
-                                            CapturedAmount = amountSale,
-                                            CardExpirationDate = "",
-                                            GatewayStatusId = statusGateway.GatewayStatusId,
-                                            CardNumber = item.documento,
-                                            TransactionDate = cstTime,
-                                            CashbackAmount = 0,
-                                            FinishedAt = cstTime,
-                                            FirstDigits = "",
-                                            HolderName = "",
-                                            International = false,
-                                            IsFraud = false,
-                                            LastDigits = "",
-                                            Mid = item.idCliente,
-                                            PaymentGatewayId = GatewayId,
-                                            RefundDate = null,
-                                            SaleOrigemId = null,
-                                            SaleTypeId = saletype.SaleTypeId,
-                                            StartedAt = cstTime,
-                                            StatusReason = !string.IsNullOrEmpty(item.codResp) ? item.codResp : "-",
-                                            TerminalNsu = item.nsuSitef,
-                                            Tid = "",
-                                            Terminal = new TerminalLogical()
-                                            {
-                                                LogicalNumber = item.idCliente,
-                                                SeriaNumber = item.numPdv,
-                                                TerminalType = item.tipo
-                                            },
-                                            Acquirer = new AcquirerModel()
-                                            {
-                                                AcquirerName = acquirerDb.Acquirer.Name
-
-                                            },
-                                            AquirerLogical = troncoFir,
-
-                                        },
-                                        GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
-
-                                        if (sale != null)
-                                        {
-                                            listSale.Add(sale);
-                                        }
-                                        else
-                                        {
-                                            var teste = "";
-                                        }
-
-
+                                        listSale.Add(sale);
                                     }
                                     else
                                     {
+                                        var teste = "";
+                                    }
 
+                                }
 
-                                        var transaction = salesdbList.FirstOrDefault(t => t.AcquirerNsu == item.nsuHost && t.Nsu == item.nsuSitef);
-                                        var saleTrans = new Sale();
-                                        var aucod = item.codAutorizacao == null ? "-" : item.codAutorizacao;
+                                #endregion
 
-                                        if (acquirerDb.AcquirerId == 1)
-                                            saleTrans = salesSdbList.FirstOrDefault(t => t.TerminalNsu == item.nsuSitef && t.AcquirerTransactionKey == item.nsuHost && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId);
-                                        else
-                                            saleTrans = salesSdbList.FirstOrDefault(t => t.TerminalNsu == item.nsuSitef && t.AcquirerTransactionKey == item.nsuHost && t.AuthorizationCode == aucod);
-
-                                        var status = GetStatus(item.estado);
-
-                                        var salstatus = GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode));
-
-                                        if (saleTrans != null)
+                            }
+                            else
+                            {
+                                if (saleGatewayExsts != null && saleExists == null)
+                                {
+                                    var sale = saleService.CreateSale(new SaleModel()
+                                    {
+                                        InstallmentQtd = Convert.ToInt32(item.numParcelas),
+                                        AcquirerAmount = 0,
+                                        AcquirerAntecipatedAmount = 0,
+                                        AcquirerCodeId = null,
+                                        AcquirerConfirmed = false,
+                                        AcquirerPayDate = null,
+                                        AcquirerTransactionKey = item.nsuHost,
+                                        Amount = amountSale,
+                                        AcquirersId = acquirerDb.AcquirerId,
+                                        AuthorizationCode = !string.IsNullOrEmpty(item.codAutorizacao) ? item.codAutorizacao : "-",
+                                        AuthorizedAmount = amountSale,
+                                        AuthorizedDate = cstTime,
+                                        BrandId = brandDb.BrandId,
+                                        CaptureMode = item.modoEntrada,
+                                        CapturedAmount = amountSale,
+                                        CardExpirationDate = "",
+                                        GatewayStatusId = statusGateway.GatewayStatusId,
+                                        CardNumber = item.documento,
+                                        TransactionDate = cstTime,
+                                        CashbackAmount = 0,
+                                        FinishedAt = cstTime,
+                                        FirstDigits = "",
+                                        HolderName = "",
+                                        International = false,
+                                        IsFraud = false,
+                                        LastDigits = "",
+                                        Mid = item.idCliente,
+                                        PaymentGatewayId = GatewayId,
+                                        RefundDate = null,
+                                        SaleOrigemId = null,
+                                        SaleTypeId = saletype.SaleTypeId,
+                                        StartedAt = cstTime,
+                                        StatusReason = !string.IsNullOrEmpty(item.codResp) ? item.codResp : "-",
+                                        TerminalNsu = item.nsuSitef,
+                                        Tid = "",
+                                        Terminal = new TerminalLogical()
                                         {
-                                            if (transaction.GatewayStatusId != (int)status && saleTrans.SaleStatusId != salstatus)
+                                            LogicalNumber = item.idCliente,
+                                            SeriaNumber = item.numPdv,
+                                            TerminalType = item.tipo
+                                        },
+                                        Acquirer = new AcquirerModel()
+                                        {
+                                            AcquirerName = acquirerDb.Acquirer.Name
+
+                                        },
+                                        AquirerLogical = troncoFir,
+
+                                    },
+                                    GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
+
+                                    if (sale != null)
+                                    {
+                                        listSale.Add(sale);
+                                    }
+                                    else
+                                    {
+                                        var teste = "";
+                                    }
+
+
+                                }
+                                else
+                                {
+
+
+                                    var transaction = salesdbList.FirstOrDefault(t => t.AcquirerNsu == item.nsuHost && t.Nsu == item.nsuSitef);
+                                    var saleTrans = new Sale();
+                                    var aucod = item.codAutorizacao == null ? "-" : item.codAutorizacao;
+
+                                    if (acquirerDb.AcquirerId == 1)
+                                        saleTrans = salesSdbList.FirstOrDefault(t => t.TerminalNsu == item.nsuSitef && t.AcquirerTransactionKey == item.nsuHost && t.AcquirerMerchantCodeId == troncoFir.AcquirerMerchantCodeId);
+                                    else
+                                        saleTrans = salesSdbList.FirstOrDefault(t => t.TerminalNsu == item.nsuSitef && t.AcquirerTransactionKey == item.nsuHost && t.AuthorizationCode == aucod);
+
+                                    var status = GetStatus(item.estado);
+
+                                    var salstatus = GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode));
+
+                                    if (saleTrans != null)
+                                    {
+                                        if (transaction.GatewayStatusId != (int)status && saleTrans.SaleStatusId != salstatus)
+                                        {
+                                            if (transaction != null)
                                             {
-                                                if (transaction != null)
+                                                transaction.GatewayStatusId = statusGateway.GatewayStatusId; //(int)status;
+
+                                                if (saleTrans != null)
                                                 {
-                                                    transaction.GatewayStatusId = statusGateway.GatewayStatusId; //(int)status;
-
-                                                    if (saleTrans != null)
+                                                    if (saleTrans.SaleStatusId != 5 && saleTrans.SaleStatusId != 9)
                                                     {
-                                                        if (saleTrans.SaleStatusId != 5 && saleTrans.SaleStatusId != 9)
+                                                        saleTrans.SaleStatusId = salstatus;
+
+                                                        #region installments
+
+                                                        var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
+
+                                                        foreach (var parcel in installments)
                                                         {
-                                                            saleTrans.SaleStatusId = salstatus;
-
-                                                            #region installments
-
-                                                            var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
-
-                                                            foreach (var parcel in installments)
+                                                            if (parcel.SaleStatusId != 5 && parcel.SaleStatusId != 9)
                                                             {
-                                                                if (parcel.SaleStatusId != 5 && parcel.SaleStatusId != 9)
-                                                                {
-                                                                    parcel.SaleStatusId = salstatus;
+                                                                parcel.SaleStatusId = salstatus;
 
-                                                                    updateSaleInstallment.Add(parcel);
-                                                                }
+                                                                updateSaleInstallment.Add(parcel);
                                                             }
-
-                                                            #endregion
-
-                                                            updateSale.Add(saleTrans);
                                                         }
-                                                    }
 
-                                                    insertBuckUpdate.Add(transaction);
+                                                        #endregion
+
+                                                        updateSale.Add(saleTrans);
+                                                    }
                                                 }
+
+                                                insertBuckUpdate.Add(transaction);
                                             }
                                         }
                                     }
                                 }
-
                             }
+
                         }
-
-                        db.BulkInsert(insertBuck, o => o.AllowDuplicateKeys = true);
-
-                        foreach (var item in listSale)
-                        {
-                            var gatewayTransaction = new PaymentGatewayTransaction();
-                            var aucod = item.AuthorizationCode == "-" ? null : item.AuthorizationCode;
-
-                            if (item.AcquirersId == 1)
-                                gatewayTransaction = insertBuck.FirstOrDefault(t => t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
-                            else
-                                gatewayTransaction = insertBuck.FirstOrDefault(t => t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
-
-                            if (gatewayTransaction == null)
-                            {
-                                if (item.AcquirersId == 1)
-                                    gatewayTransaction = salesdbList.FirstOrDefault(t => t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
-                                else
-                                    gatewayTransaction = salesdbList.FirstOrDefault(t => t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
-                            }
-
-                            if (gatewayTransaction == null)
-                            {
-                                if (item.AcquirersId == 1)
-                                    gatewayTransaction = db.PaymentGatewayTransaction.FirstOrDefault(t => t.Date.Value.Year == item.TransactionDate.Value.Year && t.Date.Value.Month == item.TransactionDate.Value.Month && t.Date.Value.Day == item.TransactionDate.Value.Day && t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
-                                else
-                                    gatewayTransaction = db.PaymentGatewayTransaction.FirstOrDefault(t => t.Date.Value.Year == item.TransactionDate.Value.Year && t.Date.Value.Month == item.TransactionDate.Value.Month && t.Date.Value.Day == item.TransactionDate.Value.Day && t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
-                            }
-
-                            if (gatewayTransaction != null)
-                                item.GatewayTransactionId = gatewayTransaction.GatewayTransactionId;
-                        }
-
-                        db.BulkInsert(listSale, o =>
-                        {
-                            o.IncludeGraph = true;
-
-                        });
-
-                        db.BulkUpdate(insertBuckUpdate, o => o.AllowDuplicateKeys = true);
-                        db.BulkUpdate(updateSale, o => o.AllowDuplicateKeys = true);
-                        db.BulkUpdate(updateSaleInstallment, o => o.AllowDuplicateKeys = true);
-
-                        trans.Commit();
-
-                        Console.WriteLine($"RUN:{CompanyId} -{elements.transacoes.Count}");
                     }
-                  
-                    catch (Exception ex)
+                    insertBuck = insertBuck.Distinct().ToList();
+
+                    db.BulkInsert(insertBuck, o => o.AllowDuplicateKeys = true);
+                    listSale = listSale.Distinct().ToList();
+                    foreach (var item in listSale)
                     {
-                        Console.WriteLine(dataBase.Name);
-                        Console.WriteLine(ex.Message);
+                        var gatewayTransaction = new PaymentGatewayTransaction();
+                        var aucod = item.AuthorizationCode == "-" ? null : item.AuthorizationCode;
 
-                        if (ex.InnerException != null)
+                        if (item.AcquirersId == 1)
+                            gatewayTransaction = insertBuck.FirstOrDefault(t => t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                        else
+                            gatewayTransaction = insertBuck.FirstOrDefault(t => t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+
+                        if (gatewayTransaction == null)
                         {
-                            Console.WriteLine(ex.InnerException.Message);
+                            if (item.AcquirersId == 1)
+                                gatewayTransaction = salesdbList.FirstOrDefault(t => t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                            else
+                                gatewayTransaction = salesdbList.FirstOrDefault(t => t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
                         }
 
-                        trans.Rollback();
+                        if (gatewayTransaction == null)
+                        {
+                            if (item.AcquirersId == 1)
+                                gatewayTransaction = db.PaymentGatewayTransaction.FirstOrDefault(t => t.Date.Value.Year == item.TransactionDate.Value.Year && t.Date.Value.Month == item.TransactionDate.Value.Month && t.Date.Value.Day == item.TransactionDate.Value.Day && t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                            else
+                                gatewayTransaction = db.PaymentGatewayTransaction.FirstOrDefault(t => t.Date.Value.Year == item.TransactionDate.Value.Year && t.Date.Value.Month == item.TransactionDate.Value.Month && t.Date.Value.Day == item.TransactionDate.Value.Day && t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                        }
 
-                        //Console.Read();
+                        if (gatewayTransaction != null)
+                            item.GatewayTransactionId = gatewayTransaction.GatewayTransactionId;
                     }
+
+                    db.BulkInsert(listSale, o =>
+                    {
+                        o.IncludeGraph = true;
+
+                    });
+
+                    db.BulkUpdate(insertBuckUpdate, o => o.AllowDuplicateKeys = true);
+                    db.BulkUpdate(updateSale, o => o.AllowDuplicateKeys = true);
+                    db.BulkUpdate(updateSaleInstallment, o => o.AllowDuplicateKeys = true);
+
+                    trans.Commit();
+
+                    Console.WriteLine($"RUN:{CompanyId} -{elements.transacoes.Count}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(dataBase.Name);
+                    Console.WriteLine(ex.Message);
+
+                    if (ex.InnerException != null)
+                    {
+                        Console.WriteLine(ex.InnerException.Message);
+                    }
+
+                    trans.Rollback();
+
+                    //Console.Read();
                 }
             }
 
@@ -939,10 +928,10 @@ namespace GSurfReader
                                     {
                                         var teste = "";
                                     }
-                                    #endregion
-
 
                                 }
+                                #endregion
+
                             }
 
                         }

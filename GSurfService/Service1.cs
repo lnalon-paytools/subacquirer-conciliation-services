@@ -87,82 +87,55 @@ namespace GSurfService
                         runDate = nowDate;
                     }
 
-                    //var gatewayService = new GatewayService();
-                    //var tokens = gatewayService.GetTokenByGatewayId(6).ToList();
-
-                    //var companyDb = new CompanyData.backofficeEntities();
-
-                    //IHubContext hubContext = GlobalHost.ConnectionManager.GetHubContext<MyHub>();
-
-                    //hubContext.Clients.All.heartbeat();
 
                     var gatewayService = new GatewayService();
 
-                    var tokens = gatewayService.GetTokenByGatewayId(_gatewayId).ToList();
+                    var token = gatewayService.GetTokenByGatewayId(_gatewayId).FirstOrDefault();
 
                     ////var token = tokens.FirstOrDefault();
-                    foreach (var token in tokens)
+                    bool reprocessar = true;
+
+                    if (!reprocessar)
+                        new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId);
+                    else
                     {
-                        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId);
 
-                        _threadProcess.Add(process);
-                    }
+                        var frm = new frmRetroative();
+                        var doit = true;
+                        while (doit)
+                        {
+                            frm.ShowDialog();
+                            if (frm._valid)
+                                doit = false;
 
-                    while (_threadProcess.Any(r => r.Running))
-                    {
-                        Console.WriteLine(@"Aguardando process....");
+                        }
 
-                        System.Threading.Thread.Sleep(150000);
+                        var datIni = frm._dtIni;
+                        var dtHoje = frm._dtFim;
+
+                        var listDate = new List<DateTime>();
+
+                        for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
+                        {
+                            listDate.Add(datIni.AddDays(i));
+                        }
+
+                        ////listDate.Add(new DateTime(2020, 06, 19));
+                        ////listDate.Add(new DateTime(2020, 06, 20));
+
+                        foreach (var date in listDate)
+                        {
+                            new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId, true);
+
+                        }
+                        Console.WriteLine("Pressione qualquer tecla para sair...");
+                        Console.ReadKey();
+                        Environment.Exit(0);
                     }
 
                     #region REPROCESSAR 
 
 
-                    //var frm = new frmRetroative();
-                    //var doit = true;
-                    //while (doit)
-                    //{
-                    //    frm.ShowDialog();
-                    //    if (frm._valid)
-                    //        doit = false;
-
-                    //}
-
-                    //var datIni = frm._dtIni;
-                    //var dtHoje = frm._dtFim;
-
-                    //var listDate = new List<DateTime>();
-
-                    //for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
-                    //{
-                    //    listDate.Add(datIni.AddDays(i));
-                    //}
-
-                    //////listDate.Add(new DateTime(2020, 06, 19));
-                    //////listDate.Add(new DateTime(2020, 06, 20));
-
-
-
-                    //foreach (var date in listDate)
-                    //{
-
-                    //    foreach (var token in tokens)
-                    //    {
-                    //        var process = new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId, true);
-
-                    //        _threadProcess.Add(process);
-                    //        while (_threadProcess.Any(r => r.Running))
-                    //        {
-                    //            Console.WriteLine(@"Aguardando process....");
-
-                    //            System.Threading.Thread.Sleep(15000);
-                    //        }
-                    //    }
-
-                    //}
-                    //Console.WriteLine("Pressione qualquer tecla para sair...");
-                    //Console.ReadKey();
-                    //Environment.Exit(0);
 
                     #endregion
 
