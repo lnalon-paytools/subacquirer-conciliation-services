@@ -57,7 +57,7 @@ namespace GSurfService
             //{
             while (true)
             {
-                if (_process == false)
+                if (!_process)
                 {
                     //_redis.Close();
                     //_redis.Dispose();
@@ -94,9 +94,10 @@ namespace GSurfService
 
                     ////var token = tokens.FirstOrDefault();
                     bool reprocessar = true;
+                    var message = $"GsurfService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
 
                     if (!reprocessar)
-                        new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId);
+                        new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, _gatewayId, message);
                     else
                     {
 
@@ -125,7 +126,10 @@ namespace GSurfService
 
                         foreach (var date in listDate)
                         {
-                            new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId, true);
+                            message = $"GsurfServiceReprocess - {date.ToString("dd-MM-yyyy")}";
+                            Console.WriteLine(message);
+
+                            new ThreadProcess(token.CompanyId, token.Key, Convert.ToDateTime(date), date, _gatewayId, message, true);
 
                         }
                         Console.WriteLine("Pressione qualquer tecla para sair...");
@@ -139,13 +143,16 @@ namespace GSurfService
 
                     #endregion
 
-                    Console.WriteLine("Fim, aguarde a proxima execução...");
+
 
 
                     _importerService.WriteRunDate(_importer.ImporterId, runDate);
                     _importerService.WriteHistory(_importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
 
+
+                    Console.WriteLine($"GsurfService - Aguarde a proxima execução");
                     System.Threading.Thread.Sleep(15000);
+
                 }
                 catch (Exception ex)
                 {

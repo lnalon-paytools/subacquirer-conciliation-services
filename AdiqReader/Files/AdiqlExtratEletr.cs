@@ -37,14 +37,15 @@ namespace AdiqReader.Files
             var affiliationAcquirer = db.AcquirerAffiliation.FirstOrDefault(f => f.Code == Header.Model.IdentificacaoDestinario);
 
             var dataBase = db.Company.FirstOrDefault(c => c.Code == affiliationAcquirer.CompanyId);
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=AdiqService\"";
+            //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=AdiqService\"";
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog=backoffice_140922_00;user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
-            var companyDb = new SplitData.SplitDataEntities(connectionString);
+            var companyDb = new SplitData.SplitDataEntities();
             companyDb.Database.CommandTimeout = 0;
 
-            var aaa = companyDb.Bank.FirstOrDefault();
+            var aaa = companyDb.Bank.AsNoTracking().FirstOrDefault();
             Console.WriteLine("CONCILIANDO - " + dataBase.Name);
+            Cvs = Cvs.Where(s => s.Model.NsuHostTransacao== "000686035552").ToList();
 
             ///var tipoLiquidacao = Cvs.GroupBy(g => new { g.Model.TipoLancamento }).Select(s => new { s.Key.TipoLancamento, total = s.Count() }).ToList();
             var salesNsu = Cvs.Select(s => s.Model.NsuHostTransacao).ToList();
@@ -449,8 +450,8 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "0" && c.Model.TipoProduto.SaleTypeId == 2 && c.Model.NumeroParcela == 1).ToList())
             {
-                if (item.Model.NsuHostTransacao == "000000013639" || item.Model.CodigoPedido == "000676994799"
-                    || item.Model.NsuHostTransacao == "000000013639" || item.Model.CodigoPedido == "000676953435")
+                if (item.Model.NsuHostTransacao == "000686035552" || item.Model.CodigoPedido == "000686035552"
+                    || item.Model.NsuHostTransacao == "000686035552" || item.Model.CodigoPedido == "000686035552")
                 {
                     var teste = "";
                 }

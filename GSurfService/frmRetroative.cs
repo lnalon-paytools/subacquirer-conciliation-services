@@ -21,7 +21,10 @@ namespace GSurfService
         {
             InitializeComponent();
             dtIni.Value = DateTime.Now.AddDays(-1);
+            dtIni.MaxDate = DateTime.Now.AddDays(-1);
             dtFim.Value = DateTime.Now;
+            dtFim.MaxDate = DateTime.Now;
+
             _valid = false;
         }
 
@@ -37,11 +40,19 @@ namespace GSurfService
 
         private void btnReprocessar_Click(object sender, EventArgs e)
         {
+            var today = DateTime.Now.Date;
             if (dtFim.Value.Date <= dtIni.Value.Date)
             {
                 MessageBox.Show("Data Final não pode ser menor ou igual a Data Inicial", "Erro", MessageBoxButtons.OK,MessageBoxIcon.Error);
                 return;
             }
+            if (dtIni.Value.Date >= today)
+            {
+                MessageBox.Show("Data Inicial não pode ser maior ou igual a hoje", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+
 
             _dtIni = dtIni.Value.Date;
             _dtFim = dtFim.Value.Date;
