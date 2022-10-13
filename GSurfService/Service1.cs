@@ -93,7 +93,7 @@ namespace GSurfService
                     var token = gatewayService.GetTokenByGatewayId(_gatewayId).FirstOrDefault();
 
                     ////var token = tokens.FirstOrDefault();
-                    bool reprocessar = false;
+                    bool reprocessar = true;
                     var message = $"GsurfService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
 
                     if (!reprocessar)
