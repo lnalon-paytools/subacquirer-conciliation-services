@@ -1,29 +1,158 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
-using System.Data.Entity.Core.EntityClient;
-using System.Data.Entity.Validation;
-using System.IO;
 using System.Linq;
-using System.Net.Http;
-using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
 using BaseReader.Importer;
 using BaseReader.Services;
-using BaseReader.Ultility;
 using PhoebusReader.Api;
 using PhoebusReader.Api.Models;
 using RestEase;
-using ServiceStack.MiniProfiler.Data;
 using SplitCommon.Models;
-using StackExchange.Redis;
-using StackExchange.Redis.Extensions.Core;
-using StackExchange.Redis.Extensions.Newtonsoft;
 using Exception = System.Exception;
 
 namespace PhoebusImport
 {
+
+    class Program : BaseImporterProgram
+    {
+        private const string Host = "https://phoebus.paystore.com.br/api/";
+        static readonly int GatewayId = Convert.ToInt32(Importer.PaymentGatewayId);
+        static IPhoebusApi _phoebusApi;
+
+        static void Main(string[] args)
+        {
+            Z.EntityFramework.Extensions.LicenseManager.AddLicense("5817;101-brcash", "5842088f-3223-16b1-ffe9-95b540341b4a");
+
+            var threadProcess = new List<ThreadProcess>();
+
+            _phoebusApi = RestClient.For<IPhoebusApi>(Host);
+
+            if (Importer.Active)
+            {
+                while (true)
+                {
+                    try
+                    {
+                        var nowDate = DateTime.Now;
+                        var runDate = nowDate;
+
+                        var lastRunDate = ImporterService.GetLastRunDate(Importer.ImporterId);
+
+                        if (lastRunDate == null)
+                        {
+                            lastRunDate = StartOfDay(runDate);
+                        }
+
+                        if (lastRunDate.Value.Day < runDate.Day)
+                        {
+                            runDate = EndOfDay(Convert.ToDateTime(lastRunDate));
+                        }
+
+                        if (runDate.ToString("yyyy/MM/dd HH:mm:ss") == Convert.ToDateTime(lastRunDate).ToString("yyyy/MM/dd HH:mm:ss"))
+                        {
+                            lastRunDate = StartOfDay(Convert.ToDateTime(runDate.AddDays(1)));
+                            runDate = nowDate;
+                        }
+
+
+                        var gatewayService = new GatewayService();
+                        var token = gatewayService.GetTokenByGatewayId(GatewayId).FirstOrDefault();
+
+                        bool reprocess = false;
+                        var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
+                         lastRunDate = lastRunDate.Value.AddHours(-2);
+                        var listDate = new List<DateTime>();
+
+                        if (!reprocess)
+                        {
+                            for (int i = 0; i <= (runDate - lastRunDate.Value).TotalDays; i++)
+                            {
+                                listDate.Add(lastRunDate.Value.AddDays(i));
+                            }
+                            foreach (var date in listDate)
+                            {
+                                var finalDate = EndOfDay(date);
+
+                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date), finalDate, GatewayId, message, false, false);
+                            }
+                        }
+                        else
+                        {
+                            var frm = new frmReprocessar();
+                            var doit = true;
+                            while (doit)
+                            {
+                                frm.ShowDialog();
+                                if (frm._valid)
+                                    doit = false;
+
+                            }
+                            var datIni = frm._dtIni;
+                            var dtHoje = frm._dtFim;
+
+
+                            for (int i = 0; i < (dtHoje - datIni).TotalDays; i++)
+                            {
+                                listDate.Add(datIni.AddDays(i));
+                            }
+
+                            foreach (var date in listDate)
+                            {
+                                message = $"PhoebusServiceReprocess - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
+
+                                Console.WriteLine(message);
+
+                                var finalDate = EndOfDay(date);
+                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date), finalDate, GatewayId, message, false, false);
+
+                            }
+
+                            Console.WriteLine("Pressione qualquer tecla para sair...");
+                            Console.ReadKey();
+                            Environment.Exit(0);
+                        }
+
+                        //while (threadProcess.Any(r => r.Running))
+                        //{
+                        //    System.Threading.Thread.Sleep(15000);
+                        //}
+
+                        ImporterService.WriteRunDate(Importer.ImporterId, runDate);
+                        ImporterService.WriteHistory(Importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
+                        Console.WriteLine($"Proxima execução as: {DateTime.Now.AddMilliseconds(15000)}");
+
+                        System.Threading.Thread.Sleep(15000);
+                    }
+                    //catch (Exception ex)
+                    //{
+                    //    ImporterService.WriteError(Importer.ImporterId, "ERROR", ex.Message, ex.InnerException?.Message, ex.StackTrace);
+                    //}
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine(ex.Message);
+
+                        if (ex.InnerException != null)
+                        {
+                            Console.WriteLine(ex.InnerException.Message);
+                        }
+                    }
+                }
+            }
+
+            Console.Read();
+        }
+
+        public static DateTime StartOfDay(DateTime date)
+        {
+            return new DateTime(date.Year, date.Month, date.Day, 0, 0, 0, 0);
+        }
+
+        public static DateTime EndOfDay(DateTime date)
+        {
+            return new DateTime(date.Year, date.Month, date.Day, 23, 59, 59, 59);
+        }
+    }
     public class ThreadProcess
     {
         public Thread Thrd;
@@ -31,6 +160,7 @@ namespace PhoebusImport
         private const int PageSize = 100;
         public string CompanyId { get; }
         public string Token { get; }
+        public string _message { get; }
         public DateTime LastDate { get; }
         public DateTime RunDate { get; }
         public int GatewayId { get; }
@@ -43,7 +173,7 @@ namespace PhoebusImport
 
         public string Str = "";
 
-        public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId, bool retroative = false, bool retroativeMinutes =false)
+        public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId, string message, bool retroative = false, bool retroativeMinutes = false)
         {
             _phoebusApi = phoebusApi;
             CompanyId = companyId;
@@ -51,17 +181,20 @@ namespace PhoebusImport
             LastDate = lastDate;
             RunDate = runDate;
             GatewayId = gatewayId;
+            _message = message;
             _retroativeMinutes = retroativeMinutes;
 
 
-                Thrd = new Thread(this.Run)
-                {
-                    Name = companyId
-                };
-          
+            Thrd = new Thread(this.Run)
+            {
+                Name = companyId
+            };
+
             Running = true;
 
             Thrd.Start();
+            Thrd.Join();
+            Thrd.Abort();
         }
 
         void Run()
@@ -92,15 +225,15 @@ namespace PhoebusImport
         {
             //var last = RunDate.TimeOfDay;
 
-            var runDate = new DateTime(RunDate.Year, RunDate.Month, RunDate.Day, RunDate.Hour, RunDate.Minute, 0, RunDate.Kind);
-            var lastDate = new DateTime(LastDate.Year, LastDate.Month, LastDate.Day, LastDate.Hour, LastDate.Minute, 0, LastDate.Kind);
+            var runDate = new DateTime(RunDate.Year, RunDate.Month, RunDate.Day, RunDate.Hour, RunDate.Minute, RunDate.Second, RunDate.Kind);
+            var lastDate = new DateTime(LastDate.Year, LastDate.Month, LastDate.Day, LastDate.Hour, LastDate.Minute, LastDate.Second, LastDate.Kind);
 
-            var elements = ImportPayments(Token, CompanyId, runDate, lastDate.TimeOfDay, runDate.TimeOfDay);
+            var elements = ImportPayments(Token, CompanyId, lastDate, lastDate.TimeOfDay, runDate.TimeOfDay);
 
             if (!_retroativeMinutes)
             {
                 PendingTransactions(Token, CompanyId, LastDate);
-                CalculateWaiting(CompanyId);
+             //   CalculateWaiting(CompanyId);
             }
 
             Console.WriteLine($"RUN:{CompanyId} -{elements}");
@@ -112,17 +245,26 @@ namespace PhoebusImport
 
             var header = $"Bearer {token}";
 
+            Console.WriteLine($"{_message} - Carregando Vendas phoebus");
             var result = _phoebusApi.GetPaymentsNew(header, date.ToString("yyyy-MM-dd"), initTime.ToString(@"hh\:mm\:ss"), finishTime.ToString(@"hh\:mm\:ss"), PageSize, 1).Result;
 
-            if (result.TotalElements > 0)
+
+            var list = new List<PaymentApiModelBasic>();
+            list.AddRange(result.Content);
+            int count = 1;
+            int totalPages = result.TotalPages;
+            Console.WriteLine($"{_message} - {count++}/{totalPages} - Carregando vendas phoebus");
+
+            if (result.TotalPages > 1)
             {
-                for (var i = 1; i < result.TotalPages + 1; i++)
+                for (var i = 2; i < result.TotalPages + 1; i++)
                 {
+                    Console.WriteLine($"{_message} - {count++}/{totalPages} - Carregando vendas phoebus");
+
                     //try
                     //{
-                    result = _phoebusApi.GetPaymentsNew(header, date.ToString("yyyy-MM-dd"), initTime.ToString(@"hh\:mm\:ss"), finishTime.ToString(@"hh\:mm\:ss"), PageSize, i).Result;
+                    list.AddRange(_phoebusApi.GetPaymentsNew(header, date.ToString("yyyy-MM-dd"), initTime.ToString(@"hh\:mm\:ss"), finishTime.ToString(@"hh\:mm\:ss"), PageSize, i).Result.Content);
 
-                    SaveResult(result, date, companyId);
                     //}
                     //catch (Exception ex)
                     //{
@@ -130,7 +272,10 @@ namespace PhoebusImport
 
                     //}
                 }
+
             }
+            if (list.Any())
+                SaveResult(list, date, companyId);
 
             elements += result.TotalElements;
 
@@ -161,29 +306,32 @@ namespace PhoebusImport
             return status;
         }
 
-        private void SaveResult(PhoebusApiResult<PaymentApiModelBasic> result, DateTime date, string companyId)
+        private void SaveResult(List<PaymentApiModelBasic> result, DateTime date, string companyId)
         {
             var saleService = new SplitCommon.Services.SaleService();
             var baseDb = new BaseReader.Context.new_conciliationEntities();
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
 
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
-            var db = new SplitData.SplitDataEntities(connectionString);
+            //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
+            var db = new SplitData.SplitDataEntities();
 
-            var list = new List<SplitData.PaymentGatewayTransaction>();
-            var listSale = new List<SplitData.Sale>();
+
+            Console.WriteLine($"{_message} - Carregando vendas da base");
+
+            var insertGateway = new List<SplitData.PaymentGatewayTransaction>();
+            var InsertSale = new List<SplitData.Sale>();
+            var brands = db.Brand.AsNoTracking().ToList();
             var gatewayStatus = db.GatewayStatus.ToList();
-            var acquirerPayment = baseDb.AcquirerPaymentGateway.Include("Acquirer").ToList();
-            var saletypes = baseDb.SaleType.ToList();
-            var brands = db.Brand.ToList();
-            var sales = result.Content;
+            var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include("Acquirer").ToList();
+            var saletypes = baseDb.SaleType.AsNoTracking().ToList();
+            var sales = result;
 
-            var dbSales = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
-            var dbSaleTransaction = db.Sale.Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
-            var dbSaleInstallment = db.SaleInstallment.Where(t => (t.Sale.TransactionDate.Value.Year == date.Date.Year && t.Sale.TransactionDate.Value.Month == date.Date.Month && t.Sale.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            var allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
+            var dbSaleTransaction = db.Sale.Include(x => x.SaleInstallment).Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            var dbSaleInstallment = dbSaleTransaction.SelectMany(x => x.SaleInstallment);
 
-            var statusResponse = db.AcquirerHostResponse.ToList();
-            var afiliationGateway = baseDb.AfiliationGateway.FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
+            var statusResponse = db.AcquirerHostResponse.AsNoTracking().ToList();
+            var afiliationGateway = baseDb.AfiliationGateway.AsNoTracking().FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
 
             var updateSale = new List<SplitData.Sale>();
             var updateSaleInstallment = new List<SplitData.SaleInstallment>();
@@ -191,95 +339,93 @@ namespace PhoebusImport
 
             var phoebusSales = sales.Where(t => t.ProductId != "004").OrderBy(a => a.PaymentDate).ToList();
             var phoebusSalesCancelation = sales.Where(t => t.ProductId == "004").OrderBy(a => a.PaymentDate).ToList();
-
+            int count = 1;
+            int totalCOunt = phoebusSales.Count;
             foreach (var item in phoebusSales)
             {
                 //try
                 //{
-                var saleExists = dbSales.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Year == date.Date.Year && p.Date.Value.Month == date.Date.Month && p.Date.Value.Day == date.Date.Day);
-                var saleTransactionExists = dbSaleTransaction.Any(p => p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Year == date.Date.Year && p.TransactionDate.Value.Month == date.Date.Month && p.TransactionDate.Value.Day == date.Date.Day);
+                var _authorizationCode = !string.IsNullOrEmpty(item.AuthorizationNumber) ? item.AuthorizationNumber : "-";
+                var gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Year == date.Date.Year && p.Date.Value.Month == date.Date.Month && p.Date.Value.Day == date.Date.Day);
+                var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Year == date.Date.Year && p.TransactionDate.Value.Month == date.Date.Month && p.TransactionDate.Value.Day == date.Date.Day);
 
-                Console.WriteLine(item.Nsu);
+                Console.WriteLine($"{_message} - {count++}/{totalCOunt} - {item.Nsu}");
 
-                //if (item.AcquirerNsu== "000026064448")
-                //{
-                //    var teste = "e";
-                //}
 
                 if (item.AcquirerNsu == "000044549107")
                 {
                     var teste = "e";
                 }
+                #region preenchendo valores 
 
+                var productType = "";
 
-                if ((!saleExists) && !list.Any(s => s.AcquirerNsu == item.AcquirerNsu))
+                switch (item.ProductId)
                 {
-                    var productType = "";
+                    case "001":
+                        productType = "credit";
+                        break;
+                    case "002":
+                        productType = "credit";
+                        break;
+                    case "003":
+                        productType = "credit";
+                        break;
+                    case "005":
+                        productType = "debit";
+                        break;
+                    case "006":
+                        productType = "credit";
+                        break;
+                    case "007":
+                        productType = "credit";
+                        break;
+                }
 
-                    switch (item.ProductId)
+                var acquirerDb = acquirerPayment.FirstOrDefault(a => a.PaymentGatewayid == GatewayId && a.Code == item.Acquirer);
+                var saletype = saletypes.FirstOrDefault(c => c.Code == productType);
+
+                var brandSplit = item.Brand.ToLower().Split(' ').ToList();
+
+                foreach (var brandsItem in brandSplit)
+                {
+                    if (!string.IsNullOrEmpty(brandsItem))
                     {
-                        case "001":
-                            productType = "credit";
-                            break;
-                        case "002":
-                            productType = "credit";
-                            break;
-                        case "003":
-                            productType = "credit";
-                            break;
-                        case "005":
-                            productType = "debit";
-                            break;
-                        case "006":
-                            productType = "credit";
-                            break;
-                        case "007":
-                            productType = "credit";
-                            break;
-                    }
-
-
-                    var acquirerDb = acquirerPayment.FirstOrDefault(a => a.PaymentGatewayid == GatewayId && a.Code == item.Acquirer);
-                    var saletype = saletypes.FirstOrDefault(c => c.Code == productType);
-
-                    var brandSplit = item.Brand.ToLower().Split(' ').ToList();
-
-                    foreach (var brandsItem in brandSplit)
-                    {
-                        if (!string.IsNullOrEmpty(brandsItem))
+                        switch (item.Brand.ToString().ToLower())
                         {
-                            switch (item.Brand.ToString().ToLower())
-                            {
-                                case "maestro":
-                                    brandSplit.Add("mastercard");
-                                    break;
-                            }
-
-                            break;
+                            case "maestro":
+                                brandSplit.Add("mastercard");
+                                break;
                         }
+
+                        break;
                     }
+                }
 
-                    var brandDb = brands.FirstOrDefault(b => brandSplit.Contains(b.Name.ToLower()) && b.Active == true);
+                var brandDb = brands.FirstOrDefault(b => brandSplit.Contains(b.Name.ToLower()) && b.Active == true);
 
-                    if (brandDb == null)
-                    {
-                        brandDb = brands.FirstOrDefault(b => b.Name.ToLower() == item.Brand.ToLower() && b.Active == true);
-                    }
+                if (brandDb == null)
+                {
+                    brandDb = brands.FirstOrDefault(b => b.Name.ToLower() == item.Brand.ToLower() && b.Active == true);
+                }
 
-                    if (brandDb == null)
-                    {
-                        brandDb = brands.Where(b => b.BrandId == 2028).FirstOrDefault();
-                    }
+                if (brandDb == null)
+                {
+                    brandDb = brands.Where(b => b.BrandId == 2028).FirstOrDefault();
+                }
 
-                    var cstZone = TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time");
-                    var cstTime1 = TimeZoneInfo.ConvertTimeFromUtc(item.PaymentDate, cstZone);
-                    var cstTime = Convert.ToDateTime(cstTime1.ToString("yyyy/MM/dd, HH:mm:ss"));
+                var cstZone = TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time");
+                var cstTime1 = TimeZoneInfo.ConvertTimeFromUtc(item.PaymentDate, cstZone);
+                var cstTime = Convert.ToDateTime(cstTime1.ToString("yyyy/MM/dd, HH:mm:ss"));
 
-                    var payStatus = item.Status.ToString();
-                    var status = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == payStatus && s.PaymentGatewayId == GatewayId);
-                    var response = statusResponse.FirstOrDefault(s => s.Code == item.ResponseCode);
+                var payStatus = item.Status.ToString();
+                var status = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == payStatus && s.PaymentGatewayId == GatewayId);
+                var response = statusResponse.FirstOrDefault(s => s.Code == item.ResponseCode);
 
+                #endregion
 
+                if (!gatewayExists && !insertGateway.Any(s => s.AcquirerNsu == item.AcquirerNsu) && !saleTransactionExists)
+                {
                     var clientTransaction = new SplitData.PaymentGatewayTransaction()
                     {
                         AcquirerNsu = item.AcquirerNsu,
@@ -308,7 +454,7 @@ namespace PhoebusImport
                         TaxId = item.MerchantNationalId
                     };
 
-                    list.Add(clientTransaction);
+                    insertGateway.Add(clientTransaction);
 
                     if (item.AcquirerNsu != null && !saleTransactionExists)
                     {
@@ -365,13 +511,69 @@ namespace PhoebusImport
 
                         if (sale != null)
                         {
-                            listSale.Add(sale);
+                            InsertSale.Add(sale);
                         }
                         else
                         {
                             var teste = "";
                         }
                     }
+
+                }
+                else
+                if (gatewayExists && (!saleTransactionExists && !InsertSale.Any(x => x.AuthorizationCode == _authorizationCode && x.AcquirerTransactionKey == item.AcquirerNsu)))
+                {
+                    var sale = saleService.CreateSale(new SaleModel()
+                    {
+                        InstallmentQtd = item.Parcels,
+                        AcquirerAmount = 0,
+                        AcquirerAntecipatedAmount = 0,
+                        AcquirerCodeId = null,
+                        AcquirerConfirmed = false,
+                        AcquirerPayDate = null,
+                        AcquirerTransactionKey = item.AcquirerNsu,
+                        Amount = item.Value,
+                        AcquirersId = acquirerDb.AcquirerId,
+                        AuthorizationCode = !string.IsNullOrEmpty(item.AuthorizationNumber) ? item.AuthorizationNumber : "-",
+                        AuthorizedAmount = item.Value,
+                        AuthorizedDate = cstTime,
+                        BrandId = brandDb.BrandId,
+                        CaptureMode = item.CaptureChannel,
+                        CapturedAmount = item.Value,
+                        CardExpirationDate = "",
+                        GatewayStatusId = status.GatewayStatusId,
+                        CardNumber = item.CardNumber,
+                        TransactionDate = cstTime,
+                        CashbackAmount = 0,
+                        FinishedAt = cstTime,
+                        FirstDigits = "",
+                        HolderName = item.CardHolder,
+                        International = false,
+                        IsFraud = false,
+                        LastDigits = "",
+                        Mid = item.TefMerchant,
+                        PaymentGatewayId = GatewayId,
+                        RefundDate = null,
+                        SaleOrigemId = null,
+                        SaleTypeId = saletype.SaleTypeId,
+                        StartedAt = cstTime,
+                        StatusReason = item.ResponseCode,
+                        TerminalNsu = item.Nsu,
+                        Tid = "",
+                        
+                        Terminal = new TerminalLogical()
+                        {
+                            LogicalNumber = item.TefTerminal,
+                            SeriaNumber = item.TerminalSerialNumber,
+                            TerminalType = item.TerminalType
+                        },
+                        Acquirer = new AcquirerModel()
+                        {
+                            AcquirerName = acquirerDb.Acquirer.Name
+                        }
+                    },
+                      GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true);
+
 
                 }
                 else
@@ -384,25 +586,41 @@ namespace PhoebusImport
                 //    throw ex;
                 //}
             }
+            Console.WriteLine($"{_message} - Inserindo na gateway");
 
-            db.BulkInsert(list);
+            db.BulkInsert(insertGateway);
+            count = 1;
+            totalCOunt = InsertSale.Count;
 
-            foreach (var item in listSale)
+            foreach (var item in InsertSale)
             {
-                var gatewayTransaction = list.FirstOrDefault(t => t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                Console.WriteLine($"{_message} - {count++}/{totalCOunt} - Atribuindo Gateway a Sale");
 
-                item.GatewayTransactionId = gatewayTransaction.GatewayTransactionId;
+                var gatewayTransaction = insertGateway.FirstOrDefault(t => t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+
+                if (gatewayTransaction == null)
+                    gatewayTransaction = allPaymentGateways.FirstOrDefault(t => t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu); ;
+
+
+                if (gatewayTransaction != null)
+                    item.GatewayTransactionId = gatewayTransaction.GatewayTransactionId;
             }
 
-            db.BulkInsert(listSale, o => o.IncludeGraph = true);
+            Console.WriteLine($"{_message} - Inserindo na Sale");
 
-            dbSales = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
+            db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
+
+            allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
             dbSaleTransaction = db.Sale.Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
             dbSaleInstallment = db.SaleInstallment.Where(t => (t.Sale.TransactionDate.Value.Year == date.Date.Year && t.Sale.TransactionDate.Value.Month == date.Date.Month && t.Sale.TransactionDate.Value.Day == date.Date.Day)).ToList();
 
+            count = 1;
+            totalCOunt = phoebusSalesCancelation.Count;
             foreach (var item in phoebusSalesCancelation)
             {
-                var transaction = dbSales.FirstOrDefault(t => t.Nsu == item.OriginalNsu);
+                Console.WriteLine($"{_message} - {count++}/{totalCOunt} - Cancelando a Sales");
+
+                var transaction = allPaymentGateways.FirstOrDefault(t => t.Nsu == item.OriginalNsu);
                 var saleTrans = dbSaleTransaction.FirstOrDefault(t => t.TerminalNsu == item.OriginalNsu);
 
                 if (item.AcquirerNsu == "000037635902")
@@ -437,8 +655,13 @@ namespace PhoebusImport
                 }
             }
 
+            Console.WriteLine($"{_message} - Inserindo na SaleInstallment");
             db.BulkUpdate(updateSaleInstallment, o => o.AllowDuplicateKeys = true);
+
+            Console.WriteLine($"{_message} - Inserindo na Sale");
             db.BulkUpdate(updateSale, o => o.AllowDuplicateKeys = true);
+
+            Console.WriteLine($"{_message} - Inserindo na Gateway");
             db.BulkUpdate(updateGatewayTransaction, o => o.AllowDuplicateKeys = true);
         }
 
@@ -525,17 +748,17 @@ namespace PhoebusImport
             var baseDb = new BaseReader.Context.new_conciliationEntities();
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
 
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
-            var db = new SplitData.SplitDataEntities(connectionString);
+            //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
+            var db = new SplitData.SplitDataEntities();
 
-            var gatewayStatus = db.GatewayStatus.ToList();
+            var gatewayStatus = db.GatewayStatus.AsNoTracking().ToList();
             var date = StartOfDay(lastDate);
             var finishTime = EndOfDay(lastDate);
             var afiliationGateway = baseDb.AfiliationGateway.FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
 
-            var dbSales = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day) && t.PaymentGatewayId == GatewayId).ToList();
-            var dbSaleTransaction = db.Sale.Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
-            var dbSaleInstallment = db.SaleInstallment.Where(t => (t.Sale.TransactionDate.Value.Year == date.Date.Year && t.Sale.TransactionDate.Value.Month == date.Date.Month && t.Sale.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            var AllGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day) && t.PaymentGatewayId == GatewayId).ToList();
+            var dbSaleTransaction = db.Sale.Include(x=>x.SaleInstallment).Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            var dbSaleInstallment = dbSaleTransaction.SelectMany(x=>x.SaleInstallment);
 
             var header = $"Bearer {token}";
 
@@ -556,10 +779,12 @@ namespace PhoebusImport
             var updateSale = new List<SplitData.Sale>();
             var updateSaleInstallment = new List<SplitData.SaleInstallment>();
             var updateGatewayTransaction = new List<SplitData.PaymentGatewayTransaction>();
-
-            foreach (var item in dbSales)
+            int count = 1;
+            int TotalCount = AllGateways.Count;
+            foreach (var item in AllGateways)
             {
-                Console.WriteLine(item.Nsu);
+                Console.WriteLine($"{_message} - {count++}/{TotalCount} - {item.Nsu}");
+
 
                 if (item.AcquirerNsu == "191577")
                 {
@@ -587,7 +812,10 @@ namespace PhoebusImport
                             var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
                             foreach (var parcel in installments)
                             {
-                                parcel.SaleStatusId = GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode));
+                                if (parcel.SaleStatusId == 5 || parcel.SaleStatusId == 9)
+                                    continue;
+
+                                    parcel.SaleStatusId = GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode));
 
                                 updateSaleInstallment.Add(parcel);
                             }
@@ -613,121 +841,4 @@ namespace PhoebusImport
         }
     }
 
-    class Program : BaseImporterProgram
-    {
-        private const string Host = "https://phoebus.paystore.com.br/api/";
-        static readonly int GatewayId = Convert.ToInt32(Importer.PaymentGatewayId);
-        static IPhoebusApi _phoebusApi;
-
-        static void Main(string[] args)
-        {
-            Z.EntityFramework.Extensions.LicenseManager.AddLicense("3197;101-veripag.com.br", "6c860078-2c00-9dc6-f1c1-b1f119e7b60f");
-
-            var threadProcess = new List<ThreadProcess>();
-
-            _phoebusApi = RestClient.For<IPhoebusApi>(Host);
-
-            if (Importer.Active)
-            {
-                while (true)
-                {
-                    try
-                    {
-                        var nowDate = DateTime.Now;
-                        var runDate = nowDate;
-                        var lastRunDate = ImporterService.GetLastRunDate(Importer.ImporterId);
-
-                        if (lastRunDate == null)
-                        {
-                            lastRunDate = StartOfDay(runDate);
-                        }
-
-                        if (lastRunDate.Value.Day < runDate.Day)
-                        {
-                            runDate = EndOfDay(Convert.ToDateTime(lastRunDate));
-                        }
-
-                        if (runDate.ToString("yyyy/MM/dd HH:mm:ss") == Convert.ToDateTime(lastRunDate).ToString("yyyy/MM/dd HH:mm:ss"))
-                        {
-                            lastRunDate = StartOfDay(Convert.ToDateTime(runDate.AddDays(1)));
-                            runDate = nowDate;
-                        }
-
-                        var last10Min = Convert.ToDateTime(lastRunDate).AddMinutes(-15);
-
-                        var gatewayService = new GatewayService();
-                        var tokens = gatewayService.GetTokenByGatewayId(GatewayId).ToList();
-
-                        foreach (var token in tokens)
-                        {
-                            Console.WriteLine($"Company: {token.CompanyId}");
-
-                            var process = new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, GatewayId,false,false);
-
-                            threadProcess.Add(process);
-
-                            while (threadProcess.Any(r => r.Running))
-                            {
-                                System.Threading.Thread.Sleep(15000);
-                            }
-
-                            threadProcess.Remove(process);
-
-                            Console.WriteLine($"Company: {token.CompanyId} - REPROCESS");
-
-                          var  process2 = new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, last10Min, runDate, GatewayId,true, true);
-
-                            threadProcess.Add(process2);
-
-                            while (threadProcess.Any(r => r.Running))
-                            {
-                                System.Threading.Thread.Sleep(15000);
-                            }
-
-                            threadProcess.Remove(process2);
-
-
-
-                        }
-
-                        //while (threadProcess.Any(r => r.Running))
-                        //{
-                        //    System.Threading.Thread.Sleep(15000);
-                        //}
-
-                        ImporterService.WriteRunDate(Importer.ImporterId, runDate);
-                        ImporterService.WriteHistory(Importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
-                        Console.WriteLine($"Proxima execução as: {DateTime.Now.AddMilliseconds(600000)}");
-
-                        System.Threading.Thread.Sleep(600000);
-                    }
-                    //catch (Exception ex)
-                    //{
-                    //    ImporterService.WriteError(Importer.ImporterId, "ERROR", ex.Message, ex.InnerException?.Message, ex.StackTrace);
-                    //}
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine(ex.Message);
-
-                        if (ex.InnerException != null)
-                        {
-                            Console.WriteLine(ex.InnerException.Message);
-                        }
-                    }
-                }
-            }
-
-            Console.Read();
-        }
-
-        public static DateTime StartOfDay(DateTime date)
-        {
-            return new DateTime(date.Year, date.Month, date.Day, 0, 0, 0, 0);
-        }
-
-        public static DateTime EndOfDay(DateTime date)
-        {
-            return new DateTime(date.Year, date.Month, date.Day, 23, 59, 59, 59);
-        }
-    }
 }
