@@ -66,7 +66,7 @@ namespace GSurfReader
 
         void Run()
         {
-            
+
             var saleService = new SplitCommon.Services.SaleService();
             var baseDb = new BaseReader.Context.new_conciliationEntities();
             baseDb.Database.CommandTimeout = 0;
@@ -98,7 +98,7 @@ namespace GSurfReader
 
                     var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
                     var salesSdbList = db.Sale.Include(x => x.SaleInstallment).Where(t => t.TransactionDate.Value.Year == LastDate.Year && t.TransactionDate.Value.Month == LastDate.Month && t.TransactionDate.Value.Day == LastDate.Day).ToList();
-                    var dbSaleInstallment = salesSdbList.SelectMany(x => x.SaleInstallment);
+                    var dbSaleInstallment = salesSdbList.SelectMany(x => x.SaleInstallment).ToList();
 
                     var brands = db.Brand.AsNoTracking().ToList();
                     var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include(x => x.Acquirer).ToList();
@@ -109,7 +109,7 @@ namespace GSurfReader
                     var updateSale = new List<SplitData.Sale>();
                     var InsertSale = new List<SplitData.Sale>();
 
-                    var TotalElements= elements.transacoes.Count;
+                    var TotalElements = elements.transacoes.Count;
                     int count = 0;
 
                     foreach (var item in elements.transacoes)
@@ -120,6 +120,14 @@ namespace GSurfReader
                         {
                             Console.WriteLine($"{_message} - {count}/{TotalElements} - NSU: {item.nsuHost}");
 
+
+
+                            if (item.nsuHost == "000728761881" || item.nsuHost == "000728826993" || item.nsuHost == "000729046593")
+                            {
+
+                            }
+                            //else
+                            //continue;
                             var time = DateTime.ParseExact(item.horaTrn, "HHmmss", CultureInfo.InvariantCulture);
                             var date = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
                             var amountSale = Convert.ToDecimal(item.valor) / 100;
@@ -504,7 +512,7 @@ namespace GSurfReader
                     TotalElements = InsertSale.Count;
                     foreach (var item in InsertSale)
                     {
-                        
+
                         Console.WriteLine($"{_message} - {count++}/{TotalElements} - Atribuindo Gateway a Sale");
 
                         var gatewayTransaction = new PaymentGatewayTransaction();
@@ -544,14 +552,32 @@ namespace GSurfReader
 
                     Console.WriteLine($"{_message} - Atualizando Gateway");
                     db.BulkUpdate(UpdatePaymentGateway, o => o.AllowDuplicateKeys = true);
-                    
+
                     Console.WriteLine($"{_message} - Atualizando Sales");
                     db.BulkUpdate(updateSale, o => o.AllowDuplicateKeys = true);
-                    
+
                     Console.WriteLine($"{_message} - Atualizando SaleInstallments");
                     db.BulkUpdate(updateSaleInstallment, o => o.AllowDuplicateKeys = true);
 
                     trans.Commit();
+
+
+
+                    statusResponse.Clear();
+                    tronco.Clear();
+                    gatewayStatus.Clear();
+                    saletypes.Clear();
+                    salesdbList.Clear();
+                    salesSdbList.Clear();
+                    dbSaleInstallment.Clear();
+                    brands.Clear();
+                    acquirerPayment.Clear();
+
+                    InsertPaymentGateway .Clear();
+                    UpdatePaymentGateway.Clear();
+                    updateSaleInstallment.Clear();
+                    updateSale.Clear();
+                    InsertSale.Clear();
 
                     Console.WriteLine($"{_message} - FIM");
                 }
@@ -562,7 +588,7 @@ namespace GSurfReader
 
                     if (ex.InnerException != null)
                     {
-                        Console.WriteLine($"{_message} - { ex.InnerException?.Message}");
+                        Console.WriteLine($"{_message} - {ex.InnerException?.Message}");
                     }
 
                     trans.Rollback();

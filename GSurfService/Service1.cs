@@ -57,13 +57,13 @@ namespace GSurfService
             //{
             while (true)
             {
-                if (!_process)
-                {
-                    //_redis.Close();
-                    //_redis.Dispose();
+                //if (!_process)
+                //{
+                //    //_redis.Close();
+                //    //_redis.Dispose();
 
-                    return;
-                }
+                //    return;
+                //}
 
                 try
                 {
@@ -150,8 +150,12 @@ namespace GSurfService
                     _importerService.WriteHistory(_importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
 
 
-                    Console.WriteLine($"GsurfService - Aguarde a proxima execução");
-                    System.Threading.Thread.Sleep(15000);
+                    Console.WriteLine($"GsurfService - Aguarde à próxima execução");
+                    GC.Collect();
+                    System.Threading.Thread.Sleep(1000 * 60 * 5);
+                    GC.Collect();
+
+                    //System.Threading.Thread.Sleep(15000);
 
                 }
                 catch (Exception ex)

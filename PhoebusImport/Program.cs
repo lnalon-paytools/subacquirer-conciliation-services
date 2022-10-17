@@ -120,9 +120,12 @@ namespace PhoebusImport
 
                         ImporterService.WriteRunDate(Importer.ImporterId, runDate);
                         ImporterService.WriteHistory(Importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
-                        Console.WriteLine($"Proxima execução as: {DateTime.Now.AddMilliseconds(15000)}");
+                        Console.WriteLine($"Proxima execução as: {DateTime.Now.AddMilliseconds(1000*60*5)}");
+                        GC.Collect();
 
-                        System.Threading.Thread.Sleep(15000);
+                        System.Threading.Thread.Sleep(1000 * 60 * 5);
+                        GC.Collect();
+
                     }
                     //catch (Exception ex)
                     //{

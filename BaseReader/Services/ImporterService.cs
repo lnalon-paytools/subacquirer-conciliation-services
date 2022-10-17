@@ -49,7 +49,7 @@ namespace BaseReader.Services
             var importer = new ImporterError
             {
                 ImporterId = importerId,
-                Error = error,
+                Error = $"{ DateTime.Now} - {error} ",
                 InnerException = exception,
                 Title = title,
                 Trace = trace

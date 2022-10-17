@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29411.108
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32825.248
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PhoebusImport", "PhoebusImport\PhoebusImport.csproj", "{1702907D-0133-4FF0-AB2E-50CBBA7E023B}"
 EndProject
@@ -66,6 +66,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CieloImporter", "CieloImporter\CieloImporter.csproj", "{3C6CFF4F-D783-405B-BDB0-976C1D9A7A06}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BaseReader.Data", "BaseReader.Data\BaseReader.Data.csproj", "{BF28A407-4938-4628-BC7F-DCF9916BA348}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "AlwaysRun", "AlwaysRun", "{E5C4C98A-ADC7-470D-A09B-AE054CFBE94E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlwaysRun", "AlwaysRun\AlwaysRun.csproj", "{F08D5800-AA36-43D0-9675-75F38C0CD386}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -157,6 +161,10 @@ Global
 		{BF28A407-4938-4628-BC7F-DCF9916BA348}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BF28A407-4938-4628-BC7F-DCF9916BA348}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BF28A407-4938-4628-BC7F-DCF9916BA348}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F08D5800-AA36-43D0-9675-75F38C0CD386}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F08D5800-AA36-43D0-9675-75F38C0CD386}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F08D5800-AA36-43D0-9675-75F38C0CD386}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F08D5800-AA36-43D0-9675-75F38C0CD386}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -183,6 +191,7 @@ Global
 		{29808D51-1199-4A47-AF8C-63B40C533BAF} = {FA415B76-D4D7-4F48-94A3-25F47E250535}
 		{3C6CFF4F-D783-405B-BDB0-976C1D9A7A06} = {FA415B76-D4D7-4F48-94A3-25F47E250535}
 		{BF28A407-4938-4628-BC7F-DCF9916BA348} = {E5B181BF-D60C-4BF6-AEE1-9E87E231F4C1}
+		{F08D5800-AA36-43D0-9675-75F38C0CD386} = {E5C4C98A-ADC7-470D-A09B-AE054CFBE94E}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {EC9BD8A8-D2E1-4826-B3F9-32822D1A7C9B}
