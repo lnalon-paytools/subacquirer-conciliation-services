@@ -122,12 +122,12 @@ namespace GSurfReader
 
 
 
-                            if (item.nsuHost == "000728761881" || item.nsuHost == "000728826993" || item.nsuHost == "000729046593")
+                            if (item.nsuHost == "000730857222" || item.nsuHost == "000729200488")
                             {
 
                             }
                             //else
-                            //continue;
+                            //    continue;
                             var time = DateTime.ParseExact(item.horaTrn, "HHmmss", CultureInfo.InvariantCulture);
                             var date = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
                             var amountSale = Convert.ToDecimal(item.valor) / 100;
@@ -168,6 +168,19 @@ namespace GSurfReader
                             if (brandDb == null)
                             {
                                 brandDb = brands.FirstOrDefault(b => b.Name.ToLower() == item.produto.ToLower() && b.Active == true);
+                            }
+
+                            if (brandDb == null)
+                            {
+                                brandSplit.Remove("card");
+                                brandSplit.Remove("cred"); 
+                                brandSplit.Remove("credito");
+                                foreach (var br in brandSplit)
+                                {
+                                    brandDb = brands.FirstOrDefault(b => b.Name.ToLower().Contains(br) && b.Active == true);
+                                    if (brandDb != null)
+                                        break;
+                                }
                             }
 
 
@@ -573,7 +586,7 @@ namespace GSurfReader
                     brands.Clear();
                     acquirerPayment.Clear();
 
-                    InsertPaymentGateway .Clear();
+                    InsertPaymentGateway.Clear();
                     UpdatePaymentGateway.Clear();
                     updateSaleInstallment.Clear();
                     updateSale.Clear();
