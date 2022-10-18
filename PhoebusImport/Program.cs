@@ -99,7 +99,7 @@ namespace PhoebusImport
 
                             foreach (var date in listDate)
                             {
-                                message = $"PhoebusServiceReprocess - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
+                                message = $"PhoebusServiceReprocess - {date.ToString("dd-MM-yyyy")}";
 
                                 Console.WriteLine(message);
 
@@ -344,6 +344,7 @@ namespace PhoebusImport
             var phoebusSalesCancelation = sales.Where(t => t.ProductId == "004").OrderBy(a => a.PaymentDate).ToList();
             int count = 1;
             int totalCOunt = phoebusSales.Count;
+            //phoebusSales.Clear();
             foreach (var item in phoebusSales)
             {
                 //try
@@ -626,11 +627,12 @@ namespace PhoebusImport
                 var transaction = allPaymentGateways.FirstOrDefault(t => t.Nsu == item.OriginalNsu);
                 var saleTrans = dbSaleTransaction.FirstOrDefault(t => t.TerminalNsu == item.OriginalNsu);
 
-                if (item.AcquirerNsu == "000037635902")
+                if (item.OriginalNsu == "000736983594")
                 {
                     var TESTE = "";
                 }
-
+                //else
+                //    continue;
 
                 if (transaction != null)
                 {

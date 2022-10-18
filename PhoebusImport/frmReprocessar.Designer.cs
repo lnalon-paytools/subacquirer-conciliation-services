@@ -61,6 +61,7 @@
             this.btnReprocessar.TabIndex = 7;
             this.btnReprocessar.Text = "Reprocessar";
             this.btnReprocessar.UseVisualStyleBackColor = true;
+            this.btnReprocessar.Click += new System.EventHandler(this.btnReprocessar_Click);
             // 
             // dtFim
             // 
