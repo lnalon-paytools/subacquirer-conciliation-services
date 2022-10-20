@@ -59,7 +59,7 @@ namespace PhoebusImport
                         var gatewayService = new GatewayService();
                         var token = gatewayService.GetTokenByGatewayId(GatewayId).FirstOrDefault();
 
-                        bool reprocess = false;
+                        bool reprocess = true;
                         var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
                          lastRunDate = lastRunDate.Value.AddHours(-2);
                         var listDate = new List<DateTime>();
@@ -235,7 +235,7 @@ namespace PhoebusImport
 
             if (!_retroativeMinutes)
             {
-                PendingTransactions(Token, CompanyId, LastDate);
+            //    PendingTransactions(Token, CompanyId, LastDate);
              //   CalculateWaiting(CompanyId);
             }
 
@@ -614,6 +614,7 @@ namespace PhoebusImport
 
             db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
 
+            db = new SplitData.SplitDataEntities();
             allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
             dbSaleTransaction = db.Sale.Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
             dbSaleInstallment = db.SaleInstallment.Where(t => (t.Sale.TransactionDate.Value.Year == date.Date.Year && t.Sale.TransactionDate.Value.Month == date.Date.Month && t.Sale.TransactionDate.Value.Day == date.Date.Day)).ToList();
@@ -627,7 +628,7 @@ namespace PhoebusImport
                 var transaction = allPaymentGateways.FirstOrDefault(t => t.Nsu == item.OriginalNsu);
                 var saleTrans = dbSaleTransaction.FirstOrDefault(t => t.TerminalNsu == item.OriginalNsu);
 
-                if (item.OriginalNsu == "000736983594")
+                if (item.OriginalNsu == "1026149998")
                 {
                     var TESTE = "";
                 }
@@ -817,7 +818,7 @@ namespace PhoebusImport
                             var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
                             foreach (var parcel in installments)
                             {
-                                if (parcel.SaleStatusId == 5 || parcel.SaleStatusId == 9)
+                                if (parcel.SaleStatusId == 4 || parcel.SaleStatusId == 5 || parcel.SaleStatusId == 9)
                                     continue;
 
                                     parcel.SaleStatusId = GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode));

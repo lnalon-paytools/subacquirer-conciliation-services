@@ -90,7 +90,10 @@
             this.Controls.Add(this.btnReprocessar);
             this.Controls.Add(this.dtFim);
             this.Controls.Add(this.dtIni);
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "frmReprocessar";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "REPROCESSAR VENDAS";
             this.ResumeLayout(false);
             this.PerformLayout();
