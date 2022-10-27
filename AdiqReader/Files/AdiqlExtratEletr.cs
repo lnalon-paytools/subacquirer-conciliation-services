@@ -45,18 +45,41 @@ namespace AdiqReader.Files
 
             var aaa = companyDb.Bank.AsNoTracking().FirstOrDefault();
             Console.WriteLine("CONCILIANDO - " + dataBase.Name);
-            Cvs = Cvs.Where(s => s.Model.NsuHostTransacao== "000686035552").ToList();
+            //Cvs = Cvs.Where(s => s.Model.NsuHostTransacao== "000686035552").ToList();
 
             ///var tipoLiquidacao = Cvs.GroupBy(g => new { g.Model.TipoLancamento }).Select(s => new { s.Key.TipoLancamento, total = s.Count() }).ToList();
             var salesNsu = Cvs.Select(s => s.Model.NsuHostTransacao).ToList();
             var salesNsuCodigooPedido = Cvs.Select(s => s.Model.CodigoPedido).ToList();
 
 
-            var sales = companyDb.Sale.Include(x => x.SaleInstallment).Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
-            var salesgateway = companyDb.PaymentGatewayTransaction.Where(s => salesNsu.Contains(s.AcquirerNsu) || salesNsuCodigooPedido.Contains(s.AcquirerNsu)).ToList();
-            var salesAcquirer = companyDb.SaleAcquirer.Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
+            var sales = new List<SplitData.Sale>();
+            var salesgateway = new List<SplitData.PaymentGatewayTransaction>();
+            var salesAcquirer = new List<SplitData.SaleAcquirer>();
+            var salesInstallments = new List<SplitData.SaleInstallment>();
 
-            var salesInstallments = sales.SelectMany(x => x.SaleInstallment).ToList();
+            var start = 0;
+            var Skip = 10000;
+            var totalNsu = salesNsu.Count;
+
+            while (start < totalNsu)
+            {
+                Console.WriteLine("Carregando listas");
+                var nsus = salesNsu.Skip(start).Take(Skip);
+                var codPedido = salesNsuCodigooPedido.Skip(start).Take(Skip);
+                sales.AddRange(companyDb.Sale.AsNoTracking().Include(x => x.SaleInstallment).Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
+                salesgateway.AddRange(companyDb.PaymentGatewayTransaction.AsNoTracking().Where(s => nsus.Contains(s.AcquirerNsu) || codPedido.Contains(s.AcquirerNsu)).ToList());
+                salesAcquirer.AddRange(companyDb.SaleAcquirer.AsNoTracking().Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
+
+                start += Skip;
+            }
+
+
+            salesInstallments = sales.SelectMany(x => x.SaleInstallment).ToList();
+            //var sales = companyDb.Sale.Include(x => x.SaleInstallment).Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
+            //var salesgateway = companyDb.PaymentGatewayTransaction.Where(s => salesNsu.Contains(s.AcquirerNsu) || salesNsuCodigooPedido.Contains(s.AcquirerNsu)).ToList();
+            //var salesAcquirer = companyDb.SaleAcquirer.Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
+
+            //var salesInstallments = sales.SelectMany(x => x.SaleInstallment).ToList();
 
             var salesNsuCancaltion = Cancelations.Select(s => s.Model.NsuHostTransacao).ToList();
             var salesNsuAjustment = Ajustments.Select(s => s.Model.NsuHostTransacaoOriginal).ToList();
@@ -64,13 +87,11 @@ namespace AdiqReader.Files
 
             var salesInstallmentsCancelation = salesAjustmentsCancelation.SelectMany(x => x.SaleInstallment).ToList();
 
-            var listSaleInsert = new List<SplitData.SaleAcquirer>();
+            var listSaleAcquirerInsert = new List<SplitData.SaleAcquirer>();
 
             var listSaleUpdate = new List<SplitData.Sale>();
-            var listSalInsert = new List<SplitData.Sale>();
-            var listSaleAcquirerUpdate = new List<SplitData.SaleAcquirer>();
+            var listSaleInsert = new List<SplitData.Sale>();
             var listSaleInstallmentUpdate = new List<SplitData.SaleInstallment>();
-            var listSaleInstallmenPaymenttUpdate = new List<SplitData.SaleInstallment>();
 
             var saleService = new SplitCommon.Services.SaleService();
 
@@ -79,19 +100,12 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "1" && c.Model.TipoProduto.SaleTypeId == 1 && c.Model.NumeroParcela == 1).ToList())
             {
-                //if (item.Model.NsuHostTransacao == "000016381918")
-                //{
-                //    var teste = "";
-                //}
-                //else
-                //{
-                //   // continue;
-                //}
+
 
 
                 if (!salesAcquirer.Any(a => a.AcquirerTransactionKey == item.Model.NsuHostTransacao || a.AcquirerTransactionKey == item.Model.CodigoPedido))
                 {
-                    Console.WriteLine(item.Model.NsuHostTransacao);
+                    Console.WriteLine($"Vendas débito adquirente: {item.Model.NsuHostTransacao}");
                     var nsu = item.Model.NsuHostTransacao;
 
                     var saleByNsuHost = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
@@ -150,7 +164,7 @@ namespace AdiqReader.Files
                     if (sale != null)
                         acquirerSale.GenerateSale = true;
 
-                    listSaleInsert.Add(acquirerSale);
+                    listSaleAcquirerInsert.Add(acquirerSale);
                 }
             }
 
@@ -165,7 +179,7 @@ namespace AdiqReader.Files
                 if (!salesAcquirer.Any(a => a.AcquirerTransactionKey == item.Model.NsuHostTransacao || a.AcquirerTransactionKey == item.Model.CodigoPedido))
                 {
 
-                    Console.WriteLine(item.Model.NsuHostTransacao);
+                    Console.WriteLine($"Vendas crédito adquirente: {item.Model.NsuHostTransacao}");
                     var nsu = item.Model.NsuHostTransacao;
                     var sale = new SplitData.Sale();
                     sale = null;
@@ -225,16 +239,16 @@ namespace AdiqReader.Files
                     if (sale != null)
                         acquirerSale.GenerateSale = true;
 
-                    listSaleInsert.Add(acquirerSale);
+                    listSaleAcquirerInsert.Add(acquirerSale);
                 }
             }
 
             #endregion
 
+            Console.WriteLine("Salvando adquirente");
             companyDb.BulkInsert(listSaleInsert);
 
-
-            listSaleInsert.AddRange(salesAcquirer);
+            listSaleAcquirerInsert.AddRange(salesAcquirer);
 
             #region Autorização de débito
 
@@ -252,7 +266,7 @@ namespace AdiqReader.Files
                     // continue;
                 }
 
-                Console.WriteLine(item.Model.NsuHostTransacao);
+                Console.WriteLine($"Venda débito: {item.Model.NsuHostTransacao}");
 
                 var parcels = Cvs.Where(p => p.Model.NsuHostTransacao == item.Model.NsuHostTransacao).ToList();
 
@@ -363,7 +377,7 @@ namespace AdiqReader.Files
                             nsu = item.Model.CodigoPedido;
                     }
 
-                    if (affiliationAcquirer.GenerateSale && !listSalInsert.Any(a => a.AcquirerTransactionKey == nsu))
+                    if (affiliationAcquirer.GenerateSale && !listSaleInsert.Any(a => a.AcquirerTransactionKey == nsu))
                     {
 
 
@@ -436,7 +450,7 @@ namespace AdiqReader.Files
 
                         if (saleGenerated != null)
                         {
-                            listSalInsert.Add(saleGenerated);
+                            listSaleInsert.Add(saleGenerated);
                         }
                     }
                 }
@@ -460,7 +474,7 @@ namespace AdiqReader.Files
                     //    continue;
                 }
 
-                Console.WriteLine(item.Model.NsuHostTransacao);
+                Console.WriteLine($"Venda crédito: {item.Model.NsuHostTransacao}");
 
                 var parcels = Cvs.Where(p => p.Model.NsuHostTransacao == item.Model.NsuHostTransacao).ToList();
 
@@ -573,7 +587,7 @@ namespace AdiqReader.Files
                             nsu = item.Model.CodigoPedido;
                     }
 
-                    if (affiliationAcquirer.GenerateSale && !listSalInsert.Any(a => a.AcquirerTransactionKey == nsu))
+                    if (affiliationAcquirer.GenerateSale && !listSaleInsert.Any(a => a.AcquirerTransactionKey == nsu))
                     {
                         var acquierSale = listSaleInsert.FirstOrDefault(t => t.AcquirerTransactionKey == nsu);
                         var saleGateway = salesgateway.FirstOrDefault(s => s.AcquirerNsu == nsu && (s.Date.Value.Year == item.Model.DataTransacao.Date.Year && s.Date.Value.Month == item.Model.DataTransacao.Date.Month && s.Date.Value.Day == item.Model.DataTransacao.Date.Day));
@@ -643,19 +657,52 @@ namespace AdiqReader.Files
 
                         if (saleGenerated != null)
                         {
-                            listSalInsert.Add(saleGenerated);
+                            listSaleInsert.Add(saleGenerated);
                         }
                     }
                 }
             }
             #endregion
 
+            Console.WriteLine("Salvando vendas");
+            companyDb.BulkInsert(listSaleInsert, o =>
+            {
+                o.IncludeGraph = true;
+                o.UnsafeMode = true;
+            });
 
-            sales = companyDb.Sale.Include(x => x.SaleInstallment).Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
-            //salesgateway = companyDb.PaymentGatewayTransaction.Where(s => salesNsu.Contains(s.AcquirerNsu)).ToList();
-            salesAcquirer = companyDb.SaleAcquirer.Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
+            Console.WriteLine("Atualizando vendas");
+            companyDb.BulkUpdate(listSaleUpdate, o => o.AllowDuplicateKeys = true);
 
-            salesInstallments = sales.SelectMany(x => x.SaleInstallment).ToList();
+            Console.WriteLine("Atualizando parcelas");
+            companyDb.BulkUpdate(listSaleInstallmentUpdate, o => o.AllowDuplicateKeys = true);
+
+            companyDb = new SplitData.SplitDataEntities();
+
+            start = 0;
+            Skip = 10000;
+            totalNsu = salesNsu.Count;
+            while (start < totalNsu)
+            {
+                Console.WriteLine("Carregando listas");
+                var nsus = salesNsu.Skip(start).Take(Skip);
+                var codPedido = salesNsuCodigooPedido.Skip(start).Take(Skip);
+                sales.AddRange(companyDb.Sale.AsNoTracking().Include(x => x.SaleInstallment).Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
+                salesgateway.AddRange(companyDb.PaymentGatewayTransaction.AsNoTracking().Where(s => nsus.Contains(s.AcquirerNsu) || codPedido.Contains(s.AcquirerNsu)).ToList());
+                salesAcquirer.AddRange(companyDb.SaleAcquirer.AsNoTracking().Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
+
+                start += Skip;
+            }
+
+            var listSaleInstallmenPaymenttUpdate = new List<SplitData.SaleInstallment>();
+            var listSaleAcquirerUpdate = new List<SplitData.SaleAcquirer>();
+
+
+            //sales = companyDb.Sale.Include(x => x.SaleInstallment).Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
+
+            //salesAcquirer = companyDb.SaleAcquirer.Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
+
+            //salesInstallments = sales.SelectMany(x => x.SaleInstallment).ToList();
 
             #region Pagamentos crédito
 
@@ -663,7 +710,7 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => (c.Model.TipoLancamento == "1" || c.Model.TipoLancamento == "2") && c.Model.TipoProduto.SaleTypeId == 2).ToList())
             {
-                Console.WriteLine(item.Model.NsuHostTransacao);
+                Console.WriteLine($"Pagamentos créditos: {item.Model.NsuHostTransacao}");
 
                 var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
                 if (sale != null)
@@ -699,7 +746,7 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "1" && c.Model.TipoProduto.SaleTypeId == 1).ToList())
             {
-                Console.WriteLine(item.Model.NsuHostTransacao);
+                Console.WriteLine($"Venda débito: {item.Model.NsuHostTransacao}");
 
                 var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
                 if (sale != null)
@@ -734,7 +781,7 @@ namespace AdiqReader.Files
 
             foreach (var item in Cancelations)
             {
-                Console.WriteLine(item.Model.NsuHostTransacaoOriginal);
+                Console.WriteLine($"Cancelamentos: {item.Model.NsuHostTransacaoOriginal}");
 
                 var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal && (s.TransactionDate.Value.Year == item.Model.DataTransacaoOriginal.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoOriginal.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoOriginal.Date.Day));
                 if (sale != null)
@@ -762,14 +809,13 @@ namespace AdiqReader.Files
             }
             #endregion
 
-
             #region Ajustes
 
             Console.WriteLine("AJUSTES - " + dataBase.Name);
 
             foreach (var item in Ajustments.Where(a => a.Model.TipoAjuste == "2"))
             {
-                Console.WriteLine(item.Model.NsuHostTransacaoOriginal);
+                Console.WriteLine($"Ajustes: {item.Model.NsuHostTransacaoOriginal}");
 
                 var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal && (s.TransactionDate.Value.Year == item.Model.DataTransacaoAj.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoAj.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoAj.Date.Day));
                 if (sale != null)
@@ -801,17 +847,13 @@ namespace AdiqReader.Files
             }
             #endregion
 
-            companyDb.BulkInsert(listSalInsert, o =>
-            {
-                o.IncludeGraph = true;
-                o.UnsafeMode = true;
-            });
-
-            companyDb.BulkUpdate(listSaleUpdate, o => o.AllowDuplicateKeys = true);
-            companyDb.BulkUpdate(listSaleInstallmentUpdate, o => o.AllowDuplicateKeys = true);
+            Console.WriteLine("Atualizando pagamentos");
             companyDb.BulkUpdate(listSaleInstallmenPaymenttUpdate, o => o.AllowDuplicateKeys = true);
+
+            Console.WriteLine("Atualizando adquirentes");
             companyDb.BulkUpdate(listSaleAcquirerUpdate, o => o.AllowDuplicateKeys = true);
 
+            Console.WriteLine("Atualizando cancelamentos e ajustes");
             companyDb.BulkUpdate(listSaleCancelationInstallmentUpdate, o => o.AllowDuplicateKeys = true);
             companyDb.BulkUpdate(listSaleCancelationUpdate, o => o.AllowDuplicateKeys = true);
 
