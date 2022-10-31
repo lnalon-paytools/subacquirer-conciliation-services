@@ -40,6 +40,7 @@ namespace RedeReader.Lines.Credito
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 017, 015, 0, string.Empty, ' ', "Valor da compra", "valor_compra"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 018, 015, 0, string.Empty, ' ', "Valor do saque", "valor_saque"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 019, 001, 0, string.Empty, ' ', "Bandeira", "bandeira"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 020, 006, 0, string.Empty, ' ', "Codigo autorizaçao", "cod_autorizacao"));
 
             #endregion
         }

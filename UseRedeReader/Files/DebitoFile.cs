@@ -9,7 +9,8 @@ using SplitCommon.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
+using System.Security.Cryptography.X509Certificates;
+using System.Data.Entity;
 
 namespace RedeReader.Files
 {
@@ -52,288 +53,76 @@ namespace RedeReader.Files
 
         public void Import(new_conciliationEntities db)
         {
-            Z.EntityFramework.Extensions.LicenseManager.AddLicense("3197;101-veripag.com.br", "6c860078-2c00-9dc6-f1c1-b1f119e7b60f");
+            Z.EntityFramework.Extensions.LicenseManager.AddLicense("5817;101-brcash", "5842088f-3223-16b1-ffe9-95b540341b4a");
+
 
             var dbn = new SplitData.SplitDataEntities();
             var saleService = new SplitCommon.Services.SaleService();
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=veripag-split-br-so.database.windows.net;initial catalog={"backoffice_uaipaguei"};user id=veripag;password=JaiQfOc^yM3p;MultipleActiveResultSets=True;App=Rede\"";
-            var companyDb = new SplitData.SplitDataEntities(connectionString);
-            var brands = dbn.Brand.ToList();
+            var companyDb = new SplitData.SplitDataEntities();
+            companyDb.Database.CommandTimeout = 0;
+
+            Console.WriteLine($"Vendas débito - Iniciando");
 
             var listSalInsert = new List<SplitData.Sale>();
 
             var nsus = Registro05.Select(t => t.Model.numero_cv).ToList();
             var nsusInt = Registro05.Select(t => Convert.ToInt32(t.Model.numero_cv).ToString()).ToList();
-            var sales = dbn.Sale.Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
-            var salesids = sales.Select(t => t.SaleId).ToList();
-            var salesinst = dbn.SaleInstallment.Where(r => salesids.Contains(r.SaleId)).ToList();
+            Console.WriteLine($"Vendas débito - Carregando vendas da base");
+
+            var sales = dbn.Sale.AsNoTracking().Include(x => x.SaleInstallment).Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
+            var salesinst = sales.SelectMany(x => x.SaleInstallment).ToList();
 
             var saveInst = new List<SplitData.SaleInstallment>();
             var saveSale = new List<SplitData.Sale>();
 
             foreach (var item in Registro05)
             {
-                try
+                Console.WriteLine($"Vendas débito - NSU: {item.Model.numero_cv}");
+
+                var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.numero_cv
+                && s.AuthorizationCode == item.Model.cod_autorizacao
+                && (s.TransactionDate.Value.Year == item.Model.data_cv.Year && s.TransactionDate.Value.Month == item.Model.data_cv.Month && s.TransactionDate.Value.Day == item.Model.data_cv.Day));
+                if (sale != null)
                 {
-                    if (item.Model.numero_terminal == "RL000080")
+                    var parcel = salesinst.Where(s => s.SaleId == sale.SaleId).ToList();
+                    var acquirerAmount = 0.00m;
+
+                    var parItem = parcel.FirstOrDefault(p => p.InstalmentNumber == 1);
+                    var dbparcel = salesinst.FirstOrDefault(s =>
+                        s.SaleId == parItem.SaleId && s.InstalmentNumber == parItem.InstalmentNumber);
+
+                    if (parItem != null)
                     {
-                        var testee = "";
-                    }
-                    else
-                    {
-                        //continue;
-                    }
-
-                    if (item.Model.numero_cv.Contains("000016760715"))
-                    {
-                        var testee = "";
-                    }
-                    else
-                    {
-                        //continue;
-                    }
-
-
-                    Console.WriteLine(item.Model.numero_cv);
-
-                    var brand = "";
-
-                    switch (item.Model.bandeira)
-                    {
-                        case "0":
-                            brand = " Outras";
-                            break;
-                        case "1":
-                            brand = "MasterCard";
-                            break;
-                        case "2":
-                            brand = "Diners";
-                            break;
-                        case "3":
-                            brand = "Visa";
-                            break;
-                        case "4":
-                            brand = "Cabal";
-                            break;
-                        case "5":
-                            brand = "Hipercard";
-                            break;
-                        case "6":
-                            brand = "Sorocred";
-                            break;
-                        case "7":
-                            brand = "CUP";
-                            break;
-                        case "8":
-                            brand = "Credsystem";
-                            break;
-                        case "9":
-                            brand = "Sicredi";
-                            break;
-                        case "A":
-                            brand = "Avista";
-                            break;
-                        case "E":
-                            brand = "Elo";
-                            break;
-                        case "B":
-                            brand = "Banescard";
-                            break;
-                        case "J":
-                            brand = "JCB";
-                            break;
-                        case "X":
-                            brand = "Amex";
-                            break;
-                        case "Z":
-                            brand = "Credz";
-                            break;
-                    }
-
-                    //var nsuNormalized = item.Model.numero_cv.Length< 12 ? item.Model.numero_cv.TrimStart('0').PadLeft(9, '0'): item.Model.numero_cv;
-                    //var nsuint = Convert.ToInt32(item.Model.numero_cv).ToString();
-                    var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.numero_cv  && (s.TransactionDate.Value.Year == item.Model.data_cv.Year && s.TransactionDate.Value.Month == item.Model.data_cv.Month && s.TransactionDate.Value.Day == item.Model.data_cv.Day));
-                    if (sale != null)
-                    {
-                        var parcel = salesinst.Where(s => s.SaleId == sale.SaleId).ToList();
-                        var acquirerAmount = 0.00m;
-
-                        var parItem = parcel.FirstOrDefault(p => p.InstalmentNumber == 1);
-                        var dbparcel = salesinst.FirstOrDefault(s =>
-                            s.SaleId == parItem.SaleId && s.InstalmentNumber == parItem.InstalmentNumber);
-
-                        if (parItem != null)
+                        dbparcel.AcquirerPrevisionDate =
+                            Convert.ToDateTime(item.Model.data_credito);
+                        if (dbparcel.SaleStatusId == 1 || dbparcel.SaleStatusId == 2)
                         {
-                            dbparcel.AcquirerPrevisionDate =
-                                Convert.ToDateTime(item.Model.data_credito);
-                            if (dbparcel.SaleStatusId == 1 || dbparcel.SaleStatusId == 2 || dbparcel.SaleStatusId == 7 || dbparcel.SaleStatusId == 4)
-                            {
-                                dbparcel.SaleStatusId = 2;
-                            }
-                            dbparcel.AcquirerAmount = item.Model.total_liquido;
-
-                            acquirerAmount += Convert.ToDecimal(dbparcel.AcquirerAmount);
-
-                            saveInst.Add(dbparcel);
-                            //dbn.SaveChanges();
+                            dbparcel.SaleStatusId = 2;
                         }
+                        var today = DateTime.Now.Date;
 
-                        sale.AcquirerAmount = acquirerAmount;
-                        saveSale.Add(sale);
+                        if (dbparcel.PrevisionPaymentDate.Value.Date < today)
+                            dbparcel.PrevisionPaymentDate = today;
 
-                        //dbn.SaveChanges();
-                    }
-                    else
-                    {
-                        var brandDb = brands.FirstOrDefault(b => brand.ToLower() == b.Name.ToLower() && b.Active == true);
+                        dbparcel.AcquirerAmount = item.Model.total_liquido;
+                        acquirerAmount += Convert.ToDecimal(dbparcel.AcquirerAmount);
 
-                        if (brandDb == null)
-                        {
-                            brandDb = brands.FirstOrDefault(b => b.BrandId == 2028 || b.BrandId == 2027);
-                        }
-
-                        var capture = "";
-
-                        switch (item.Model.tipo_captura)
-                        {
-                            case "1":
-                                capture = "Manual";
-                                break;
-                            case "2":
-                                capture = "POS";
-                                break;
-                            case "3":
-                                capture = "PDV";
-                                break;
-                            case "4":
-                                capture = "TO";
-                                break;
-                            case "5":
-                                capture = "Internet";
-                                break;
-                            case "6":
-                                capture = "Leitordetrilha";
-                                break;
-                            case "9":
-                                capture = "Outros";
-                                break;
-                        }
-
-                        var saleModel = new SaleModel()
-                        {
-                            //SaleAcquirerId = acquierSale.SaleAcquirerId,
-                            InstallmentQtd = 1,
-                            AcquirerAmount = item.Model.total_liquido,
-                            InstallmentAcquirerAmount = item.Model.total_liquido,
-                            AcquirerAntecipatedAmount = 0,
-                            AcquirerCodeId = null,
-                            AcquirerConfirmed = false,
-                            AcquirerPayDate = null,
-                            AcquirerTransactionKey = item.Model.numero_cv,
-                            Amount = item.Model.valor_bruto,
-                            AcquirersId = 13,
-                            AuthorizationCode = item.Model.numero_resumo_vendas,
-                            AuthorizedAmount = item.Model.valor_bruto,
-                            AuthorizedDate = item.Model.data_cv,
-                            BrandId = brandDb.BrandId,
-                            CaptureMode = capture,
-                            CapturedAmount = item.Model.valor_bruto,
-                            CardExpirationDate = capture,
-                            //GatewayStatusId = saleGateway?.GatewayStatusId,
-                            CardNumber = item.Model.numero_cartao,
-                            TransactionDate = item.Model.data_cv,
-                            CashbackAmount = 0,
-                            FinishedAt = item.Model.data_cv,
-                            FirstDigits = "",
-                            HolderName = "",
-                            International = false,
-                            IsFraud = false,
-                            LastDigits = "",
-                            Mid = item.Model.numero_terminal,
-                            //PaymentGatewayId = saleGateway?.PaymentGatewayId,
-                            RefundDate = null,
-                            SaleOrigemId = null,
-                            SaleTypeId = 1,
-                            StartedAt = item.Model.data_cv,
-                            StatusReason = "",
-                            TerminalNsu = "",
-                            Tid = "",
-                            Terminal = new TerminalLogical()
-                            {
-                                LogicalNumber = item.Model.numero_terminal,
-                                SeriaNumber = item.Model.numero_terminal,
-                                TerminalType = ""
-                            },
-                            Acquirer = new AcquirerModel()
-                            {
-                                AcquirerName = ""
-
-                            },
-                        };
-
-                        var statusid = 2;
-
-                        //if (item.Model.status_transacao != "01")
-                        //{
-                        //    statusid = 4;
-                        //}
-
-                        var saleGenerated = saleService.CreateSale(saleModel, statusid, companyDb, false, true);
-
-                        if (saleGenerated != null)
-                        {
-                            listSalInsert.Add(saleGenerated);
-                        }
+                        saveInst.Add(dbparcel);
                     }
 
-                    //var teste = client.V1GatewayProcessPostWithHttpMessagesAsync(new GatewayConfirmModel()
-                    //{
-                    //    Amount = Convert.ToDouble(item.Model.valor_bruto),
-                    //    ConciliationId = "",
-                    //    Currency = "",
-                    //    Date = item.Model.data_cv,
-                    //    LogicalNumber = item.Model.numero_terminal,
-                    //    NetAmount = Convert.ToDouble(item.Model.total_liquido),
-                    //    Nsu = item.Model.numero_cv,
-                    //    PaymentId = item.Model.numero_cv,
-                    //    AcquirerPrevisionDate = item.Model.data_credito,
-                    //    PaymentMethod = "",
-                    //    SellerTaxId = "",
-                    //    SerialNumber = item.Model.numero_terminal,
-                    //    Status = "authorized",
-                    //    TaxId = item.Model.n_filiacao_ponto_venda,
-                    //    CreditCardPayment = new SplitApi.Models.CreditCardPaymentModel()
-                    //    {
-                    //        AutorizationCode = item.Model.numero_cv,
-                    //        //Bin = item.Model.Bin ?? "",
-                    //        Brand = brand.ToLower(),
-                    //        CardHolder = "",
-                    //        ExpirantionDate = "",
-                    //        FinancialInstitution = "rede",
-                    //        Installments = 1,
-                    //        Last4 = "",
-                    //        Number = item.Model.numero_cv,
-                    //        PaymentCode = item.Model.numero_cv,
-                    //        Type = "debit"
-                    //    }
-                    //})
-                    //.GetAwaiter().GetResult();
+                    sale.AcquirerAmount = acquirerAmount;
+                    saveSale.Add(sale);
 
-                    //Console.WriteLine(teste.Response.StatusCode);
-                }
-                catch (Exception ex)
-                {
                 }
             }
 
+            Console.WriteLine($"Vendas débito - Salvando parcelas");
             dbn.BulkUpdate(saveInst, o => o.AllowDuplicateKeys = true);
+
+            Console.WriteLine($"Vendas débito - Salvando venda");
             dbn.BulkUpdate(saveSale, o => o.AllowDuplicateKeys = true);
 
-            companyDb.BulkInsert(listSalInsert, o =>
-            {
-                o.IncludeGraph = true;
-                o.UnsafeMode = true;
-            });
+
         }
 
         public void Import(new_conciliationEntities db, Importer importer)

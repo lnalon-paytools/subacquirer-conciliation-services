@@ -69,5 +69,9 @@ namespace RedeReader.Models.Debito
 
         [JsonProperty("bandeira")]
         public string bandeira { get; set; }
+
+
+        [JsonProperty("cod_autorizacao")]
+        public string cod_autorizacao { get; set; }
     }
 }
