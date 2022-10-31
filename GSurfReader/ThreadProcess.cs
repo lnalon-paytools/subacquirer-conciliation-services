@@ -190,6 +190,7 @@ namespace GSurfReader
                             }
 
                             var productType = "";
+                            var productType2 = "";
 
                             if (item.produto.ToLower().Contains("voucher") || item.infoTransacao.ToLower().Contains("voucher"))
                             {
@@ -200,6 +201,10 @@ namespace GSurfReader
                             {
                                 case "Credito Parcelado":
                                     productType = "credit";
+                                    break;
+                                case "Compra Pix":
+                                    productType = "debit";
+                                    productType2 = "pix";
                                     break;
                                 case "Debito a Vista":
                                     productType = "debit";
@@ -243,12 +248,24 @@ namespace GSurfReader
                                 continue;
                             }
 
-                            var acquirerDb = acquirerPayment.FirstOrDefault(a => a.PaymentGatewayid == GatewayId && a.Code == item.descrRede);
+                            var acquirerDb = acquirerPayment.FirstOrDefault(a => a.PaymentGatewayid == GatewayId && a.Code.ToLower() == item.descrRede.ToLower());
 
                             if (acquirerDb == null)
                             {
                                 continue;
                             }
+
+                            if (!string.IsNullOrEmpty(productType2))
+                            {
+                                if (acquirerDb.AcquirerId != 16)
+                                {
+                                    continue;
+                                }
+                            }
+
+                            if (acquirerDb.AcquirerId == 16)
+                                if (string.IsNullOrEmpty(productType2))
+                                    continue;
 
                             var troncoFir = tronco.Where(t => t.Logical == item.codLojaSitef && t.Code == item.codEstabelecimento).FirstOrDefault();
 
@@ -348,6 +365,7 @@ namespace GSurfReader
                                         PaymentGatewayId = GatewayId,
                                         RefundDate = null,
                                         SaleOrigemId = null,
+                                        SaleTypeName = productType2,
                                         SaleTypeId = saletype.SaleTypeId,
                                         StartedAt = cstTime,
                                         StatusReason = !string.IsNullOrEmpty(item.codResp) ? item.codResp : "-",
@@ -419,6 +437,7 @@ namespace GSurfReader
                                         PaymentGatewayId = GatewayId,
                                         RefundDate = null,
                                         SaleOrigemId = null,
+                                        SaleTypeName = productType2,
                                         SaleTypeId = saletype.SaleTypeId,
                                         StartedAt = cstTime,
                                         StatusReason = !string.IsNullOrEmpty(item.codResp) ? item.codResp : "-",
@@ -598,10 +617,17 @@ namespace GSurfReader
                 {
                     Console.WriteLine($"{_message} - {dataBase.Name}");
                     Console.WriteLine($"{_message} - {ex.Message}");
+                    Console.WriteLine($"{_message} - {ex.Source}");
+                    Console.WriteLine($"{_message} - {ex.StackTrace}");
+                    Console.WriteLine($"{_message} - {ex.Data}");
 
                     if (ex.InnerException != null)
                     {
                         Console.WriteLine($"{_message} - {ex.InnerException?.Message}");
+                        Console.WriteLine($"{_message} - {ex.InnerException?.StackTrace}");
+                        Console.WriteLine($"{_message} - {ex.InnerException?.InnerException}");
+                        Console.WriteLine($"{_message} - {ex.InnerException?.Data}");
+                        Console.WriteLine($"{_message} - {ex.InnerException?.Source}");
                     }
 
                     trans.Rollback();

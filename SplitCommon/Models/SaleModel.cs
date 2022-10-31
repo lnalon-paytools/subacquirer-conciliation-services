@@ -59,6 +59,7 @@ namespace SplitCommon.Models
         public DateTime? AcquirerPayDate { get; set; }
         public DateTime TransactionDate { get; set; }
         public int BrandId { get; set; }
+        public string SaleTypeName { get; set; }
         public int SaleTypeId { get; set; }
         public int AcquirersId { get; set; }
         public bool AcquirerConfirmed { get; set; }

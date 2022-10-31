@@ -134,36 +134,16 @@ namespace SplitCommon.Services
                 capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
             }
 
-            //if (model.AcquirersId != 1)
-            //{
-            //    if (findWithLoginal)
-            //    {
-            //        capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
-
-            //    }
-            //}
-            //else
-            //{
-            //    if (findWithSerial)
-            //    {
-            //        capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
-            //    }
-
-            //    //if (findWithLoginal && )
-            //    //{
-            //    //    capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
-
-            //    //}
-            //}
-
             var terminal = capture.FirstOrDefault(t => t.Active == true && t.DeactivateDate == null);
 
             if (terminal == null)
-            {
                 return null;
-            }
 
-            var affiliation = db.MerchantCaptureMethod.FromCache().FirstOrDefault(a => a.CaptureMethodId == terminal.CaptureMethodId);
+            var affiliation = db.MerchantCaptureMethod.FirstOrDefault(a => a.CaptureMethodId == terminal.CaptureMethodId);
+
+            if(affiliation == null)
+                return null;
+
 
             sale.CaptureMethodTerminalsId = terminal.CaptureMethodTerminalsId;
             sale.ClientMerchantId = affiliation.ClientMerchantId;
@@ -181,7 +161,15 @@ namespace SplitCommon.Services
             #endregion
 
             #region Mdr
-            var transactionProfile = db.TransactionProfile.FromCache().FirstOrDefault(t => t.SaleTypeId == model.SaleTypeId && (model.InstallmentQtd >= t.InstalmentStart && model.InstallmentQtd <= t.InstalmentEnd));
+            var transactionProfile = db.TransactionProfile.FirstOrDefault(t => t.SaleTypeId == model.SaleTypeId 
+            && (model.InstallmentQtd >= t.InstalmentStart && model.InstallmentQtd <= t.InstalmentEnd));
+
+            if (model.SaleTypeName == "pix")
+                transactionProfile = db.TransactionProfile.FirstOrDefault(t => t.SaleTypeId == model.SaleTypeId && (t.InstalmentStart == 0 && t.InstalmentEnd == 0));
+
+            if (transactionProfile == null)
+                return null;
+
             var mdrNegotiation = db.MdrNegotiation.Include("Mdr").FirstOrDefault(n => n.CaptureMethodId == affiliation.CaptureMethodId && n.BrandId == sale.BrandId && n.Mdr.ProfileId == transactionProfile.ProfileId && n.EndDate == null);
 
             if (mdrNegotiation == null)
@@ -190,6 +178,15 @@ namespace SplitCommon.Services
             }
 
             var mdrTax = Convert.ToDecimal(((model.Amount * (mdrNegotiation.Mdr.Charging / 100)) / 100) * (100 - mdrNegotiation.Discount));
+
+            var merc = mdrNegotiation.MerchantCaptureMethod;
+
+            if(merc.MinimumTariffAmount.HasValue)
+            {
+                if(mdrTax< merc.MinimumTariffAmount.Value)
+                    mdrTax = merc.MinimumTariffAmount.Value;
+            }
+
             var netAmountCalculated = Convert.ToDecimal(model.Amount - (mdrTax));
 
             sale.MdrNegotiationId = mdrNegotiation.MdrNegotiationId;
