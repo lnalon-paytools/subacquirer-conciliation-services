@@ -59,7 +59,7 @@ namespace PhoebusImport
                         var gatewayService = new GatewayService();
                         var token = gatewayService.GetTokenByGatewayId(GatewayId).FirstOrDefault();
 
-                        bool reprocess = true;
+                        bool reprocess = false;
                         var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
                          lastRunDate = lastRunDate.Value.AddHours(-2);
                         var listDate = new List<DateTime>();
