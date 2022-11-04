@@ -4,7 +4,7 @@ using BaseReader.Edi;
 
 namespace AdiqReader
 {
-    [LineIdentifier(0, 2, 1012, "ADIQ SOLUCOES PAGAMENTOS S.A", "001.7e")]
+    [LineIdentifier(0, 2, 1012, "ADIQ SOLUCOES PAGAMENTOS S.A", "003.00")]
     public class AdiqEdi : EdiFile, IEdiAcquirer
     {
         public AdiqEdi()

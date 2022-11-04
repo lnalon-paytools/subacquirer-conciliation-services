@@ -13,7 +13,7 @@ using BaseReader.Ultility;
 
 namespace AdiqReader.Files
 {
-    [FileType("001.7e", "ADIQ SOLUCOES PAGAMENTOS S.A", 1012, "EXTRATO ELETR BANCO BONSUCESSO")]
+    [FileType("003.00", "ADIQ SOLUCOES PAGAMENTOS S.A", 1012, "EXTRATO ELETR BANCO BONSUCESSO")]
     public class GlobalExtratEletr : AbstractTypeFile, ITypeFile
     {
         public HeaderEdiGlobal Header { get; set; }
@@ -45,7 +45,7 @@ namespace AdiqReader.Files
 
             var aaa = companyDb.Bank.AsNoTracking().FirstOrDefault();
             Console.WriteLine("CONCILIANDO - " + dataBase.Name);
-            //Cvs = Cvs.Where(s => s.Model.NsuHostTransacao== "000686035552").ToList();
+            //Cvs = Cvs.Where(s => s.Model.NsuHostTransacao == "000761085315" || s.Model.NsuHostTransacao == "000755755190" )ToList();
 
             ///var tipoLiquidacao = Cvs.GroupBy(g => new { g.Model.TipoLancamento }).Select(s => new { s.Key.TipoLancamento, total = s.Count() }).ToList();
             var salesNsu = Cvs.Select(s => s.Model.NsuHostTransacao).ToList();

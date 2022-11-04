@@ -43,7 +43,7 @@ namespace AdiqReader.Lines
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 176, 012, 0, string.Empty, ' ', "Código de Autorização", "codigo_autorizacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 188, 003, 0, string.Empty, ' ', "Código da Bandeira", "codigo_bandeira"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 191, 003, 0, string.Empty, ' ', "Código do Produto", "codigo_produto"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 194, 006, 0, string.Empty, ' ', "Valor Tx Interchange/Tarifa Parcela", "valor_tx_interchange_tarifa_parcela"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 194, 011, 0, string.Empty, ' ', "Valor Tx Interchange/Tarifa Parcela", "valor_tx_interchange_tarifa_parcela"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 205, 011, 0, string.Empty, ' ', "Valor Tx Administração", "valor_tx_administracao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 216, 011, 0, string.Empty, ' ', "Valor Tx Interchange/Tarifa Parcela", "valor_tx_interchange_tarifa_parcela"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 227, 011, 0, string.Empty, ' ', "Valor Tx Administração Parcela", "valor_tx_administracao_parcela"));
@@ -54,8 +54,9 @@ namespace AdiqReader.Lines
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 273, 030, 0, string.Empty, ' ', "Código do Pedido", "codigo_pedido"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 303, 003, 0, string.Empty, ' ', "Sigla-Pais", "sigla_pais"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 306, 008, 0, string.Empty, ' ', "Número de Terminal", "numero_terminal"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 314, 043, 0, string.Empty, ' ', "Reservado", "reservado"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 357, 006, 0, string.Empty, ' ', "NSEQ", "nseq"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 314, 018, 0, string.Empty, ' ', "Id Envelope", "id_envelope"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 332, 006, 0, string.Empty, ' ', "Trace", "trace"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 501, 006, 0, string.Empty, ' ', "NSEQ", "nseq"));
 
             #endregion
         }

@@ -27,8 +27,8 @@ namespace AdiqReader.Lines
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediDataAAAAMMDD_________, 052, 008, 0, string.Empty, ' ', "Data da transação", "data_transacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediHoraHHMMSS___________, 060, 006, 0, string.Empty, ' ', "Horário da transação", "horario_transacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 066, 001, 0, string.Empty, ' ', "Meio de Captura", "meio_captura"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 067, 030, 0, string.Empty, ' ', "Código do Pedido", "codigo_pedido"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 097, 006, 0, string.Empty, ' ', "NSEQ", "nseq"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 091, 030, 0, string.Empty, ' ', "Código do Pedido", "codigo_pedido"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 324, 006, 0, string.Empty, ' ', "NSEQ", "nseq"));
 
             #endregion
         }
