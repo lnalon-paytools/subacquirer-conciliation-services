@@ -122,7 +122,7 @@ namespace GSurfReader
 
 
 
-                            if (item.nsuHost == "000730857222" || item.nsuHost == "000729200488")
+                            if (item.nsuHost == "000340132862")
                             {
 
                             }
@@ -173,7 +173,7 @@ namespace GSurfReader
                             if (brandDb == null)
                             {
                                 brandSplit.Remove("card");
-                                brandSplit.Remove("cred"); 
+                                brandSplit.Remove("cred");
                                 brandSplit.Remove("credito");
                                 foreach (var br in brandSplit)
                                 {
@@ -237,6 +237,13 @@ namespace GSurfReader
                                     productType = "credit";
                                     break;
                             }
+
+                            //if (string.IsNullOrEmpty(productType2))
+                            //    continue;
+
+                            bool isPix = false;
+                            if (!string.IsNullOrEmpty(productType2))
+                                isPix = true;
 
                             if (productType == "voucher" || productType == "Desfazimento Eletronico")
                             {
@@ -457,7 +464,7 @@ namespace GSurfReader
                                         AquirerLogical = troncoFir,
 
                                     },
-                                    GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
+                                    GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(isPix ? 2: afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
 
                                     if (sale != null)
                                     {
@@ -485,7 +492,8 @@ namespace GSurfReader
 
                                         var status = GetStatus(item.estado);
 
-                                        var salstatus = GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(afiliationGateway.DefaultCode));
+                                  
+                                            var salstatus = GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(isPix?2: afiliationGateway.DefaultCode));
 
                                         if (saleTrans != null)
                                         {
@@ -499,7 +507,9 @@ namespace GSurfReader
                                                     {
                                                         if (saleTrans.SaleStatusId != 5 && saleTrans.SaleStatusId != 9)
                                                         {
-                                                            saleTrans.SaleStatusId = salstatus;
+                                                            if (string.IsNullOrEmpty(productType2))
+                                                                if (salstatus == 1)
+                                                                    saleTrans.SaleStatusId = salstatus;
 
                                                             #region installments
 

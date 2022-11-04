@@ -61,9 +61,7 @@ namespace SplitCommon.Services
             //var db = new SplitData.SplitDataEntities();
 
             int? nullInt = null;
-            if (model.SaleTypeName == "pix")
-                status = 2;
-
+            
                 var sale = new Sale
             {
                 TerminalNsu = model.TerminalNsu,
