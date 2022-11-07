@@ -35,7 +35,7 @@ namespace AdiqImporter
 
                 foreach (var item in listEdiConnect)
                 {
-                    if (true)
+                    if (false)
                     {
                         try
                         {
@@ -63,6 +63,10 @@ namespace AdiqImporter
 
                 foreach (var item in files)
                 {
+                    try
+                    {
+
+                    
                     ediAdiq = new AdiqEdi();
 
                     Console.WriteLine(item.InfoFile.Name);
@@ -79,7 +83,11 @@ namespace AdiqImporter
                     var fileDecoded = ediAdiq.DecodeFileNew(typeFile, item.InfoFile.Name, reader);
 
                     fileDecoded.Import(baseDb);
+                    }
+                    catch 
+                    {
 
+                    }
                 }
             }
         }
