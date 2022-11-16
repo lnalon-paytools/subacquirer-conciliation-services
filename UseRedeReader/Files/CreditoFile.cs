@@ -110,6 +110,7 @@ namespace RedeReader.Files
                         }
 
                         sale.AcquirerAmount = acquirerAmount;
+                        sale.Spread = acquirerAmount - sale.NetAmount;
                         saveSale.Add(sale);
 
                         //dbn.SaveChanges();
@@ -178,6 +179,7 @@ namespace RedeReader.Files
                         }
 
                         sale.AcquirerAmount = acquirerAmount;
+                        sale.Spread = acquirerAmount - sale.NetAmount;
 
                         saveSale.Add(sale);
                     }
