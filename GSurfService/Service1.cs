@@ -71,6 +71,8 @@ namespace GSurfService
                     var runDate = nowDate;
                     var lastRunDate = _importerService.GetLastRunDate(_importer.ImporterId);
 
+                    bool reprocessar = false;
+
                     if (lastRunDate == null)
                     {
                         lastRunDate = StartOfDay(runDate);
@@ -93,7 +95,6 @@ namespace GSurfService
                     var token = gatewayService.GetTokenByGatewayId(_gatewayId).FirstOrDefault();
 
                     ////var token = tokens.FirstOrDefault();
-                    bool reprocessar = true;
                     var message = $"GsurfService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
 
                     if (!reprocessar)
