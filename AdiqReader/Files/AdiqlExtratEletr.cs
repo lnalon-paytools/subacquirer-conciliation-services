@@ -38,8 +38,8 @@ namespace AdiqReader.Files
 
             var dataBase = db.Company.FirstOrDefault(c => c.Code == affiliationAcquirer.CompanyId);
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=AdiqService\"";
-            //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
-            //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog=backoffice_140922_00;user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
+         //   var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
+            ////var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog=backoffice_140922_00;user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
             var companyDb = new SplitData.SplitDataEntities();
             companyDb.Database.CommandTimeout = 0;
 
@@ -317,6 +317,11 @@ namespace AdiqReader.Files
                     var installments = salesInstallments.Where(i => i.SaleId == sale.SaleId).ToList();
 
                     sale.AcquirerAmount = item.Model.ValorLiquidoVenda;
+                    if (sale.BrandId == 4000)
+                        sale.AcquirerAmount = 0.19m;
+
+
+
                     sale.CardNumber = !string.IsNullOrEmpty(item.Model.NumeroCartao) ? item.Model.NumeroCartao.Replace("X", "*") : "";
 
                     #region Spread
@@ -352,11 +357,17 @@ namespace AdiqReader.Files
                         installment.AcquirerAntecipatedAmount = 0;
                         installment.AcquirerPrevisionDate = adiqIntallment.Model.DataLancamento;
 
+
+
                         #region Autorização
 
-                        if (installment.SaleStatusId == 1 || installment.SaleStatusId == 20)
+                        if (installment.SaleStatusId == 1 || installment.SaleStatusId == 20 || installment.SaleStatusId == 2)
                         {
                             installment.SaleStatusId = 2;
+
+                            if (installment.PrevisionPaymentDate < installment.AcquirerPrevisionDate)
+                                installment.PrevisionPaymentDate = installment.AcquirerPrevisionDate;
+
                         }
 
                         #endregion
@@ -435,6 +446,8 @@ namespace AdiqReader.Files
 
                             },
                         };
+                        if (saleModel.BrandId == 4000)
+                            saleModel.AcquirerAmount = 0.19m;
 
                         saleModel.InstallmentPrevision = new List<InstallmentPrevision>();
                         foreach (var installmentPrevision in parcels)
@@ -565,9 +578,7 @@ namespace AdiqReader.Files
                         #region Autorização
 
                         if (installment.SaleStatusId == 1 || installment.SaleStatusId == 20)
-                        {
                             installment.SaleStatusId = 2;
-                        }
 
                         #endregion
 
@@ -774,6 +785,8 @@ namespace AdiqReader.Files
 
             var listSaleCancelationUpdate = new List<SplitData.Sale>();
             var listSaleCancelationInstallmentUpdate = new List<SplitData.SaleInstallment>();
+            var insertBalance = new List<SplitData.MerchantBalance>();
+            var updateAccount = new List<SplitData.MerchantAccount>();
 
             #region Cancelamentos
 
@@ -783,24 +796,93 @@ namespace AdiqReader.Files
             {
                 Console.WriteLine($"Cancelamentos: {item.Model.NsuHostTransacaoOriginal}");
 
+           
                 var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal && (s.TransactionDate.Value.Year == item.Model.DataTransacaoOriginal.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoOriginal.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoOriginal.Date.Day));
                 if (sale != null)
                 {
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();
-
-                    if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16 || sale.SaleStatusId == 2)
-                    {
-                        sale.SaleStatusId = 4;
-                    }
-
+                    bool AlreadyPaid = false;
+                    List<SplitData.SaleInstallment> allPaid = new List<SplitData.SaleInstallment>();
                     foreach (var installment in installments)
                     {
                         if (installment.SaleStatusId == 2 || installment.SaleStatusId == 16 || installment.SaleStatusId == 1)
-                        {
                             installment.SaleStatusId = 4;
-                        }
+                        else
+                            if (installment.SaleStatusId == 5 || installment.SaleStatusId == 9)
+                            allPaid.Add(installment);
 
                         listSaleCancelationInstallmentUpdate.Add(installment);
+                    }
+
+                    if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16 || sale.SaleStatusId == 2)
+                        sale.SaleStatusId = 4;
+
+                    if (allPaid.Any() && !insertBalance.Any(x => x.Description.Contains(sale.AcquirerTransactionKey)))
+                    {
+                        var allPay = allPaid.Where(x => x.SaleStatusId == 5 || x.SaleStatusId == 9).ToList();
+
+                        var sumPaid = allPay.Select(x => x.GrossAmount).DefaultIfEmpty(0).Sum(x => x);
+                        var sumNetPaid = allPay.Select(x => x.NetAmount).DefaultIfEmpty(0).Sum(x => x);
+
+                        var Ec = companyDb.ClientMerchants
+                            .Include(x => x.MerchantAccount)
+                            .Where(x => x.ClientMerchantId == sale.ClientMerchantId).FirstOrDefault();
+
+                        var Account = Ec.MerchantAccount.FirstOrDefault();
+
+                        if (updateAccount.Any(x => x.MerchantAccountId == Account.MerchantAccountId))
+                        {
+                            Account = updateAccount.Where(x => x.MerchantAccountId == Account.MerchantAccountId).FirstOrDefault();
+                            updateAccount.Remove(updateAccount.Where(x => x.MerchantAccountId == Account.MerchantAccountId).FirstOrDefault());
+                        }
+
+                        decimal oldBa = 0;
+
+                        var LastBalance = companyDb.MerchantBalance
+                            .Where(x => x.ClientMerchantId == sale.ClientMerchantId)
+                            .OrderByDescending(x => x.CreatedDate).FirstOrDefault();
+
+                        if (insertBalance.Any(x => x.ClientMerchantId == sale.ClientMerchantId))
+                        {
+                            LastBalance = insertBalance.Where(x => x.ClientMerchantId == sale.ClientMerchantId)
+                            .OrderByDescending(x => x.CreatedDate).FirstOrDefault();
+                        }
+
+                        if (LastBalance != null)
+                            oldBa = LastBalance.BalanceAmount.Value;
+
+                        var amount = sumPaid;
+                        var netAmount = sumNetPaid;
+                        var total = allPay.Count;
+
+                        if (amount > 0)
+                        {
+
+                            var extrat = new SplitData.MerchantBalance
+                            {
+                                MerchantAccountId = Account.MerchantAccountId,
+                                BalanceAmount = oldBa - (amount),
+                                Fee = 0,
+                                NetAmount = amount * -1,
+                                Amount = amount * -1, // valor lancado
+                                BalanceOldAmount = oldBa,
+                                QtdAccepted = total,
+                                CreatedDate = DateTime.Now.ToBrazilDateTime(),
+                                ClientMerchantId = sale.ClientMerchantId,
+                                MovementTypeId = 3,
+                                Description = $"CANCELAMENTO NSU: {sale.AcquirerTransactionKey} - Cartão: {sale.CardNumber}"
+                            };
+
+                            Account.Available -= amount;
+                            insertBalance.Add(extrat);
+                            updateAccount.Add(Account);
+                            installments.ForEach(x => x.SaleStatusId = 4);
+
+                            listSaleCancelationInstallmentUpdate.AddRange(installments);
+                            sale.SaleStatusId = 4;
+
+                        }
+
                     }
 
                     listSaleCancelationUpdate.Add(sale);
@@ -816,27 +898,96 @@ namespace AdiqReader.Files
             foreach (var item in Ajustments.Where(a => a.Model.TipoAjuste == "2"))
             {
                 Console.WriteLine($"Ajustes: {item.Model.NsuHostTransacaoOriginal}");
-
-                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal && (s.TransactionDate.Value.Year == item.Model.DataTransacaoAj.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoAj.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoAj.Date.Day));
+                //if (item.Model.NsuHostTransacaoOriginal != "000597798440" )
+                //    continue;
+                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal );
                 if (sale != null)
                 {
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();
 
-                    if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16 || sale.SaleStatusId == 2)
-                    {
-                        sale.SaleStatusId = 4;
-                    }
 
+                    List<SplitData.SaleInstallment> allPaid = new List<SplitData.SaleInstallment>();
                     foreach (var installment in installments)
                     {
-                        if (installment.SaleStatusId == 2 || installment.SaleStatusId == 16 ||
-                            installment.SaleStatusId == 1)
-                        {
+                        if (installment.SaleStatusId == 2 || installment.SaleStatusId == 16 || installment.SaleStatusId == 1)
                             installment.SaleStatusId = 4;
-                        }
+                        else
+                      if (installment.SaleStatusId == 5 || installment.SaleStatusId == 9)
+                            allPaid.Add(installment);
 
                         listSaleCancelationInstallmentUpdate.Add(installment);
                     }
+
+                    if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16 || sale.SaleStatusId == 2)
+                        sale.SaleStatusId = 4;
+                    if (allPaid.Any() && !insertBalance.Any(x=>x.Description.Contains(sale.AcquirerTransactionKey)))
+                    {
+                        var allPay = allPaid.Where(x => x.SaleStatusId == 5 || x.SaleStatusId == 9).ToList();
+                       
+                        var sumPaid = allPay.Select(x => x.GrossAmount).DefaultIfEmpty(0).Sum(x => x);
+                        var sumNetPaid = allPay.Select(x => x.NetAmount).DefaultIfEmpty(0).Sum(x => x);
+
+                        var Ec = companyDb.ClientMerchants
+                            .Include(x => x.MerchantAccount)
+                            .Where(x => x.ClientMerchantId == sale.ClientMerchantId).FirstOrDefault();
+
+                        var Account = Ec.MerchantAccount.FirstOrDefault();
+
+                        if (updateAccount.Any(x => x.MerchantAccountId == Account.MerchantAccountId))
+                        {
+                            Account = updateAccount.Where(x => x.MerchantAccountId == Account.MerchantAccountId).FirstOrDefault();
+                            updateAccount.Remove(updateAccount.Where(x => x.MerchantAccountId == Account.MerchantAccountId).FirstOrDefault());
+                        }
+
+                        decimal oldBa = 0;
+
+                        var LastBalance = companyDb.MerchantBalance
+                            .Where(x => x.ClientMerchantId == sale.ClientMerchantId)
+                            .OrderByDescending(x => x.CreatedDate).FirstOrDefault();
+
+                        if (insertBalance.Any(x => x.ClientMerchantId == sale.ClientMerchantId))
+                        {
+                            LastBalance = insertBalance.Where(x => x.ClientMerchantId == sale.ClientMerchantId)
+                            .OrderByDescending(x => x.CreatedDate).FirstOrDefault();
+                        }
+
+                        if (LastBalance != null)
+                            oldBa = LastBalance.BalanceAmount.Value;
+
+                        var amount = sumPaid;
+                        var netAmount = sumNetPaid;
+                        var total = allPay.Count;
+
+                        if (amount > 0)
+                        {
+
+                            var extrat = new SplitData.MerchantBalance
+                            {
+                                MerchantAccountId = Account.MerchantAccountId,
+                                BalanceAmount = oldBa - (amount),
+                                Fee = 0,
+                                NetAmount = amount * -1,
+                                Amount = amount * -1, // valor lancado
+                                BalanceOldAmount = oldBa,
+                                QtdAccepted = total,
+                                CreatedDate = DateTime.Now.ToBrazilDateTime(),
+                                ClientMerchantId = sale.ClientMerchantId,
+                                MovementTypeId = 3,
+                                Description = $"CANCELAMENTO NSU: {sale.AcquirerTransactionKey} - Cartão: {sale.CardNumber}"
+                            };
+
+                            Account.Available -= amount;
+                            insertBalance.Add(extrat);
+                            updateAccount.Add(Account);
+                            installments.ForEach(x => x.SaleStatusId = 4);
+
+                            listSaleCancelationInstallmentUpdate.AddRange(installments);
+                            sale.SaleStatusId = 4;
+
+                        }
+
+                    }
+
 
                     listSaleCancelationUpdate.Add(sale);
                 }
@@ -855,6 +1006,12 @@ namespace AdiqReader.Files
 
             Console.WriteLine("Atualizando cancelamentos e ajustes");
             companyDb.BulkUpdate(listSaleCancelationInstallmentUpdate, o => o.AllowDuplicateKeys = true);
+            companyDb.BulkInsert(insertBalance, o =>
+            {
+                o.IncludeGraph = true;
+                o.UnsafeMode = true;
+            });
+            companyDb.BulkUpdate(updateAccount, o => o.AllowDuplicateKeys = true);
             companyDb.BulkUpdate(listSaleCancelationUpdate, o => o.AllowDuplicateKeys = true);
 
 

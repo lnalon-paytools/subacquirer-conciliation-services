@@ -35,7 +35,7 @@ namespace AdiqImporter
 
                 foreach (var item in listEdiConnect)
                 {
-                    if (true)
+                    if (false)
                     {
                         try
                         {
