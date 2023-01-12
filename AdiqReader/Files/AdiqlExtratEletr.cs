@@ -819,10 +819,11 @@ namespace AdiqReader.Files
 
                     if (allPaid.Any() && !insertBalance.Any(x => x.Description.Contains(sale.AcquirerTransactionKey)))
                     {
-                        var allPay = allPaid.Where(x => x.SaleStatusId == 5 || x.SaleStatusId == 9).ToList();
+                        var allPay = allPaid.Where(x => x.SaleStatusId == 5 ).ToList();
+                        var allAnt = allPaid.Where(x => x.SaleStatusId == 9).ToList();
 
-                        var sumPaid = allPay.Select(x => x.GrossAmount).DefaultIfEmpty(0).Sum(x => x);
-                        var sumNetPaid = allPay.Select(x => x.NetAmount).DefaultIfEmpty(0).Sum(x => x);
+                        var sumPaid = allPay.Select(x => x.NetAmount).DefaultIfEmpty(0).Sum(x => x);
+                        var sumAnt = allAnt.Select(x => x.GrossAmount).DefaultIfEmpty(0).Sum(x => x);
 
                         var Ec = companyDb.ClientMerchants
                             .Include(x => x.MerchantAccount)
@@ -851,9 +852,8 @@ namespace AdiqReader.Files
                         if (LastBalance != null)
                             oldBa = LastBalance.BalanceAmount.Value;
 
-                        var amount = sumPaid;
-                        var netAmount = sumNetPaid;
-                        var total = allPay.Count;
+                        var amount = sumPaid+sumAnt;
+                        var total = allPay.Count + allAnt.Count;
 
                         if (amount > 0)
                         {
@@ -922,10 +922,11 @@ namespace AdiqReader.Files
                         sale.SaleStatusId = 4;
                     if (allPaid.Any() && !insertBalance.Any(x=>x.Description.Contains(sale.AcquirerTransactionKey)))
                     {
-                        var allPay = allPaid.Where(x => x.SaleStatusId == 5 || x.SaleStatusId == 9).ToList();
-                       
-                        var sumPaid = allPay.Select(x => x.GrossAmount).DefaultIfEmpty(0).Sum(x => x);
-                        var sumNetPaid = allPay.Select(x => x.NetAmount).DefaultIfEmpty(0).Sum(x => x);
+                        var allPay = allPaid.Where(x => x.SaleStatusId == 5).ToList();
+                        var allAnt = allPaid.Where(x => x.SaleStatusId == 9).ToList();
+
+                        var sumPaid = allPay.Select(x => x.NetAmount).DefaultIfEmpty(0).Sum(x => x);
+                        var sumAnt = allAnt.Select(x => x.GrossAmount).DefaultIfEmpty(0).Sum(x => x);
 
                         var Ec = companyDb.ClientMerchants
                             .Include(x => x.MerchantAccount)
@@ -954,9 +955,8 @@ namespace AdiqReader.Files
                         if (LastBalance != null)
                             oldBa = LastBalance.BalanceAmount.Value;
 
-                        var amount = sumPaid;
-                        var netAmount = sumNetPaid;
-                        var total = allPay.Count;
+                        var amount = sumPaid+sumAnt;
+                        var total = allPay.Count+allAnt.Count;
 
                         if (amount > 0)
                         {
