@@ -13,7 +13,7 @@ using BaseReader.Ultility;
 
 namespace AdiqReader.Files
 {
-    [FileType("003.00", "ADIQ SOLUCOES PAGAMENTOS S.A", 1012, "EXTRATO ELETR BANCO BONSUCESSO")]
+    [FileType("003.10", "ADIQ SOLUCOES PAGAMENTOS S.A", 1012, "EXTRATO ELETR BANCO BONSUCESSO")]
     public class GlobalExtratEletr : AbstractTypeFile, ITypeFile
     {
         public HeaderEdiGlobal Header { get; set; }
