@@ -20,7 +20,8 @@ namespace AdiqReader.Lines
             #region TODOS os Campos
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 001, 002, 0, string.Empty, ' ', "Código do registro", "codigo_registro"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 003, 015, 0, string.Empty, ' ', "Identificação da Loja", "identificacao_loja"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 018, 012, 0, string.Empty, ' ', "NSU Host da transação", "nsu_host_transacao"));
+            //this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 018, 012, 0, string.Empty, ' ', "NSU Host da transação", "nsu_host_transacao"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 461, 012, 0, string.Empty, ' ', "NSU Host da transação", "nsu_host_transacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediDataAAAAMMDD_________, 030, 008, 0, string.Empty, ' ', "Data da transação", "data_transacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediHoraHHMMSS___________, 038, 006, 0, string.Empty, ' ', "Horário da transação", "horario_transacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 044, 001, 0, string.Empty, ' ', "Tipo de lançamento", "tipo_lancamento"));

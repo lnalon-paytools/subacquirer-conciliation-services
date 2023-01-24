@@ -13,7 +13,7 @@ using BaseReader.Ultility;
 
 namespace AdiqReader.Files
 {
-    [FileType("003.10", "ADIQ SOLUCOES PAGAMENTOS S.A", 1012, "EXTRATO ELETR BANCO BONSUCESSO")]
+    [FileType("003.1", "ADIQ SOLUCOES PAGAMENTOS S.A", 1012, "EXTRATO ELETR BANCO BONSUCESSO")]
     public class GlobalExtratEletr : AbstractTypeFile, ITypeFile
     {
         public HeaderEdiGlobal Header { get; set; }
@@ -100,20 +100,17 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "1" && c.Model.TipoProduto.SaleTypeId == 1 && c.Model.NumeroParcela == 1).ToList())
             {
-
-
-
                 if (!salesAcquirer.Any(a => a.AcquirerTransactionKey == item.Model.NsuHostTransacao || a.AcquirerTransactionKey == item.Model.CodigoPedido))
                 {
                     Console.WriteLine($"Vendas débito adquirente: {item.Model.NsuHostTransacao}");
                     var nsu = item.Model.NsuHostTransacao;
 
                     var saleByNsuHost = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
-              && s.AuthorizationCode == item.Model.CodigoAutorizacao
+              && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
               && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
                     var saleByCodPedido = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.CodigoPedido
-                        && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                        && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                         && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
                     var sale = new SplitData.Sale();
@@ -138,7 +135,7 @@ namespace AdiqReader.Files
                     else
                     {
                         sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
-              && s.AuthorizationCode == item.Model.CodigoAutorizacao
+              && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
               && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
                     }
@@ -187,11 +184,11 @@ namespace AdiqReader.Files
                     if (item.Model.MeioCaptura == "5")
                     {
                         var saleByNsuHost = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
-            && s.AuthorizationCode == item.Model.CodigoAutorizacao
+            && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
             && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
                         var saleByCodPedido = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.CodigoPedido
-                            && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                            && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                             && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
 
@@ -213,7 +210,7 @@ namespace AdiqReader.Files
                     else
                     {
                         sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
-                && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                 && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
                     }
 
@@ -277,12 +274,12 @@ namespace AdiqReader.Files
                 if (item.Model.MeioCaptura == "5")
                 {
                     var saleByNsuHost = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
-             && s.AuthorizationCode == item.Model.CodigoAutorizacao
+             && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
              && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
 
                     var saleByCodPedido = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.CodigoPedido
-                        && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                        && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                         && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
                     if (saleByNsuHost != null && saleByCodPedido != null)
@@ -304,7 +301,7 @@ namespace AdiqReader.Files
                 else
                 {
                     sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
-                && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                 && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
 
@@ -492,12 +489,12 @@ namespace AdiqReader.Files
                 var parcels = Cvs.Where(p => p.Model.NsuHostTransacao == item.Model.NsuHostTransacao).ToList();
 
                 var saleByNsuHost = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
-                && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                 && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
 
                 var saleByCodPedido = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.CodigoPedido
-                    && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                    && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                     && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
                 var sale = new SplitData.Sale();
@@ -525,7 +522,7 @@ namespace AdiqReader.Files
                 else
                 {
                     sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao
-                 && s.AuthorizationCode == item.Model.CodigoAutorizacao
+                 && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                  && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
                 }
@@ -616,7 +613,7 @@ namespace AdiqReader.Files
                             AcquirerTransactionKey = nsu,
                             Amount = item.Model.ValorBrutoVenda,
                             AcquirersId = 1012,
-                            AuthorizationCode = item.Model.CodigoAutorizacao,
+                            AuthorizationCode= item.Model.CodigoAutorizacao,
                             AuthorizedAmount = item.Model.ValorBrutoVenda,
                             AuthorizedDate = item.Model.DataTransacao + item.Model.HorarioTransacao,
                             BrandId = item.Model.CodigoBandeira.BrandId,
