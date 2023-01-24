@@ -297,8 +297,7 @@ namespace BaseReader.Edi
                 lock (Lines)
                 {
                     Console.WriteLine(lineNumber);
-
-                    this.DecodeLine(line);
+                  this.DecodeLine(line);
                 }
             });
 
@@ -313,6 +312,7 @@ namespace BaseReader.Edi
             //}
 
             var fileType = GetFile(typeFile);
+           
             var instanceFile = (ITypeFile)Activator.CreateInstance(fileType, this.Lines);
 
             if (instanceFile==null)

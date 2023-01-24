@@ -795,8 +795,8 @@ namespace AdiqReader.Files
             foreach (var item in Cancelations)
             {
                 Console.WriteLine($"Cancelamentos: {item.Model.NsuHostTransacaoOriginal}");
+        
 
-           
                 var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal && (s.TransactionDate.Value.Year == item.Model.DataTransacaoOriginal.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoOriginal.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoOriginal.Date.Day));
                 if (sale != null)
                 {
@@ -898,9 +898,8 @@ namespace AdiqReader.Files
             foreach (var item in Ajustments.Where(a => a.Model.TipoAjuste == "2"))
             {
                 Console.WriteLine($"Ajustes: {item.Model.NsuHostTransacaoOriginal}");
-                //if (item.Model.NsuHostTransacaoOriginal != "000597798440" )
-                //    continue;
-                var codAjusteCashback = new List<string>() { "053", "054" };
+            
+                var codAjusteCashback = new List<string>() { "051", "053", "054" };
                 var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal );
                 if (sale != null)
                 {

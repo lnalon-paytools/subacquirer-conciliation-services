@@ -79,12 +79,11 @@ namespace AdiqImporter
                     var typeFile = ediAdiq.GetFileType(text);
 
                     var reader = new StreamReader(new MemoryStream(item.Bytes), Encoding.UTF8);
-
                     var fileDecoded = ediAdiq.DecodeFileNew(typeFile, item.InfoFile.Name, reader);
-
+                        
                     fileDecoded.Import(baseDb);
                     }
-                    catch
+                    catch (Exception e)
                     {
                         Console.WriteLine("Erro ao ler arquivo");
                     }
