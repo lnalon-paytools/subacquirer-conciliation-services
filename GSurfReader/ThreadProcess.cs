@@ -121,11 +121,11 @@ namespace GSurfReader
                             Console.WriteLine($"{_message} - {count}/{TotalElements} - NSU: {item.nsuHost}");
 
 
+                            if (!string.IsNullOrEmpty(item.nsuHost))
+                                if (item.nsuHost.Contains("10816745") || item.nsuHost.Contains("000590003834"))
+                                {
 
-                            if (item.nsuHost == "000340132862")
-                            {
-
-                            }
+                                }
                             //else
                             //    continue;
                             var time = DateTime.ParseExact(item.horaTrn, "HHmmss", CultureInfo.InvariantCulture);
@@ -185,9 +185,10 @@ namespace GSurfReader
 
 
                             if (brandDb == null)
-                            {
+                                brandDb = brands.FirstOrDefault(b => b.BrandId== 2027);
+
+                            if (brandDb == null)
                                 continue;
-                            }
 
                             var productType = "";
                             var productType2 = "";
@@ -492,8 +493,8 @@ namespace GSurfReader
 
                                         var status = GetStatus(item.estado);
 
-                                  
-                                            var salstatus = GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(isPix ? 2 : afiliationGateway.DefaultCode));
+
+                                        var salstatus = GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(isPix ? 2 : afiliationGateway.DefaultCode));
 
                                         if (saleTrans != null)
                                         {
