@@ -10,6 +10,7 @@ using System.Security.Cryptography.X509Certificates;
 using SplitData;
 using RestSharp;
 using BaseReader.Ultility;
+using BaseReader.Data.Models;
 
 namespace AdiqReader.Files
 {
@@ -30,6 +31,7 @@ namespace AdiqReader.Files
             Cancelations = GetRecords<RegistroCancelamentoEdiGlobal>();
             Ajustments = GetRecords<RegistroAjEdiGlobal>();
         }
+
 
         public void Import(new_conciliationEntities db)
         {
@@ -793,15 +795,16 @@ namespace AdiqReader.Files
             {
                 var nsu = item.Model.NsuHostTransacaoOriginal;
 
-                if (item.Model.MeioCaptura == "5")
-                    nsu = item.Model.CodigoPedido;
+                var codPedido = item.Model.CodigoPedido;
 
                 Console.WriteLine($"Cancelamentos: {nsu}");
 
                 //if (!nsu.Contains("304718068531"))
                 //    continue;
 
-                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == nsu && (s.TransactionDate.Value.Year == item.Model.DataTransacaoOriginal.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoOriginal.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoOriginal.Date.Day));
+                var sale = salesAjustmentsCancelation.FirstOrDefault(s => (s.AcquirerTransactionKey == nsu || s.AcquirerTransactionKey == codPedido) && (s.TransactionDate.Value.Year == item.Model.DataTransacaoOriginal.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoOriginal.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoOriginal.Date.Day));
+
+
                 if (sale != null)
                 {
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();
@@ -902,12 +905,13 @@ namespace AdiqReader.Files
             foreach (var item in Ajustments.Where(a => a.Model.TipoAjuste == "2"))
             {
                 var nsu = item.Model.NsuHostTransacaoOriginal;
+                var codPedido = item.Model.CodigoPedido;
+                var brand = item.Model.CodigoBandeira.BrandId;
 
-                if(item.Model.MeioCaptura=="5")
-                    nsu = item.Model.CodigoPedido;
 
-                Console.WriteLine($"Ajustes: {nsu}");
-                //if ( item.Model.CodigoPedido != "304718068531")
+
+                Console.WriteLine($"Ajustes: nsu: {nsu} - cood.Pedido:{codPedido} ");
+                //if (item.Model.CodigoPedido != "304718068531")
                 //    continue;
 
                 //var asdf = item.RecordLine.Substring(0, 1);
@@ -918,7 +922,7 @@ namespace AdiqReader.Files
 
 
 
-                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == nsu);
+                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.BrandId==brand && (s.AcquirerTransactionKey == nsu ||s.AcquirerTransactionKey== codPedido));
                 if (sale != null)
                 {
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();

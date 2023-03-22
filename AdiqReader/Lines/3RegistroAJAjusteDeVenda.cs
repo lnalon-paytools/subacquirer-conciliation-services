@@ -20,7 +20,7 @@ namespace AdiqReader.Lines
             #region TODOS os Campos
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 001, 002, 0, string.Empty, ' ', "Código do registro", "codigo_registro"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 003, 015, 0, string.Empty, ' ', "Identificação da Loja", "identificacao_loja"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 324, 012, 0, string.Empty, ' ', "NSU Host da transação original ", "nsu_host_transacao_original"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 387, 012, 0, string.Empty, ' ', "NSU Host da transação original ", "nsu_host_transacao_original"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediDataAAAAMMDD_________, 030, 008, 0, string.Empty, ' ', "Data da transação", "data_transacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 038, 002, 0, string.Empty, ' ', "Número da Parcela", "numero_parcela"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 040, 012, 0, string.Empty, ' ', "NSU Host da transação", "nsu_host_transacao"));
@@ -44,7 +44,7 @@ namespace AdiqReader.Lines
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 188, 011, 0, string.Empty, ' ', "Valor Tx de antecipação", "valor_tx_antecipacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediNumericoSemSeparador_, 199, 011, 0, string.Empty, ' ', "Valor líquido antecipado", "valor_liquido_antecipado"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 254, 030, 0, string.Empty, ' ', "Código do Pedido", "codigo_pedido"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 387, 006, 0, string.Empty, ' ', "NSEQ", "nseq"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 419, 006, 0, string.Empty, ' ', "NSEQ", "nseq"));
 
             #endregion
         }
