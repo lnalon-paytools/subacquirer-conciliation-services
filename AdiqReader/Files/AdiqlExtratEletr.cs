@@ -791,10 +791,17 @@ namespace AdiqReader.Files
 
             foreach (var item in Cancelations)
             {
-                Console.WriteLine($"Cancelamentos: {item.Model.NsuHostTransacaoOriginal}");
-        
+                var nsu = item.Model.NsuHostTransacaoOriginal;
 
-                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal && (s.TransactionDate.Value.Year == item.Model.DataTransacaoOriginal.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoOriginal.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoOriginal.Date.Day));
+                if (item.Model.MeioCaptura == "5")
+                    nsu = item.Model.CodigoPedido;
+
+                Console.WriteLine($"Cancelamentos: {nsu}");
+
+                //if (!nsu.Contains("304718068531"))
+                //    continue;
+
+                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == nsu && (s.TransactionDate.Value.Year == item.Model.DataTransacaoOriginal.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacaoOriginal.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacaoOriginal.Date.Day));
                 if (sale != null)
                 {
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();
@@ -894,10 +901,24 @@ namespace AdiqReader.Files
 
             foreach (var item in Ajustments.Where(a => a.Model.TipoAjuste == "2"))
             {
-                Console.WriteLine($"Ajustes: {item.Model.NsuHostTransacaoOriginal}");
-            
+                var nsu = item.Model.NsuHostTransacaoOriginal;
+
+                if(item.Model.MeioCaptura=="5")
+                    nsu = item.Model.CodigoPedido;
+
+                Console.WriteLine($"Ajustes: {nsu}");
+                //if ( item.Model.CodigoPedido != "304718068531")
+                //    continue;
+
+                //var asdf = item.RecordLine.Substring(0, 1);
+
                 var codAjusteCashback = new List<string>() { "051", "053", "054" };
-                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacaoOriginal );
+
+
+
+
+
+                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.AcquirerTransactionKey == nsu);
                 if (sale != null)
                 {
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();

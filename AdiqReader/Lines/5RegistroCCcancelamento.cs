@@ -20,7 +20,7 @@ namespace AdiqReader.Lines
             #region TODOS os Campos
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 001, 002, 0, string.Empty, ' ', "Código do registro", "codigo_registro"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 003, 015, 0, string.Empty, ' ', "Identificação da Loja", "identificacao_loja"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 018, 012, 0, string.Empty, ' ', "NSU Host da transação original", "nsu_host_transacao_original"));
+            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 324, 012, 0, string.Empty, ' ', "NSU Host da transação original", "nsu_host_transacao_original"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediDataAAAAMMDD_________, 030, 008, 0, string.Empty, ' ', "Data da transação original", "data_transacao_original"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 038, 002, 0, string.Empty, ' ', "Número da parcela", "numero_parcela"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 040, 012, 0, string.Empty, ' ', "NSU Host da transação", "nsu_host_transacao"));
@@ -28,7 +28,7 @@ namespace AdiqReader.Lines
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediHoraHHMMSS___________, 060, 006, 0, string.Empty, ' ', "Horário da transação", "horario_transacao"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 066, 001, 0, string.Empty, ' ', "Meio de Captura", "meio_captura"));
             this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 091, 030, 0, string.Empty, ' ', "Código do Pedido", "codigo_pedido"));
-            this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 324, 006, 0, string.Empty, ' ', "NSEQ", "nseq"));
+            //this.Fields.Add(new FieldRegisterEdi(TypeDataEdi.ediAlphaAliDireita______, 324, 006, 0, string.Empty, ' ', "NSEQ", "nseq"));
 
             #endregion
         }
