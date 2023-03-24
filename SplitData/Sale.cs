@@ -82,6 +82,13 @@ namespace SplitData
         public Nullable<int> GatewayTransactionId { get; set; }
         public Nullable<int> AcquirerMerchantCodeId { get; set; }
         public Nullable<int> TradeRepresentativeId { get; set; }
+        public Nullable<System.Guid> ClientMerchantLinkId { get; set; }
+        public decimal TradeRepresentativeGroupAmount { get; set; }
+        public Nullable<int> TradeRepresentativeGroupId { get; set; }
+        public decimal TradeGroupAmountComission { get; set; }
+        public bool TradeGroupGenerated { get; set; }
+        public Nullable<bool> EnviadoParaUrl { get; set; }
+        public decimal TradeGroupAntecipatedComission { get; set; }
     
         public virtual Acquirer Acquirer { get; set; }
         public virtual AcquirerCode AcquirerCode { get; set; }
@@ -114,5 +121,7 @@ namespace SplitData
         public virtual ICollection<SaleMetadata> SaleMetadata { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TransactionsConciliationLog> TransactionsConciliationLog { get; set; }
+        public virtual TradeRepresentative TradeRepresentative { get; set; }
+        public virtual TradeRepresentativeGroup TradeRepresentativeGroup { get; set; }
     }
 }

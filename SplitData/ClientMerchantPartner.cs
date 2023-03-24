@@ -26,6 +26,14 @@ namespace SplitData
         public Nullable<System.DateTime> FinishDate { get; set; }
         public Nullable<bool> Active { get; set; }
         public Nullable<decimal> Percentage { get; set; }
+        public string AddrLine1 { get; set; }
+        public string AddrLine2 { get; set; }
+        public string City { get; set; }
+        public string Country { get; set; }
+        public string Neighborhood { get; set; }
+        public string Number { get; set; }
+        public string State { get; set; }
+        public string ZipCode { get; set; }
     
         public virtual ClientMerchants ClientMerchants { get; set; }
     }

@@ -86,41 +86,7 @@
           <Property Name="Logical" Type="varchar" MaxLength="8000" Nullable="false" />
           <Property Name="MccCode" Type="varchar" MaxLength="8000" />
           <Property Name="AcquirersId" Type="int" />
-        </EntityType>
-        <EntityType Name="aeeeecs">
-          <Key>
-            <PropertyRef Name="CNPJ/CPF" />
-          </Key>
-          <Property Name="CNPJ/CPF" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="Razão Social" Type="nvarchar" MaxLength="255" />
-          <Property Name="Nome Fantasia" Type="nvarchar" MaxLength="255" />
-          <Property Name="TELEFONE" Type="nvarchar" MaxLength="255" />
-          <Property Name="Cep" Type="nvarchar" MaxLength="255" />
-          <Property Name="Estado" Type="nvarchar" MaxLength="255" />
-          <Property Name="Municipio" Type="nvarchar" MaxLength="255" />
-          <Property Name="Bairro" Type="nvarchar" MaxLength="255" />
-          <Property Name="ENDEREÇO" Type="nvarchar" MaxLength="255" />
-          <Property Name="E-MAIL" Type="nvarchar" MaxLength="255" />
-          <Property Name="PLANO" Type="nvarchar" MaxLength="255" />
-          <Property Name="DÉBITO" Type="float" />
-          <Property Name="CRÉDITO À VISTA %" Type="float" />
-          <Property Name="2x" Type="float" />
-          <Property Name="3x" Type="float" />
-          <Property Name="4x" Type="float" />
-          <Property Name="5x" Type="float" />
-          <Property Name="6x" Type="float" />
-          <Property Name="7x" Type="float" />
-          <Property Name="8x" Type="float" />
-          <Property Name="9x" Type="float" />
-          <Property Name="10x" Type="float" />
-          <Property Name="11x" Type="float" />
-          <Property Name="12x" Type="float" />
-          <Property Name="DESCRIÇÃO DA TARIFA (ALUGUEL, COMPRA, ETC#)" Type="nvarchar" MaxLength="255" />
-          <Property Name="SN TERMINAL" Type="nvarchar" MaxLength="255" />
-          <Property Name="AGÊNCIA" Type="nvarchar" MaxLength="255" />
-          <Property Name="CONTA" Type="nvarchar" MaxLength="255" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANCO" Type="nvarchar" MaxLength="255" />
+          <Property Name="PaymentGatewayId" Type="int" />
         </EntityType>
         <EntityType Name="AntecipationRequest">
           <Key>
@@ -213,6 +179,7 @@
           </Key>
           <Property Name="BankId" Type="varchar" MaxLength="10" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Ispbcode" Type="varchar" MaxLength="8000" />
         </EntityType>
         <EntityType Name="BankAccount">
           <Key>
@@ -269,59 +236,6 @@
           <Property Name="BankId" Type="varchar" MaxLength="10" />
           <Property Name="BankAccountId" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.bateimentosnew' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="bateimentosnew">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.batimento_final' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="batimento_final">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.batimentos_14a20' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="batimentos_14a20">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.batimentos_transacoes' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="batimentos_transacoes">
-          <Property Name="DATA" Type="datetime" />
-          <Property Name="Nº DE TRANSAÇÕES" Type="float" />
-          <Property Name="TICKET MÉDIO" Type="float" />
-          <Property Name="TOTAL BRUTO" Type="float" />
-        </EntityType>-->
         <EntityType Name="Bins">
           <Key>
             <PropertyRef Name="BinId" />
@@ -337,8 +251,6 @@ warning 6013: The table/view 'backoffice.dbo.batimentos_transacoes' does not hav
           <Property Name="CountryCode" Type="float" />
           <Property Name="BinId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'backoffice.dbo.boleto_certo$' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="boleto_certo$">
           <Key>
             <PropertyRef Name="idd_" />
@@ -417,8 +329,6 @@ warning 6002: The table/view 'backoffice.dbo.boleto_certo$' does not have a prim
           <Property Name="DeactivateDate" Type="datetime" />
           <Property Name="PlataformId" Type="varchar" MaxLength="8000" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'backoffice.dbo.CaptureMethodTerminals_bkp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="CaptureMethodTerminals_bkp">
           <Key>
             <PropertyRef Name="CaptureMethodTerminalsId" />
@@ -1006,6 +916,14 @@ warning 6002: The table/view 'backoffice.dbo.CaptureMethodTerminals_bkp' does no
           <Property Name="FinishDate" Type="datetime" />
           <Property Name="Active" Type="bit" />
           <Property Name="Percentage" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="AddrLine1" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="AddrLine2" Type="varchar" MaxLength="255" />
+          <Property Name="City" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="Country" Type="varchar" MaxLength="120" />
+          <Property Name="Neighborhood" Type="varchar" MaxLength="120" Nullable="false" />
+          <Property Name="Number" Type="varchar" MaxLength="5" Nullable="false" />
+          <Property Name="State" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="ZipCode" Type="varchar" MaxLength="8" Nullable="false" />
         </EntityType>
         <EntityType Name="ClientMerchantPortalUsers">
           <Key>
@@ -1149,6 +1067,21 @@ warning 6002: The table/view 'backoffice.dbo.CaptureMethodTerminals_bkp' does no
           <Property Name="ShowBoleto" Type="bit" />
           <Property Name="ShowLogistica" Type="bit" />
           <Property Name="DefaultMinimumTariffAmount" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="IdWallConsult" Type="varchar" MaxLength="50" />
+          <Property Name="OnlyShowSale" Type="bit" />
+          <Property Name="ShowPaymentLink" Type="bit" />
+          <Property Name="SendedToCerc" Type="bit" />
+          <Property Name="CercBankAccountBlocked" Type="bit" />
+          <Property Name="DisableClearSale" Type="bit" />
+          <Property Name="CercRegisteredAt" Type="datetime" />
+          <Property Name="CercUpdatedAt" Type="datetime" />
+          <Property Name="CercStatus" Type="varchar" MaxLength="8000" />
+          <Property Name="EventualAntecipation" Type="bit" />
+          <Property Name="RateAntecipation" Type="decimal" Precision="4" Scale="2" />
+          <Property Name="EcommerceGateway" Type="bit" Nullable="false" />
+          <Property Name="Link" Type="bit" Nullable="false" />
+          <Property Name="POS" Type="bit" Nullable="false" />
+          <Property Name="TEF" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="ClientMerchantsActiveBlacklist">
           <Key>
@@ -1713,38 +1646,6 @@ warning 6002: The table/view 'backoffice.dbo.CaptureMethodTerminals_bkp' does no
           <Property Name="PaymentGatewayCode" Type="varchar" MaxLength="8000" />
           <Property Name="Color" Type="varchar" MaxLength="8000" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.'Histórico de associações POS$'' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="'Histórico de associações POS$'">
-          <Property Name="Estabelecimento Comercial" Type="nvarchar" MaxLength="255" />
-          <Property Name="Dt# da Transação" Type="datetime" />
-          <Property Name="N POS" Type="nvarchar" MaxLength="255" />
-          <Property Name="F4" Type="nvarchar" MaxLength="255" />
-          <Property Name="Cod estabelecimento" Type="float" />
-          <Property Name="Data Fim" Type="datetime" />
-          <Property Name="F7" Type="nvarchar" MaxLength="255" />
-          <Property Name="F8" Type="nvarchar" MaxLength="255" />
-          <Property Name="F9" Type="nvarchar" MaxLength="255" />
-          <Property Name="F10" Type="nvarchar" MaxLength="255" />
-          <Property Name="F11" Type="nvarchar" MaxLength="255" />
-          <Property Name="F12" Type="nvarchar" MaxLength="255" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.Histórico_associações' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Histórico_associações">
-          <Property Name="Estabelecimento Comercial" Type="nvarchar" MaxLength="255" />
-          <Property Name="Dt# da Transação" Type="datetime" />
-          <Property Name="N POS" Type="float" />
-          <Property Name="F4" Type="nvarchar" MaxLength="255" />
-          <Property Name="Cod estabelecimento" Type="float" />
-          <Property Name="F6" Type="float" />
-          <Property Name="F7" Type="nvarchar" MaxLength="255" />
-          <Property Name="F8" Type="nvarchar" MaxLength="255" />
-          <Property Name="F9" Type="nvarchar" MaxLength="255" />
-          <Property Name="F10" Type="nvarchar" MaxLength="255" />
-          <Property Name="F11" Type="nvarchar" MaxLength="255" />
-          <Property Name="F12" Type="nvarchar" MaxLength="255" />
-        </EntityType>-->
         <EntityType Name="importacao_antecipação">
           <Key>
             <PropertyRef Name="Cod" />
@@ -1792,6 +1693,9 @@ warning 6013: The table/view 'backoffice.dbo.Histórico_associações' does not 
           <Property Name="ExpectedDate" Type="datetime" />
           <Property Name="TerminalId" Type="int" Nullable="false" />
           <Property Name="MobileSimCardId" Type="int" />
+          <Property Name="TrackUri" Type="varchar" MaxLength="500" />
+          <Property Name="TrackNumber" Type="varchar" MaxLength="500" />
+          <Property Name="GeneratedLabel" Type="bit" />
         </EntityType>
         <EntityType Name="LogicalNumber">
           <Key>
@@ -2008,6 +1912,7 @@ warning 6013: The table/view 'backoffice.dbo.Histórico_associações' does not 
           <Property Name="AdmDiscount" Type="decimal" Precision="14" Scale="9" />
           <Property Name="AdmFlatRate" Type="decimal" Precision="14" Scale="2" />
           <Property Name="AntecipationFlatRate" Type="decimal" Precision="14" Scale="2" />
+          <Property Name="MdrRepresentativeId" Type="int" />
         </EntityType>
         <EntityType Name="MdrType">
           <Key>
@@ -2132,6 +2037,8 @@ warning 6013: The table/view 'backoffice.dbo.Histórico_associações' does not 
           <Property Name="CreatedBy" Type="varchar" MaxLength="8000" />
           <Property Name="StartDate" Type="datetime" />
           <Property Name="EndDate" Type="datetime" />
+          <Property Name="IsWallet" Type="bit" />
+          <Property Name="IsCercAccount" Type="bit" />
         </EntityType>
         <EntityType Name="MerchantCaptureMethod">
           <Key>
@@ -2155,6 +2062,7 @@ warning 6013: The table/view 'backoffice.dbo.Histórico_associações' does not 
           <Property Name="DaysForAntecipation" Type="int" Nullable="false" />
           <Property Name="ShopId" Type="int" />
           <Property Name="MinimumTariffAmount" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="ShopIdString" Type="varchar" MaxLength="8000" />
         </EntityType>
         <EntityType Name="MerchantCaptureMethodAntecipation">
           <Key>
@@ -2190,6 +2098,7 @@ warning 6013: The table/view 'backoffice.dbo.Histórico_associações' does not 
           <Property Name="Document" Type="varbinary(max)" />
           <Property Name="TypeDocument" Type="varchar" MaxLength="8000" />
           <Property Name="Description" Type="varchar" MaxLength="8000" />
+          <Property Name="DocumentUrl" Type="varchar" MaxLength="255" Nullable="false" />
         </EntityType>
         <EntityType Name="MerchantExtraData">
           <Key>
@@ -2477,8 +2386,6 @@ warning 6013: The table/view 'backoffice.dbo.Histórico_associações' does not 
           <Property Name="ConfirmedDateTime" Type="datetime" Nullable="false" />
           <Property Name="DesactivationDateTime" Type="datetime" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'backoffice.dbo.Plan1$' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="Plan1$">
           <Key>
             <PropertyRef Name="idVp" />
@@ -2559,72 +2466,6 @@ warning 6002: The table/view 'backoffice.dbo.Plan1$' does not have a primary key
           <Property Name="F74" Type="nvarchar" MaxLength="255" />
           <Property Name="idVp" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
-        <EntityType Name="Plan1_t$">
-          <Key>
-            <PropertyRef Name="Ids" />
-          </Key>
-          <Property Name="MODELO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL" Type="nvarchar" MaxLength="255" />
-          <Property Name="ID " Type="float" />
-          <Property Name="MARCA" Type="nvarchar" MaxLength="255" />
-          <Property Name="ID CLIENTE" Type="float" />
-          <Property Name="F6" Type="nvarchar" MaxLength="255" />
-          <Property Name="F7" Type="float" />
-          <Property Name="F8" Type="nvarchar" MaxLength="255" />
-          <Property Name="Ids" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-        </EntityType>
-        <EntityType Name="Plan1termin$">
-          <Key>
-            <PropertyRef Name="IdVe" />
-          </Key>
-          <Property Name="MODELO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL" Type="nvarchar" MaxLength="255" />
-          <Property Name="ID " Type="nvarchar" MaxLength="255" />
-          <Property Name="MARCA" Type="nvarchar" MaxLength="255" />
-          <Property Name="ID CLIENTE" Type="nvarchar" MaxLength="255" />
-          <Property Name="IdVe" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-        </EntityType>
-        <EntityType Name="PlanConta$">
-          <Key>
-            <PropertyRef Name="IdVe" />
-          </Key>
-          <Property Name="ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="Banco" Type="nvarchar" MaxLength="255" />
-          <Property Name="Nº banco" Type="nvarchar" MaxLength="255" />
-          <Property Name="Ag#" Type="nvarchar" MaxLength="255" />
-          <Property Name="F5" Type="nvarchar" MaxLength="255" />
-          <Property Name="OP" Type="nvarchar" MaxLength="255" />
-          <Property Name="Conta corrente" Type="nvarchar" MaxLength="255" />
-          <Property Name="dig#" Type="nvarchar" MaxLength="255" />
-          <Property Name="conta poupança " Type="nvarchar" MaxLength="255" />
-          <Property Name="Dig#1" Type="nvarchar" MaxLength="255" />
-          <Property Name="IdVe" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'backoffice.dbo.Planilha1$' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="Planilha1$">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="Name" Type="nvarchar" MaxLength="255" />
-          <Property Name="AddrLine1" Type="nvarchar" MaxLength="255" />
-          <Property Name="AddrLine2" Type="nvarchar" MaxLength="255" />
-          <Property Name="City" Type="nvarchar" MaxLength="255" />
-          <Property Name="TaxId" Type="float" />
-          <Property Name="ClientMerchantId" Type="float" />
-          <Property Name="taxa_antecipacao_automatica" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_antecipacao_pontual" Type="nvarchar" MaxLength="255" />
-          <Property Name="CaptureMethodId" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_debito" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_final_debito" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_credito_avista" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_final_credito" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_credito_2a6" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_final_2a6" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_crdito_7a12" Type="nvarchar" MaxLength="255" />
-          <Property Name="taxa_final_7a12" Type="nvarchar" MaxLength="255" />
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-        </EntityType>
         <EntityType Name="PlataformType">
           <Key>
             <PropertyRef Name="PlataformTypeId" />
@@ -2656,8 +2497,6 @@ warning 6002: The table/view 'backoffice.dbo.Planilha1$' does not have a primary
           <Property Name="taxa_crdito_7a12" Type="nvarchar" MaxLength="255" />
           <Property Name="taxa_final_7a12" Type="nvarchar" MaxLength="255" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'backoffice.dbo.presage_tran' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="presage_tran">
           <Key>
             <PropertyRef Name="id" />
@@ -2838,10 +2677,15 @@ warning 6002: The table/view 'backoffice.dbo.presage_tran' does not have a prima
           <Property Name="SaleAcquirerId" Type="int" />
           <Property Name="GatewayTransactionId" Type="int" />
           <Property Name="AcquirerMerchantCodeId" Type="int" />
+          <Property Name="ClientMerchantLinkId" Type="uniqueidentifier" />
+          <Property Name="TradeRepresentativeGroupAmount" Type="decimal" Precision="14" Scale="2" Nullable="false" />
+          <Property Name="TradeRepresentativeGroupId" Type="int" />
+          <Property Name="TradeGroupAmountComission" Type="decimal" Precision="14" Scale="2" Nullable="false" />
+          <Property Name="TradeGroupGenerated" Type="bit" Nullable="false" />
+          <Property Name="EnviadoParaUrl" Type="bit" />
+          <Property Name="TradeGroupAntecipatedComission" Type="decimal" Precision="19" Scale="2" Nullable="false" />
           <Property Name="TradeRepresentativeId" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'backoffice.dbo.Sale_bk' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="Sale_bk">
           <Key>
             <PropertyRef Name="SaleId" />
@@ -2901,8 +2745,6 @@ warning 6002: The table/view 'backoffice.dbo.Sale_bk' does not have a primary ke
           <Property Name="AcquirerCodeId" Type="int" />
           <Property Name="ConciliationId" Type="varchar" MaxLength="100" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'backoffice.dbo.sale_teste' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="sale_teste">
           <Key>
             <PropertyRef Name="SaleId" />
@@ -3038,7 +2880,7 @@ warning 6002: The table/view 'backoffice.dbo.sale_teste' does not have a primary
           <Property Name="AcquirerAmount" Type="decimal" Precision="25" Scale="15" />
           <Property Name="InstalmentNumber" Type="int" />
           <Property Name="SaleStatusId" Type="int" />
-          <Property Name="AntecipatedAmount" Type="decimal" Precision="14" Scale="9" />
+          <Property Name="AntecipatedAmount" Type="decimal" Precision="20" Scale="9" />
           <Property Name="AntecipationDate" Type="datetime" />
           <Property Name="PaymentDate" Type="datetime" />
           <Property Name="AcquirerPaymentDate" Type="datetime" />
@@ -3047,9 +2889,14 @@ warning 6002: The table/view 'backoffice.dbo.sale_teste' does not have a primary
           <Property Name="nsu" Type="varchar(max)" />
           <Property Name="AcquirerPrevisionDate" Type="datetime" />
           <Property Name="AcquirerAntecipatedAmount" Type="decimal" Precision="14" Scale="2" />
+          <Property Name="TradeGroupAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TradeGroupStatusId" Type="int" />
+          <Property Name="TradeGrpoupPrevisionPaymentDate" Type="datetime" />
+          <Property Name="TradeGroupAntecipatedAmount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="TradeGrpoupPaymentDate" Type="datetime" />
+          <Property Name="TradeGroupAmountComission" Type="decimal" Precision="14" Scale="2" Nullable="false" />
+          <!--<Property Name="CommissionId" Type="uniqueidentifier" />-->
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'backoffice.dbo.SaleInstallment_bk' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="SaleInstallment_bk">
           <Key>
             <PropertyRef Name="InstallmentId" />
@@ -3104,6 +2951,7 @@ warning 6002: The table/view 'backoffice.dbo.SaleInstallment_bk' does not have a
           <Property Name="SaleStatusId" Type="int" Nullable="false" />
           <Property Name="UpdateTime" Type="datetime" />
           <Property Name="InstallmentId" Type="int" />
+          <Property Name="Description" Type="varchar" MaxLength="300" />
         </EntityType>
         <EntityType Name="SaleType">
           <Key>
@@ -3157,92 +3005,6 @@ warning 6002: The table/view 'backoffice.dbo.SaleInstallment_bk' does not have a
           <Property Name="SuccessMessage" Type="varchar" MaxLength="128" Nullable="false" />
           <Property Name="SlackPayload" Type="varchar" MaxLength="256" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.Sheet_t' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Sheet_t">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.Sheet6' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Sheet6">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <EntityType Name="sp_ecs_ex">
-          <Key>
-            <PropertyRef Name="CNPJ/CPF" />
-          </Key>
-          <Property Name="CNPJ/CPF" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="RAZÃO SOCIAL" Type="nvarchar" MaxLength="255" />
-          <Property Name="NOME FANTASIA" Type="nvarchar" MaxLength="255" />
-          <Property Name="TELEFONE" Type="nvarchar" MaxLength="255" />
-          <Property Name="ENDEREÇO" Type="nvarchar" MaxLength="255" />
-          <Property Name="E-MAIL" Type="nvarchar" MaxLength="255" />
-          <Property Name="SN TERMINAL" Type="nvarchar" MaxLength="255" />
-          <Property Name="AGÊNCIA" Type="nvarchar" MaxLength="255" />
-          <Property Name="CONTA" Type="nvarchar" MaxLength="255" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANCO" Type="nvarchar" MaxLength="255" />
-        </EntityType>
-        <EntityType Name="sp_lista_ecs">
-          <Key>
-            <PropertyRef Name="CPF/CNPJ" />
-          </Key>
-          <Property Name="Nome/Razão Social" Type="nvarchar" MaxLength="255" />
-          <Property Name="CPF/CNPJ" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="Representante" Type="nvarchar" MaxLength="255" />
-          <Property Name="Segmento" Type="nvarchar" MaxLength="255" />
-          <Property Name="Situação" Type="nvarchar" MaxLength="255" />
-          <Property Name="Débito" Type="float" />
-          <Property Name="Crédito à vista" Type="float" />
-          <Property Name="Crédito 2x a 6x" Type="float" />
-          <Property Name="Crédito 7x a 12x" Type="float" />
-          <Property Name="Código Banco" Type="nvarchar" MaxLength="255" />
-          <Property Name="Nome Banco" Type="nvarchar" MaxLength="255" />
-          <Property Name="Agência" Type="nvarchar" MaxLength="255" />
-          <Property Name="Conta" Type="nvarchar" MaxLength="255" />
-        </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.sp_padrao' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="sp_padrao">
-          <Property Name="MCCid" Type="float" />
-          <Property Name="MCC" Type="float" />
-          <Property Name="taxa_base_debito" Type="float" />
-          <Property Name="taxa_base_credito" Type="float" />
-          <Property Name="taxa_base_credito_6x" Type="float" />
-          <Property Name="taxa_base_credito_12x" Type="float" />
-          <Property Name="Antecip" Type="float" />
-          <Property Name="F8" Type="nvarchar" MaxLength="255" />
-          <Property Name="F9" Type="nvarchar" MaxLength="255" />
-        </EntityType>-->
-        <EntityType Name="Square">
-          <Key>
-            <PropertyRef Name="SquareId" />
-            <PropertyRef Name="Name" />
-          </Key>
-          <Property Name="SquareId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Name" Type="varchar" MaxLength="256" Nullable="false" />
-          <Property Name="Active" Type="bit" />
-        </EntityType>
         <EntityType Name="Stock">
           <Key>
             <PropertyRef Name="StockId" />
@@ -3281,15 +3043,6 @@ warning 6013: The table/view 'backoffice.dbo.sp_padrao' does not have a primary 
           <Property Name="Available" Type="decimal" Precision="14" Scale="9" />
           <Property Name="Transferred" Type="decimal" Precision="14" Scale="9" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.'Taxa Base$'' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="'Taxa Base$'">
-          <Property Name="Bandeira" Type="nvarchar" MaxLength="255" />
-          <Property Name="Débito" Type="float" />
-          <Property Name="Crédito à Vista" Type="float" />
-          <Property Name="Crédito 2x a 6x" Type="float" />
-          <Property Name="Crédito 7x a 12x" Type="float" />
-        </EntityType>-->
         <EntityType Name="TeaserCity">
           <Key>
             <PropertyRef Name="TeaserCityId" />
@@ -3419,21 +3172,6 @@ warning 6013: The table/view 'backoffice.dbo.'Taxa Base$'' does not have a prima
           <Property Name="DaylightTransitionEndTimeOfDay" Type="time" Precision="7" />
           <Property Name="DaylightDeltaSec" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.tontem_pag' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="tontem_pag">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
         <EntityType Name="TradeRepresentative">
           <Key>
             <PropertyRef Name="TradeRepresentativeId" />
@@ -3460,6 +3198,9 @@ warning 6013: The table/view 'backoffice.dbo.tontem_pag' does not have a primary
           <Property Name="Password" Type="varchar" MaxLength="512" />
           <Property Name="SaltPassword" Type="varchar" MaxLength="512" />
           <Property Name="AllowedColumns" Type="varchar" MaxLength="512" />
+          <Property Name="IsAdmin" Type="bit" />
+          <Property Name="CellPhone" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="varchar" MaxLength="300" />
         </EntityType>
         <EntityType Name="TradeRepresentativeClients">
           <Key>
@@ -3478,140 +3219,16 @@ warning 6013: The table/view 'backoffice.dbo.tontem_pag' does not have a primary
           <Property Name="TradeRepresentativeGroupId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="8000" />
           <Property Name="ID_Usuario" Type="int" />
+          <Property Name="HasMdr" Type="bit" Nullable="false" />
+          <Property Name="ComissionActive" Type="bit" Nullable="false" />
+          <Property Name="LiquidationActive" Type="bit" Nullable="false" />
+          <Property Name="LegalName" Type="varchar" MaxLength="8000" />
+          <Property Name="TaxId" Type="varchar" MaxLength="8000" />
+          <Property Name="PayOnSale" Type="bit" Nullable="false" />
+          <Property Name="PaymentWalletId" Type="varchar" MaxLength="8000" />
+          <Property Name="LogoUri" Type="varchar" MaxLength="8000" />
+          <Property Name="HasWalletAccount" Type="bit" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_0201' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_0201">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_teste' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_teste">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_teste0602' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_teste0602">
-          <Property Name="DATA" Type="datetime" />
-          <Property Name="Nº DE TRANSAÇÕES" Type="float" />
-          <Property Name="TICKET MÉDIO" Type="float" />
-          <Property Name="TOTAL BRUTO" Type="float" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_teste2' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_teste2">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_teste20' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_teste20">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_teste24' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_teste24">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_teste3' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_teste3">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_teste31' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_teste31">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.trans_teste4' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="trans_teste4">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.TransacoesInseridas' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="TransacoesInseridas">
-          <Property Name="SaleId" Type="int" />
-        </EntityType>-->
         <EntityType Name="TransactionProfile">
           <Key>
             <PropertyRef Name="ProfileId" />
@@ -3640,21 +3257,6 @@ warning 6013: The table/view 'backoffice.dbo.TransacoesInseridas' does not have 
           <Property Name="InstallmentId" Type="int" />
           <Property Name="InstallmentNumber" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="transca_26">
-          <Property Name="HORA DA VENDA" Type="datetime" />
-          <Property Name="TIPO" Type="nvarchar" MaxLength="255" />
-          <Property Name="BANDEIRA" Type="nvarchar" MaxLength="255" />
-          <Property Name="MEIO DE CAPTURA" Type="nvarchar" MaxLength="255" />
-          <Property Name="STONE ID" Type="nvarchar" MaxLength="255" />
-          <Property Name="VALOR BRUTO" Type="float" />
-          <Property Name="VALOR LÍQUIDO" Type="float" />
-          <Property Name="N° CARTÃO" Type="nvarchar" MaxLength="255" />
-          <Property Name="SERIAL NUMBER" Type="nvarchar" MaxLength="255" />
-          <Property Name="ÚLTIMO STATUS" Type="nvarchar" MaxLength="255" />
-          <Property Name="DATA DO ÚLTIMO STATUS" Type="datetime" />
-        </EntityType>-->
         <EntityType Name="TypeSalePaymentPrevision">
           <Key>
             <PropertyRef Name="TypeSalePaymentPrevisionId" />
@@ -3854,6 +3456,18 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__Sale__TradeRepre__5D999309">
+          <End Role="TradeRepresentative" Type="Self.TradeRepresentative" Multiplicity="0..1" />
+          <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TradeRepresentative">
+              <PropertyRef Name="TradeRepresentativeId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="TradeRepresentativeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__TradeRepr__Trade__774173FB">
           <End Role="TradeRepresentativeGroup" Type="Self.TradeRepresentativeGroup" Multiplicity="0..1" />
           <End Role="TradeRepresentative" Type="Self.TradeRepresentative" Multiplicity="*" />
@@ -3947,6 +3561,18 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
             </Principal>
             <Dependent Role="AcquirerMerchantCode">
               <PropertyRef Name="AcquirersId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AcquirerMerchantCode_PaymentGateway">
+          <End Role="PaymentGateway" Type="Self.PaymentGateway" Multiplicity="0..1" />
+          <End Role="AcquirerMerchantCode" Type="Self.AcquirerMerchantCode" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentGateway">
+              <PropertyRef Name="PaymentGatewayId" />
+            </Principal>
+            <Dependent Role="AcquirerMerchantCode">
+              <PropertyRef Name="PaymentGatewayId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -6480,6 +6106,18 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Sale_TradeRepresentativeGroup">
+          <End Role="TradeRepresentativeGroup" Type="Self.TradeRepresentativeGroup" Multiplicity="0..1" />
+          <End Role="Sale" Type="Self.Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TradeRepresentativeGroup">
+              <PropertyRef Name="TradeRepresentativeGroupId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="TradeRepresentativeGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_SaleAcquirer_Acquirer">
           <End Role="Acquirer" Type="Self.Acquirer" Multiplicity="1" />
           <End Role="SaleAcquirer" Type="Self.SaleAcquirer" Multiplicity="*" />
@@ -6611,6 +6249,18 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
             </Principal>
             <Dependent Role="SaleInstallment">
               <PropertyRef Name="SaleStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SaleInstallment_SaleStatus1">
+          <End Role="SaleStatus" Type="Self.SaleStatus" Multiplicity="0..1" />
+          <End Role="SaleInstallment" Type="Self.SaleInstallment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SaleStatus">
+              <PropertyRef Name="SaleStatusId" />
+            </Principal>
+            <Dependent Role="SaleInstallment">
+              <PropertyRef Name="TradeGroupStatusId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -7034,7 +6684,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="AcquirerCodeTaxes" EntityType="Self.AcquirerCodeTaxes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AcquirerHostResponse" EntityType="Self.AcquirerHostResponse" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AcquirerMerchantCode" EntityType="Self.AcquirerMerchantCode" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="aeeeecs" EntityType="Self.aeeeecs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AntecipationRequest" EntityType="Self.AntecipationRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AntecipationRequest_SaleInstallment" EntityType="Self.AntecipationRequest_SaleInstallment" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AntecipationRequestStatus" EntityType="Self.AntecipationRequestStatus" Schema="dbo" store:Type="Tables" />
@@ -7046,11 +6695,13 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="BankFileConfiguration" EntityType="Self.BankFileConfiguration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BankFiles" EntityType="Self.BankFiles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Bins" EntityType="Self.Bins" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="boleto_certo$" EntityType="Self.boleto_certo$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BoletoMdr" EntityType="Self.BoletoMdr" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BoletoNegotiation" EntityType="Self.BoletoNegotiation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Brand" EntityType="Self.Brand" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CalendarHolidays" EntityType="Self.CalendarHolidays" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CaptureMethodTerminals" EntityType="Self.CaptureMethodTerminals" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CaptureMethodTerminals_bkp" EntityType="Self.CaptureMethodTerminals_bkp" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CashBackAccount" EntityType="Self.CashBackAccount" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CashBackAccountTransaction" EntityType="Self.CashBackAccountTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CashBackAccountTransactionData" EntityType="Self.CashBackAccountTransactionData" Schema="dbo" store:Type="Tables" />
@@ -7192,11 +6843,10 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="PaymentLog" EntityType="Self.PaymentLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentOperation" EntityType="Self.PaymentOperation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PhoneRegister" EntityType="Self.PhoneRegister" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Plan1_t$" EntityType="Self.Plan1_t$" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Plan1termin$" EntityType="Self.Plan1termin$" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="PlanConta$" EntityType="Self.PlanConta$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Plan1$" EntityType="Self.Plan1$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PlataformType" EntityType="Self.PlataformType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="precos_importacao" EntityType="Self.precos_importacao" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="presage_tran" EntityType="Self.presage_tran" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProductList" EntityType="Self.ProductList" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Rental" EntityType="Self.Rental" Schema="dbo" store:Type="Tables" />
@@ -7208,11 +6858,14 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="RentalType" EntityType="Self.RentalType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RentEstablishments" EntityType="Self.RentEstablishments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Sale" EntityType="Self.Sale" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sale_bk" EntityType="Self.Sale_bk" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sale_teste" EntityType="Self.sale_teste" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleAcquirer" EntityType="Self.SaleAcquirer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleBoleto" EntityType="Self.SaleBoleto" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleClosing" EntityType="Self.SaleClosing" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleHistory" EntityType="Self.SaleHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleInstallment" EntityType="Self.SaleInstallment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SaleInstallment_bk" EntityType="Self.SaleInstallment_bk" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleMetadata" EntityType="Self.SaleMetadata" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleOrigem" EntityType="Self.SaleOrigem" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleStatus" EntityType="Self.SaleStatus" Schema="dbo" store:Type="Tables" />
@@ -7221,9 +6874,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="SaleWithoutEC" EntityType="Self.SaleWithoutEC" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SaleWithoutECInstallment" EntityType="Self.SaleWithoutECInstallment" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ScheduleCommand" EntityType="Self.ScheduleCommand" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="sp_ecs_ex" EntityType="Self.sp_ecs_ex" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="sp_lista_ecs" EntityType="Self.sp_lista_ecs" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Square" EntityType="Self.Square" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Stock" EntityType="Self.Stock" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="StoneTransactions" EntityType="Self.StoneTransactions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubAcquirersAccount" EntityType="Self.SubAcquirersAccount" Schema="dbo" store:Type="Tables" />
@@ -7246,249 +6896,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="TransactionsConciliationLog" EntityType="Self.TransactionsConciliationLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TypeSalePaymentPrevision" EntityType="Self.TypeSalePaymentPrevision" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ZipCodes" EntityType="Self.ZipCodes" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="boleto_certo$" EntityType="Self.boleto_certo$" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [boleto_certo$].[id] AS [id], 
-    [boleto_certo$].[transaction_idw] AS [transaction_idw], 
-    [boleto_certo$].[transaction_timew] AS [transaction_timew], 
-    [boleto_certo$].['transaction_statew] AS ['transaction_statew], 
-    [boleto_certo$].[boleto_urlw] AS [boleto_urlw], 
-    [boleto_certo$].[expiration_datew] AS [expiration_datew], 
-    [boleto_certo$].[valorw] AS [valorw], 
-    [boleto_certo$].[id_usuarios] AS [id_usuarios], 
-    [boleto_certo$].[id_pboleto] AS [id_pboleto], 
-    [boleto_certo$].[id_veripag] AS [id_veripag], 
-    [boleto_certo$].[idd_] AS [idd_]
-    FROM [dbo].[boleto_certo$] AS [boleto_certo$]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="CaptureMethodTerminals_bkp" EntityType="Self.CaptureMethodTerminals_bkp" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [CaptureMethodTerminals_bkp].[CaptureMethodTerminalsId] AS [CaptureMethodTerminalsId], 
-    [CaptureMethodTerminals_bkp].[MobileSimCardId] AS [MobileSimCardId], 
-    [CaptureMethodTerminals_bkp].[TerminalId] AS [TerminalId], 
-    [CaptureMethodTerminals_bkp].[CaptureMethodId] AS [CaptureMethodId], 
-    [CaptureMethodTerminals_bkp].[CreateDate] AS [CreateDate], 
-    [CaptureMethodTerminals_bkp].[UpdateDate] AS [UpdateDate], 
-    [CaptureMethodTerminals_bkp].[ActivationDate] AS [ActivationDate], 
-    [CaptureMethodTerminals_bkp].[Active] AS [Active], 
-    [CaptureMethodTerminals_bkp].[Subkey] AS [Subkey], 
-    [CaptureMethodTerminals_bkp].[LogicalNumberId] AS [LogicalNumberId], 
-    [CaptureMethodTerminals_bkp].[DeactivateDate] AS [DeactivateDate], 
-    [CaptureMethodTerminals_bkp].[PlataformId] AS [PlataformId]
-    FROM [dbo].[CaptureMethodTerminals_bkp] AS [CaptureMethodTerminals_bkp]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="Plan1$" EntityType="Self.Plan1$" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [Plan1$].[TIPO_EC] AS [TIPO_EC], 
-    [Plan1$].[RAZAO_SOCIAL] AS [RAZAO_SOCIAL], 
-    [Plan1$].[NOME] AS [NOME], 
-    [Plan1$].[CNPJ] AS [CNPJ], 
-    [Plan1$].[INSCRICAO_ESTADUAL] AS [INSCRICAO_ESTADUAL], 
-    [Plan1$].[INSCRIÇÃO_MUNICIPAL] AS [INSCRIÇÃO_MUNICIPAL], 
-    [Plan1$].[RG] AS [RG], 
-    [Plan1$].[ANDROID_DIGITADO] AS [ANDROID_DIGITADO], 
-    [Plan1$].[ANDROID_CHIP_PIN] AS [ANDROID_CHIP_PIN], 
-    [Plan1$].[ECOMMERCE] AS [ECOMMERCE], 
-    [Plan1$].[LINK] AS [LINK], 
-    [Plan1$].[MARKTPLACE] AS [MARKTPLACE], 
-    [Plan1$].[PDV] AS [PDV], 
-    [Plan1$].[POS] AS [POS], 
-    [Plan1$].[CONTATO] AS [CONTATO], 
-    [Plan1$].[ID] AS [ID], 
-    [Plan1$].[CONTRATO] AS [CONTRATO], 
-    [Plan1$].[DEBITO] AS [DEBITO], 
-    [Plan1$].[CREDITO] AS [CREDITO], 
-    [Plan1$].[CRED_2A6] AS [CRED_2A6], 
-    [Plan1$].[CRED_7A12] AS [CRED_7A12], 
-    [Plan1$].[ALUGUEL] AS [ALUGUEL], 
-    [Plan1$].[INSTALAÇÃO] AS [INSTALAÇÃO], 
-    [Plan1$].[DEBITO_2] AS [DEBITO_2], 
-    [Plan1$].[CREDITO_2] AS [CREDITO_2], 
-    [Plan1$].[CRED2_2A6] AS [CRED2_2A6], 
-    [Plan1$].[CRED2_7A12] AS [CRED2_7A12], 
-    [Plan1$].[R$ &lt;30 BOLETOS] AS [R$ &lt;30 BOLETOS], 
-    [Plan1$].[R$ &gt; 30 BOLETOS] AS [R$ &gt; 30 BOLETOS], 
-    [Plan1$].[Taxa ADM] AS [Taxa ADM], 
-    [Plan1$].[R$/&lt; 30 transações] AS [R$/&lt; 30 transações], 
-    [Plan1$].[R$/ &gt; 30 transações] AS [R$/ &gt; 30 transações], 
-    [Plan1$].[&lt; 30 transações] AS [&lt; 30 transações], 
-    [Plan1$].[&gt; 30 transações] AS [&gt; 30 transações], 
-    [Plan1$].[R$ por transação] AS [R$ por transação], 
-    [Plan1$].[ANTECIPAÇÃO] AS [ANTECIPAÇÃO], 
-    [Plan1$].[1] AS [1], 
-    [Plan1$].[2] AS [2], 
-    [Plan1$].[3] AS [3], 
-    [Plan1$].[4] AS [4], 
-    [Plan1$].[5] AS [5], 
-    [Plan1$].[6] AS [6], 
-    [Plan1$].[7] AS [7], 
-    [Plan1$].[8] AS [8], 
-    [Plan1$].[9] AS [9], 
-    [Plan1$].[10] AS [10], 
-    [Plan1$].[11] AS [11], 
-    [Plan1$].[12] AS [12], 
-    [Plan1$].[Quant] AS [Quant], 
-    [Plan1$].[EMAIL] AS [EMAIL], 
-    [Plan1$].[CELULAR] AS [CELULAR], 
-    [Plan1$].[TELEFONE] AS [TELEFONE], 
-    [Plan1$].[LOGRADOURO] AS [LOGRADOURO], 
-    [Plan1$].[NUMERO] AS [NUMERO], 
-    [Plan1$].[CEP] AS [CEP], 
-    [Plan1$].[BAIRRO] AS [BAIRRO], 
-    [Plan1$].[COMPLEMENTO] AS [COMPLEMENTO], 
-    [Plan1$].[CIDADE] AS [CIDADE], 
-    [Plan1$].[UF] AS [UF], 
-    [Plan1$].[DOC] AS [DOC], 
-    [Plan1$].[BANCO] AS [BANCO], 
-    [Plan1$].[AG] AS [AG], 
-    [Plan1$].[CC] AS [CC], 
-    [Plan1$].[DATA_CAD] AS [DATA_CAD], 
-    [Plan1$].[RECEBIMENTO] AS [RECEBIMENTO], 
-    [Plan1$].[STATUS] AS [STATUS], 
-    [Plan1$].[ID_TERMINAL_1] AS [ID_TERMINAL_1], 
-    [Plan1$].[TERMINAL_1] AS [TERMINAL_1], 
-    [Plan1$].[ID_TERMINAL_2] AS [ID_TERMINAL_2], 
-    [Plan1$].[TERMINAL_2] AS [TERMINAL_2], 
-    [Plan1$].[ID_TERMINAL_3] AS [ID_TERMINAL_3], 
-    [Plan1$].[TERMINAL_3] AS [TERMINAL_3], 
-    [Plan1$].[F73] AS [F73], 
-    [Plan1$].[F74] AS [F74], 
-    [Plan1$].[idVp] AS [idVp]
-    FROM [dbo].[Plan1$] AS [Plan1$]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="Planilha1$" EntityType="Self.Planilha1$" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [Planilha1$].[Name] AS [Name], 
-    [Planilha1$].[AddrLine1] AS [AddrLine1], 
-    [Planilha1$].[AddrLine2] AS [AddrLine2], 
-    [Planilha1$].[City] AS [City], 
-    [Planilha1$].[TaxId] AS [TaxId], 
-    [Planilha1$].[ClientMerchantId] AS [ClientMerchantId], 
-    [Planilha1$].[taxa_antecipacao_automatica] AS [taxa_antecipacao_automatica], 
-    [Planilha1$].[taxa_antecipacao_pontual] AS [taxa_antecipacao_pontual], 
-    [Planilha1$].[CaptureMethodId] AS [CaptureMethodId], 
-    [Planilha1$].[taxa_debito] AS [taxa_debito], 
-    [Planilha1$].[taxa_final_debito] AS [taxa_final_debito], 
-    [Planilha1$].[taxa_credito_avista] AS [taxa_credito_avista], 
-    [Planilha1$].[taxa_final_credito] AS [taxa_final_credito], 
-    [Planilha1$].[taxa_credito_2a6] AS [taxa_credito_2a6], 
-    [Planilha1$].[taxa_final_2a6] AS [taxa_final_2a6], 
-    [Planilha1$].[taxa_crdito_7a12] AS [taxa_crdito_7a12], 
-    [Planilha1$].[taxa_final_7a12] AS [taxa_final_7a12], 
-    [Planilha1$].[ID] AS [ID]
-    FROM [dbo].[Planilha1$] AS [Planilha1$]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="presage_tran" EntityType="Self.presage_tran" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [presage_tran].[id] AS [id], 
-    [presage_tran].[nsu] AS [nsu]
-    FROM [dbo].[presage_tran] AS [presage_tran]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="Sale_bk" EntityType="Self.Sale_bk" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [Sale_bk].[SaleId] AS [SaleId], 
-    [Sale_bk].[TerminalNsu] AS [TerminalNsu], 
-    [Sale_bk].[Amount] AS [Amount], 
-    [Sale_bk].[StatusReason] AS [StatusReason], 
-    [Sale_bk].[AuthorizationCode] AS [AuthorizationCode], 
-    [Sale_bk].[StartedAt] AS [StartedAt], 
-    [Sale_bk].[FinishedAt] AS [FinishedAt], 
-    [Sale_bk].[HolderName] AS [HolderName], 
-    [Sale_bk].[LastDigits] AS [LastDigits], 
-    [Sale_bk].[FirstDigits] AS [FirstDigits], 
-    [Sale_bk].[CardExpirationDate] AS [CardExpirationDate], 
-    [Sale_bk].[InstallmentQtd] AS [InstallmentQtd], 
-    [Sale_bk].[CardNumber] AS [CardNumber], 
-    [Sale_bk].[AcquirerTransactionKey] AS [AcquirerTransactionKey], 
-    [Sale_bk].[International] AS [International], 
-    [Sale_bk].[AuthorizedAmount] AS [AuthorizedAmount], 
-    [Sale_bk].[CapturedAmount] AS [CapturedAmount], 
-    [Sale_bk].[CashbackAmount] AS [CashbackAmount], 
-    [Sale_bk].[AcquirerAmount] AS [AcquirerAmount], 
-    [Sale_bk].[AcquirerPayDate] AS [AcquirerPayDate], 
-    [Sale_bk].[TransactionDate] AS [TransactionDate], 
-    [Sale_bk].[BrandId] AS [BrandId], 
-    [Sale_bk].[ClientMerchantId] AS [ClientMerchantId], 
-    [Sale_bk].[AcquirersId] AS [AcquirersId], 
-    [Sale_bk].[AcquirerConfirmed] AS [AcquirerConfirmed], 
-    [Sale_bk].[AdmAmount] AS [AdmAmount], 
-    [Sale_bk].[OldTransactionId] AS [OldTransactionId], 
-    [Sale_bk].[SaleStatusId] AS [SaleStatusId], 
-    [Sale_bk].[SaleTypeId] AS [SaleTypeId], 
-    [Sale_bk].[CaptureMethodTerminalsId] AS [CaptureMethodTerminalsId], 
-    [Sale_bk].[CaptureMethodId] AS [CaptureMethodId], 
-    [Sale_bk].[MdrNegotiationId] AS [MdrNegotiationId], 
-    [Sale_bk].[NetAmount] AS [NetAmount], 
-    [Sale_bk].[CustomerId] AS [CustomerId], 
-    [Sale_bk].[OperationId] AS [OperationId], 
-    [Sale_bk].[Fee] AS [Fee], 
-    [Sale_bk].[Spread] AS [Spread], 
-    [Sale_bk].[ExpirationDate] AS [ExpirationDate], 
-    [Sale_bk].[AcquirerCodeId] AS [AcquirerCodeId], 
-    [Sale_bk].[ConciliationId] AS [ConciliationId]
-    FROM [dbo].[Sale_bk] AS [Sale_bk]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="sale_teste" EntityType="Self.sale_teste" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [sale_teste].[SaleId] AS [SaleId], 
-    [sale_teste].[TerminalNsu] AS [TerminalNsu], 
-    [sale_teste].[Amount] AS [Amount], 
-    [sale_teste].[StatusReason] AS [StatusReason], 
-    [sale_teste].[AuthorizationCode] AS [AuthorizationCode], 
-    [sale_teste].[StartedAt] AS [StartedAt], 
-    [sale_teste].[FinishedAt] AS [FinishedAt], 
-    [sale_teste].[HolderName] AS [HolderName], 
-    [sale_teste].[LastDigits] AS [LastDigits], 
-    [sale_teste].[FirstDigits] AS [FirstDigits], 
-    [sale_teste].[CardExpirationDate] AS [CardExpirationDate], 
-    [sale_teste].[InstallmentQtd] AS [InstallmentQtd], 
-    [sale_teste].[CardNumber] AS [CardNumber], 
-    [sale_teste].[AcquirerTransactionKey] AS [AcquirerTransactionKey], 
-    [sale_teste].[International] AS [International], 
-    [sale_teste].[AuthorizedAmount] AS [AuthorizedAmount], 
-    [sale_teste].[CapturedAmount] AS [CapturedAmount], 
-    [sale_teste].[CashbackAmount] AS [CashbackAmount], 
-    [sale_teste].[AcquirerAmount] AS [AcquirerAmount], 
-    [sale_teste].[AcquirerPayDate] AS [AcquirerPayDate], 
-    [sale_teste].[TransactionDate] AS [TransactionDate], 
-    [sale_teste].[BrandId] AS [BrandId], 
-    [sale_teste].[ClientMerchantId] AS [ClientMerchantId], 
-    [sale_teste].[AcquirersId] AS [AcquirersId], 
-    [sale_teste].[AcquirerConfirmed] AS [AcquirerConfirmed], 
-    [sale_teste].[AdmAmount] AS [AdmAmount], 
-    [sale_teste].[OldTransactionId] AS [OldTransactionId], 
-    [sale_teste].[SaleStatusId] AS [SaleStatusId], 
-    [sale_teste].[SaleTypeId] AS [SaleTypeId], 
-    [sale_teste].[CaptureMethodTerminalsId] AS [CaptureMethodTerminalsId], 
-    [sale_teste].[CaptureMethodId] AS [CaptureMethodId], 
-    [sale_teste].[MdrNegotiationId] AS [MdrNegotiationId], 
-    [sale_teste].[NetAmount] AS [NetAmount], 
-    [sale_teste].[CustomerId] AS [CustomerId], 
-    [sale_teste].[OperationId] AS [OperationId], 
-    [sale_teste].[Fee] AS [Fee], 
-    [sale_teste].[Spread] AS [Spread], 
-    [sale_teste].[ExpirationDate] AS [ExpirationDate], 
-    [sale_teste].[AcquirerCodeId] AS [AcquirerCodeId], 
-    [sale_teste].[ConciliationId] AS [ConciliationId]
-    FROM [dbo].[sale_teste] AS [sale_teste]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="SaleInstallment_bk" EntityType="Self.SaleInstallment_bk" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [SaleInstallment_bk].[InstallmentId] AS [InstallmentId], 
-    [SaleInstallment_bk].[GrossAmount] AS [GrossAmount], 
-    [SaleInstallment_bk].[NetAmount] AS [NetAmount], 
-    [SaleInstallment_bk].[PrevisionPaymentDate] AS [PrevisionPaymentDate], 
-    [SaleInstallment_bk].[SaleId] AS [SaleId], 
-    [SaleInstallment_bk].[AcquirerAmount] AS [AcquirerAmount], 
-    [SaleInstallment_bk].[InstalmentNumber] AS [InstalmentNumber], 
-    [SaleInstallment_bk].[SaleStatusId] AS [SaleStatusId], 
-    [SaleInstallment_bk].[AntecipatedAmount] AS [AntecipatedAmount], 
-    [SaleInstallment_bk].[AntecipationDate] AS [AntecipationDate], 
-    [SaleInstallment_bk].[PaymentDate] AS [PaymentDate], 
-    [SaleInstallment_bk].[AcquirerPaymentDate] AS [AcquirerPaymentDate], 
-    [SaleInstallment_bk].[CashbackAmount] AS [CashbackAmount]
-    FROM [dbo].[SaleInstallment_bk] AS [SaleInstallment_bk]</DefiningQuery>
-          </EntitySet>
           <AssociationSet Name="FK__ClientMer__BankI__4EDE7CE6" Association="Self.FK__ClientMer__BankI__4EDE7CE6">
             <End Role="Bank" EntitySet="Bank" />
             <End Role="ClientMerchantReceiverBanckAccount" EntitySet="ClientMerchantReceiverBanckAccount" />
@@ -7549,6 +6956,10 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
             <End Role="MerchantPaymentType" EntitySet="MerchantPaymentType" />
             <End Role="MerchantPayment" EntitySet="MerchantPayment" />
           </AssociationSet>
+          <AssociationSet Name="FK__Sale__TradeRepre__5D999309" Association="Self.FK__Sale__TradeRepre__5D999309">
+            <End Role="TradeRepresentative" EntitySet="TradeRepresentative" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
           <AssociationSet Name="FK__TradeRepr__Trade__774173FB" Association="Self.FK__TradeRepr__Trade__774173FB">
             <End Role="TradeRepresentativeGroup" EntitySet="TradeRepresentativeGroup" />
             <End Role="TradeRepresentative" EntitySet="TradeRepresentative" />
@@ -7579,6 +6990,10 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           </AssociationSet>
           <AssociationSet Name="FK_AcquirerMerchantCode_Acquirer" Association="Self.FK_AcquirerMerchantCode_Acquirer">
             <End Role="Acquirer" EntitySet="Acquirer" />
+            <End Role="AcquirerMerchantCode" EntitySet="AcquirerMerchantCode" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AcquirerMerchantCode_PaymentGateway" Association="Self.FK_AcquirerMerchantCode_PaymentGateway">
+            <End Role="PaymentGateway" EntitySet="PaymentGateway" />
             <End Role="AcquirerMerchantCode" EntitySet="AcquirerMerchantCode" />
           </AssociationSet>
           <AssociationSet Name="FK_AntecipationRequest_AntecipationRequestStatus" Association="Self.FK_AntecipationRequest_AntecipationRequestStatus">
@@ -8405,6 +7820,10 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
             <End Role="SaleType" EntitySet="SaleType" />
             <End Role="Sale" EntitySet="Sale" />
           </AssociationSet>
+          <AssociationSet Name="FK_Sale_TradeRepresentativeGroup" Association="Self.FK_Sale_TradeRepresentativeGroup">
+            <End Role="TradeRepresentativeGroup" EntitySet="TradeRepresentativeGroup" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
           <AssociationSet Name="FK_SaleAcquirer_Acquirer" Association="Self.FK_SaleAcquirer_Acquirer">
             <End Role="Acquirer" EntitySet="Acquirer" />
             <End Role="SaleAcquirer" EntitySet="SaleAcquirer" />
@@ -8446,6 +7865,10 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
             <End Role="SaleInstallment" EntitySet="SaleInstallment" />
           </AssociationSet>
           <AssociationSet Name="FK_SaleInstallment_SaleStatus" Association="Self.FK_SaleInstallment_SaleStatus">
+            <End Role="SaleStatus" EntitySet="SaleStatus" />
+            <End Role="SaleInstallment" EntitySet="SaleInstallment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SaleInstallment_SaleStatus1" Association="Self.FK_SaleInstallment_SaleStatus1">
             <End Role="SaleStatus" EntitySet="SaleStatus" />
             <End Role="SaleInstallment" EntitySet="SaleInstallment" />
           </AssociationSet>
@@ -8598,7 +8021,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="AcquirerCodeTaxes" EntityType="SplitDataModel.AcquirerCodeTaxes" />
           <EntitySet Name="AcquirerHostResponse" EntityType="SplitDataModel.AcquirerHostResponse" />
           <EntitySet Name="AcquirerMerchantCode" EntityType="SplitDataModel.AcquirerMerchantCode" />
-          <EntitySet Name="aeeeecs" EntityType="SplitDataModel.aeeeecs" />
           <EntitySet Name="AntecipationRequest" EntityType="SplitDataModel.AntecipationRequest" />
           <EntitySet Name="AntecipationRequestStatus" EntityType="SplitDataModel.AntecipationRequestStatus" />
           <EntitySet Name="Apps" EntityType="SplitDataModel.Apps" />
@@ -8755,11 +8177,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="PaymentLog" EntityType="SplitDataModel.PaymentLog" />
           <EntitySet Name="PaymentOperation" EntityType="SplitDataModel.PaymentOperation" />
           <EntitySet Name="PhoneRegister" EntityType="SplitDataModel.PhoneRegister" />
-          <EntitySet Name="Plan1_t_" EntityType="SplitDataModel.Plan1_t_" />
-          <EntitySet Name="Plan1termin_" EntityType="SplitDataModel.Plan1termin_" />
-          <EntitySet Name="PlanConta_" EntityType="SplitDataModel.PlanConta_" />
           <EntitySet Name="PlataformType" EntityType="SplitDataModel.PlataformType" />
-          <EntitySet Name="precos_importacao" EntityType="SplitDataModel.precos_importacao" />
           <EntitySet Name="Product" EntityType="SplitDataModel.Product" />
           <EntitySet Name="ProductList" EntityType="SplitDataModel.ProductList" />
           <EntitySet Name="Rental" EntityType="SplitDataModel.Rental" />
@@ -8784,9 +8202,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="SaleWithoutEC" EntityType="SplitDataModel.SaleWithoutEC" />
           <EntitySet Name="SaleWithoutECInstallment" EntityType="SplitDataModel.SaleWithoutECInstallment" />
           <EntitySet Name="ScheduleCommand" EntityType="SplitDataModel.ScheduleCommand" />
-          <EntitySet Name="sp_ecs_ex" EntityType="SplitDataModel.sp_ecs_ex" />
-          <EntitySet Name="sp_lista_ecs" EntityType="SplitDataModel.sp_lista_ecs" />
-          <EntitySet Name="Square" EntityType="SplitDataModel.Square" />
           <EntitySet Name="Stock" EntityType="SplitDataModel.Stock" />
           <EntitySet Name="StoneTransactions" EntityType="SplitDataModel.StoneTransactions" />
           <EntitySet Name="SubAcquirersAccount" EntityType="SplitDataModel.SubAcquirersAccount" />
@@ -8812,7 +8227,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySet Name="boleto_certo_" EntityType="SplitDataModel.boleto_certo_" />
           <EntitySet Name="CaptureMethodTerminals_bkp" EntityType="SplitDataModel.CaptureMethodTerminals_bkp" />
           <EntitySet Name="Plan1_" EntityType="SplitDataModel.Plan1_" />
-          <EntitySet Name="Planilha1_" EntityType="SplitDataModel.Planilha1_" />
           <EntitySet Name="presage_tran" EntityType="SplitDataModel.presage_tran" />
           <EntitySet Name="Sale_bk" EntityType="SplitDataModel.Sale_bk" />
           <EntitySet Name="sale_teste" EntityType="SplitDataModel.sale_teste" />
@@ -9909,6 +9323,22 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
             <End Role="AntecipationRequest" EntitySet="AntecipationRequest" />
             <End Role="SaleInstallment" EntitySet="SaleInstallment" />
           </AssociationSet>
+          <AssociationSet Name="FK_AcquirerMerchantCode_PaymentGateway" Association="SplitDataModel.FK_AcquirerMerchantCode_PaymentGateway">
+            <End Role="PaymentGateway" EntitySet="PaymentGateway" />
+            <End Role="AcquirerMerchantCode" EntitySet="AcquirerMerchantCode" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sale__TradeRepre__5D999309" Association="SplitDataModel.FK__Sale__TradeRepre__5D999309">
+            <End Role="TradeRepresentative" EntitySet="TradeRepresentative" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sale_TradeRepresentativeGroup" Association="SplitDataModel.FK_Sale_TradeRepresentativeGroup">
+            <End Role="TradeRepresentativeGroup" EntitySet="TradeRepresentativeGroup" />
+            <End Role="Sale" EntitySet="Sale" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SaleInstallment_SaleStatus1" Association="SplitDataModel.FK_SaleInstallment_SaleStatus1">
+            <End Role="SaleStatus" EntitySet="SaleStatus" />
+            <End Role="SaleInstallment" EntitySet="SaleInstallment" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="a_historico_pos">
           <Key>
@@ -10010,41 +9440,8 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="Acquirer" Relationship="SplitDataModel.FK_AcquirerMerchantCode_Acquirer" FromRole="AcquirerMerchantCode" ToRole="Acquirer" />
           <NavigationProperty Name="PaymentGatewayTransaction" Relationship="SplitDataModel.FK_PaymentGatewayTransaction_AcquirerMerchantCode" FromRole="AcquirerMerchantCode" ToRole="PaymentGatewayTransaction" />
           <NavigationProperty Name="Sale" Relationship="SplitDataModel.FK_Sale_AcquirerMerchantCode" FromRole="AcquirerMerchantCode" ToRole="Sale" />
-        </EntityType>
-        <EntityType Name="aeeeecs">
-          <Key>
-            <PropertyRef Name="CNPJ_CPF" />
-          </Key>
-          <Property Name="CNPJ_CPF" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Razão_Social" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Nome_Fantasia" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="TELEFONE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Cep" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Estado" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Municipio" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Bairro" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="ENDEREÇO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="E_MAIL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="PLANO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="DÉBITO" Type="Double" />
-          <Property Name="CRÉDITO_À_VISTA__" Type="Double" />
-          <Property Name="C2x" Type="Double" />
-          <Property Name="C3x" Type="Double" />
-          <Property Name="C4x" Type="Double" />
-          <Property Name="C5x" Type="Double" />
-          <Property Name="C6x" Type="Double" />
-          <Property Name="C7x" Type="Double" />
-          <Property Name="C8x" Type="Double" />
-          <Property Name="C9x" Type="Double" />
-          <Property Name="C10x" Type="Double" />
-          <Property Name="C11x" Type="Double" />
-          <Property Name="C12x" Type="Double" />
-          <Property Name="DESCRIÇÃO_DA_TARIFA__ALUGUEL__COMPRA__ETC__" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="SN_TERMINAL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="AGÊNCIA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="CONTA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="TIPO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="BANCO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentGatewayId" Type="Int32" />
+          <NavigationProperty Name="PaymentGateway" Relationship="SplitDataModel.FK_AcquirerMerchantCode_PaymentGateway" FromRole="AcquirerMerchantCode" ToRole="PaymentGateway" />
         </EntityType>
         <EntityType Name="AntecipationRequest">
           <Key>
@@ -10143,6 +9540,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="MerchantBankAccount" Relationship="SplitDataModel.FK_MerchantBankAccount_Bank" FromRole="Bank" ToRole="MerchantBankAccount" />
           <NavigationProperty Name="MerchantPaymentOperation" Relationship="SplitDataModel.FK_MerchantPaymentOperation_Bank" FromRole="Bank" ToRole="MerchantPaymentOperation" />
           <NavigationProperty Name="SaleBoleto" Relationship="SplitDataModel.FK_SaleBoleto_Bank" FromRole="Bank" ToRole="SaleBoleto" />
+          <Property Name="Ispbcode" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="BankAccount">
           <Key>
@@ -10961,6 +10359,14 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="Active" Type="Boolean" />
           <Property Name="Percentage" Type="Decimal" Precision="5" Scale="2" />
           <NavigationProperty Name="ClientMerchants" Relationship="SplitDataModel.FK__ClientMer__Clien__06B8C1B5" FromRole="ClientMerchantPartner" ToRole="ClientMerchants" />
+          <Property Name="AddrLine1" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="AddrLine2" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="Country" Type="String" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="Neighborhood" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="false" />
+          <Property Name="Number" Type="String" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Name="State" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="ZipCode" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="ClientMerchantPortalUsers">
           <Key>
@@ -11165,6 +10571,21 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="TradeRepresentativeClients" Relationship="SplitDataModel.FK_TradeRepresentativeClients_ClientMerchants" FromRole="ClientMerchants" ToRole="TradeRepresentativeClients" />
           <NavigationProperty Name="ClientMerchantsFirstTransaction" Relationship="SplitDataModel.fky_ClientMerchantsFirstTransaction_ClientMerchants_00" FromRole="ClientMerchants" ToRole="ClientMerchantsFirstTransaction" />
           <NavigationProperty Name="ClientMerchantsTags" Relationship="SplitDataModel.FkyCliMerTagCliMer00" FromRole="ClientMerchants" ToRole="ClientMerchantsTags" />
+          <Property Name="IdWallConsult" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OnlyShowSale" Type="Boolean" />
+          <Property Name="ShowPaymentLink" Type="Boolean" />
+          <Property Name="SendedToCerc" Type="Boolean" />
+          <Property Name="CercBankAccountBlocked" Type="Boolean" />
+          <Property Name="DisableClearSale" Type="Boolean" />
+          <Property Name="CercRegisteredAt" Type="DateTime" Precision="3" />
+          <Property Name="CercUpdatedAt" Type="DateTime" Precision="3" />
+          <Property Name="CercStatus" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="EventualAntecipation" Type="Boolean" />
+          <Property Name="RateAntecipation" Type="Decimal" Precision="4" Scale="2" />
+          <Property Name="EcommerceGateway" Type="Boolean" Nullable="false" />
+          <Property Name="Link" Type="Boolean" Nullable="false" />
+          <Property Name="POS" Type="Boolean" Nullable="false" />
+          <Property Name="TEF" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="ClientMerchantsActiveBlacklist">
           <Key>
@@ -11853,6 +11274,9 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="MerchantCaptureMethod" Relationship="SplitDataModel.FK_Installations_MerchantCaptureMethod" FromRole="Installations" ToRole="MerchantCaptureMethod" />
           <NavigationProperty Name="MobileSimCard" Relationship="SplitDataModel.FK_Installations_MobileSimCard" FromRole="Installations" ToRole="MobileSimCard" />
           <NavigationProperty Name="Terminal" Relationship="SplitDataModel.FK_Installations_Terminal" FromRole="Installations" ToRole="Terminal" />
+          <Property Name="TrackUri" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="TrackNumber" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="GeneratedLabel" Type="Boolean" />
         </EntityType>
         <EntityType Name="LogicalNumber">
           <Key>
@@ -12110,6 +11534,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="Mdr" Relationship="SplitDataModel.FK_MdrNegotiation_Mdr" FromRole="MdrNegotiation" ToRole="Mdr" />
           <NavigationProperty Name="MerchantCaptureMethod" Relationship="SplitDataModel.FK_MdrNegotiation_MerchantCaptureMethod" FromRole="MdrNegotiation" ToRole="MerchantCaptureMethod" />
           <NavigationProperty Name="Sale" Relationship="SplitDataModel.FK_Sale_MdrNegotiation" FromRole="MdrNegotiation" ToRole="Sale" />
+          <Property Name="MdrRepresentativeId" Type="Int32" />
         </EntityType>
         <EntityType Name="MdrType">
           <Key>
@@ -12267,6 +11692,8 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="ClientMerchants" Relationship="SplitDataModel.FK_MerchantBankAccount_ClientMerchants" FromRole="MerchantBankAccount" ToRole="ClientMerchants" />
           <NavigationProperty Name="MerchantPayment" Relationship="SplitDataModel.FK_MerchantPayment_MerchantBankAccount" FromRole="MerchantBankAccount" ToRole="MerchantPayment" />
           <NavigationProperty Name="MerchantPaymentOperation" Relationship="SplitDataModel.FK_MerchantPaymentOperation_MerchantBankAccount" FromRole="MerchantBankAccount" ToRole="MerchantPaymentOperation" />
+          <Property Name="IsWallet" Type="Boolean" />
+          <Property Name="IsCercAccount" Type="Boolean" />
         </EntityType>
         <EntityType Name="MerchantCaptureMethod">
           <Key>
@@ -12302,6 +11729,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="RentalConfiguration" Relationship="SplitDataModel.FK_RentalConfiguration_MerchantCaptureMethod" FromRole="MerchantCaptureMethod" ToRole="RentalConfiguration" />
           <NavigationProperty Name="Sale" Relationship="SplitDataModel.FK_Sale_MerchantCaptureMethod" FromRole="MerchantCaptureMethod" ToRole="Sale" />
           <NavigationProperty Name="SaleBoleto" Relationship="SplitDataModel.FK_SaleBoleto_MerchantCaptureMethod" FromRole="MerchantCaptureMethod" ToRole="SaleBoleto" />
+          <Property Name="ShopIdString" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="MerchantCaptureMethodAntecipation">
           <Key>
@@ -12341,6 +11769,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="TypeDocument" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
           <Property Name="Description" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="ClientMerchants" Relationship="SplitDataModel.FK__MerchantD__Clien__1E904B46" FromRole="MerchantDocument" ToRole="ClientMerchants" />
+          <Property Name="DocumentUrl" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="MerchantExtraData">
           <Key>
@@ -12602,6 +12031,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="GatewayStatus" Relationship="SplitDataModel.FK_GatewayStatus_PaymentGateway" FromRole="PaymentGateway" ToRole="GatewayStatus" />
           <NavigationProperty Name="PaymentGatewayTransaction" Relationship="SplitDataModel.FK_PaymentGatewayTransaction_PaymentGateway" FromRole="PaymentGateway" ToRole="PaymentGatewayTransaction" />
           <NavigationProperty Name="Sale" Relationship="SplitDataModel.FK_Sale_PaymentGateway" FromRole="PaymentGateway" ToRole="Sale" />
+          <NavigationProperty Name="AcquirerMerchantCode" Relationship="SplitDataModel.FK_AcquirerMerchantCode_PaymentGateway" FromRole="PaymentGateway" ToRole="AcquirerMerchantCode" />
         </EntityType>
         <EntityType Name="PaymentGatewayTransaction">
           <Key>
@@ -12683,47 +12113,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="DesactivationDateTime" Type="DateTime" Precision="3" />
           <NavigationProperty Name="Customers" Relationship="SplitDataModel.FK_PhoneRegister_Customers" FromRole="PhoneRegister" ToRole="Customers" />
         </EntityType>
-        <EntityType Name="Plan1_t_">
-          <Key>
-            <PropertyRef Name="Ids" />
-          </Key>
-          <Property Name="MODELO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="SERIAL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="ID_" Type="Double" />
-          <Property Name="MARCA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="ID_CLIENTE" Type="Double" />
-          <Property Name="F6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="F7" Type="Double" />
-          <Property Name="F8" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Ids" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-        </EntityType>
-        <EntityType Name="Plan1termin_">
-          <Key>
-            <PropertyRef Name="IdVe" />
-          </Key>
-          <Property Name="MODELO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="SERIAL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="ID_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="MARCA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="ID_CLIENTE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="IdVe" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-        </EntityType>
-        <EntityType Name="PlanConta_">
-          <Key>
-            <PropertyRef Name="IdVe" />
-          </Key>
-          <Property Name="ID" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Banco" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Nº_banco" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Ag_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="F5" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="OP" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Conta_corrente" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dig_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="conta_poupança_" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Dig_1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="IdVe" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-        </EntityType>
         <EntityType Name="PlataformType">
           <Key>
             <PropertyRef Name="PlataformTypeId" />
@@ -12733,28 +12122,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="Active" Type="Boolean" />
           <Property Name="IsStandard" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="MerchantCaptureMethod" Relationship="SplitDataModel.FK_MerchantPlataformType_PlataformType" FromRole="PlataformType" ToRole="MerchantCaptureMethod" />
-        </EntityType>
-        <EntityType Name="precos_importacao">
-          <Key>
-            <PropertyRef Name="ClientMerchantId" />
-          </Key>
-          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="AddrLine1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="AddrLine2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="City" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="TaxId" Type="Double" />
-          <Property Name="ClientMerchantId" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_antecipacao_automatica" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_antecipacao_pontual" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="CaptureMethodId" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_debito" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_final_debito" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_credito_avista" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_final_credito" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_credito_2a6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_final_2a6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_crdito_7a12" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_final_7a12" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Product">
           <Key>
@@ -12967,6 +12334,15 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="SaleInstallment" Relationship="SplitDataModel.FK_SaleInstallment_Sale" FromRole="Sale" ToRole="SaleInstallment" />
           <NavigationProperty Name="SaleMetadata" Relationship="SplitDataModel.FK_SaleMetadata_Sale" FromRole="Sale" ToRole="SaleMetadata" />
           <NavigationProperty Name="TransactionsConciliationLog" Relationship="SplitDataModel.TransactionConciliationLog_SALE_FK" FromRole="Sale" ToRole="TransactionsConciliationLog" />
+          <Property Name="ClientMerchantLinkId" Type="Guid" />
+          <Property Name="TradeRepresentativeGroupAmount" Type="Decimal" Nullable="false" Precision="14" Scale="2" />
+          <Property Name="TradeRepresentativeGroupId" Type="Int32" />
+          <Property Name="TradeGroupAmountComission" Type="Decimal" Nullable="false" Precision="14" Scale="2" />
+          <Property Name="TradeGroupGenerated" Type="Boolean" Nullable="false" />
+          <Property Name="EnviadoParaUrl" Type="Boolean" />
+          <Property Name="TradeGroupAntecipatedComission" Type="Decimal" Nullable="false" Precision="19" Scale="2" />
+          <NavigationProperty Name="TradeRepresentative" Relationship="SplitDataModel.FK__Sale__TradeRepre__5D999309" FromRole="Sale" ToRole="TradeRepresentative" />
+          <NavigationProperty Name="TradeRepresentativeGroup" Relationship="SplitDataModel.FK_Sale_TradeRepresentativeGroup" FromRole="Sale" ToRole="TradeRepresentativeGroup" />
         </EntityType>
         <EntityType Name="SaleAcquirer">
           <Key>
@@ -13052,7 +12428,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="AcquirerAmount" Type="Decimal" Precision="25" Scale="15" />
           <Property Name="InstalmentNumber" Type="Int32" />
           <Property Name="SaleStatusId" Type="Int32" />
-          <Property Name="AntecipatedAmount" Type="Decimal" Precision="14" Scale="9" />
+          <Property Name="AntecipatedAmount" Type="Decimal" Precision="20" Scale="9" />
           <Property Name="AntecipationDate" Type="DateTime" Precision="3" />
           <Property Name="PaymentDate" Type="DateTime" Precision="3" />
           <Property Name="AcquirerPaymentDate" Type="DateTime" Precision="3" />
@@ -13068,6 +12444,14 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="SaleStatusHistorical" Relationship="SplitDataModel.FK_SaleStatusHistorical_SaleInstallment" FromRole="SaleInstallment" ToRole="SaleStatusHistorical" />
           <NavigationProperty Name="TransactionsConciliationLog" Relationship="SplitDataModel.TransactionConciliationLog_Installments_FK" FromRole="SaleInstallment" ToRole="TransactionsConciliationLog" />
           <NavigationProperty Name="AntecipationRequest" Relationship="SplitDataModel.AntecipationRequest_SaleInstallment" FromRole="SaleInstallment" ToRole="AntecipationRequest" />
+          <Property Name="TradeGroupAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="TradeGroupStatusId" Type="Int32" />
+          <Property Name="TradeGrpoupPrevisionPaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="TradeGroupAntecipatedAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="TradeGrpoupPaymentDate" Type="DateTime" Precision="3" />
+          <Property Name="TradeGroupAmountComission" Type="Decimal" Nullable="false" Precision="14" Scale="2" />
+          <!--<Property Name="CommissionId" Type="Guid" />-->
+          <NavigationProperty Name="SaleStatus1" Relationship="SplitDataModel.FK_SaleInstallment_SaleStatus1" FromRole="SaleInstallment" ToRole="SaleStatus" />
         </EntityType>
         <EntityType Name="SaleMetadata">
           <Key>
@@ -13102,6 +12486,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="SaleStatusHistorical" Relationship="SplitDataModel.FK_SaleHistorical_SaleStatus" FromRole="SaleStatus" ToRole="SaleStatusHistorical" />
           <NavigationProperty Name="SaleWithoutEC" Relationship="SplitDataModel.FK_SaleWithoutEC_SaleStatus" FromRole="SaleStatus" ToRole="SaleWithoutEC" />
           <NavigationProperty Name="SaleWithoutECInstallment" Relationship="SplitDataModel.FK_SaleWithoutECInstallment_SaleStatus" FromRole="SaleStatus" ToRole="SaleWithoutECInstallment" />
+          <NavigationProperty Name="SaleInstallment1" Relationship="SplitDataModel.FK_SaleInstallment_SaleStatus1" FromRole="SaleStatus" ToRole="SaleInstallment" />
         </EntityType>
         <EntityType Name="SaleStatusHistorical">
           <Key>
@@ -13115,6 +12500,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <NavigationProperty Name="Sale" Relationship="SplitDataModel.FK_SaleHistorical_Sale" FromRole="SaleStatusHistorical" ToRole="Sale" />
           <NavigationProperty Name="SaleInstallment" Relationship="SplitDataModel.FK_SaleStatusHistorical_SaleInstallment" FromRole="SaleStatusHistorical" ToRole="SaleInstallment" />
           <NavigationProperty Name="SaleStatus" Relationship="SplitDataModel.FK_SaleHistorical_SaleStatus" FromRole="SaleStatusHistorical" ToRole="SaleStatus" />
+          <Property Name="Description" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SaleType">
           <Key>
@@ -13177,49 +12563,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="ErrorMessage" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="false" />
           <Property Name="SuccessMessage" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="false" />
           <Property Name="SlackPayload" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="sp_ecs_ex">
-          <Key>
-            <PropertyRef Name="CNPJ_CPF" />
-          </Key>
-          <Property Name="CNPJ_CPF" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="RAZÃO_SOCIAL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="NOME_FANTASIA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="TELEFONE" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="ENDEREÇO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="E_MAIL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="SN_TERMINAL" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="AGÊNCIA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="CONTA" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="TIPO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="BANCO" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="sp_lista_ecs">
-          <Key>
-            <PropertyRef Name="CPF_CNPJ" />
-          </Key>
-          <Property Name="Nome_Razão_Social" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="CPF_CNPJ" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Representante" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Segmento" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Situação" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Débito" Type="Double" />
-          <Property Name="Crédito_à_vista" Type="Double" />
-          <Property Name="Crédito_2x_a_6x" Type="Double" />
-          <Property Name="Crédito_7x_a_12x" Type="Double" />
-          <Property Name="Código_Banco" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Nome_Banco" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Agência" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Conta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="Square">
-          <Key>
-            <PropertyRef Name="SquareId" />
-            <PropertyRef Name="Name" />
-          </Key>
-          <Property Name="SquareId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
-          <Property Name="Active" Type="Boolean" />
         </EntityType>
         <EntityType Name="Stock">
           <Key>
@@ -13440,6 +12783,10 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="AllowedColumns" Type="String" MaxLength="512" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="TradeRepresentativeGroup" Relationship="SplitDataModel.FK__TradeRepr__Trade__774173FB" FromRole="TradeRepresentative" ToRole="TradeRepresentativeGroup" />
           <NavigationProperty Name="TradeRepresentativeClients" Relationship="SplitDataModel.FK_TradeRepresentativeClients_TradeRepresentative" FromRole="TradeRepresentative" ToRole="TradeRepresentativeClients" />
+          <Property Name="IsAdmin" Type="Boolean" />
+          <Property Name="CellPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="300" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Sale" Relationship="SplitDataModel.FK__Sale__TradeRepre__5D999309" FromRole="TradeRepresentative" ToRole="Sale" />
         </EntityType>
         <EntityType Name="TradeRepresentativeClients">
           <Key>
@@ -13461,6 +12808,16 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="Name" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
           <Property Name="ID_Usuario" Type="Int32" />
           <NavigationProperty Name="TradeRepresentative" Relationship="SplitDataModel.FK__TradeRepr__Trade__774173FB" FromRole="TradeRepresentativeGroup" ToRole="TradeRepresentative" />
+          <Property Name="HasMdr" Type="Boolean" Nullable="false" />
+          <Property Name="ComissionActive" Type="Boolean" Nullable="false" />
+          <Property Name="LiquidationActive" Type="Boolean" Nullable="false" />
+          <Property Name="LegalName" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="TaxId" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="PayOnSale" Type="Boolean" Nullable="false" />
+          <Property Name="PaymentWalletId" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="LogoUri" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="HasWalletAccount" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Sale" Relationship="SplitDataModel.FK_Sale_TradeRepresentativeGroup" FromRole="TradeRepresentativeGroup" ToRole="Sale" />
         </EntityType>
         <EntityType Name="TransactionProfile">
           <Key>
@@ -13632,29 +12989,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <Property Name="F73" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="F74" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="idVp" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-        </EntityType>
-        <EntityType Name="Planilha1_">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="AddrLine1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="AddrLine2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="City" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="TaxId" Type="Double" />
-          <Property Name="ClientMerchantId" Type="Double" />
-          <Property Name="taxa_antecipacao_automatica" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_antecipacao_pontual" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="CaptureMethodId" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_debito" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_final_debito" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_credito_avista" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_final_credito" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_credito_2a6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_final_2a6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_crdito_7a12" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="taxa_final_7a12" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
         </EntityType>
         <EntityType Name="presage_tran">
           <Key>
@@ -17133,6 +16467,54 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <End Type="SplitDataModel.AntecipationRequest" Role="AntecipationRequest" Multiplicity="*" />
           <End Type="SplitDataModel.SaleInstallment" Role="SaleInstallment" Multiplicity="*" />
         </Association>
+        <Association Name="FK_AcquirerMerchantCode_PaymentGateway">
+          <End Type="SplitDataModel.PaymentGateway" Role="PaymentGateway" Multiplicity="0..1" />
+          <End Type="SplitDataModel.AcquirerMerchantCode" Role="AcquirerMerchantCode" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentGateway">
+              <PropertyRef Name="PaymentGatewayId" />
+            </Principal>
+            <Dependent Role="AcquirerMerchantCode">
+              <PropertyRef Name="PaymentGatewayId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sale__TradeRepre__5D999309">
+          <End Type="SplitDataModel.TradeRepresentative" Role="TradeRepresentative" Multiplicity="0..1" />
+          <End Type="SplitDataModel.Sale" Role="Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TradeRepresentative">
+              <PropertyRef Name="TradeRepresentativeId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="TradeRepresentativeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sale_TradeRepresentativeGroup">
+          <End Type="SplitDataModel.TradeRepresentativeGroup" Role="TradeRepresentativeGroup" Multiplicity="0..1" />
+          <End Type="SplitDataModel.Sale" Role="Sale" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TradeRepresentativeGroup">
+              <PropertyRef Name="TradeRepresentativeGroupId" />
+            </Principal>
+            <Dependent Role="Sale">
+              <PropertyRef Name="TradeRepresentativeGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SaleInstallment_SaleStatus1">
+          <End Type="SplitDataModel.SaleStatus" Role="SaleStatus" Multiplicity="0..1" />
+          <End Type="SplitDataModel.SaleInstallment" Role="SaleInstallment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SaleStatus">
+              <PropertyRef Name="SaleStatusId" />
+            </Principal>
+            <Dependent Role="SaleInstallment">
+              <PropertyRef Name="TradeGroupStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -17220,47 +16602,12 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="AcquirerMerchantCode">
             <EntityTypeMapping TypeName="SplitDataModel.AcquirerMerchantCode">
               <MappingFragment StoreEntitySet="AcquirerMerchantCode">
+                <ScalarProperty Name="PaymentGatewayId" ColumnName="PaymentGatewayId" />
                 <ScalarProperty Name="AcquirersId" ColumnName="AcquirersId" />
                 <ScalarProperty Name="MccCode" ColumnName="MccCode" />
                 <ScalarProperty Name="Logical" ColumnName="Logical" />
                 <ScalarProperty Name="Code" ColumnName="Code" />
                 <ScalarProperty Name="AcquirerMerchantCodeId" ColumnName="AcquirerMerchantCodeId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="aeeeecs">
-            <EntityTypeMapping TypeName="SplitDataModel.aeeeecs">
-              <MappingFragment StoreEntitySet="aeeeecs">
-                <ScalarProperty Name="BANCO" ColumnName="BANCO" />
-                <ScalarProperty Name="TIPO" ColumnName="TIPO" />
-                <ScalarProperty Name="CONTA" ColumnName="CONTA" />
-                <ScalarProperty Name="AGÊNCIA" ColumnName="AGÊNCIA" />
-                <ScalarProperty Name="SN_TERMINAL" ColumnName="SN TERMINAL" />
-                <ScalarProperty Name="DESCRIÇÃO_DA_TARIFA__ALUGUEL__COMPRA__ETC__" ColumnName="DESCRIÇÃO DA TARIFA (ALUGUEL, COMPRA, ETC#)" />
-                <ScalarProperty Name="C12x" ColumnName="12x" />
-                <ScalarProperty Name="C11x" ColumnName="11x" />
-                <ScalarProperty Name="C10x" ColumnName="10x" />
-                <ScalarProperty Name="C9x" ColumnName="9x" />
-                <ScalarProperty Name="C8x" ColumnName="8x" />
-                <ScalarProperty Name="C7x" ColumnName="7x" />
-                <ScalarProperty Name="C6x" ColumnName="6x" />
-                <ScalarProperty Name="C5x" ColumnName="5x" />
-                <ScalarProperty Name="C4x" ColumnName="4x" />
-                <ScalarProperty Name="C3x" ColumnName="3x" />
-                <ScalarProperty Name="C2x" ColumnName="2x" />
-                <ScalarProperty Name="CRÉDITO_À_VISTA__" ColumnName="CRÉDITO À VISTA %" />
-                <ScalarProperty Name="DÉBITO" ColumnName="DÉBITO" />
-                <ScalarProperty Name="PLANO" ColumnName="PLANO" />
-                <ScalarProperty Name="E_MAIL" ColumnName="E-MAIL" />
-                <ScalarProperty Name="ENDEREÇO" ColumnName="ENDEREÇO" />
-                <ScalarProperty Name="Bairro" ColumnName="Bairro" />
-                <ScalarProperty Name="Municipio" ColumnName="Municipio" />
-                <ScalarProperty Name="Estado" ColumnName="Estado" />
-                <ScalarProperty Name="Cep" ColumnName="Cep" />
-                <ScalarProperty Name="TELEFONE" ColumnName="TELEFONE" />
-                <ScalarProperty Name="Nome_Fantasia" ColumnName="Nome Fantasia" />
-                <ScalarProperty Name="Razão_Social" ColumnName="Razão Social" />
-                <ScalarProperty Name="CNPJ_CPF" ColumnName="CNPJ/CPF" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -17349,6 +16696,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="Bank">
             <EntityTypeMapping TypeName="SplitDataModel.Bank">
               <MappingFragment StoreEntitySet="Bank">
+                <ScalarProperty Name="Ispbcode" ColumnName="Ispbcode" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="BankId" ColumnName="BankId" />
               </MappingFragment>
@@ -18083,6 +17431,14 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="ClientMerchantPartner">
             <EntityTypeMapping TypeName="SplitDataModel.ClientMerchantPartner">
               <MappingFragment StoreEntitySet="ClientMerchantPartner">
+                <ScalarProperty Name="ZipCode" ColumnName="ZipCode" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="Number" ColumnName="Number" />
+                <ScalarProperty Name="Neighborhood" ColumnName="Neighborhood" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="AddrLine2" ColumnName="AddrLine2" />
+                <ScalarProperty Name="AddrLine1" ColumnName="AddrLine1" />
                 <ScalarProperty Name="Percentage" ColumnName="Percentage" />
                 <ScalarProperty Name="Active" ColumnName="Active" />
                 <ScalarProperty Name="FinishDate" ColumnName="FinishDate" />
@@ -18162,6 +17518,21 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="ClientMerchants">
             <EntityTypeMapping TypeName="SplitDataModel.ClientMerchants">
               <MappingFragment StoreEntitySet="ClientMerchants">
+                <ScalarProperty Name="TEF" ColumnName="TEF" />
+                <ScalarProperty Name="POS" ColumnName="POS" />
+                <ScalarProperty Name="Link" ColumnName="Link" />
+                <ScalarProperty Name="EcommerceGateway" ColumnName="EcommerceGateway" />
+                <ScalarProperty Name="RateAntecipation" ColumnName="RateAntecipation" />
+                <ScalarProperty Name="EventualAntecipation" ColumnName="EventualAntecipation" />
+                <ScalarProperty Name="CercStatus" ColumnName="CercStatus" />
+                <ScalarProperty Name="CercUpdatedAt" ColumnName="CercUpdatedAt" />
+                <ScalarProperty Name="CercRegisteredAt" ColumnName="CercRegisteredAt" />
+                <ScalarProperty Name="DisableClearSale" ColumnName="DisableClearSale" />
+                <ScalarProperty Name="CercBankAccountBlocked" ColumnName="CercBankAccountBlocked" />
+                <ScalarProperty Name="SendedToCerc" ColumnName="SendedToCerc" />
+                <ScalarProperty Name="ShowPaymentLink" ColumnName="ShowPaymentLink" />
+                <ScalarProperty Name="OnlyShowSale" ColumnName="OnlyShowSale" />
+                <ScalarProperty Name="IdWallConsult" ColumnName="IdWallConsult" />
                 <ScalarProperty Name="DefaultMinimumTariffAmount" ColumnName="DefaultMinimumTariffAmount" />
                 <ScalarProperty Name="ShowLogistica" ColumnName="ShowLogistica" />
                 <ScalarProperty Name="ShowBoleto" ColumnName="ShowBoleto" />
@@ -18891,6 +18262,9 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="Installations">
             <EntityTypeMapping TypeName="SplitDataModel.Installations">
               <MappingFragment StoreEntitySet="Installations">
+                <ScalarProperty Name="GeneratedLabel" ColumnName="GeneratedLabel" />
+                <ScalarProperty Name="TrackNumber" ColumnName="TrackNumber" />
+                <ScalarProperty Name="TrackUri" ColumnName="TrackUri" />
                 <ScalarProperty Name="MobileSimCardId" ColumnName="MobileSimCardId" />
                 <ScalarProperty Name="TerminalId" ColumnName="TerminalId" />
                 <ScalarProperty Name="ExpectedDate" ColumnName="ExpectedDate" />
@@ -19112,6 +18486,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="MdrNegotiation">
             <EntityTypeMapping TypeName="SplitDataModel.MdrNegotiation">
               <MappingFragment StoreEntitySet="MdrNegotiation">
+                <ScalarProperty Name="MdrRepresentativeId" ColumnName="MdrRepresentativeId" />
                 <ScalarProperty Name="AntecipationFlatRate" ColumnName="AntecipationFlatRate" />
                 <ScalarProperty Name="AdmFlatRate" ColumnName="AdmFlatRate" />
                 <ScalarProperty Name="AdmDiscount" ColumnName="AdmDiscount" />
@@ -19245,6 +18620,8 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="MerchantBankAccount">
             <EntityTypeMapping TypeName="SplitDataModel.MerchantBankAccount">
               <MappingFragment StoreEntitySet="MerchantBankAccount">
+                <ScalarProperty Name="IsCercAccount" ColumnName="IsCercAccount" />
+                <ScalarProperty Name="IsWallet" ColumnName="IsWallet" />
                 <ScalarProperty Name="EndDate" ColumnName="EndDate" />
                 <ScalarProperty Name="StartDate" ColumnName="StartDate" />
                 <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
@@ -19265,6 +18642,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="MerchantCaptureMethod">
             <EntityTypeMapping TypeName="SplitDataModel.MerchantCaptureMethod">
               <MappingFragment StoreEntitySet="MerchantCaptureMethod">
+                <ScalarProperty Name="ShopIdString" ColumnName="ShopIdString" />
                 <ScalarProperty Name="MinimumTariffAmount" ColumnName="MinimumTariffAmount" />
                 <ScalarProperty Name="ShopId" ColumnName="ShopId" />
                 <ScalarProperty Name="DaysForAntecipation" ColumnName="DaysForAntecipation" />
@@ -19315,6 +18693,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="MerchantDocument">
             <EntityTypeMapping TypeName="SplitDataModel.MerchantDocument">
               <MappingFragment StoreEntitySet="MerchantDocument">
+                <ScalarProperty Name="DocumentUrl" ColumnName="DocumentUrl" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="TypeDocument" ColumnName="TypeDocument" />
                 <ScalarProperty Name="Document" ColumnName="Document" />
@@ -19633,50 +19012,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Plan1_t_">
-            <EntityTypeMapping TypeName="SplitDataModel.Plan1_t_">
-              <MappingFragment StoreEntitySet="Plan1_t$">
-                <ScalarProperty Name="Ids" ColumnName="Ids" />
-                <ScalarProperty Name="F8" ColumnName="F8" />
-                <ScalarProperty Name="F7" ColumnName="F7" />
-                <ScalarProperty Name="F6" ColumnName="F6" />
-                <ScalarProperty Name="ID_CLIENTE" ColumnName="ID CLIENTE" />
-                <ScalarProperty Name="MARCA" ColumnName="MARCA" />
-                <ScalarProperty Name="ID_" ColumnName="ID " />
-                <ScalarProperty Name="SERIAL" ColumnName="SERIAL" />
-                <ScalarProperty Name="MODELO" ColumnName="MODELO" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Plan1termin_">
-            <EntityTypeMapping TypeName="SplitDataModel.Plan1termin_">
-              <MappingFragment StoreEntitySet="Plan1termin$">
-                <ScalarProperty Name="IdVe" ColumnName="IdVe" />
-                <ScalarProperty Name="ID_CLIENTE" ColumnName="ID CLIENTE" />
-                <ScalarProperty Name="MARCA" ColumnName="MARCA" />
-                <ScalarProperty Name="ID_" ColumnName="ID " />
-                <ScalarProperty Name="SERIAL" ColumnName="SERIAL" />
-                <ScalarProperty Name="MODELO" ColumnName="MODELO" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="PlanConta_">
-            <EntityTypeMapping TypeName="SplitDataModel.PlanConta_">
-              <MappingFragment StoreEntitySet="PlanConta$">
-                <ScalarProperty Name="IdVe" ColumnName="IdVe" />
-                <ScalarProperty Name="Dig_1" ColumnName="Dig#1" />
-                <ScalarProperty Name="conta_poupança_" ColumnName="conta poupança " />
-                <ScalarProperty Name="dig_" ColumnName="dig#" />
-                <ScalarProperty Name="Conta_corrente" ColumnName="Conta corrente" />
-                <ScalarProperty Name="OP" ColumnName="OP" />
-                <ScalarProperty Name="F5" ColumnName="F5" />
-                <ScalarProperty Name="Ag_" ColumnName="Ag#" />
-                <ScalarProperty Name="Nº_banco" ColumnName="Nº banco" />
-                <ScalarProperty Name="Banco" ColumnName="Banco" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="PlataformType">
             <EntityTypeMapping TypeName="SplitDataModel.PlataformType">
               <MappingFragment StoreEntitySet="PlataformType">
@@ -19684,29 +19019,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
                 <ScalarProperty Name="Active" ColumnName="Active" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="PlataformTypeId" ColumnName="PlataformTypeId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="precos_importacao">
-            <EntityTypeMapping TypeName="SplitDataModel.precos_importacao">
-              <MappingFragment StoreEntitySet="precos_importacao">
-                <ScalarProperty Name="taxa_final_7a12" ColumnName="taxa_final_7a12" />
-                <ScalarProperty Name="taxa_crdito_7a12" ColumnName="taxa_crdito_7a12" />
-                <ScalarProperty Name="taxa_final_2a6" ColumnName="taxa_final_2a6" />
-                <ScalarProperty Name="taxa_credito_2a6" ColumnName="taxa_credito_2a6" />
-                <ScalarProperty Name="taxa_final_credito" ColumnName="taxa_final_credito" />
-                <ScalarProperty Name="taxa_credito_avista" ColumnName="taxa_credito_avista" />
-                <ScalarProperty Name="taxa_final_debito" ColumnName="taxa_final_debito" />
-                <ScalarProperty Name="taxa_debito" ColumnName="taxa_debito" />
-                <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
-                <ScalarProperty Name="taxa_antecipacao_pontual" ColumnName="taxa_antecipacao_pontual" />
-                <ScalarProperty Name="taxa_antecipacao_automatica" ColumnName="taxa_antecipacao_automatica" />
-                <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
-                <ScalarProperty Name="TaxId" ColumnName="TaxId" />
-                <ScalarProperty Name="City" ColumnName="City" />
-                <ScalarProperty Name="AddrLine2" ColumnName="AddrLine2" />
-                <ScalarProperty Name="AddrLine1" ColumnName="AddrLine1" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -19837,6 +19149,13 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="Sale">
             <EntityTypeMapping TypeName="SplitDataModel.Sale">
               <MappingFragment StoreEntitySet="Sale">
+                <ScalarProperty Name="TradeGroupAntecipatedComission" ColumnName="TradeGroupAntecipatedComission" />
+                <ScalarProperty Name="EnviadoParaUrl" ColumnName="EnviadoParaUrl" />
+                <ScalarProperty Name="TradeGroupGenerated" ColumnName="TradeGroupGenerated" />
+                <ScalarProperty Name="TradeGroupAmountComission" ColumnName="TradeGroupAmountComission" />
+                <ScalarProperty Name="TradeRepresentativeGroupId" ColumnName="TradeRepresentativeGroupId" />
+                <ScalarProperty Name="TradeRepresentativeGroupAmount" ColumnName="TradeRepresentativeGroupAmount" />
+                <ScalarProperty Name="ClientMerchantLinkId" ColumnName="ClientMerchantLinkId" />
                 <ScalarProperty Name="TradeRepresentativeId" ColumnName="TradeRepresentativeId" />
                 <ScalarProperty Name="AcquirerMerchantCodeId" ColumnName="AcquirerMerchantCodeId" />
                 <ScalarProperty Name="GatewayTransactionId" ColumnName="GatewayTransactionId" />
@@ -19966,6 +19285,13 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="SaleInstallment">
             <EntityTypeMapping TypeName="SplitDataModel.SaleInstallment">
               <MappingFragment StoreEntitySet="SaleInstallment">
+                <!--<ScalarProperty Name="CommissionId" ColumnName="CommissionId" />-->
+                <ScalarProperty Name="TradeGroupAmountComission" ColumnName="TradeGroupAmountComission" />
+                <ScalarProperty Name="TradeGrpoupPaymentDate" ColumnName="TradeGrpoupPaymentDate" />
+                <ScalarProperty Name="TradeGroupAntecipatedAmount" ColumnName="TradeGroupAntecipatedAmount" />
+                <ScalarProperty Name="TradeGrpoupPrevisionPaymentDate" ColumnName="TradeGrpoupPrevisionPaymentDate" />
+                <ScalarProperty Name="TradeGroupStatusId" ColumnName="TradeGroupStatusId" />
+                <ScalarProperty Name="TradeGroupAmount" ColumnName="TradeGroupAmount" />
                 <ScalarProperty Name="AcquirerAntecipatedAmount" ColumnName="AcquirerAntecipatedAmount" />
                 <ScalarProperty Name="AcquirerPrevisionDate" ColumnName="AcquirerPrevisionDate" />
                 <ScalarProperty Name="nsu" ColumnName="nsu" />
@@ -20018,6 +19344,7 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="SaleStatusHistorical">
             <EntityTypeMapping TypeName="SplitDataModel.SaleStatusHistorical">
               <MappingFragment StoreEntitySet="SaleStatusHistorical">
+                <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="InstallmentId" ColumnName="InstallmentId" />
                 <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
                 <ScalarProperty Name="SaleStatusId" ColumnName="SaleStatusId" />
@@ -20079,51 +19406,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
                 <ScalarProperty Name="CommandKey" ColumnName="CommandKey" />
                 <ScalarProperty Name="Command" ColumnName="Command" />
                 <ScalarProperty Name="ScheduleCommandId" ColumnName="ScheduleCommandId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="sp_ecs_ex">
-            <EntityTypeMapping TypeName="SplitDataModel.sp_ecs_ex">
-              <MappingFragment StoreEntitySet="sp_ecs_ex">
-                <ScalarProperty Name="BANCO" ColumnName="BANCO" />
-                <ScalarProperty Name="TIPO" ColumnName="TIPO" />
-                <ScalarProperty Name="CONTA" ColumnName="CONTA" />
-                <ScalarProperty Name="AGÊNCIA" ColumnName="AGÊNCIA" />
-                <ScalarProperty Name="SN_TERMINAL" ColumnName="SN TERMINAL" />
-                <ScalarProperty Name="E_MAIL" ColumnName="E-MAIL" />
-                <ScalarProperty Name="ENDEREÇO" ColumnName="ENDEREÇO" />
-                <ScalarProperty Name="TELEFONE" ColumnName="TELEFONE" />
-                <ScalarProperty Name="NOME_FANTASIA" ColumnName="NOME FANTASIA" />
-                <ScalarProperty Name="RAZÃO_SOCIAL" ColumnName="RAZÃO SOCIAL" />
-                <ScalarProperty Name="CNPJ_CPF" ColumnName="CNPJ/CPF" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="sp_lista_ecs">
-            <EntityTypeMapping TypeName="SplitDataModel.sp_lista_ecs">
-              <MappingFragment StoreEntitySet="sp_lista_ecs">
-                <ScalarProperty Name="Conta" ColumnName="Conta" />
-                <ScalarProperty Name="Agência" ColumnName="Agência" />
-                <ScalarProperty Name="Nome_Banco" ColumnName="Nome Banco" />
-                <ScalarProperty Name="Código_Banco" ColumnName="Código Banco" />
-                <ScalarProperty Name="Crédito_7x_a_12x" ColumnName="Crédito 7x a 12x" />
-                <ScalarProperty Name="Crédito_2x_a_6x" ColumnName="Crédito 2x a 6x" />
-                <ScalarProperty Name="Crédito_à_vista" ColumnName="Crédito à vista" />
-                <ScalarProperty Name="Débito" ColumnName="Débito" />
-                <ScalarProperty Name="Situação" ColumnName="Situação" />
-                <ScalarProperty Name="Segmento" ColumnName="Segmento" />
-                <ScalarProperty Name="Representante" ColumnName="Representante" />
-                <ScalarProperty Name="CPF_CNPJ" ColumnName="CPF/CNPJ" />
-                <ScalarProperty Name="Nome_Razão_Social" ColumnName="Nome/Razão Social" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Square">
-            <EntityTypeMapping TypeName="SplitDataModel.Square">
-              <MappingFragment StoreEntitySet="Square">
-                <ScalarProperty Name="Active" ColumnName="Active" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="SquareId" ColumnName="SquareId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -20311,6 +19593,9 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="TradeRepresentative">
             <EntityTypeMapping TypeName="SplitDataModel.TradeRepresentative">
               <MappingFragment StoreEntitySet="TradeRepresentative">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CellPhone" ColumnName="CellPhone" />
+                <ScalarProperty Name="IsAdmin" ColumnName="IsAdmin" />
                 <ScalarProperty Name="AllowedColumns" ColumnName="AllowedColumns" />
                 <ScalarProperty Name="SaltPassword" ColumnName="SaltPassword" />
                 <ScalarProperty Name="Password" ColumnName="Password" />
@@ -20350,6 +19635,15 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
           <EntitySetMapping Name="TradeRepresentativeGroup">
             <EntityTypeMapping TypeName="SplitDataModel.TradeRepresentativeGroup">
               <MappingFragment StoreEntitySet="TradeRepresentativeGroup">
+                <ScalarProperty Name="HasWalletAccount" ColumnName="HasWalletAccount" />
+                <ScalarProperty Name="LogoUri" ColumnName="LogoUri" />
+                <ScalarProperty Name="PaymentWalletId" ColumnName="PaymentWalletId" />
+                <ScalarProperty Name="PayOnSale" ColumnName="PayOnSale" />
+                <ScalarProperty Name="TaxId" ColumnName="TaxId" />
+                <ScalarProperty Name="LegalName" ColumnName="LegalName" />
+                <ScalarProperty Name="LiquidationActive" ColumnName="LiquidationActive" />
+                <ScalarProperty Name="ComissionActive" ColumnName="ComissionActive" />
+                <ScalarProperty Name="HasMdr" ColumnName="HasMdr" />
                 <ScalarProperty Name="ID_Usuario" ColumnName="ID_Usuario" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="TradeRepresentativeGroupId" ColumnName="TradeRepresentativeGroupId" />
@@ -20521,30 +19815,6 @@ warning 6013: The table/view 'backoffice.dbo.transca_26' does not have a primary
                 <ScalarProperty Name="NOME" ColumnName="NOME" />
                 <ScalarProperty Name="RAZAO_SOCIAL" ColumnName="RAZAO_SOCIAL" />
                 <ScalarProperty Name="TIPO_EC" ColumnName="TIPO_EC" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Planilha1_">
-            <EntityTypeMapping TypeName="SplitDataModel.Planilha1_">
-              <MappingFragment StoreEntitySet="Planilha1$">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="taxa_final_7a12" ColumnName="taxa_final_7a12" />
-                <ScalarProperty Name="taxa_crdito_7a12" ColumnName="taxa_crdito_7a12" />
-                <ScalarProperty Name="taxa_final_2a6" ColumnName="taxa_final_2a6" />
-                <ScalarProperty Name="taxa_credito_2a6" ColumnName="taxa_credito_2a6" />
-                <ScalarProperty Name="taxa_final_credito" ColumnName="taxa_final_credito" />
-                <ScalarProperty Name="taxa_credito_avista" ColumnName="taxa_credito_avista" />
-                <ScalarProperty Name="taxa_final_debito" ColumnName="taxa_final_debito" />
-                <ScalarProperty Name="taxa_debito" ColumnName="taxa_debito" />
-                <ScalarProperty Name="CaptureMethodId" ColumnName="CaptureMethodId" />
-                <ScalarProperty Name="taxa_antecipacao_pontual" ColumnName="taxa_antecipacao_pontual" />
-                <ScalarProperty Name="taxa_antecipacao_automatica" ColumnName="taxa_antecipacao_automatica" />
-                <ScalarProperty Name="ClientMerchantId" ColumnName="ClientMerchantId" />
-                <ScalarProperty Name="TaxId" ColumnName="TaxId" />
-                <ScalarProperty Name="City" ColumnName="City" />
-                <ScalarProperty Name="AddrLine2" ColumnName="AddrLine2" />
-                <ScalarProperty Name="AddrLine1" ColumnName="AddrLine1" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

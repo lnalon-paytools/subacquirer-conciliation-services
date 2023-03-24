@@ -23,6 +23,7 @@ namespace SplitData
             this.SaleStatusHistorical = new HashSet<SaleStatusHistorical>();
             this.SaleWithoutEC = new HashSet<SaleWithoutEC>();
             this.SaleWithoutECInstallment = new HashSet<SaleWithoutECInstallment>();
+            this.SaleInstallment1 = new HashSet<SaleInstallment>();
         }
     
         public int SaleStatusId { get; set; }
@@ -42,5 +43,7 @@ namespace SplitData
         public virtual ICollection<SaleWithoutEC> SaleWithoutEC { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SaleWithoutECInstallment> SaleWithoutECInstallment { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SaleInstallment> SaleInstallment1 { get; set; }
     }
 }

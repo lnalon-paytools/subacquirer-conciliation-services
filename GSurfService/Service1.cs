@@ -151,7 +151,7 @@ namespace GSurfService
                     _importerService.WriteHistory(_importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
 
 
-                    Console.WriteLine($"GsurfService - Aguarde à próxima execução");
+                    Console.WriteLine($"GsurfService - Aguarde à próxima execução {DateTime.Now.AddMilliseconds(1000 * 60 * 5)}");
                     GC.Collect();
                     System.Threading.Thread.Sleep(1000 * 60 * 5);
                     GC.Collect();

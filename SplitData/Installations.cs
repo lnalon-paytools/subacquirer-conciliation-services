@@ -22,6 +22,9 @@ namespace SplitData
         public Nullable<System.DateTime> ExpectedDate { get; set; }
         public int TerminalId { get; set; }
         public Nullable<int> MobileSimCardId { get; set; }
+        public string TrackUri { get; set; }
+        public string TrackNumber { get; set; }
+        public Nullable<bool> GeneratedLabel { get; set; }
     
         public virtual ClientMerchants ClientMerchants { get; set; }
         public virtual MerchantCaptureMethod MerchantCaptureMethod { get; set; }

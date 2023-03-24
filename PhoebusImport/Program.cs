@@ -61,7 +61,7 @@ namespace PhoebusImport
 
                         bool reprocess = false;
                         var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
-                         lastRunDate = lastRunDate.Value.AddHours(-2);
+                        lastRunDate = lastRunDate.Value.AddHours(-2);
                         var listDate = new List<DateTime>();
 
                         if (!reprocess)
@@ -104,7 +104,7 @@ namespace PhoebusImport
                                 Console.WriteLine(message);
 
                                 var finalDate = EndOfDay(date);
-                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date), finalDate, GatewayId, message, false, false);
+                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date), finalDate, GatewayId, message, true, false);
 
                             }
 
@@ -120,7 +120,7 @@ namespace PhoebusImport
 
                         ImporterService.WriteRunDate(Importer.ImporterId, runDate);
                         ImporterService.WriteHistory(Importer.ImporterId, 0, runDate, DateTime.UtcNow, 0);
-                        Console.WriteLine($"Proxima execução as: {DateTime.Now.AddMilliseconds(1000*60*5)}");
+                        Console.WriteLine($"Proxima execução as: {DateTime.Now.AddMilliseconds(1000 * 60 * 5)}");
                         GC.Collect();
 
                         System.Threading.Thread.Sleep(1000 * 60 * 5);
@@ -185,6 +185,7 @@ namespace PhoebusImport
             RunDate = runDate;
             GatewayId = gatewayId;
             _message = message;
+            _retroative = retroative;
             _retroativeMinutes = retroativeMinutes;
 
 
@@ -235,8 +236,8 @@ namespace PhoebusImport
 
             if (!_retroativeMinutes)
             {
-            //    PendingTransactions(Token, CompanyId, LastDate);
-             //   CalculateWaiting(CompanyId);
+                //    PendingTransactions(Token, CompanyId, LastDate);
+                //   CalculateWaiting(CompanyId);
             }
 
             Console.WriteLine($"RUN:{CompanyId} -{elements}");
@@ -330,7 +331,9 @@ namespace PhoebusImport
             var sales = result;
 
             var allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
-            var dbSaleTransaction = db.Sale.Include(x => x.SaleInstallment).Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            var dbSaleTransaction = db.Sale.Include(x => x.SaleInstallment)
+                        .Include("SaleInstallment.SaleStatusHistorical")
+                .Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
             var dbSaleInstallment = dbSaleTransaction.SelectMany(x => x.SaleInstallment);
 
             var statusResponse = db.AcquirerHostResponse.AsNoTracking().ToList();
@@ -511,7 +514,7 @@ namespace PhoebusImport
 
                             }
                         },
-                        GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true);
+                        GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true, "PhoebusService" + (_retroative? " reprocessar":  "" ) );
 
                         if (sale != null)
                         {
@@ -564,7 +567,7 @@ namespace PhoebusImport
                         StatusReason = item.ResponseCode,
                         TerminalNsu = item.Nsu,
                         Tid = "",
-                        
+
                         Terminal = new TerminalLogical()
                         {
                             LogicalNumber = item.TefTerminal,
@@ -576,7 +579,7 @@ namespace PhoebusImport
                             AcquirerName = acquirerDb.Acquirer.Name
                         }
                     },
-                      GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true);
+                      GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true, "PhoebusService" + (_retroative ? " reprocessar" : ""));
 
 
                 }
@@ -616,8 +619,10 @@ namespace PhoebusImport
 
             db = new SplitData.SplitDataEntities();
             allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
-            dbSaleTransaction = db.Sale.Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
-            dbSaleInstallment = db.SaleInstallment.Where(t => (t.Sale.TransactionDate.Value.Year == date.Date.Year && t.Sale.TransactionDate.Value.Month == date.Date.Month && t.Sale.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            dbSaleTransaction = db.Sale.Include(x=>x.SaleInstallment)
+                    .Include("SaleInstallment.SaleStatusHistorical")
+                .Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            dbSaleInstallment = dbSaleTransaction.SelectMany(x => x.SaleInstallment).ToList();
 
             count = 1;
             totalCOunt = phoebusSalesCancelation.Count;
@@ -651,6 +656,17 @@ namespace PhoebusImport
                             parcel.SaleStatusId = 4;
 
                             updateSaleInstallment.Add(parcel);
+                            if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId))
+                            {
+                                var historial = new SplitData.SaleStatusHistorical
+                                {
+                                    SaleInstallment = parcel,
+                                    SaleStatusId = parcel.SaleStatusId.Value,
+                                    UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                    Description = $"Alterado por PhoebusService" + (_retroative ? " reprocessar" : "")
+                                };
+                                saleTrans.SaleStatusHistorical.Add(historial);
+                            }
                         }
 
                         #endregion
@@ -763,8 +779,8 @@ namespace PhoebusImport
             var afiliationGateway = baseDb.AfiliationGateway.FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
 
             var AllGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day) && t.PaymentGatewayId == GatewayId).ToList();
-            var dbSaleTransaction = db.Sale.Include(x=>x.SaleInstallment).Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
-            var dbSaleInstallment = dbSaleTransaction.SelectMany(x=>x.SaleInstallment);
+            var dbSaleTransaction = db.Sale.Include(x => x.SaleInstallment).Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
+            var dbSaleInstallment = dbSaleTransaction.SelectMany(x => x.SaleInstallment);
 
             var header = $"Bearer {token}";
 
@@ -821,7 +837,7 @@ namespace PhoebusImport
                                 if (parcel.SaleStatusId == 4 || parcel.SaleStatusId == 5 || parcel.SaleStatusId == 9)
                                     continue;
 
-                                    parcel.SaleStatusId = GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode));
+                                parcel.SaleStatusId = GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode));
 
                                 updateSaleInstallment.Add(parcel);
                             }

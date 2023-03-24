@@ -16,8 +16,10 @@ using Z.EntityFramework.Plus;
 
 namespace SplitCommon.Services
 {
+
     public class SaleService
     {
+       
         public void SaveAcquirerSale(List<SaleAcquirer> saleAcquirerList)
         {
             var db = new SplitData.SplitDataEntities();
@@ -56,7 +58,7 @@ namespace SplitCommon.Services
             return saleAcquirer;
         }
 
-        public Sale CreateSale(SaleModel model, int status, SplitData.SplitDataEntities db, bool findWithSerial, bool findWithLoginal)
+        public Sale CreateSale(SaleModel model, int status, SplitData.SplitDataEntities db, bool findWithSerial, bool findWithLoginal, string from)
         {
             //var db = new SplitData.SplitDataEntities();
 
@@ -148,6 +150,14 @@ namespace SplitCommon.Services
             sale.CaptureMethodTerminalsId = terminal.CaptureMethodTerminalsId;
             sale.ClientMerchantId = affiliation.ClientMerchantId;
             sale.CaptureMethodId = affiliation.CaptureMethodId;
+
+            var trade = db.TradeRepresentativeClients.AsNoTracking()
+                .Where(x => x.ClientMerchantId == sale.ClientMerchantId && x.FinishDate == null)
+                .FirstOrDefault();
+
+            if (trade != null)
+                sale.TradeRepresentativeId = trade.TradeRepresentativeId;
+
 
             #endregion
 
@@ -252,8 +262,18 @@ namespace SplitCommon.Services
                     saleInstalment.AcquirerAmount = model.InstallmentAcquirerAmount;
                 }
 
-                sale.SaleInstallment.Add(saleInstalment);
+              
 
+                sale.SaleInstallment.Add(saleInstalment);
+                var historial = new SaleStatusHistorical
+                {
+                    SaleInstallment = saleInstalment,
+                    SaleStatusId = saleInstalment.SaleStatusId.Value,
+                    UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                    Description = $"Alterado por {from}"
+                };
+
+                sale.SaleStatusHistorical.Add(historial);
                 vAmount++;
             }
 

@@ -20,6 +20,7 @@ namespace SplitData
         public byte[] Document { get; set; }
         public string TypeDocument { get; set; }
         public string Description { get; set; }
+        public string DocumentUrl { get; set; }
     
         public virtual ClientMerchants ClientMerchants { get; set; }
     }

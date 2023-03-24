@@ -18,6 +18,7 @@ namespace SplitData
         public TradeRepresentative()
         {
             this.TradeRepresentativeClients = new HashSet<TradeRepresentativeClients>();
+            this.Sale = new HashSet<Sale>();
         }
     
         public int TradeRepresentativeId { get; set; }
@@ -42,9 +43,14 @@ namespace SplitData
         public string Password { get; set; }
         public string SaltPassword { get; set; }
         public string AllowedColumns { get; set; }
+        public Nullable<bool> IsAdmin { get; set; }
+        public string CellPhone { get; set; }
+        public string Description { get; set; }
     
         public virtual TradeRepresentativeGroup TradeRepresentativeGroup { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TradeRepresentativeClients> TradeRepresentativeClients { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Sale> Sale { get; set; }
     }
 }

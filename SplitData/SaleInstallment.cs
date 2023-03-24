@@ -41,6 +41,13 @@ namespace SplitData
         public string nsu { get; set; }
         public Nullable<System.DateTime> AcquirerPrevisionDate { get; set; }
         public Nullable<decimal> AcquirerAntecipatedAmount { get; set; }
+        public decimal TradeGroupAmount { get; set; }
+        public Nullable<int> TradeGroupStatusId { get; set; }
+        public Nullable<System.DateTime> TradeGrpoupPrevisionPaymentDate { get; set; }
+        public decimal TradeGroupAntecipatedAmount { get; set; }
+        public Nullable<System.DateTime> TradeGrpoupPaymentDate { get; set; }
+        public decimal TradeGroupAmountComission { get; set; }
+        //public Nullable<System.Guid> CommissionId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MerchantBalanceItem> MerchantBalanceItem { get; set; }
@@ -54,5 +61,6 @@ namespace SplitData
         public virtual ICollection<TransactionsConciliationLog> TransactionsConciliationLog { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AntecipationRequest> AntecipationRequest { get; set; }
+        public virtual SaleStatus SaleStatus1 { get; set; }
     }
 }

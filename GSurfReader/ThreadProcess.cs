@@ -11,6 +11,7 @@ using ServiceStack.OrmLite;
 using SplitData;
 using SplitCommon.Models;
 using System.Data.Entity;
+using SplitCommon.Services;
 //using SplitData;
 
 namespace GSurfReader
@@ -97,7 +98,10 @@ namespace GSurfReader
                     var saletypes = baseDb.SaleType.AsNoTracking().ToList();
 
                     var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
-                    var salesSdbList = db.Sale.Include(x => x.SaleInstallment).Where(t => t.TransactionDate.Value.Year == LastDate.Year && t.TransactionDate.Value.Month == LastDate.Month && t.TransactionDate.Value.Day == LastDate.Day).ToList();
+                    var salesSdbList = db.Sale
+                        .Include(x => x.SaleInstallment)
+                        .Include("SaleInstallment.SaleStatusHistorical")
+                        .Where(t => t.TransactionDate.Value.Year == LastDate.Year && t.TransactionDate.Value.Month == LastDate.Month && t.TransactionDate.Value.Day == LastDate.Day).ToList();
                     var dbSaleInstallment = salesSdbList.SelectMany(x => x.SaleInstallment).ToList();
 
                     var brands = db.Brand.AsNoTracking().ToList();
@@ -185,7 +189,7 @@ namespace GSurfReader
 
 
                             if (brandDb == null)
-                                brandDb = brands.FirstOrDefault(b => b.BrandId== 2027);
+                                brandDb = brands.FirstOrDefault(b => b.BrandId == 2027);
 
                             if (brandDb == null)
                                 continue;
@@ -393,7 +397,7 @@ namespace GSurfReader
                                         AquirerLogical = troncoFir,
 
                                     },
-                                    GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(isPix ? 2 : afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
+                                    GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(isPix ? 2 : afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical, "GsurfService" + (_retroative ? " Reprocessar" : ""));
 
                                     if (sale != null)
                                     {
@@ -465,7 +469,7 @@ namespace GSurfReader
                                         AquirerLogical = troncoFir,
 
                                     },
-                                    GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(isPix ? 2 : afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical);
+                                    GetStatusByGatewayCode(Convert.ToInt32(statusGateway.PaymentGatewayCode), Convert.ToInt32(isPix ? 2 : afiliationGateway.DefaultCode)), db, afiliationGateway.FindWithSerial, afiliationGateway.FindWithLogical, "GsurfService" + (_retroative ? " Reprocessar" : ""));
 
                                     if (sale != null)
                                     {
@@ -523,6 +527,18 @@ namespace GSurfReader
                                                                     parcel.SaleStatusId = salstatus;
 
                                                                     updateSaleInstallment.Add(parcel);
+
+                                                                    if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId))
+                                                                    {
+                                                                        var historial = new SplitData.SaleStatusHistorical
+                                                                        {
+                                                                            SaleInstallment = parcel,
+                                                                            SaleStatusId = parcel.SaleStatusId.Value,
+                                                                            UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                                                            Description = $"Alterado por GsurfService"  + (_retroative ? " Reprocessar"  :"")
+                                                                        };
+                                                                        saleTrans.SaleStatusHistorical.Add(historial);
+                                                                    }
                                                                 }
                                                             }
 

@@ -19,11 +19,9 @@ namespace SplitData
             : base("name=SplitDataEntities")
         {
         }
-
         public SplitDataEntities(string connectionString) : base(connectionString)
         {
         }
-
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             throw new UnintentionalCodeFirstException();
@@ -36,7 +34,6 @@ namespace SplitData
         public virtual DbSet<AcquirerCodeTaxes> AcquirerCodeTaxes { get; set; }
         public virtual DbSet<AcquirerHostResponse> AcquirerHostResponse { get; set; }
         public virtual DbSet<AcquirerMerchantCode> AcquirerMerchantCode { get; set; }
-        public virtual DbSet<aeeeecs> aeeeecs { get; set; }
         public virtual DbSet<AntecipationRequest> AntecipationRequest { get; set; }
         public virtual DbSet<AntecipationRequestStatus> AntecipationRequestStatus { get; set; }
         public virtual DbSet<Apps> Apps { get; set; }
@@ -193,11 +190,7 @@ namespace SplitData
         public virtual DbSet<PaymentLog> PaymentLog { get; set; }
         public virtual DbSet<PaymentOperation> PaymentOperation { get; set; }
         public virtual DbSet<PhoneRegister> PhoneRegister { get; set; }
-        public virtual DbSet<Plan1_t_> Plan1_t_ { get; set; }
-        public virtual DbSet<Plan1termin_> Plan1termin_ { get; set; }
-        public virtual DbSet<PlanConta_> PlanConta_ { get; set; }
         public virtual DbSet<PlataformType> PlataformType { get; set; }
-        public virtual DbSet<precos_importacao> precos_importacao { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<ProductList> ProductList { get; set; }
         public virtual DbSet<Rental> Rental { get; set; }
@@ -222,9 +215,6 @@ namespace SplitData
         public virtual DbSet<SaleWithoutEC> SaleWithoutEC { get; set; }
         public virtual DbSet<SaleWithoutECInstallment> SaleWithoutECInstallment { get; set; }
         public virtual DbSet<ScheduleCommand> ScheduleCommand { get; set; }
-        public virtual DbSet<sp_ecs_ex> sp_ecs_ex { get; set; }
-        public virtual DbSet<sp_lista_ecs> sp_lista_ecs { get; set; }
-        public virtual DbSet<Square> Square { get; set; }
         public virtual DbSet<Stock> Stock { get; set; }
         public virtual DbSet<StoneTransactions> StoneTransactions { get; set; }
         public virtual DbSet<SubAcquirersAccount> SubAcquirersAccount { get; set; }
@@ -250,7 +240,6 @@ namespace SplitData
         public virtual DbSet<boleto_certo_> boleto_certo_ { get; set; }
         public virtual DbSet<CaptureMethodTerminals_bkp> CaptureMethodTerminals_bkp { get; set; }
         public virtual DbSet<Plan1_> Plan1_ { get; set; }
-        public virtual DbSet<Planilha1_> Planilha1_ { get; set; }
         public virtual DbSet<presage_tran> presage_tran { get; set; }
         public virtual DbSet<Sale_bk> Sale_bk { get; set; }
         public virtual DbSet<sale_teste> sale_teste { get; set; }

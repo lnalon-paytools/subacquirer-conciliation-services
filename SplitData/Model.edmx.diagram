@@ -12,7 +12,6 @@
         <EntityTypeShape EntityType="SplitDataModel.AcquirerCodeTaxes" Width="1.5" PointX="30.75" PointY="135.25" />
         <EntityTypeShape EntityType="SplitDataModel.AcquirerHostResponse" Width="1.5" PointX="23.25" PointY="151.625" />
         <EntityTypeShape EntityType="SplitDataModel.AcquirerMerchantCode" Width="1.5" PointX="25.5" PointY="116.75" />
-        <EntityTypeShape EntityType="SplitDataModel.aeeeecs" Width="1.5" PointX="7.75" PointY="6.75" />
         <EntityTypeShape EntityType="SplitDataModel.AntecipationRequest" Width="1.5" PointX="14.25" PointY="142.875" />
         <EntityTypeShape EntityType="SplitDataModel.AntecipationRequestStatus" Width="1.5" PointX="12" PointY="160" />
         <EntityTypeShape EntityType="SplitDataModel.Apps" Width="1.5" PointX="17.25" PointY="160.5" />
@@ -169,11 +168,7 @@
         <EntityTypeShape EntityType="SplitDataModel.PaymentLog" Width="1.5" PointX="15.75" PointY="9.75" />
         <EntityTypeShape EntityType="SplitDataModel.PaymentOperation" Width="1.5" PointX="11.25" PointY="164" />
         <EntityTypeShape EntityType="SplitDataModel.PhoneRegister" Width="1.5" PointX="6.75" PointY="94.875" />
-        <EntityTypeShape EntityType="SplitDataModel.Plan1_t_" Width="1.5" PointX="11.75" PointY="15.75" />
-        <EntityTypeShape EntityType="SplitDataModel.Plan1termin_" Width="1.5" PointX="15.75" PointY="13.75" />
-        <EntityTypeShape EntityType="SplitDataModel.PlanConta_" Width="1.5" PointX="13.75" PointY="16.75" />
         <EntityTypeShape EntityType="SplitDataModel.PlataformType" Width="1.5" PointX="6" PointY="159.25" />
-        <EntityTypeShape EntityType="SplitDataModel.precos_importacao" Width="1.5" PointX="15.75" PointY="16.75" />
         <EntityTypeShape EntityType="SplitDataModel.Product" Width="1.5" PointX="28.5" PointY="157.625" />
         <EntityTypeShape EntityType="SplitDataModel.ProductList" Width="1.5" PointX="16.75" PointY="0.75" />
         <EntityTypeShape EntityType="SplitDataModel.Rental" Width="1.5" PointX="11.25" PointY="154.75" />
@@ -198,9 +193,6 @@
         <EntityTypeShape EntityType="SplitDataModel.SaleWithoutEC" Width="1.5" PointX="32.75" PointY="143.875" />
         <EntityTypeShape EntityType="SplitDataModel.SaleWithoutECInstallment" Width="1.5" PointX="36" PointY="140.5" />
         <EntityTypeShape EntityType="SplitDataModel.ScheduleCommand" Width="1.5" PointX="17.75" PointY="12.75" />
-        <EntityTypeShape EntityType="SplitDataModel.sp_ecs_ex" Width="1.5" PointX="17.75" PointY="15.75" />
-        <EntityTypeShape EntityType="SplitDataModel.sp_lista_ecs" Width="1.5" PointX="8.75" PointY="18.75" />
-        <EntityTypeShape EntityType="SplitDataModel.Square" Width="1.5" PointX="18.75" PointY="0.75" />
         <EntityTypeShape EntityType="SplitDataModel.Stock" Width="1.5" PointX="15" PointY="159.75" />
         <EntityTypeShape EntityType="SplitDataModel.StoneTransactions" Width="1.5" PointX="19.75" PointY="3.75" />
         <EntityTypeShape EntityType="SplitDataModel.SubAcquirersAccount" Width="1.5" PointX="12" PointY="110.5" />
@@ -226,7 +218,6 @@
         <EntityTypeShape EntityType="SplitDataModel.boleto_certo_" Width="1.5" PointX="19.75" PointY="17.75" />
         <EntityTypeShape EntityType="SplitDataModel.CaptureMethodTerminals_bkp" Width="1.5" PointX="4.75" PointY="20.75" />
         <EntityTypeShape EntityType="SplitDataModel.Plan1_" Width="1.5" PointX="12.75" PointY="20.75" />
-        <EntityTypeShape EntityType="SplitDataModel.Planilha1_" Width="1.5" PointX="21.75" PointY="0.75" />
         <EntityTypeShape EntityType="SplitDataModel.presage_tran" Width="1.5" PointX="21.75" PointY="6.75" />
         <EntityTypeShape EntityType="SplitDataModel.Sale_bk" Width="1.5" PointX="21.75" PointY="9.75" />
         <EntityTypeShape EntityType="SplitDataModel.sale_teste" Width="1.5" PointX="17.75" PointY="21.75" />
@@ -504,6 +495,10 @@
         <AssociationConnector Association="SplitDataModel.FK_TradeRepresentativeClients_TradeRepresentative" />
         <AssociationConnector Association="SplitDataModel.FK_TransactionProfileBrand_TransactionProfile" />
         <AssociationConnector Association="SplitDataModel.AntecipationRequest_SaleInstallment" />
+        <AssociationConnector Association="SplitDataModel.FK_AcquirerMerchantCode_PaymentGateway" />
+        <AssociationConnector Association="SplitDataModel.FK__Sale__TradeRepre__5D999309" />
+        <AssociationConnector Association="SplitDataModel.FK_Sale_TradeRepresentativeGroup" />
+        <AssociationConnector Association="SplitDataModel.FK_SaleInstallment_SaleStatus1" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

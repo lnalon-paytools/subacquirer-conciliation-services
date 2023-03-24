@@ -46,6 +46,7 @@ namespace SplitData
         public int DaysForAntecipation { get; set; }
         public Nullable<int> ShopId { get; set; }
         public Nullable<decimal> MinimumTariffAmount { get; set; }
+        public string ShopIdString { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AppsCaptureType> AppsCaptureType { get; set; }

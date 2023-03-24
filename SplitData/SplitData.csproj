@@ -68,9 +68,6 @@
     <Compile Include="AcquirerMerchantCode.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="aeeeecs.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="AntecipationRequest.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -564,25 +561,10 @@
     <Compile Include="PhoneRegister.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="Plan1termin_.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="Plan1_.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="Plan1_t_.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PlanConta_.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Planilha1_.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="PlataformType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="precos_importacao.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="presage_tran.cs">
@@ -668,15 +650,6 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="ScheduleCommand.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="sp_ecs_ex.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="sp_lista_ecs.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Square.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Stock.cs">

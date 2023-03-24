@@ -20,6 +20,7 @@ namespace SplitData
             this.GatewayStatus = new HashSet<GatewayStatus>();
             this.PaymentGatewayTransaction = new HashSet<PaymentGatewayTransaction>();
             this.Sale = new HashSet<Sale>();
+            this.AcquirerMerchantCode = new HashSet<AcquirerMerchantCode>();
         }
     
         public int PaymentGatewayId { get; set; }
@@ -32,5 +33,7 @@ namespace SplitData
         public virtual ICollection<PaymentGatewayTransaction> PaymentGatewayTransaction { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Sale> Sale { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AcquirerMerchantCode> AcquirerMerchantCode { get; set; }
     }
 }

@@ -150,6 +150,21 @@ namespace SplitData
         public Nullable<bool> ShowBoleto { get; set; }
         public Nullable<bool> ShowLogistica { get; set; }
         public Nullable<decimal> DefaultMinimumTariffAmount { get; set; }
+        public string IdWallConsult { get; set; }
+        public Nullable<bool> OnlyShowSale { get; set; }
+        public Nullable<bool> ShowPaymentLink { get; set; }
+        public Nullable<bool> SendedToCerc { get; set; }
+        public Nullable<bool> CercBankAccountBlocked { get; set; }
+        public Nullable<bool> DisableClearSale { get; set; }
+        public Nullable<System.DateTime> CercRegisteredAt { get; set; }
+        public Nullable<System.DateTime> CercUpdatedAt { get; set; }
+        public string CercStatus { get; set; }
+        public Nullable<bool> EventualAntecipation { get; set; }
+        public Nullable<decimal> RateAntecipation { get; set; }
+        public bool EcommerceGateway { get; set; }
+        public bool Link { get; set; }
+        public bool POS { get; set; }
+        public bool TEF { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AntecipationRequest> AntecipationRequest { get; set; }

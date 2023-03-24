@@ -18,13 +18,25 @@ namespace SplitData
         public TradeRepresentativeGroup()
         {
             this.TradeRepresentative = new HashSet<TradeRepresentative>();
+            this.Sale = new HashSet<Sale>();
         }
     
         public int TradeRepresentativeGroupId { get; set; }
         public string Name { get; set; }
         public Nullable<int> ID_Usuario { get; set; }
+        public bool HasMdr { get; set; }
+        public bool ComissionActive { get; set; }
+        public bool LiquidationActive { get; set; }
+        public string LegalName { get; set; }
+        public string TaxId { get; set; }
+        public bool PayOnSale { get; set; }
+        public string PaymentWalletId { get; set; }
+        public string LogoUri { get; set; }
+        public bool HasWalletAccount { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TradeRepresentative> TradeRepresentative { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Sale> Sale { get; set; }
     }
 }

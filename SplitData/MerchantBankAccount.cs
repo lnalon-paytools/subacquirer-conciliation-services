@@ -35,6 +35,8 @@ namespace SplitData
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> StartDate { get; set; }
         public Nullable<System.DateTime> EndDate { get; set; }
+        public Nullable<bool> IsWallet { get; set; }
+        public Nullable<bool> IsCercAccount { get; set; }
     
         public virtual Bank Bank { get; set; }
         public virtual ClientMerchants ClientMerchants { get; set; }

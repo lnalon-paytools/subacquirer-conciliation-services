@@ -19,6 +19,7 @@ namespace SplitData
         public int SaleStatusId { get; set; }
         public Nullable<System.DateTime> UpdateTime { get; set; }
         public Nullable<int> InstallmentId { get; set; }
+        public string Description { get; set; }
     
         public virtual Sale Sale { get; set; }
         public virtual SaleInstallment SaleInstallment { get; set; }

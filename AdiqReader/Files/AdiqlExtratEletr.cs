@@ -458,7 +458,7 @@ namespace AdiqReader.Files
                             });
                         }
 
-                        var saleGenerated = saleService.CreateSale(saleModel, 2, companyDb, false, true);
+                        var saleGenerated = saleService.CreateSale(saleModel, 2, companyDb, false, true,"ADIQ");
 
                         if (saleGenerated != null)
                         {
@@ -663,7 +663,7 @@ namespace AdiqReader.Files
                             });
                         }
 
-                        var saleGenerated = saleService.CreateSale(saleModel, 2, companyDb, false, true);
+                        var saleGenerated = saleService.CreateSale(saleModel, 2, companyDb, false, true,"ADIQ");
 
                         if (saleGenerated != null)
                         {

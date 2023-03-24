@@ -26,11 +26,13 @@ namespace SplitData
         public string Logical { get; set; }
         public string MccCode { get; set; }
         public Nullable<int> AcquirersId { get; set; }
+        public Nullable<int> PaymentGatewayId { get; set; }
     
         public virtual Acquirer Acquirer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PaymentGatewayTransaction> PaymentGatewayTransaction { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Sale> Sale { get; set; }
+        public virtual PaymentGateway PaymentGateway { get; set; }
     }
 }

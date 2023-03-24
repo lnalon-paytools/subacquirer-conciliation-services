@@ -34,6 +34,7 @@ namespace SplitData
         public Nullable<decimal> AdmDiscount { get; set; }
         public Nullable<decimal> AdmFlatRate { get; set; }
         public Nullable<decimal> AntecipationFlatRate { get; set; }
+        public Nullable<int> MdrRepresentativeId { get; set; }
     
         public virtual Brand Brand { get; set; }
         public virtual Mdr Mdr { get; set; }
