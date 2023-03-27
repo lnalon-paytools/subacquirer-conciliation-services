@@ -219,7 +219,7 @@ namespace BaseReader.Edi
         /// </summary>
         /// <param name="line"></param>
         /// <returns></returns>
-        protected virtual void DecodeLine(string line)
+        protected virtual void DecodeLine(string line, string fileName)
         {
             var type = GetInterntifierType(line);
 
@@ -231,7 +231,7 @@ namespace BaseReader.Edi
             }
 
             var instance = (RecordEdi)Activator.CreateInstance(lineType);
-
+            instance.NameFile = fileName;
             instance.DecodificarLinha(line);
             ;
             Lines.Add(instance);
@@ -258,7 +258,7 @@ namespace BaseReader.Edi
              {
                  lock (Lines)
                  {
-                     this.DecodeLine(line);
+                     this.DecodeLine(line,"");
                  }
 
                  Console.WriteLine(lineNumber);
@@ -297,7 +297,7 @@ namespace BaseReader.Edi
                 lock (Lines)
                 {
                     Console.WriteLine(lineNumber);
-                  this.DecodeLine(line);
+                  this.DecodeLine(line, $"{fileName}");
                 }
             });
 

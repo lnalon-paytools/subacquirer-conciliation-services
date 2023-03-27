@@ -51,7 +51,7 @@ namespace RedeImport
                 {
                     var reader = new StreamReader(new MemoryStream(item.Bytes), Encoding.UTF8);
 
-                    var fileDecoded = globalEdi.DecodeFileNew(typeFile, "", reader);
+                    var fileDecoded = globalEdi.DecodeFileNew(typeFile, item.InfoFile.Name, reader);
 
                     if (fileDecoded != null)
                     {

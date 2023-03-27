@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Data.Entity;
+using SplitCommon.Services;
 
 namespace RedeReader.Files
 {
@@ -66,11 +67,15 @@ namespace RedeReader.Files
 
                 Console.WriteLine($"Vendas crédito à vista - Carregando vendas da base");
 
-                var sales = dbn.Sale.AsNoTracking().Include(x => x.SaleInstallment).Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
+                var sales = dbn.Sale.AsNoTracking()
+                    .Include(x => x.SaleInstallment)
+                       .Include("SaleInstallment.SaleStatusHistorical")
+                       .Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
                 var salesinst = sales.SelectMany(x => x.SaleInstallment).ToList();
 
                 var saveInst = new List<SplitData.SaleInstallment>();
                 var saveSale = new List<SplitData.Sale>();
+                var saveSaleStatus = new List<SplitData.SaleStatusHistorical>();
 
                 foreach (var item in CVNsuRotativo008)
                 {
@@ -98,7 +103,21 @@ namespace RedeReader.Files
                                 dbparcel.AcquirerPrevisionDate =
                                     Convert.ToDateTime(dataPrevisao.Model.data_credito_ddmmaaaa);
                                 if (dbparcel.SaleStatusId == 1 || dbparcel.SaleStatusId == 2 || dbparcel.SaleStatusId == 20)
+                                {
                                     dbparcel.SaleStatusId = 2;
+                                    if (!dbparcel.SaleStatusHistorical.Any(x => x.SaleStatusId == dbparcel.SaleStatusId) && !saveSaleStatus.Any(x=>x.InstallmentId==dbparcel.InstallmentId && x.SaleStatusId==dbparcel.SaleStatusId))
+                                    {
+                                        var historial = new SplitData.SaleStatusHistorical
+                                        {
+                                            SaleInstallment = dbparcel,
+                                            Sale=sale,
+                                            SaleStatusId = dbparcel.SaleStatusId.Value,
+                                            UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                            Description = $"Alterado por RedeService, arquivo {item.NameFile}"
+                                        };
+                                        saveSaleStatus.Add(historial);
+                                    }
+                                }
 
                                 dbparcel.AcquirerAmount = item.Model.valor_liquido;
 
@@ -118,11 +137,20 @@ namespace RedeReader.Files
 
                 }
 
+
+                Console.WriteLine($"Vendas crédito à vista - Salvando vendas");
+                dbn.BulkUpdate(saveSale, o => o.AllowDuplicateKeys = true);
+
                 Console.WriteLine($"Vendas crédito à vista- Salvando parcelas");
                 dbn.BulkUpdate(saveInst, o => o.AllowDuplicateKeys = true);
 
-                Console.WriteLine($"Vendas crédito à vista - Salvando parcelas");
-                dbn.BulkUpdate(saveSale, o => o.AllowDuplicateKeys = true);
+                Console.WriteLine($"Vendas crédito à vista - Salvando status");
+                dbn.BulkInsert(saveSaleStatus, o =>
+                {
+                    o.IncludeGraph = true;
+                    o.UnsafeMode = true;
+                });
+
             }
 
             if (CVnsuParcelado012.Any())
@@ -130,10 +158,15 @@ namespace RedeReader.Files
                 var nsus = CVnsuParcelado012.Select(t => t.Model.numero_cv_nsu).ToList();
 
                 Console.WriteLine($"Vendas crédito parcelado - Carregando vendas da base");
-                var sales = dbn.Sale.AsNoTracking().Include(x => x.SaleInstallment).Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
+                var sales = dbn.Sale.AsNoTracking().Include(x => x.SaleInstallment)
+                    .Include(x => x.SaleInstallment)
+                       .Include("SaleInstallment.SaleStatusHistorical")
+                       .Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
                 var salesinst = sales.SelectMany(x => x.SaleInstallment).ToList();
                 var saveInst = new List<SplitData.SaleInstallment>();
                 var saveSale = new List<SplitData.Sale>();
+                var saveSaleStatus = new List<SplitData.SaleStatusHistorical>();
+
 
                 foreach (var item in CVnsuParcelado012)
                 {
@@ -163,6 +196,18 @@ namespace RedeReader.Files
                                 if (dbparcel.SaleStatusId == 1 || dbparcel.SaleStatusId == 2 || dbparcel.SaleStatusId == 7 || dbparcel.SaleStatusId == 4)
                                 {
                                     dbparcel.SaleStatusId = 2;
+                                    if (!dbparcel.SaleStatusHistorical.Any(x => x.SaleStatusId == dbparcel.SaleStatusId) && !saveSaleStatus.Any(x => x.InstallmentId == dbparcel.InstallmentId && x.SaleStatusId == dbparcel.SaleStatusId))
+                                    {
+                                        var historial = new SplitData.SaleStatusHistorical
+                                        {
+                                            SaleInstallment = dbparcel,
+                                            Sale = sale,
+                                            SaleStatusId = dbparcel.SaleStatusId.Value,
+                                            UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                            Description = $"Alterado por RedeService, arquivo {item.NameFile}"
+                                        };
+                                        saveSaleStatus.Add(historial);
+                                    }
                                 }
                                 dbparcel.AcquirerAmount =
                                     dbparcel.InstalmentNumber == 1
@@ -188,8 +233,15 @@ namespace RedeReader.Files
                 Console.WriteLine($"Vendas crédito parcelado - Salvando parcelas");
                 dbn.BulkUpdate(saveInst, o => o.AllowDuplicateKeys = true);
 
-                Console.WriteLine($"Vendas crédito parcelado - Salvando parcelas");
+                Console.WriteLine($"Vendas crédito parcelado - Salvando vendas");
                 dbn.BulkUpdate(saveSale, o => o.AllowDuplicateKeys = true);
+
+                Console.WriteLine($"Vendas crédito parcelado - Salvando status");
+                dbn.BulkInsert(saveSaleStatus, o =>
+                {
+                    o.IncludeGraph = true;
+                    o.UnsafeMode = true;
+                });
             }
 
 

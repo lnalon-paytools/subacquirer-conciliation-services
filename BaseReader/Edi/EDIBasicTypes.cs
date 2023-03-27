@@ -32,6 +32,8 @@ namespace BaseReader.Edi
         #region Propriedades
         public string NameField { get; set; }
 
+        public string NameFile { get; set; }
+
         /// <summary>
         /// Descrição do campo no registro EDI (meramente descritivo)
         /// </summary>
@@ -738,6 +740,8 @@ namespace BaseReader.Edi
         /// Obtém a linha decodificada a partir dos campos.
         /// </summary>
         public string RecordLine { get; set; }
+
+        public string NameFile { get; set; }
 
         /// <summary>
         /// Coleção dos campos do registro EDI

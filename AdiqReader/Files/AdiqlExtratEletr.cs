@@ -65,10 +65,13 @@ namespace AdiqReader.Files
             var totalNsu = salesNsu.Count;
             while (start < totalNsu)
             {
+
                 Console.WriteLine("Carregando listas");
                 var nsus = salesNsu.Skip(start).Take(Skip);
                 var codPedido = salesNsuCodigooPedido.Skip(start).Take(Skip);
-                sales.AddRange(companyDb.Sale.AsNoTracking().Include(x => x.SaleInstallment).Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
+                sales.AddRange(companyDb.Sale.AsNoTracking().Include(x => x.SaleInstallment)
+                       .Include("SaleInstallment.SaleStatusHistorical")
+                       .Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
                 salesgateway.AddRange(companyDb.PaymentGatewayTransaction.AsNoTracking().Where(s => nsus.Contains(s.AcquirerNsu) || codPedido.Contains(s.AcquirerNsu)).ToList());
                 salesAcquirer.AddRange(companyDb.SaleAcquirer.AsNoTracking().Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
 
@@ -94,6 +97,7 @@ namespace AdiqReader.Files
             var listSaleUpdate = new List<SplitData.Sale>();
             var listSaleInsert = new List<SplitData.Sale>();
             var listSaleInstallmentUpdate = new List<SplitData.SaleInstallment>();
+            var listSaleStatus = new List<SplitData.SaleStatusHistorical>();
 
             var saleService = new SplitCommon.Services.SaleService();
 
@@ -319,8 +323,6 @@ namespace AdiqReader.Files
                     if (sale.BrandId == 4000)
                         sale.AcquirerAmount = 0.19m;
 
-
-
                     sale.CardNumber = !string.IsNullOrEmpty(item.Model.NumeroCartao) ? item.Model.NumeroCartao.Replace("X", "*") : "";
 
                     #region Spread
@@ -366,6 +368,19 @@ namespace AdiqReader.Files
 
                             if (installment.PrevisionPaymentDate < installment.AcquirerPrevisionDate)
                                 installment.PrevisionPaymentDate = installment.AcquirerPrevisionDate;
+
+                            if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) && !listSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
+                            {
+                                var historial = new SplitData.SaleStatusHistorical
+                                {
+                                    SaleInstallment = installment,
+                                    Sale = sale,
+                                    SaleStatusId = installment.SaleStatusId.Value,
+                                    UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                    Description = $"Alterado por AdiqService, arquivo {item.NameFile}"
+                                };
+                                listSaleStatus.Add(historial);
+                            }
 
                         }
 
@@ -577,7 +592,23 @@ namespace AdiqReader.Files
                         #region Autorização
 
                         if (installment.SaleStatusId == 1 || installment.SaleStatusId == 20)
+                        {
                             installment.SaleStatusId = 2;
+
+                            if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) && !listSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
+                            {
+                                var historial = new SplitData.SaleStatusHistorical
+                                {
+                                    SaleInstallment = installment,
+                                    Sale = sale,
+                                    SaleStatusId = installment.SaleStatusId.Value,
+                                    UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                    Description = $"Alterado por AdiqService, arquivo {item.NameFile}"
+                                };
+                                listSaleStatus.Add(historial);
+                            }
+                        }
+
 
                         #endregion
 
@@ -687,8 +718,16 @@ namespace AdiqReader.Files
             Console.WriteLine("Atualizando parcelas");
             companyDb.BulkUpdate(listSaleInstallmentUpdate, o => o.AllowDuplicateKeys = true);
 
+            Console.WriteLine($" Salvando status");
+            companyDb.BulkInsert(listSaleStatus, o =>
+            {
+                o.IncludeGraph = true;
+                o.UnsafeMode = true;
+            });
+
             companyDb = new SplitData.SplitDataEntities();
 
+            companyDb.Database.CommandTimeout = 0;
             start = 0;
             Skip = 10000;
             totalNsu = salesNsu.Count;
@@ -697,7 +736,9 @@ namespace AdiqReader.Files
                 Console.WriteLine("Carregando listas");
                 var nsus = salesNsu.Skip(start).Take(Skip);
                 var codPedido = salesNsuCodigooPedido.Skip(start).Take(Skip);
-                sales.AddRange(companyDb.Sale.AsNoTracking().Include(x => x.SaleInstallment).Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
+                sales.AddRange(companyDb.Sale.AsNoTracking()
+                    .Include(x => x.SaleInstallment)
+                       .Include("SaleInstallment.SaleStatusHistorical").Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
                 salesgateway.AddRange(companyDb.PaymentGatewayTransaction.AsNoTracking().Where(s => nsus.Contains(s.AcquirerNsu) || codPedido.Contains(s.AcquirerNsu)).ToList());
                 salesAcquirer.AddRange(companyDb.SaleAcquirer.AsNoTracking().Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
 
@@ -756,7 +797,7 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "1" && c.Model.TipoProduto.SaleTypeId == 1).ToList())
             {
-                Console.WriteLine($"Venda débito: {item.Model.NsuHostTransacao}");
+                Console.WriteLine($"PAGAMENTOS débito: {item.Model.NsuHostTransacao}");
 
                 var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.NsuHostTransacao && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
                 if (sale != null)
@@ -784,6 +825,7 @@ namespace AdiqReader.Files
 
             var listSaleCancelationUpdate = new List<SplitData.Sale>();
             var listSaleCancelationInstallmentUpdate = new List<SplitData.SaleInstallment>();
+                var listCancelationSaleStatus = new List<SplitData.SaleStatusHistorical>();
             var insertBalance = new List<SplitData.MerchantBalance>();
             var updateAccount = new List<SplitData.MerchantAccount>();
 
@@ -813,7 +855,21 @@ namespace AdiqReader.Files
                     foreach (var installment in installments)
                     {
                         if (installment.SaleStatusId == 2 || installment.SaleStatusId == 16 || installment.SaleStatusId == 1)
+                        {
                             installment.SaleStatusId = 4;
+                            if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) && !listCancelationSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
+                            {
+                                var historial = new SplitData.SaleStatusHistorical
+                                {
+                                    SaleInstallment = installment,
+                                    Sale = sale,
+                                    SaleStatusId = installment.SaleStatusId.Value,
+                                    UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                    Description = $"Alterado por AdiqService, arquivo {item.NameFile}"
+                                };
+                                listCancelationSaleStatus.Add(historial);
+                            }
+                        }
                         else
                             if (installment.SaleStatusId == 5 || installment.SaleStatusId == 9)
                             allPaid.Add(installment);
@@ -822,7 +878,7 @@ namespace AdiqReader.Files
                     }
 
                     if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16 || sale.SaleStatusId == 2)
-                        sale.SaleStatusId = 4;
+                     sale.SaleStatusId = 4;
 
                     if (allPaid.Any() && !insertBalance.Any(x => x.Description.Contains(sale.AcquirerTransactionKey)))
                     {
@@ -918,10 +974,6 @@ namespace AdiqReader.Files
 
                 var codAjusteCashback = new List<string>() { "051", "053", "054" };
 
-
-
-
-
                 var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.BrandId==brand && (s.AcquirerTransactionKey == nsu ||s.AcquirerTransactionKey== codPedido));
                 if (sale != null)
                 {
@@ -932,7 +984,21 @@ namespace AdiqReader.Files
                     foreach (var installment in installments)
                     {
                         if (installment.SaleStatusId == 2 || installment.SaleStatusId == 16 || installment.SaleStatusId == 1)
+                        {
                             installment.SaleStatusId = 4;
+                            if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) && !listCancelationSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
+                            {
+                                var historial = new SplitData.SaleStatusHistorical
+                                {
+                                    SaleInstallment = installment,
+                                    Sale = sale,
+                                    SaleStatusId = installment.SaleStatusId.Value,
+                                    UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                    Description = $"Alterado por AdiqService, arquivo {item.NameFile}"
+                                };
+                                listCancelationSaleStatus.Add(historial);
+                            }
+                        }
                         else
                       if (installment.SaleStatusId == 5 || installment.SaleStatusId == 9)
                             allPaid.Add(installment);
@@ -1041,6 +1107,12 @@ namespace AdiqReader.Files
             companyDb.BulkUpdate(updateAccount, o => o.AllowDuplicateKeys = true);
             companyDb.BulkUpdate(listSaleCancelationUpdate, o => o.AllowDuplicateKeys = true);
 
+            Console.WriteLine($" Salvando status");
+            companyDb.BulkInsert(listCancelationSaleStatus, o =>
+            {
+                o.IncludeGraph = true;
+                o.UnsafeMode = true;
+            });
 
         }
     }

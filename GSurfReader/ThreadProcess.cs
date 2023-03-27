@@ -77,10 +77,10 @@ namespace GSurfReader
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var db = new SplitData.SplitDataEntities();
             var aas = db.Bank.FirstOrDefault();
-            db.Database.CommandTimeout = 0;
 
             using (var trans = db.Database.BeginTransaction())
             {
+            db.Database.CommandTimeout = 0;
 
                 try
                 {

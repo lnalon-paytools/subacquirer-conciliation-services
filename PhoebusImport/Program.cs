@@ -59,7 +59,7 @@ namespace PhoebusImport
                         var gatewayService = new GatewayService();
                         var token = gatewayService.GetTokenByGatewayId(GatewayId).FirstOrDefault();
 
-                        bool reprocess = false;
+                        bool reprocess = true;
                         var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
                         lastRunDate = lastRunDate.Value.AddHours(-2);
                         var listDate = new List<DateTime>();
@@ -319,7 +319,7 @@ namespace PhoebusImport
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var db = new SplitData.SplitDataEntities();
 
-
+            db.Database.CommandTimeout = 0;
             Console.WriteLine($"{_message} - Carregando vendas da base");
 
             var insertGateway = new List<SplitData.PaymentGatewayTransaction>();
