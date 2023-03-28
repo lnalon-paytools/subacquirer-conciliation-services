@@ -369,12 +369,13 @@ namespace AdiqReader.Files
                             if (installment.PrevisionPaymentDate < installment.AcquirerPrevisionDate)
                                 installment.PrevisionPaymentDate = installment.AcquirerPrevisionDate;
 
-                            if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) && !listSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
+                            if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) 
+                                && !listSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
                             {
                                 var historial = new SplitData.SaleStatusHistorical
                                 {
-                                    SaleInstallment = installment,
-                                    Sale = sale,
+                                    InstallmentId = installment.InstallmentId,
+                                    SaleId = installment.SaleId,
                                     SaleStatusId = installment.SaleStatusId.Value,
                                     UpdateTime = DateTime.Now.ToBrazilDateTime(),
                                     Description = $"Alterado por AdiqService, arquivo {item.NameFile}"
@@ -599,8 +600,8 @@ namespace AdiqReader.Files
                             {
                                 var historial = new SplitData.SaleStatusHistorical
                                 {
-                                    SaleInstallment = installment,
-                                    Sale = sale,
+                                    InstallmentId = installment.InstallmentId,
+                                    SaleId = installment.SaleId,
                                     SaleStatusId = installment.SaleStatusId.Value,
                                     UpdateTime = DateTime.Now.ToBrazilDateTime(),
                                     Description = $"Alterado por AdiqService, arquivo {item.NameFile}"
@@ -861,8 +862,8 @@ namespace AdiqReader.Files
                             {
                                 var historial = new SplitData.SaleStatusHistorical
                                 {
-                                    SaleInstallment = installment,
-                                    Sale = sale,
+                                    InstallmentId = installment.InstallmentId,
+                                    SaleId = installment.SaleId,
                                     SaleStatusId = installment.SaleStatusId.Value,
                                     UpdateTime = DateTime.Now.ToBrazilDateTime(),
                                     Description = $"Alterado por AdiqService, arquivo {item.NameFile}"
@@ -990,8 +991,8 @@ namespace AdiqReader.Files
                             {
                                 var historial = new SplitData.SaleStatusHistorical
                                 {
-                                    SaleInstallment = installment,
-                                    Sale = sale,
+                                    InstallmentId = installment.InstallmentId,
+                                    SaleId = installment.SaleId,
                                     SaleStatusId = installment.SaleStatusId.Value,
                                     UpdateTime = DateTime.Now.ToBrazilDateTime(),
                                     Description = $"Alterado por AdiqService, arquivo {item.NameFile}"
@@ -1115,6 +1116,13 @@ namespace AdiqReader.Files
             });
 
         }
+
+
+
+
+
+        
+
     }
 }
 

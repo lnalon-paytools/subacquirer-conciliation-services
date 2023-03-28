@@ -330,6 +330,15 @@ namespace PhoebusImport
             var saletypes = baseDb.SaleType.AsNoTracking().ToList();
             var sales = result;
 
+            var phoebusSales = sales.Where(t => t.ProductId != "004").OrderBy(a => a.PaymentDate).ToList();
+            var phoebusSalesCancelation = sales.Where(t => t.ProductId == "004").OrderBy(a => a.PaymentDate).ToList();
+            int count = 1;
+            int totalCOunt = phoebusSales.Count;
+
+            var iniDate = phoebusSales.FirstOrDefault().PaymentDate;
+
+
+
             var allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
             var dbSaleTransaction = db.Sale.Include(x => x.SaleInstallment)
                         .Include("SaleInstallment.SaleStatusHistorical")
@@ -342,24 +351,40 @@ namespace PhoebusImport
             var updateSale = new List<SplitData.Sale>();
             var updateSaleInstallment = new List<SplitData.SaleInstallment>();
             var updateGatewayTransaction = new List<SplitData.PaymentGatewayTransaction>();
+            var insertHistoryStatus = new List<SplitData.SaleStatusHistorical>();
 
-            var phoebusSales = sales.Where(t => t.ProductId != "004").OrderBy(a => a.PaymentDate).ToList();
-            var phoebusSalesCancelation = sales.Where(t => t.ProductId == "004").OrderBy(a => a.PaymentDate).ToList();
-            int count = 1;
-            int totalCOunt = phoebusSales.Count;
+
+
             //phoebusSales.Clear();
             foreach (var item in phoebusSales)
             {
                 //try
                 //{
+
+                var cstZone = TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time");
+                var cstTime1 = TimeZoneInfo.ConvertTimeFromUtc(item.PaymentDate, cstZone);
+                var cstTime = Convert.ToDateTime(cstTime1.ToString("yyyy/MM/dd, HH:mm:ss"));
+
+
+
                 var _authorizationCode = !string.IsNullOrEmpty(item.AuthorizationNumber) ? item.AuthorizationNumber : "-";
                 var gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Year == date.Date.Year && p.Date.Value.Month == date.Date.Month && p.Date.Value.Day == date.Date.Day);
                 var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Year == date.Date.Year && p.TransactionDate.Value.Month == date.Date.Month && p.TransactionDate.Value.Day == date.Date.Day);
 
                 Console.WriteLine($"{_message} - {count++}/{totalCOunt} - {item.Nsu}");
 
+                if (cstTime.Date != date.Date)
+                {
+                    gatewayExists = db.PaymentGatewayTransaction.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Year == cstTime.Date.Year && p.Date.Value.Month == cstTime.Date.Month && p.Date.Value.Day == cstTime.Date.Day);
+                    saleTransactionExists =
+                        db.Sale.Include(x => x.SaleInstallment)
+                        .Include("SaleInstallment.SaleStatusHistorical")
+                        .Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Year == cstTime.Date.Year && p.TransactionDate.Value.Month == cstTime.Date.Month && p.TransactionDate.Value.Day == cstTime.Date.Day);
 
-                if (item.AcquirerNsu == "000044549107")
+                }
+
+
+                if (item.AcquirerNsu == "001017167670")
                 {
                     var teste = "e";
                 }
@@ -421,9 +446,7 @@ namespace PhoebusImport
                     brandDb = brands.Where(b => b.BrandId == 2028).FirstOrDefault();
                 }
 
-                var cstZone = TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time");
-                var cstTime1 = TimeZoneInfo.ConvertTimeFromUtc(item.PaymentDate, cstZone);
-                var cstTime = Convert.ToDateTime(cstTime1.ToString("yyyy/MM/dd, HH:mm:ss"));
+
 
                 var payStatus = item.Status.ToString();
                 var status = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == payStatus && s.PaymentGatewayId == GatewayId);
@@ -514,7 +537,7 @@ namespace PhoebusImport
 
                             }
                         },
-                        GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true, "PhoebusService" + (_retroative? " reprocessar":  "" ) );
+                        GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true, "PhoebusService" + (_retroative ? " reprocessar" : ""));
 
                         if (sale != null)
                         {
@@ -615,11 +638,12 @@ namespace PhoebusImport
 
             Console.WriteLine($"{_message} - Inserindo na Sale");
 
+            InsertSale = InsertSale.Distinct().ToList();
             db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
 
             db = new SplitData.SplitDataEntities();
             allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
-            dbSaleTransaction = db.Sale.Include(x=>x.SaleInstallment)
+            dbSaleTransaction = db.Sale.Include(x => x.SaleInstallment)
                     .Include("SaleInstallment.SaleStatusHistorical")
                 .Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
             dbSaleInstallment = dbSaleTransaction.SelectMany(x => x.SaleInstallment).ToList();
@@ -656,16 +680,20 @@ namespace PhoebusImport
                             parcel.SaleStatusId = 4;
 
                             updateSaleInstallment.Add(parcel);
-                            if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId))
+                            if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId)
+                             && !insertHistoryStatus.Any(x => x.InstallmentId == parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
+
                             {
                                 var historial = new SplitData.SaleStatusHistorical
                                 {
-                                    SaleInstallment = parcel,
+                                    InstallmentId = parcel.InstallmentId,
+                                    SaleId = parcel.SaleId,
                                     SaleStatusId = parcel.SaleStatusId.Value,
                                     UpdateTime = DateTime.Now.ToBrazilDateTime(),
                                     Description = $"Alterado por PhoebusService" + (_retroative ? " reprocessar" : "")
                                 };
-                                saleTrans.SaleStatusHistorical.Add(historial);
+                                insertHistoryStatus.Add(historial);
+
                             }
                         }
 
@@ -685,6 +713,13 @@ namespace PhoebusImport
 
             Console.WriteLine($"{_message} - Inserindo na Gateway");
             db.BulkUpdate(updateGatewayTransaction, o => o.AllowDuplicateKeys = true);
+
+            Console.WriteLine($"{_message} - Atualizando Status");
+            db.BulkInsert(insertHistoryStatus, o =>
+            {
+                o.IncludeGraph = true;
+                o.UnsafeMode = true;
+            });
         }
 
         private void CalculateWaiting(string companyId)

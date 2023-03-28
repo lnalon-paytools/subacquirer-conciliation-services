@@ -106,8 +106,8 @@ namespace RedeReader.Files
                             {
                                 var historial = new SplitData.SaleStatusHistorical
                                 {
-                                    SaleInstallment = dbparcel,
-                                    Sale = sale,
+                                    InstallmentId = dbparcel.InstallmentId,
+                                    SaleId = dbparcel.SaleId,
                                     SaleStatusId = dbparcel.SaleStatusId.Value,
                                     UpdateTime = DateTime.Now.ToBrazilDateTime(),
                                     Description = $"Alterado por RedeService, arquivo {item.NameFile}"
