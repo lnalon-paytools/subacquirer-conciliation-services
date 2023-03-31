@@ -8,6 +8,9 @@ using BaseReader.Services;
 using PhoebusReader.Api;
 using PhoebusReader.Api.Models;
 using RestEase;
+using ServiceStack.Common;
+using ServiceStack.Text;
+using ServiceStack.WebHost.Endpoints.Support.Markdown;
 using SplitCommon.Models;
 using Exception = System.Exception;
 
@@ -59,7 +62,7 @@ namespace PhoebusImport
                         var gatewayService = new GatewayService();
                         var token = gatewayService.GetTokenByGatewayId(GatewayId).FirstOrDefault();
 
-                        bool reprocess = true;
+                        bool reprocess = false;
                         var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
                         lastRunDate = lastRunDate.Value.AddHours(-2);
                         var listDate = new List<DateTime>();
@@ -74,7 +77,12 @@ namespace PhoebusImport
                             {
                                 var finalDate = EndOfDay(date);
 
-                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date), finalDate, GatewayId, message, false, false);
+                                Console.WriteLine("Inserindoo vendas");
+                          new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message, false, false, false);
+
+                                Console.WriteLine("Inserindo Pix");
+                                message = $"PhoebusServicePix - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
+                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message, true, false, false);
                             }
                         }
                         else
@@ -104,7 +112,14 @@ namespace PhoebusImport
                                 Console.WriteLine(message);
 
                                 var finalDate = EndOfDay(date);
-                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date), finalDate, GatewayId, message, true, false);
+
+                                Console.WriteLine("Inserindoo vendas");
+                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message, false, false, false);
+
+                                Console.WriteLine("Inserindo Pix");
+                                message = $"PhoebusServicePix - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
+
+                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message + "Pix", true, false, false);
 
                             }
 
@@ -170,13 +185,14 @@ namespace PhoebusImport
         public bool Running { get; set; }
         public bool Error { get; set; }
 
+        public bool _Pix { get; set; }
         public bool _retroative { get; set; }
         public bool _retroativeMinutes { get; set; }
 
 
         public string Str = "";
 
-        public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId, string message, bool retroative = false, bool retroativeMinutes = false)
+        public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId, string message, bool pix, bool retroative = false, bool retroativeMinutes = false)
         {
             _phoebusApi = phoebusApi;
             CompanyId = companyId;
@@ -187,7 +203,7 @@ namespace PhoebusImport
             _message = message;
             _retroative = retroative;
             _retroativeMinutes = retroativeMinutes;
-
+            _Pix = pix;
 
             Thrd = new Thread(this.Run)
             {
@@ -232,15 +248,11 @@ namespace PhoebusImport
             var runDate = new DateTime(RunDate.Year, RunDate.Month, RunDate.Day, RunDate.Hour, RunDate.Minute, RunDate.Second, RunDate.Kind);
             var lastDate = new DateTime(LastDate.Year, LastDate.Month, LastDate.Day, LastDate.Hour, LastDate.Minute, LastDate.Second, LastDate.Kind);
 
-            var elements = ImportPayments(Token, CompanyId, lastDate, lastDate.TimeOfDay, runDate.TimeOfDay);
+            if (!_Pix)
+                ImportPayments(Token, CompanyId, lastDate, lastDate.TimeOfDay, runDate.TimeOfDay);
+            else
+                ImportPaymentsPix(Token, CompanyId, lastDate.Date);
 
-            if (!_retroativeMinutes)
-            {
-                //    PendingTransactions(Token, CompanyId, LastDate);
-                //   CalculateWaiting(CompanyId);
-            }
-
-            Console.WriteLine($"RUN:{CompanyId} -{elements}");
         }
 
         private int ImportPayments(string token, string companyId, DateTime date, TimeSpan initTime, TimeSpan finishTime)
@@ -279,7 +291,52 @@ namespace PhoebusImport
 
             }
             if (list.Any())
-                SaveResult(list, date, companyId);
+                SaveResult(list.OrderBy(x => x.PaymentDate).ToList(), date, companyId);
+
+            elements += result.TotalElements;
+
+            return elements;
+
+        }
+
+        private int ImportPaymentsPix(string token, string companyId, DateTime date)
+        {
+            var elements = 0;
+
+            var header = $"Bearer {token}";
+
+            Console.WriteLine($"{_message} - Carregando Vendas phoebus");
+            var result = _phoebusApi.GetPaymentsNewPix(header, date.ToString("yyyyMMddhhmmss"), PageSize, 0).Result;
+
+
+
+            var list = new List<PaymentApiModelBasicPix>();
+            list.AddRange(result.Content);
+
+            int count = 1;
+            int totalPages = result.TotalPages;
+
+            if (result.TotalPages > 1)
+            {
+                for (var i = 1; i < result.TotalPages + 1; i++)
+                {
+                    Console.WriteLine($"{_message} - {count++}/{totalPages} - Carregando vendas phoebus");
+
+                    //try
+                    //{
+                    list.AddRange(_phoebusApi.GetPaymentsNewPix(header, date.ToString("yyyyMMddhhmmss"), PageSize, i).Result.Content);
+
+                    //}
+                    //catch (Exception ex)
+                    //{
+                    //    Console.WriteLine(ex.Message);
+
+                    //}
+                }
+
+            }
+
+            SaveResultPix(list, date, companyId);
 
             elements += result.TotalElements;
 
@@ -318,6 +375,9 @@ namespace PhoebusImport
 
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
             var db = new SplitData.SplitDataEntities();
+            var aaaa = result.Where(x => x.Value == 2).ToList();
+
+            //System.IO.File.WriteAllText(@"D:\\vendas.txt", result.ToJson());
 
             db.Database.CommandTimeout = 0;
             Console.WriteLine($"{_message} - Carregando vendas da base");
@@ -340,10 +400,12 @@ namespace PhoebusImport
 
 
             var allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
-            var dbSaleTransaction = db.Sale.Include(x => x.SaleInstallment)
-                        .Include("SaleInstallment.SaleStatusHistorical")
-                .Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
-            var dbSaleInstallment = dbSaleTransaction.SelectMany(x => x.SaleInstallment);
+            var dbSaleInstallment = db.SaleInstallment
+                  .Include(x => x.Sale)
+                  .Include(x => x.SaleStatusHistorical)
+          .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == date.Date).ToList();
+
+            var dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).Distinct().ToList();
 
             var statusResponse = db.AcquirerHostResponse.AsNoTracking().ToList();
             var afiliationGateway = baseDb.AfiliationGateway.AsNoTracking().FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
@@ -384,10 +446,12 @@ namespace PhoebusImport
                 }
 
 
-                if (item.AcquirerNsu == "001017167670")
+                if (!string.IsNullOrEmpty(item.AcquirerNsu) && item.AcquirerNsu.Contains("E31872495"))
                 {
                     var teste = "e";
                 }
+                else
+                    continue;
                 #region preenchendo valores 
 
                 var productType = "";
@@ -604,6 +668,14 @@ namespace PhoebusImport
                     },
                       GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true, "PhoebusService" + (_retroative ? " reprocessar" : ""));
 
+                    if (sale != null)
+                    {
+                        InsertSale.Add(sale);
+                    }
+                    else
+                    {
+                        var teste = "";
+                    }
 
                 }
                 else
@@ -703,6 +775,353 @@ namespace PhoebusImport
                     }
                     updateGatewayTransaction.Add(transaction);
                 }
+            }
+
+            Console.WriteLine($"{_message} - Inserindo na SaleInstallment");
+            db.BulkUpdate(updateSaleInstallment, o => o.AllowDuplicateKeys = true);
+
+            Console.WriteLine($"{_message} - Inserindo na Sale");
+            db.BulkUpdate(updateSale, o => o.AllowDuplicateKeys = true);
+
+            Console.WriteLine($"{_message} - Inserindo na Gateway");
+            db.BulkUpdate(updateGatewayTransaction, o => o.AllowDuplicateKeys = true);
+
+            Console.WriteLine($"{_message} - Atualizando Status");
+            db.BulkInsert(insertHistoryStatus, o =>
+            {
+                o.IncludeGraph = true;
+                o.UnsafeMode = true;
+            });
+        }
+
+        private void SaveResultPix(List<PaymentApiModelBasicPix> result, DateTime date, string companyId)
+        {
+            var saleService = new SplitCommon.Services.SaleService();
+            var baseDb = new BaseReader.Context.new_conciliationEntities();
+            var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
+
+            //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
+            var db = new SplitData.SplitDataEntities();
+
+            db.Database.CommandTimeout = 0;
+            Console.WriteLine($"{_message} - Carregando vendas da base");
+
+            var insertGateway = new List<SplitData.PaymentGatewayTransaction>();
+            var InsertSale = new List<SplitData.Sale>();
+            var brands = db.Brand.AsNoTracking().ToList();
+            var gatewayStatus = db.GatewayStatus.ToList();
+            var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include("Acquirer").ToList();
+            var saletypes = baseDb.SaleType.AsNoTracking().ToList();
+            var sales = result;
+
+            var pixOk = sales.OrderBy(a => a.payment.processingDateTime).ToList();
+            var pixCancel = sales.Where(x => x.payment.refunds != null).OrderBy(a => a.payment.processingDateTime).ToList();
+            int count = 1;
+            int totalCOunt = pixOk.Count;
+
+            var allPaymentGateways = db.PaymentGatewayTransaction
+                .Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)
+                 && t.BrandId == 4000
+                )
+                .ToList();
+            var dbSaleInstallment = db.SaleInstallment
+                        .Include(x => x.Sale)
+                        .Include(x => x.SaleStatusHistorical)
+                .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == date.Date && t.Sale.BrandId == 4000).ToList();
+
+            var dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).Distinct().ToList();
+
+            var statusResponse = db.AcquirerHostResponse.AsNoTracking().ToList();
+            var afiliationGateway = baseDb.AfiliationGateway.AsNoTracking().FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
+
+            var updateSale = new List<SplitData.Sale>();
+            var updateSaleInstallment = new List<SplitData.SaleInstallment>();
+            var updateGatewayTransaction = new List<SplitData.PaymentGatewayTransaction>();
+            var insertHistoryStatus = new List<SplitData.SaleStatusHistorical>();
+
+
+
+            //phoebusSales.Clear();
+            foreach (var item in pixOk)
+            {
+                var cstZone = TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time");
+                var cstTime1 = TimeZoneInfo.ConvertTimeFromUtc(item.payment.processingDateTime, cstZone);
+                var cstTime = Convert.ToDateTime(cstTime1.ToString("yyyy/MM/dd, HH:mm:ss"));
+
+
+
+                var _authorizationCode = !string.IsNullOrEmpty(item.payment.endToEndId) ? item.payment.endToEndId : "-";
+                var gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.appPixId && p.Date.Value.Year == date.Date.Year && p.Date.Value.Month == date.Date.Month && p.Date.Value.Day == date.Date.Day);
+                var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.appPixId && p.TransactionDate.Value.Year == date.Date.Year && p.TransactionDate.Value.Month == date.Date.Month && p.TransactionDate.Value.Day == date.Date.Day);
+
+                Console.WriteLine($"{_message} - {count++}/{totalCOunt} - {item.appPixId}");
+
+                if (cstTime.Date != date.Date)
+                {
+                    gatewayExists = db.PaymentGatewayTransaction.Any(p => p.AcquirerNsu == item.appPixId && p.Date.Value.Year == cstTime.Date.Year && p.Date.Value.Month == cstTime.Date.Month && p.Date.Value.Day == cstTime.Date.Day);
+                    saleTransactionExists =
+                        db.Sale.Include(x => x.SaleInstallment)
+                        .Include("SaleInstallment.SaleStatusHistorical")
+                        .Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.appPixId && p.TransactionDate.Value.Year == cstTime.Date.Year && p.TransactionDate.Value.Month == cstTime.Date.Month && p.TransactionDate.Value.Day == cstTime.Date.Day);
+
+                }
+
+
+
+                #region preenchendo valores 
+
+                var brandDb = brands.FirstOrDefault(b => b.BrandId == 4000);
+
+                if (brandDb == null)
+                    continue;
+
+
+                #endregion
+
+                if (!gatewayExists && !insertGateway.Any(s => s.AcquirerNsu == item.appPixId) && !saleTransactionExists)
+                {
+                    var Amount = Convert.ToDecimal(item.payment.amount);
+                    var clientTransaction = new SplitData.PaymentGatewayTransaction()
+                    {
+                        AcquirerNsu = item.appPixId,
+                        AuthorizationNumber = item.payment.endToEndId,
+                        GatewayStatusId = 1,
+                        Nsu = item.appPixId,
+                        Parcels = 1,
+                        PaymentGatewayId = GatewayId,
+                        ResponseCode = "0",
+                        TerminalSerialNumber = item.equipment.equipmentSerialNumber,
+                        Value = Convert.ToDecimal(item.payment.amount),
+                        Terminal = item.equipment.equipmentSerialNumber,
+                        Date = cstTime,
+                        HostResponse = "00",
+                        HostResponseId = 1,
+                        InstallmentQtd = 1,
+                        BrandId = brandDb.BrandId,
+                        AcquirersId = 1015,
+                        AuthorizationCode = item.payment.endToEndId,
+                        CaptureMode = "POS",
+                        CardNumber = null,
+                        EstablishmentCode = "",
+                        InfoTransaction = $"{brandDb.Name}".ToLower(),
+                        Mid = "",
+                        Product = brandDb.Name,
+                        TaxId = ""
+                    };
+
+                    insertGateway.Add(clientTransaction);
+
+                    if (item.appPixId != null && !saleTransactionExists)
+                    {
+                        var sale = saleService.CreateSale(new SaleModel()
+                        {
+                            InstallmentQtd = 1,
+                            AcquirerAmount = 0,
+                            AcquirerAntecipatedAmount = 0,
+                            AcquirerCodeId = null,
+                            AcquirerConfirmed = false,
+                            AcquirerPayDate = null,
+                            AcquirerTransactionKey = item.appPixId,
+                            Amount = Convert.ToDecimal(item.payment.amount),
+                            AcquirersId = 1015,
+                            AuthorizationCode = !string.IsNullOrEmpty(item.payment.endToEndId) ? item.payment.endToEndId : "-",
+                            AuthorizedAmount = Convert.ToDecimal(item.payment.amount),
+                            AuthorizedDate = cstTime,
+                            BrandId = brandDb.BrandId,
+                            CaptureMode = "POS",
+                            CapturedAmount = Convert.ToDecimal(item.payment.amount),
+                            CardExpirationDate = "",
+                            GatewayStatusId = 1,
+                            CardNumber = "",
+                            TransactionDate = cstTime,
+                            CashbackAmount = 0,
+                            FinishedAt = cstTime,
+                            FirstDigits = "",
+                            HolderName = "",
+                            International = false,
+                            IsFraud = false,
+                            LastDigits = "",
+                            Mid = "",
+                            PaymentGatewayId = GatewayId,
+                            RefundDate = null,
+                            SaleOrigemId = null,
+                            SaleTypeId = 1,
+                            SaleTypeName = "pix",
+                            StartedAt = cstTime,
+                            StatusReason = "00",
+                            TerminalNsu = item.appPixId,
+                            Tid = "",
+                            Terminal = new TerminalLogical()
+                            {
+                                LogicalNumber = item.equipment.equipmentSerialNumber,
+                                SeriaNumber = item.equipment.equipmentSerialNumber,
+                                TerminalType = item.equipment.equipmentSerialNumber
+                            },
+                            Acquirer = new AcquirerModel()
+                            {
+                                AcquirerName = "REDE"
+
+                            }
+                        },
+                        GetStaysByGatewayCode("1", item.payment.refunds == null ? 2 : 4), db, true, true, "PhoebusServicePix" + (_retroative ? " reprocessar" : ""));
+
+                        if (sale != null)
+                        {
+                            InsertSale.Add(sale);
+                        }
+                        else
+                        {
+                            var teste = "";
+                        }
+                    }
+
+                }
+                else
+                if (gatewayExists && (!saleTransactionExists && !InsertSale.Any(x => x.AuthorizationCode == _authorizationCode && x.AcquirerTransactionKey == item.appPixId)))
+                {
+                    var Amount = Convert.ToDecimal(item.payment.amount);
+                    var sale = saleService.CreateSale(new SaleModel()
+                    {
+                        InstallmentQtd = 1,
+                        AcquirerAmount = 0,
+                        AcquirerAntecipatedAmount = 0,
+                        AcquirerCodeId = null,
+                        AcquirerConfirmed = false,
+                        AcquirerPayDate = null,
+                        AcquirerTransactionKey = item.appPixId,
+                        Amount = Convert.ToDecimal(item.payment.amount),
+                        AcquirersId = 1015,
+                        AuthorizationCode = !string.IsNullOrEmpty(item.payment.endToEndId) ? item.payment.endToEndId : "-",
+                        AuthorizedAmount = Convert.ToDecimal(item.payment.amount),
+                        AuthorizedDate = cstTime,
+                        BrandId = brandDb.BrandId,
+                        CaptureMode = "POS",
+                        CapturedAmount = Convert.ToDecimal(item.payment.amount),
+                        CardExpirationDate = "",
+                        GatewayStatusId = 1,
+                        CardNumber = "",
+                        TransactionDate = cstTime,
+                        CashbackAmount = 0,
+                        FinishedAt = cstTime,
+                        FirstDigits = "",
+                        HolderName = "",
+                        International = false,
+                        IsFraud = false,
+                        LastDigits = "",
+                        Mid = "",
+                        PaymentGatewayId = GatewayId,
+                        RefundDate = null,
+                        SaleOrigemId = null,
+                        SaleTypeId = 1,
+                        SaleTypeName = "pix",
+                        StartedAt = cstTime,
+                        StatusReason = "00",
+                        TerminalNsu = item.appPixId,
+                        Tid = "",
+                        Terminal = new TerminalLogical()
+                        {
+                            LogicalNumber = item.equipment.equipmentSerialNumber,
+                            SeriaNumber = item.equipment.equipmentSerialNumber,
+                            TerminalType = item.equipment.equipmentSerialNumber
+                        },
+                        Acquirer = new AcquirerModel()
+                        {
+                            AcquirerName = "REDE"
+
+                        }
+                    },
+                        GetStaysByGatewayCode("1", item.payment.refunds == null ? 2 : 4), db, true, true, "PhoebusServicePix" + (_retroative ? " reprocessar" : ""));
+
+                    if (sale != null)
+                        InsertSale.Add(sale);
+                }
+
+            }
+            Console.WriteLine($"{_message} - Inserindo na gateway");
+
+            db.BulkInsert(insertGateway);
+            count = 1;
+            totalCOunt = InsertSale.Count;
+
+            foreach (var item in InsertSale)
+            {
+                Console.WriteLine($"{_message} - {count++}/{totalCOunt} - Atribuindo Gateway a Sale");
+
+                var gatewayTransaction = insertGateway.FirstOrDefault(t => t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+
+                if (gatewayTransaction == null)
+                    gatewayTransaction = allPaymentGateways.FirstOrDefault(t => t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu); ;
+
+
+                if (gatewayTransaction != null)
+                    item.GatewayTransactionId = gatewayTransaction.GatewayTransactionId;
+            }
+
+            Console.WriteLine($"{_message} - Inserindo na Sale");
+
+            InsertSale = InsertSale.Distinct().ToList();
+            db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
+
+            db = new SplitData.SplitDataEntities();
+            allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
+
+            dbSaleInstallment = db.SaleInstallment
+                       .Include(x => x.Sale)
+                       .Include(x => x.SaleStatusHistorical)
+               .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == date.Date
+               && t.Sale.BrandId == 4000).ToList();
+
+            dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).Distinct().ToList();
+
+            count = 1;
+            totalCOunt = pixCancel.Count;
+            foreach (var item in pixCancel)
+            {
+                Console.WriteLine($"{_message} - {count++}/{totalCOunt} - Cancelando a Sales");
+
+                var transaction = allPaymentGateways.FirstOrDefault(t => t.Nsu == item.appPixId);
+                var saleTrans = dbSaleTransaction.FirstOrDefault(t => t.TerminalNsu == item.appPixId);
+
+                if (transaction != null)
+                {
+                    transaction.GatewayStatusId = 5;
+
+                    if (saleTrans != null)
+                    {
+                        saleTrans.SaleStatusId = 4;
+
+                        #region installments
+
+                        var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
+                        foreach (var parcel in installments)
+                        {
+                            parcel.SaleStatusId = 4;
+
+                            updateSaleInstallment.Add(parcel);
+                            if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId)
+                             && !insertHistoryStatus.Any(x => x.InstallmentId == parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
+
+                            {
+                                var historial = new SplitData.SaleStatusHistorical
+                                {
+                                    InstallmentId = parcel.InstallmentId,
+                                    SaleId = parcel.SaleId,
+                                    SaleStatusId = parcel.SaleStatusId.Value,
+                                    UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                    Description = $"Alterado por PhoebusServicePix" + (_retroative ? " reprocessar" : "")
+                                };
+                                insertHistoryStatus.Add(historial);
+
+                            }
+                        }
+
+                        #endregion
+
+                        updateSale.Add(saleTrans);
+                    }
+                    updateGatewayTransaction.Add(transaction);
+                }
+
             }
 
             Console.WriteLine($"{_message} - Inserindo na SaleInstallment");

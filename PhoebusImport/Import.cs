@@ -62,9 +62,11 @@ namespace PhoebusImport
 
                         foreach (var token in tokens)
                         {
-                            var process = new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, Gatewayid,"");
+                            var process = new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, Gatewayid,"",false);
+                            
 
                             threadProcess.Add(process);
+                             process = new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(lastRunDate), runDate, Gatewayid,"",true);
                         }
 
                         while (threadProcess.Any(r => r.Running))

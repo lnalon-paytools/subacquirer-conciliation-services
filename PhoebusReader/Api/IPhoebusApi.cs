@@ -16,5 +16,8 @@ namespace PhoebusReader.Api
 
         [Get("api/v1/payments")]
         Task<PhoebusApiResult<PaymentApiModelBasic>> GetPaymentsNew([Header("Authorization")] string authorization, [Query("date")] string date, [Query("init_time")] string initTime, [Query("finish_time")] string finishTime, [Query("page_size")] int pageSize, [Query("page")] int page);
+
+        [Get("v1/pix/payments")]
+        Task<PhoebusApiResult<PaymentApiModelBasicPix>> GetPaymentsNewPix([Header("Authorization")] string authorization, [Query("processingDateTime")] string date, [Query("page_size")] int pageSize, [Query("page")] int page);
     }
 }

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using DateTimeExtensions;
+using DateTimeExtensions.NaturalText;
 using DateTimeExtensions.WorkingDays;
 using Nager.Date;
 using Nager.Date.Extensions;
@@ -19,7 +20,7 @@ namespace SplitCommon.Services
 
     public class SaleService
     {
-       
+
         public void SaveAcquirerSale(List<SaleAcquirer> saleAcquirerList)
         {
             var db = new SplitData.SplitDataEntities();
@@ -63,8 +64,8 @@ namespace SplitCommon.Services
             //var db = new SplitData.SplitDataEntities();
 
             int? nullInt = null;
-            
-                var sale = new Sale
+
+            var sale = new Sale
             {
                 TerminalNsu = model.TerminalNsu,
                 StatusReason = model.StatusReason,
@@ -92,8 +93,8 @@ namespace SplitCommon.Services
                 IsFraud = model.IsFraud,
                 BrandId = model.BrandId,
                 SaleStatusId = status,
-                
-                AcquirerMerchantCodeId = model.AquirerLogical==null ? nullInt : model.AquirerLogical.AcquirerMerchantCodeId
+
+                AcquirerMerchantCodeId = model.AquirerLogical == null ? nullInt : model.AquirerLogical.AcquirerMerchantCodeId
             };
 
             if (!string.IsNullOrEmpty(model.CardNumber))
@@ -143,7 +144,7 @@ namespace SplitCommon.Services
 
             var affiliation = db.MerchantCaptureMethod.FirstOrDefault(a => a.CaptureMethodId == terminal.CaptureMethodId);
 
-            if(affiliation == null)
+            if (affiliation == null)
                 return null;
 
 
@@ -171,11 +172,14 @@ namespace SplitCommon.Services
             #endregion
 
             #region Mdr
-            var transactionProfile = db.TransactionProfile.FirstOrDefault(t => t.SaleTypeId == model.SaleTypeId 
+            var transactionProfile = db.TransactionProfile.FirstOrDefault(t => t.SaleTypeId == model.SaleTypeId
             && (model.InstallmentQtd >= t.InstalmentStart && model.InstallmentQtd <= t.InstalmentEnd));
-
+            bool isPix = false;
             if (model.SaleTypeName == "pix")
+            {
                 transactionProfile = db.TransactionProfile.FirstOrDefault(t => t.SaleTypeId == model.SaleTypeId && (t.InstalmentStart == 0 && t.InstalmentEnd == 0));
+                isPix = true;
+            }
 
             if (transactionProfile == null)
                 return null;
@@ -191,11 +195,13 @@ namespace SplitCommon.Services
 
             var merc = mdrNegotiation.MerchantCaptureMethod;
 
-            if(merc.MinimumTariffAmount.HasValue)
+            if (merc.MinimumTariffAmount.HasValue)
             {
-                if(mdrTax< merc.MinimumTariffAmount.Value)
+                if (mdrTax < merc.MinimumTariffAmount.Value)
+
                     mdrTax = merc.MinimumTariffAmount.Value;
             }
+
 
             var netAmountCalculated = Convert.ToDecimal(model.Amount - (mdrTax));
 
@@ -227,6 +233,9 @@ namespace SplitCommon.Services
             #region Installments
 
             int vAmount = 0;
+            if (isPix)
+                sale.AcquirerAmount = 0.12m;
+
             for (var i = 1; i < model.InstallmentQtd + 1; i++)
             {
                 var previsionDate = Convert.ToDateTime(sale.TransactionDate, new CultureInfo("pt-BR")).AddDays((int)mdrNegotiation.Mdr.DaysToPay * i);
@@ -240,7 +249,7 @@ namespace SplitCommon.Services
                     NetAmount = Convert.ToDecimal(netamountInstalment[vAmount]),
                     PrevisionPaymentDate = dateBusiness,
 
-                    AcquirerAmount = 0,
+                    AcquirerAmount = 0.12m,
                     InstalmentNumber = i,
                     SaleStatusId = status,
                     AuthorizationCode = model.AuthorizationCode,
@@ -262,7 +271,7 @@ namespace SplitCommon.Services
                     saleInstalment.AcquirerAmount = model.InstallmentAcquirerAmount;
                 }
 
-              
+
 
                 sale.SaleInstallment.Add(saleInstalment);
                 var historial = new SaleStatusHistorical

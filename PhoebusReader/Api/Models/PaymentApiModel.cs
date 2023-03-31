@@ -303,4 +303,95 @@ namespace PhoebusReader.Api.Models
             return dict;
         }
     }
+
+
+    public class PaymentApiModelBasicPix
+    {
+        public string txId { get; set; }
+        public string appPixId { get; set; }
+        public string shortId { get; set; }
+        public Calendar calendar { get; set; }
+        public LocationData locationData { get; set; }
+        public Amount amount { get; set; }
+        public string status { get; set; }
+        public string pspId { get; set; }
+        public string accountProviderId { get; set; }
+        public string accountId { get; set; }
+        public string key { get; set; }
+        public int revision { get; set; }
+        public string rawQrcode { get; set; }
+        public int keySelectionMode { get; set; }
+        public PayStoreId payStoreId { get; set; }
+        public Equipment equipment { get; set; }
+        public List<AdditionalInfo> additionalInfo { get; set; }
+        public DateTime lastUpdate { get; set; }
+        public Payment payment { get; set; }
+    }
+
+    public class AdditionalInfo
+    {
+        public string key { get; set; }
+        public string value { get; set; }
+    }
+
+    public class Amount
+    {
+        public string originalAmount { get; set; }
+        public object changeMode { get; set; }
+    }
+
+    public class AmountComponents
+    {
+        public Original original { get; set; }
+    }
+
+    public class Calendar
+    {
+        public DateTime createDate { get; set; }
+        public int expiresIn { get; set; }
+    }
+
+   
+    public class Equipment
+    {
+        public string equipmentModel { get; set; }
+        public string equipmentSerialNumber { get; set; }
+        public string terminalOsVersion { get; set; }
+        public string terminalSuiteVersion { get; set; }
+        public string appPixPayStoreVersion { get; set; }
+    }
+
+    public class LocationData
+    {
+        public long locationId { get; set; }
+        public string locationUri { get; set; }
+        public string chargeType { get; set; }
+        public DateTime creation { get; set; }
+    }
+
+    public class Original
+    {
+        public string amount { get; set; }
+    }
+
+    public class Payment
+    {
+        public string endToEndId { get; set; }
+        public string txId { get; set; }
+        public decimal amount { get; set; }
+        public AmountComponents amountComponents { get; set; }
+        public DateTime processingDateTime { get; set; }
+        public object refunds { get; set; }
+    }
+
+    public class PayStoreId
+    {
+        public int subacquirerId { get; set; }
+        public string merchantId { get; set; }
+        public string terminalId { get; set; }
+        public string pspName { get; set; }
+    }
+
+
+
 }
