@@ -67,11 +67,13 @@ namespace RedeReader.Files
 
                 Console.WriteLine($"Vendas crédito à vista - Carregando vendas da base");
 
-                var sales = dbn.Sale.AsNoTracking()
-                    .Include(x => x.SaleInstallment)
-                       .Include("SaleInstallment.SaleStatusHistorical")
-                       .Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
-                var salesinst = sales.SelectMany(x => x.SaleInstallment).ToList();
+                var salesinst = dbn.SaleInstallment.AsNoTracking()
+                  .Include(x => x.Sale)
+                  .Include(x => x.SaleStatusHistorical)
+                  .Where(t => nsus.Contains(t.Sale.AcquirerTransactionKey))
+                  .ToList();
+
+                var sales = salesinst.Select(x => x.Sale).Distinct().ToList();
 
                 var saveInst = new List<SplitData.SaleInstallment>();
                 var saveSale = new List<SplitData.Sale>();
@@ -160,11 +162,13 @@ namespace RedeReader.Files
                 var nsus = CVnsuParcelado012.Select(t => t.Model.numero_cv_nsu).ToList();
 
                 Console.WriteLine($"Vendas crédito parcelado - Carregando vendas da base");
-                var sales = dbn.Sale.AsNoTracking().Include(x => x.SaleInstallment)
-                    .Include(x => x.SaleInstallment)
-                       .Include("SaleInstallment.SaleStatusHistorical")
-                       .Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
-                var salesinst = sales.SelectMany(x => x.SaleInstallment).ToList();
+                var salesinst = dbn.SaleInstallment.AsNoTracking()
+                   .Include(x => x.Sale)
+                   .Include(x => x.SaleStatusHistorical)
+                   .Where(t => nsus.Contains(t.Sale.AcquirerTransactionKey))
+                   .ToList();
+                var sales = salesinst.Select(x => x.Sale).Distinct().ToList();
+
                 var saveInst = new List<SplitData.SaleInstallment>();
                 var saveSale = new List<SplitData.Sale>();
                 var saveSaleStatus = new List<SplitData.SaleStatusHistorical>();

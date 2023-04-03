@@ -11,6 +11,7 @@ using SplitData;
 using RestSharp;
 using BaseReader.Ultility;
 using BaseReader.Data.Models;
+using System.Security.Cryptography;
 
 namespace AdiqReader.Files
 {
@@ -63,29 +64,26 @@ namespace AdiqReader.Files
             var start = 0;
             var Skip = 10000;
             var totalNsu = salesNsu.Count;
+
             while (start < totalNsu)
             {
 
                 Console.WriteLine("Carregando listas");
                 var nsus = salesNsu.Skip(start).Take(Skip);
                 var codPedido = salesNsuCodigooPedido.Skip(start).Take(Skip);
-                sales.AddRange(companyDb.Sale.AsNoTracking().Include(x => x.SaleInstallment)
-                       .Include("SaleInstallment.SaleStatusHistorical")
-                       .Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
+                salesInstallments.AddRange(companyDb.SaleInstallment
+                    .AsNoTracking()
+                        .Include(x => x.Sale)
+                        .Include(x => x.SaleStatusHistorical)
+                .Where(x => nsus.Contains(x.Sale.AcquirerTransactionKey) || codPedido.Contains(x.Sale.AcquirerTransactionKey)).ToList());
                 salesgateway.AddRange(companyDb.PaymentGatewayTransaction.AsNoTracking().Where(s => nsus.Contains(s.AcquirerNsu) || codPedido.Contains(s.AcquirerNsu)).ToList());
                 salesAcquirer.AddRange(companyDb.SaleAcquirer.AsNoTracking().Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
 
                 start += Skip;
             }
 
-
-            salesInstallments = sales.SelectMany(x => x.SaleInstallment).ToList();
-            //var sales = companyDb.Sale.Include(x => x.SaleInstallment).Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
-            //var salesgateway = companyDb.PaymentGatewayTransaction.Where(s => salesNsu.Contains(s.AcquirerNsu) || salesNsuCodigooPedido.Contains(s.AcquirerNsu)).ToList();
-            //var salesAcquirer = companyDb.SaleAcquirer.Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
-
-            //var salesInstallments = sales.SelectMany(x => x.SaleInstallment).ToList();
-
+            sales = salesInstallments.Select(x => x.Sale).Distinct().ToList();
+            
             var salesNsuCancaltion = Cancelations.Select(s => s.Model.NsuHostTransacao).ToList();
             var salesNsuAjustment = Ajustments.Select(s => s.Model.NsuHostTransacaoOriginal).ToList();
             var salesAjustmentsCancelation = companyDb.Sale.Include(x => x.SaleInstallment).Where(s => salesNsuCancaltion.Contains(s.AcquirerTransactionKey) || salesNsuAjustment.Contains(s.AcquirerTransactionKey)).ToList();
@@ -248,8 +246,9 @@ namespace AdiqReader.Files
 
             #endregion
 
-            Console.WriteLine("Salvando adquirente");
-            companyDb.BulkInsert(listSaleInsert);
+                Console.WriteLine("Salvando adquirente");
+            if (listSaleInsert.Any())
+                companyDb.BulkInsert(listSaleInsert);
 
             listSaleAcquirerInsert.AddRange(salesAcquirer);
 
@@ -588,6 +587,7 @@ namespace AdiqReader.Files
                             ? item.Model.ValorLiquidoVenda
                             : item.Model.ValorLiquidoParcela;
                         installment.AcquirerAntecipatedAmount = 0;
+
                         installment.AcquirerPrevisionDate = adiqIntallment.Model.DataLancamento;
 
                         #region Autorização
@@ -656,7 +656,7 @@ namespace AdiqReader.Files
                             CardExpirationDate = "",
                             GatewayStatusId = saleGateway?.GatewayStatusId,
                             CardNumber = item.Model.NumeroCartao,
-                            TransactionDate = item.Model.DataTransacao,
+                            TransactionDate = item.Model.DataTransacao + item.Model.HorarioTransacao,
                             CashbackAmount = 0,
                             FinishedAt = item.Model.DataTransacao,
                             FirstDigits = "",
@@ -706,21 +706,26 @@ namespace AdiqReader.Files
             }
             #endregion
 
+
             Console.WriteLine("Salvando vendas");
-            companyDb.BulkInsert(listSaleInsert, o =>
+            if (listSaleInsert.Any())
+                companyDb.BulkInsert(listSaleInsert, o =>
             {
                 o.IncludeGraph = true;
                 o.UnsafeMode = true;
             });
 
             Console.WriteLine("Atualizando vendas");
-            companyDb.BulkUpdate(listSaleUpdate, o => o.AllowDuplicateKeys = true);
+            if (listSaleUpdate.Any())
+                companyDb.BulkUpdate(listSaleUpdate, o => o.AllowDuplicateKeys = true);
 
             Console.WriteLine("Atualizando parcelas");
-            companyDb.BulkUpdate(listSaleInstallmentUpdate, o => o.AllowDuplicateKeys = true);
+            if (listSaleInstallmentUpdate.Any())
+                companyDb.BulkUpdate(listSaleInstallmentUpdate, o => o.AllowDuplicateKeys = true);
 
             Console.WriteLine($" Salvando status");
-            companyDb.BulkInsert(listSaleStatus, o =>
+            if (listSaleStatus.Any())
+                companyDb.BulkInsert(listSaleStatus, o =>
             {
                 o.IncludeGraph = true;
                 o.UnsafeMode = true;
@@ -734,17 +739,23 @@ namespace AdiqReader.Files
             totalNsu = salesNsu.Count;
             while (start < totalNsu)
             {
+
                 Console.WriteLine("Carregando listas");
                 var nsus = salesNsu.Skip(start).Take(Skip);
                 var codPedido = salesNsuCodigooPedido.Skip(start).Take(Skip);
-                sales.AddRange(companyDb.Sale.AsNoTracking()
-                    .Include(x => x.SaleInstallment)
-                       .Include("SaleInstallment.SaleStatusHistorical").Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
+                salesInstallments.AddRange(companyDb.SaleInstallment
+                    .AsNoTracking()
+                        .Include(x => x.Sale)
+                        .Include(x => x.SaleStatusHistorical)
+                .Where(x => nsus.Contains(x.Sale.AcquirerTransactionKey) || codPedido.Contains(x.Sale.AcquirerTransactionKey)).ToList());
                 salesgateway.AddRange(companyDb.PaymentGatewayTransaction.AsNoTracking().Where(s => nsus.Contains(s.AcquirerNsu) || codPedido.Contains(s.AcquirerNsu)).ToList());
                 salesAcquirer.AddRange(companyDb.SaleAcquirer.AsNoTracking().Where(s => nsus.Contains(s.AcquirerTransactionKey) || codPedido.Contains(s.AcquirerTransactionKey)).ToList());
 
                 start += Skip;
             }
+
+
+            sales = salesInstallments.Select(x => x.Sale).Distinct().ToList();
 
             var listSaleInstallmenPaymenttUpdate = new List<SplitData.SaleInstallment>();
             var listSaleAcquirerUpdate = new List<SplitData.SaleAcquirer>();

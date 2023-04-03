@@ -70,10 +70,13 @@ namespace RedeReader.Files
             var nsusInt = Registro05.Select(t => Convert.ToInt32(t.Model.numero_cv).ToString()).ToList();
             Console.WriteLine($"Vendas débito - Carregando vendas da base");
 
-            var sales = dbn.Sale.AsNoTracking()
-                .Include(x => x.SaleInstallment)
-                       .Include("SaleInstallment.SaleStatusHistorical").Where(s => nsus.Contains(s.AcquirerTransactionKey)).ToList();
-            var salesinst = sales.SelectMany(x => x.SaleInstallment).ToList();
+            var salesinst = dbn.SaleInstallment.AsNoTracking()
+                    .Include(x => x.Sale)
+                    .Include(x => x.SaleStatusHistorical)
+                    .Where(t => nsus.Contains(t.Sale.AcquirerTransactionKey))
+                    .ToList();
+
+            var sales = salesinst.Select(x => x.Sale).Distinct().ToList();
 
             var saveInst = new List<SplitData.SaleInstallment>();
             var saveSale = new List<SplitData.Sale>();
@@ -82,9 +85,18 @@ namespace RedeReader.Files
             foreach (var item in Registro05)
             {
                 Console.WriteLine($"Vendas débito - NSU: {item.Model.numero_cv}");
+                var nsu = item.Model.numero_cv;
+
+                if (nsu == "000375404009")
+                {
+
+                }
+                var index = item.Model.cod_autorizacao.IndexOf(';');
+                var codAuth = item.Model.cod_autorizacao.Substring(0, index);
+
 
                 var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.numero_cv
-                && s.AuthorizationCode == item.Model.cod_autorizacao
+                && s.AuthorizationCode == codAuth
                 && (s.TransactionDate.Value.Year == item.Model.data_cv.Year && s.TransactionDate.Value.Month == item.Model.data_cv.Month && s.TransactionDate.Value.Day == item.Model.data_cv.Day));
                 if (sale != null)
                 {
@@ -140,7 +152,7 @@ namespace RedeReader.Files
             Console.WriteLine($"Vendas débito - Salvando venda");
             dbn.BulkUpdate(saveSale, o => o.AllowDuplicateKeys = true);
 
-            Console.WriteLine($"Vendas crédito parcelado - Salvando status");
+            Console.WriteLine($"Vendas débito - Salvando status");
             dbn.BulkInsert(saveSaleStatus, o =>
             {
                 o.IncludeGraph = true;

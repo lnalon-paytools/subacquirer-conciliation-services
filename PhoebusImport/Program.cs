@@ -446,12 +446,12 @@ namespace PhoebusImport
                 }
 
 
-                if (!string.IsNullOrEmpty(item.AcquirerNsu) && item.AcquirerNsu.Contains("E31872495"))
-                {
-                    var teste = "e";
-                }
-                else
-                    continue;
+                //if (!string.IsNullOrEmpty(item.AcquirerNsu) && item.AcquirerNsu.Contains("E31872495"))
+                //{
+                //    var teste = "e";
+                //}
+                //else
+                //    continue;
                 #region preenchendo valores 
 
                 var productType = "";

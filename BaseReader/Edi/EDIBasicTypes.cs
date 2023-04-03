@@ -653,7 +653,7 @@ namespace BaseReader.Edi
                                 cMinuto = this.FormatedValue.Substring(2, 2);
                                 cSegundo = this.FormatedValue.Substring(4, 2);
                             }
-                            this.NaturalValue = TimeSpan.Parse(cHora + ":" + cMinuto + ":00");
+                            this.NaturalValue = TimeSpan.Parse(cHora + ":" + cMinuto + ":"+ cSegundo);
                             break;
                         }
                     case TypeDataEdi.ediDataDDMMAAAAWithZeros:
