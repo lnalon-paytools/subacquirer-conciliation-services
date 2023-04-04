@@ -489,7 +489,7 @@ namespace AdiqReader.Files
 
             Console.WriteLine("AUTORIZAÇÃO DE CRÉDITO - " + dataBase.Name);
 
-            foreach (var item in Cvs.Where(c => c.Model.TipoLancamento == "0" && c.Model.TipoProduto.SaleTypeId == 2 && c.Model.NumeroParcela == 1).ToList())
+            foreach (var item in Cvs.Where(c => (c.Model.TipoLancamento == "0" || c.Model.TipoLancamento == "1") && c.Model.TipoProduto.SaleTypeId == 2 && c.Model.NumeroParcela == 1).ToList())
             {
                 if (item.Model.NsuHostTransacao == "000686035552" || item.Model.CodigoPedido == "000686035552"
                     || item.Model.NsuHostTransacao == "000686035552" || item.Model.CodigoPedido == "000686035552")
@@ -609,6 +609,15 @@ namespace AdiqReader.Files
                                 listSaleStatus.Add(historial);
                             }
                         }
+                        if (adiqIntallment.Model.TipoLancamento == "1" && adiqIntallment.Model.NumeroTotalParcelas == 1)
+                        {
+                            if (installment.PrevisionPaymentDate.Value.Date > adiqIntallment.Model.DataLancamento)
+                            {
+                                var totalDays = (adiqIntallment.Model.DataLancamento - adiqIntallment.Model.DataTransacao).TotalDays;
+                                if (totalDays >= 2 && totalDays < 6)
+                                    installment.PrevisionPaymentDate = adiqIntallment.Model.DataLancamento.ToBrazilDateTime();
+                            }
+                        }
 
 
                         #endregion
@@ -699,6 +708,23 @@ namespace AdiqReader.Files
 
                         if (saleGenerated != null)
                         {
+                            if (parcels.Count == 1)
+                            {
+                                var parcel = parcels.FirstOrDefault();
+                                if (parcel.Model.NumeroTotalParcelas == 1 && parcel.Model.TipoLancamento == "1")
+                                {
+                                    var parcelC = saleGenerated.SaleInstallment.FirstOrDefault();
+
+                                    if (parcelC.PrevisionPaymentDate > parcel.Model.DataLancamento)
+                                    {
+                                        var totalDays = (parcel.Model.DataLancamento - parcel.Model.DataTransacao).TotalDays;
+                                        if (totalDays >= 2 && totalDays < 6)
+                                            parcelC.PrevisionPaymentDate = parcel.Model.DataLancamento.ToBrazilDateTime();
+                                    }
+
+                                }
+
+                            }
                             listSaleInsert.Add(saleGenerated);
                         }
                     }

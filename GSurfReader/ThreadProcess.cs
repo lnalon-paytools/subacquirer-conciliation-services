@@ -101,11 +101,12 @@ namespace GSurfReader
                     var saletypes = baseDb.SaleType.AsNoTracking().ToList();
 
                     var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
-                    var salesSdbList = db.Sale
-                        .Include(x => x.SaleInstallment)
-                        .Include("SaleInstallment.SaleStatusHistorical")
-                        .Where(t => t.TransactionDate.Value.Year == LastDate.Year && t.TransactionDate.Value.Month == LastDate.Month && t.TransactionDate.Value.Day == LastDate.Day).ToList();
-                    var dbSaleInstallment = salesSdbList.SelectMany(x => x.SaleInstallment).ToList();
+                    var dbSaleInstallment  = db.SaleInstallment
+                        .Include(x => x.Sale)
+                        .Include(x => x.SaleStatusHistorical)
+                        .Where(t => DbFunctions.TruncateTime( t.Sale.TransactionDate) == LastDate.Date ).ToList();
+                    
+                    var salesSdbList  = dbSaleInstallment.Select(x => x.Sale).ToList();
 
                     var brands = db.Brand.AsNoTracking().ToList();
                     var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include(x => x.Acquirer).ToList();
@@ -130,7 +131,7 @@ namespace GSurfReader
 
 
                             if (!string.IsNullOrEmpty(item.nsuHost))
-                                if (item.nsuHost.Contains("10816745") || item.nsuHost.Contains("000590003834"))
+                                if (item.nsuHost.Contains("000629405903") || item.nsuHost.Contains("000629405903"))
                                 {
 
                                 }

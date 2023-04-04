@@ -249,7 +249,7 @@ namespace SplitCommon.Services
                     NetAmount = Convert.ToDecimal(netamountInstalment[vAmount]),
                     PrevisionPaymentDate = dateBusiness,
 
-                    AcquirerAmount = 0.12m,
+                    AcquirerAmount = sale.AcquirerAmount,
                     InstalmentNumber = i,
                     SaleStatusId = status,
                     AuthorizationCode = model.AuthorizationCode,
