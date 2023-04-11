@@ -491,8 +491,8 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => (c.Model.TipoLancamento == "0" || c.Model.TipoLancamento == "1") && c.Model.TipoProduto.SaleTypeId == 2 && c.Model.NumeroParcela == 1).ToList())
             {
-                if (item.Model.NsuHostTransacao == "000686035552" || item.Model.CodigoPedido == "000686035552"
-                    || item.Model.NsuHostTransacao == "000686035552" || item.Model.CodigoPedido == "000686035552")
+                if (item.Model.NsuHostTransacao == "0001032136239" || item.Model.CodigoPedido == "0001032136239"
+                    || item.Model.NsuHostTransacao == "0001032136239" || item.Model.CodigoPedido == "0001032136239")
                 {
                     var teste = "";
                 }

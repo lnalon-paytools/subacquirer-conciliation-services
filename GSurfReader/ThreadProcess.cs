@@ -137,6 +137,11 @@ namespace GSurfReader
                                 }
                             //else
                             //    continue;
+
+
+                            if(string.IsNullOrEmpty(item.nsuHost) || item.nsuHost == "000000000000")
+                                continue;
+
                             var time = DateTime.ParseExact(item.horaTrn, "HHmmss", CultureInfo.InvariantCulture);
                             var date = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
                             var amountSale = Convert.ToDecimal(item.valor) / 100;
