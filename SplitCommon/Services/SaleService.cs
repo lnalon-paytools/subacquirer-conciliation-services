@@ -65,6 +65,10 @@ namespace SplitCommon.Services
 
             int? nullInt = null;
 
+            if (model.Amount <= 0)
+                return null;
+
+
             var sale = new Sale
             {
                 TerminalNsu = model.TerminalNsu,
@@ -234,7 +238,11 @@ namespace SplitCommon.Services
 
             int vAmount = 0;
             if (isPix)
-                sale.AcquirerAmount = 0.12m;
+            {
+                sale.AcquirerAmount = sale.Amount -  0.12m;
+                sale.Spread = (sale.AcquirerAmount - sale.NetAmount);
+
+            }
 
             for (var i = 1; i < model.InstallmentQtd + 1; i++)
             {

@@ -326,7 +326,8 @@ namespace AdiqReader.Files
 
                     #region Spread
 
-                    sale.Spread = Convert.ToDecimal(sale.AcquirerAmount - sale.NetAmount);
+                    
+                    sale.Spread = sale.AcquirerAmount - sale.NetAmount;
 
                     #endregion
 
@@ -554,7 +555,7 @@ namespace AdiqReader.Files
 
                     #region Spread
 
-                    sale.Spread = Convert.ToDecimal(sale.AcquirerAmount - sale.NetAmount);
+                    sale.Spread = sale.AcquirerAmount - sale.NetAmount;
 
                     #endregion
 

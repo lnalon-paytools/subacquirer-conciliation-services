@@ -71,7 +71,7 @@ namespace GSurfService
                     var runDate = nowDate;
                     var lastRunDate = _importerService.GetLastRunDate(_importer.ImporterId);
 
-                    bool reprocessar = true;
+                    bool reprocessar = false;
 
                     if (lastRunDate == null)
                     {

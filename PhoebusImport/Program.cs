@@ -62,7 +62,7 @@ namespace PhoebusImport
                         var gatewayService = new GatewayService();
                         var token = gatewayService.GetTokenByGatewayId(GatewayId).FirstOrDefault();
 
-                        bool reprocess = false;
+                        bool reprocess = true;
                         var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
                         lastRunDate = lastRunDate.Value.AddHours(-2);
                         var listDate = new List<DateTime>();
@@ -116,10 +116,10 @@ namespace PhoebusImport
                                 Console.WriteLine("Inserindoo vendas");
                                 new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message, false, false, false);
 
-                                Console.WriteLine("Inserindo Pix");
-                                message = $"PhoebusServicePix - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
+                                //Console.WriteLine("Inserindo Pix");
+                                //message = $"PhoebusServicePix - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
 
-                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message + "Pix", true, false, false);
+                                //new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message + "Pix", true, false, false);
 
                             }
 
