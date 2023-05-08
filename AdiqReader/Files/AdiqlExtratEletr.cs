@@ -41,7 +41,7 @@ namespace AdiqReader.Files
 
             var dataBase = db.Company.FirstOrDefault(c => c.Code == affiliationAcquirer.CompanyId);
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=AdiqService\"";
-         //   var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
+            //   var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
             ////var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog=backoffice_140922_00;user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
             var companyDb = new SplitData.SplitDataEntities();
             companyDb.Database.CommandTimeout = 0;
@@ -51,7 +51,7 @@ namespace AdiqReader.Files
             //Cvs = Cvs.Where(s => s.Model.NsuHostTransacao == "000761085315" || s.Model.NsuHostTransacao == "000755755190" )ToList();
 
             ///var tipoLiquidacao = Cvs.GroupBy(g => new { g.Model.TipoLancamento }).Select(s => new { s.Key.TipoLancamento, total = s.Count() }).ToList();
-       
+
             var salesNsu = Cvs.Select(s => s.Model.NsuHostTransacao).ToList();
             var salesNsuCodigooPedido = Cvs.Select(s => s.Model.CodigoPedido).ToList();
 
@@ -83,7 +83,7 @@ namespace AdiqReader.Files
             }
 
             sales = salesInstallments.Select(x => x.Sale).Distinct().ToList();
-            
+
             var salesNsuCancaltion = Cancelations.Select(s => s.Model.NsuHostTransacao).ToList();
             var salesNsuAjustment = Ajustments.Select(s => s.Model.NsuHostTransacaoOriginal).ToList();
             var salesAjustmentsCancelation = companyDb.Sale.Include(x => x.SaleInstallment).Where(s => salesNsuCancaltion.Contains(s.AcquirerTransactionKey) || salesNsuAjustment.Contains(s.AcquirerTransactionKey)).ToList();
@@ -246,7 +246,7 @@ namespace AdiqReader.Files
 
             #endregion
 
-                Console.WriteLine("Salvando adquirente");
+            Console.WriteLine("Salvando adquirente");
             if (listSaleInsert.Any())
                 companyDb.BulkInsert(listSaleInsert);
 
@@ -326,7 +326,7 @@ namespace AdiqReader.Files
 
                     #region Spread
 
-                    
+
                     sale.Spread = sale.AcquirerAmount - sale.NetAmount;
 
                     #endregion
@@ -369,7 +369,7 @@ namespace AdiqReader.Files
                             if (installment.PrevisionPaymentDate < installment.AcquirerPrevisionDate)
                                 installment.PrevisionPaymentDate = installment.AcquirerPrevisionDate;
 
-                            if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) 
+                            if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId)
                                 && !listSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
                             {
                                 var historial = new SplitData.SaleStatusHistorical
@@ -474,7 +474,7 @@ namespace AdiqReader.Files
                             });
                         }
 
-                        var saleGenerated = saleService.CreateSale(saleModel, 2, companyDb, false, true,"ADIQ");
+                        var saleGenerated = saleService.CreateSale(saleModel, 2, companyDb, false, true, "ADIQ");
 
                         if (saleGenerated != null)
                         {
@@ -492,17 +492,7 @@ namespace AdiqReader.Files
 
             foreach (var item in Cvs.Where(c => (c.Model.TipoLancamento == "0" || c.Model.TipoLancamento == "1") && c.Model.TipoProduto.SaleTypeId == 2 && c.Model.NumeroParcela == 1).ToList())
             {
-                if (item.Model.NsuHostTransacao == "0001032136239" || item.Model.CodigoPedido == "0001032136239"
-                    || item.Model.NsuHostTransacao == "0001032136239" || item.Model.CodigoPedido == "0001032136239")
-                {
-                    var teste = "";
-                }
-                else
-                {
-                    //    continue;
-                }
-
-                Console.WriteLine($"Venda crédito: {item.Model.NsuHostTransacao}");
+                         Console.WriteLine($"Venda crédito: {item.Model.NsuHostTransacao}");
 
                 var parcels = Cvs.Where(p => p.Model.NsuHostTransacao == item.Model.NsuHostTransacao).ToList();
 
@@ -582,7 +572,10 @@ namespace AdiqReader.Files
                     foreach (var installment in installments)
                     {
                         var adiqIntallment =
-                            parcels.FirstOrDefault(i => i.Model.NumeroParcela == installment.InstalmentNumber || i.Model.NumeroParcela == 1);
+                            parcels.FirstOrDefault(i => i.Model.NumeroParcela == installment.InstalmentNumber);
+
+                        if (adiqIntallment == null)
+                            adiqIntallment = parcels.FirstOrDefault(i => i.Model.NumeroParcela == 1);
 
                         installment.AcquirerAmount = item.Model.NumeroTotalParcelas == 1
                             ? item.Model.ValorLiquidoVenda
@@ -616,7 +609,7 @@ namespace AdiqReader.Files
                             {
                                 var totalDays = (adiqIntallment.Model.DataLancamento - adiqIntallment.Model.DataTransacao).TotalDays;
                                 if (totalDays >= 2 && totalDays < 6)
-                                    installment.PrevisionPaymentDate = adiqIntallment.Model.DataLancamento.ToBrazilDateTime();
+                                    installment.PrevisionPaymentDate = adiqIntallment.Model.DataLancamento.GetNextWorkingDay();
                             }
                         }
 
@@ -657,7 +650,7 @@ namespace AdiqReader.Files
                             AcquirerTransactionKey = nsu,
                             Amount = item.Model.ValorBrutoVenda,
                             AcquirersId = 1012,
-                            AuthorizationCode= item.Model.CodigoAutorizacao,
+                            AuthorizationCode = item.Model.CodigoAutorizacao,
                             AuthorizedAmount = item.Model.ValorBrutoVenda,
                             AuthorizedDate = item.Model.DataTransacao + item.Model.HorarioTransacao,
                             BrandId = item.Model.CodigoBandeira.BrandId,
@@ -705,7 +698,7 @@ namespace AdiqReader.Files
                             });
                         }
 
-                        var saleGenerated = saleService.CreateSale(saleModel, 2, companyDb, false, true,"ADIQ");
+                        var saleGenerated = saleService.CreateSale(saleModel, 2, companyDb, false, true, "ADIQ");
 
                         if (saleGenerated != null)
                         {
@@ -720,7 +713,7 @@ namespace AdiqReader.Files
                                     {
                                         var totalDays = (parcel.Model.DataLancamento - parcel.Model.DataTransacao).TotalDays;
                                         if (totalDays >= 2 && totalDays < 6)
-                                            parcelC.PrevisionPaymentDate = parcel.Model.DataLancamento.ToBrazilDateTime();
+                                            parcelC.PrevisionPaymentDate = parcel.Model.DataLancamento.GetNextWorkingDay();
                                     }
 
                                 }
@@ -864,7 +857,7 @@ namespace AdiqReader.Files
 
             var listSaleCancelationUpdate = new List<SplitData.Sale>();
             var listSaleCancelationInstallmentUpdate = new List<SplitData.SaleInstallment>();
-                var listCancelationSaleStatus = new List<SplitData.SaleStatusHistorical>();
+            var listCancelationSaleStatus = new List<SplitData.SaleStatusHistorical>();
             var insertBalance = new List<SplitData.MerchantBalance>();
             var updateAccount = new List<SplitData.MerchantAccount>();
 
@@ -917,11 +910,11 @@ namespace AdiqReader.Files
                     }
 
                     if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16 || sale.SaleStatusId == 2)
-                     sale.SaleStatusId = 4;
+                        sale.SaleStatusId = 4;
 
                     if (allPaid.Any() && !insertBalance.Any(x => x.Description.Contains(sale.AcquirerTransactionKey)))
                     {
-                        var allPay = allPaid.Where(x => x.SaleStatusId == 5 ).ToList();
+                        var allPay = allPaid.Where(x => x.SaleStatusId == 5).ToList();
                         var allAnt = allPaid.Where(x => x.SaleStatusId == 9).ToList();
 
                         var sumPaid = allPay.Select(x => x.NetAmount).DefaultIfEmpty(0).Sum(x => x);
@@ -954,7 +947,7 @@ namespace AdiqReader.Files
                         if (LastBalance != null)
                             oldBa = LastBalance.BalanceAmount.Value;
 
-                        var amount = sumPaid+sumAnt;
+                        var amount = sumPaid + sumAnt;
                         var total = allPay.Count + allAnt.Count;
 
                         if (amount > 0)
@@ -1013,7 +1006,7 @@ namespace AdiqReader.Files
 
                 var codAjusteCashback = new List<string>() { "051", "053", "054" };
 
-                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.BrandId==brand && (s.AcquirerTransactionKey == nsu ||s.AcquirerTransactionKey== codPedido));
+                var sale = salesAjustmentsCancelation.FirstOrDefault(s => s.BrandId == brand && (s.AcquirerTransactionKey == nsu || s.AcquirerTransactionKey == codPedido));
                 if (sale != null)
                 {
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();
@@ -1047,8 +1040,8 @@ namespace AdiqReader.Files
 
                     if (sale.SaleStatusId == 1 || sale.SaleStatusId == 16 || sale.SaleStatusId == 2)
                         sale.SaleStatusId = 4;
-            
-                    if (allPaid.Any() && !insertBalance.Any(x=>x.Description.Contains(sale.AcquirerTransactionKey)))
+
+                    if (allPaid.Any() && !insertBalance.Any(x => x.Description.Contains(sale.AcquirerTransactionKey)))
                     {
                         if (!codAjusteCashback.Any(x => x == item.Model.CodigoAjuste))
                         {
@@ -1159,7 +1152,7 @@ namespace AdiqReader.Files
 
 
 
-        
+
 
     }
 }
