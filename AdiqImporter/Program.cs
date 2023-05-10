@@ -21,7 +21,8 @@ namespace AdiqImporter
             var ediAdiq = new AdiqEdi();
             var baseDb = new BaseReader.Context.new_conciliationEntities();
 
-            Console.WriteLine("ADIQ - IMPORT");
+                string hostName = System.Net.Dns.GetHostName();
+            Console.WriteLine($"ADIQ - IMPORT - {hostName} ");
 
             var vanAcquirer = baseDb.VanAcquirer.Include("Acquirer").Include("Van").FirstOrDefault(v => v.VanAcquirerId == 1);
 
@@ -35,7 +36,7 @@ namespace AdiqImporter
 
                 foreach (var item in listEdiConnect)
                 {
-                    if (false)
+                    if (hostName.Contains("bcpag-edi"))
                     {
                         try
                         {
@@ -127,9 +128,16 @@ public class AdiqSFtp
 
                 if (ext == ".TXT")
                 {
+                    if (File.Exists(Path.Combine(tempDirectory, fname)))
+                    {
+                        Console.WriteLine("Arquivo já existe");
+                        return Path.Combine(tempDirectory, fname); 
+                    }
                     using (Stream file1 = File.OpenWrite(Path.Combine(tempDirectory, fname)))
                     {
                         client.DownloadFile(Path.Combine(pathRemote, fname), file1);
+
+
 
                         file = Path.Combine(tempDirectory, fname);
                     }
