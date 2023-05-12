@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Data.Entity;
 using SplitCommon.Services;
+using System.Runtime.InteropServices;
 
 namespace RedeReader.Files
 {
@@ -59,6 +60,21 @@ namespace RedeReader.Files
             var companyDb = new SplitData.SplitDataEntities();
             companyDb.Database.CommandTimeout = 0;
 
+
+            //var ini = new DateTime(2023, 03, 01);
+            //var fim = new DateTime(2023, 05, 13);
+
+            //var all = dbn.CaptureMethodTerminals.Where(
+            //    x => x.CreateDate > ini && x.CreateDate < fim)
+            //    .ToList();
+
+            //var listHour = new List<int> { 21, 22, 23, 00, 1, 2, 3, 4, 5 };
+            //var alla = all.Where(x => listHour.Contains(x.CreateDate.Value.Hour)).ToList();
+
+            //var aas = string.Join(",", alla.Select(x => x.CaptureMethodTerminalsId).ToList());
+
+
+
             var listSalInsert = new List<SplitData.Sale>();
 
             if (CVNsuRotativo008.Any())
@@ -67,9 +83,10 @@ namespace RedeReader.Files
 
                 Console.WriteLine($"Vendas crédito à vista - Carregando vendas da base");
 
-                var salesinst = dbn.SaleInstallment.AsNoTracking()
+                var salesinst = dbn.SaleInstallment
                   .Include(x => x.Sale)
                   .Include(x => x.SaleStatusHistorical)
+                  .AsNoTracking()
                   .Where(t => nsus.Contains(t.Sale.AcquirerTransactionKey))
                   .ToList();
 
@@ -104,7 +121,9 @@ namespace RedeReader.Files
                             {
                                 dbparcel.AcquirerPrevisionDate =
                                     Convert.ToDateTime(dataPrevisao.Model.data_credito_ddmmaaaa);
-                                if (dbparcel.SaleStatusId == 1 || dbparcel.SaleStatusId == 2 || dbparcel.SaleStatusId == 20)
+                                var allStatus = new List<int?>() { 1, 2, 20 };
+
+                                if (allStatus.Contains(dbparcel.SaleStatusId) )
                                 {
                                     dbparcel.SaleStatusId = 2;
                                     if (!dbparcel.SaleStatusHistorical.Any(x => x.SaleStatusId == dbparcel.SaleStatusId) && !saveSaleStatus.Any(x=>x.InstallmentId==dbparcel.InstallmentId && x.SaleStatusId==dbparcel.SaleStatusId))
@@ -178,6 +197,11 @@ namespace RedeReader.Files
                 {
                     Console.WriteLine($"Vendas crédito parcelado - NSU: {item.Model.numero_cv_nsu}");
 
+                    if(item.Model.numero_cv_nsu == "000875333817")
+                    {
+
+                    }
+
                     var parcelas = ParcelasParceladoSemJuros014.Where(t => t.Model.numero_rv == item.Model.numero_rv && t.Model.numero_parcelas <= item.Model.numero_parcelas).ToList();
                     var dataPrevisao = RegistroRvParceladoSemJuros010.Where(t => t.Model.numero_rv == item.Model.numero_rv).FirstOrDefault();
 
@@ -199,7 +223,9 @@ namespace RedeReader.Files
                             if (parItem != null)
                             {
                                 dbparcel.AcquirerPrevisionDate = parc.Model.data_credito;
-                                if (dbparcel.SaleStatusId == 1 || dbparcel.SaleStatusId == 2 || dbparcel.SaleStatusId == 7 || dbparcel.SaleStatusId == 4)
+
+                                var allStatus = new List<int?>() { 1, 2,  20 };
+                                if (allStatus .Contains(dbparcel.SaleStatusId ))
                                 {
                                     dbparcel.SaleStatusId = 2;
                                     if (!dbparcel.SaleStatusHistorical.Any(x => x.SaleStatusId == dbparcel.SaleStatusId) && !saveSaleStatus.Any(x => x.InstallmentId == dbparcel.InstallmentId && x.SaleStatusId == dbparcel.SaleStatusId))
@@ -250,7 +276,6 @@ namespace RedeReader.Files
                     o.UnsafeMode = true;
                 });
             }
-
 
         }
 

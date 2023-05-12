@@ -9,6 +9,7 @@ using PhoebusReader.Api;
 using PhoebusReader.Api.Models;
 using RestEase;
 using ServiceStack.Common;
+using ServiceStack.OrmLite;
 using ServiceStack.Text;
 using ServiceStack.WebHost.Endpoints.Support.Markdown;
 using SplitCommon.Models;
@@ -62,7 +63,7 @@ namespace PhoebusImport
                         var gatewayService = new GatewayService();
                         var token = gatewayService.GetTokenByGatewayId(GatewayId).FirstOrDefault();
 
-                        bool reprocess = true;
+                        bool reprocess = false;
                         var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
                         lastRunDate = lastRunDate.Value.AddHours(-2);
                         var listDate = new List<DateTime>();
@@ -78,7 +79,7 @@ namespace PhoebusImport
                                 var finalDate = EndOfDay(date);
 
                                 Console.WriteLine("Inserindoo vendas");
-                          new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message, false, false, false);
+                                new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message, false, false, false);
 
                                 Console.WriteLine("Inserindo Pix");
                                 message = $"PhoebusServicePix - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
@@ -398,14 +399,16 @@ namespace PhoebusImport
             var iniDate = phoebusSales.FirstOrDefault().PaymentDate;
 
 
-
-            var allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
+            var yesterday = date.AddHours(-3);
+            var allPaymentGateways = db.PaymentGatewayTransaction
+                .Where(t => t.Date >= yesterday).ToList();
             var dbSaleInstallment = db.SaleInstallment
                   .Include(x => x.Sale)
                   .Include(x => x.SaleStatusHistorical)
-          .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == date.Date).ToList();
+          .Where(t => t.Sale.TransactionDate >= yesterday).ToList();
 
             var dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).Distinct().ToList();
+
 
             var statusResponse = db.AcquirerHostResponse.AsNoTracking().ToList();
             var afiliationGateway = baseDb.AfiliationGateway.AsNoTracking().FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
@@ -430,18 +433,22 @@ namespace PhoebusImport
 
 
                 var _authorizationCode = !string.IsNullOrEmpty(item.AuthorizationNumber) ? item.AuthorizationNumber : "-";
-                var gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Year == date.Date.Year && p.Date.Value.Month == date.Date.Month && p.Date.Value.Day == date.Date.Day);
-                var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Year == date.Date.Year && p.TransactionDate.Value.Month == date.Date.Month && p.TransactionDate.Value.Day == date.Date.Day);
+                var gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Date == date.Date);
+                var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Date == date.Date);
 
                 Console.WriteLine($"{_message} - {count++}/{totalCOunt} - {item.Nsu}");
 
                 if (cstTime.Date != date.Date)
                 {
-                    gatewayExists = db.PaymentGatewayTransaction.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Year == cstTime.Date.Year && p.Date.Value.Month == cstTime.Date.Month && p.Date.Value.Day == cstTime.Date.Day);
-                    saleTransactionExists =
-                        db.Sale.Include(x => x.SaleInstallment)
-                        .Include("SaleInstallment.SaleStatusHistorical")
-                        .Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Year == cstTime.Date.Year && p.TransactionDate.Value.Month == cstTime.Date.Month && p.TransactionDate.Value.Day == cstTime.Date.Day);
+                    gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Date == cstTime.Date);
+                    saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Date == cstTime.Date);
+
+                    if (cstTime < yesterday)
+                    {
+                        gatewayExists = db.PaymentGatewayTransaction.Any(p => p.AcquirerNsu == item.AcquirerNsu && DbFunctions.TruncateTime(p.Date) == cstTime.Date);
+                        saleTransactionExists = db.Sale
+                            .Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && DbFunctions.TruncateTime(p.TransactionDate) == cstTime.Date);
+                    }
 
                 }
 
@@ -714,11 +721,15 @@ namespace PhoebusImport
             db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
 
             db = new SplitData.SplitDataEntities();
-            allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
-            dbSaleTransaction = db.Sale.Include(x => x.SaleInstallment)
-                    .Include("SaleInstallment.SaleStatusHistorical")
-                .Where(t => (t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day)).ToList();
-            dbSaleInstallment = dbSaleTransaction.SelectMany(x => x.SaleInstallment).ToList();
+            allPaymentGateways = db.PaymentGatewayTransaction
+    .Where(t => DbFunctions.TruncateTime(t.Date) == date.Date).ToList();
+            dbSaleInstallment = db.SaleInstallment
+                  .Include(x => x.Sale)
+                  .Include(x => x.SaleStatusHistorical)
+          .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == date.Date).ToList();
+
+            allPaymentGateways = db.PaymentGatewayTransaction.Where(t => DbFunctions.TruncateTime(t.Date) == date.Date).ToList();
+            dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).ToList();
 
             count = 1;
             totalCOunt = phoebusSalesCancelation.Count;
@@ -818,16 +829,17 @@ namespace PhoebusImport
             var pixCancel = sales.Where(x => x.payment.refunds != null).OrderBy(a => a.payment.processingDateTime).ToList();
             int count = 1;
             int totalCOunt = pixOk.Count;
+            var yesterday = date.AddHours(-3);
 
             var allPaymentGateways = db.PaymentGatewayTransaction
-                .Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)
+                .Where(t =>t.Date >= yesterday
                  && t.BrandId == 4000
                 )
                 .ToList();
             var dbSaleInstallment = db.SaleInstallment
                         .Include(x => x.Sale)
                         .Include(x => x.SaleStatusHistorical)
-                .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == date.Date && t.Sale.BrandId == 4000).ToList();
+                .Where(t => t.Sale.TransactionDate >= yesterday && t.Sale.BrandId == 4000).ToList();
 
             var dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).Distinct().ToList();
 
@@ -851,18 +863,33 @@ namespace PhoebusImport
 
 
                 var _authorizationCode = !string.IsNullOrEmpty(item.payment.endToEndId) ? item.payment.endToEndId : "-";
-                var gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.appPixId && p.Date.Value.Year == date.Date.Year && p.Date.Value.Month == date.Date.Month && p.Date.Value.Day == date.Date.Day);
-                var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.appPixId && p.TransactionDate.Value.Year == date.Date.Year && p.TransactionDate.Value.Month == date.Date.Month && p.TransactionDate.Value.Day == date.Date.Day);
+                var gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.appPixId && p.Date.Value.Date == date.Date);
+                var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.appPixId && p.TransactionDate.Value.Date == date.Date);
 
                 Console.WriteLine($"{_message} - {count++}/{totalCOunt} - {item.appPixId}");
 
                 if (cstTime.Date != date.Date)
                 {
-                    gatewayExists = db.PaymentGatewayTransaction.Any(p => p.AcquirerNsu == item.appPixId && p.Date.Value.Year == cstTime.Date.Year && p.Date.Value.Month == cstTime.Date.Month && p.Date.Value.Day == cstTime.Date.Day);
+                    gatewayExists = db.PaymentGatewayTransaction.Any(p => p.AcquirerNsu == item.appPixId && DbFunctions.TruncateTime(p.Date) == cstTime.Date);
                     saleTransactionExists =
-                        db.Sale.Include(x => x.SaleInstallment)
-                        .Include("SaleInstallment.SaleStatusHistorical")
-                        .Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.appPixId && p.TransactionDate.Value.Year == cstTime.Date.Year && p.TransactionDate.Value.Month == cstTime.Date.Month && p.TransactionDate.Value.Day == cstTime.Date.Day);
+                        db.Sale
+                        .Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.appPixId && DbFunctions.TruncateTime(p.TransactionDate) == cstTime.Date);
+
+                }
+
+                if (cstTime.Date != date.Date)
+                {
+                     gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.appPixId && p.Date.Value.Date == cstTime.Date);
+                    saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.TransactionDate.Value.Date == cstTime.Date);
+
+                    if (cstTime < yesterday)
+                    {
+                        gatewayExists = db.PaymentGatewayTransaction.Any(p => p.AcquirerNsu == item.appPixId && DbFunctions.TruncateTime(p.Date) == cstTime.Date);
+                        saleTransactionExists =
+                            db.Sale
+                            .Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.appPixId && DbFunctions.TruncateTime(p.TransactionDate) == cstTime.Date);
+
+                    }
 
                 }
 
@@ -1063,7 +1090,7 @@ namespace PhoebusImport
             db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
 
             db = new SplitData.SplitDataEntities();
-            allPaymentGateways = db.PaymentGatewayTransaction.Where(t => (t.Date.Value.Year == date.Date.Year && t.Date.Value.Month == date.Date.Month && t.Date.Value.Day == date.Date.Day)).ToList();
+            allPaymentGateways = db.PaymentGatewayTransaction.Where(t => DbFunctions.TruncateTime(t.Date) == date.Date).ToList();
 
             dbSaleInstallment = db.SaleInstallment
                        .Include(x => x.Sale)

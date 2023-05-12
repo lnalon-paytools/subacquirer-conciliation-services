@@ -40,7 +40,7 @@ namespace GSurfReader
             _gSurfApiService = new GSurfReader.Api.GSurfApiService();
             CompanyId = companyId;
             Token = token;
-            LastDate = lastDate;
+            LastDate = lastDate.Date;
             //RunDate = runDate;
             GatewayId = gatewayId;
             _message = message;
@@ -100,7 +100,10 @@ namespace GSurfReader
                     var gatewayStatus = db.GatewayStatus.AsNoTracking().ToList();
                     var saletypes = baseDb.SaleType.AsNoTracking().ToList();
 
-                    var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
+                    var salesdbList = db.PaymentGatewayTransaction
+                        .Where(t => DbFunctions.TruncateTime( t.Date) == LastDate && t.PaymentGatewayId == GatewayId)
+                        .ToList();
+                    //var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
                     var dbSaleInstallment  = db.SaleInstallment
                         .Include(x => x.Sale)
                         .Include(x => x.SaleStatusHistorical)
@@ -602,12 +605,14 @@ namespace GSurfReader
                                 gatewayTransaction = salesdbList.FirstOrDefault(t => t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
                         }
 
+                    
                         if (gatewayTransaction == null)
                         {
                             if (item.AcquirersId == 1)
-                                gatewayTransaction = db.PaymentGatewayTransaction.FirstOrDefault(t => t.Date.Value.Year == item.TransactionDate.Value.Year && t.Date.Value.Month == item.TransactionDate.Value.Month && t.Date.Value.Day == item.TransactionDate.Value.Day && t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                                gatewayTransaction = db.PaymentGatewayTransaction
+                                    .FirstOrDefault(t => DbFunctions.TruncateTime( item.TransactionDate) == DbFunctions.TruncateTime(t.Date) && t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
                             else
-                                gatewayTransaction = db.PaymentGatewayTransaction.FirstOrDefault(t => t.Date.Value.Year == item.TransactionDate.Value.Year && t.Date.Value.Month == item.TransactionDate.Value.Month && t.Date.Value.Day == item.TransactionDate.Value.Day && t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                                gatewayTransaction = db.PaymentGatewayTransaction.FirstOrDefault(t => DbFunctions.TruncateTime(item.TransactionDate) == DbFunctions.TruncateTime(t.Date) && t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
                         }
 
                         if (gatewayTransaction != null)

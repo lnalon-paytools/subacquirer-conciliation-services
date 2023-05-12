@@ -91,8 +91,11 @@ namespace RedeReader.Files
                 {
 
                 }
+                var codAuth = item.Model.cod_autorizacao;
+
                 var index = item.Model.cod_autorizacao.IndexOf(';');
-                var codAuth = item.Model.cod_autorizacao.Substring(0, index);
+                if (index > 0)
+                    codAuth = item.Model.cod_autorizacao.Substring(0, index);
 
 
                 var sale = sales.FirstOrDefault(s => s.AcquirerTransactionKey == item.Model.numero_cv
@@ -111,7 +114,10 @@ namespace RedeReader.Files
                     {
                         dbparcel.AcquirerPrevisionDate =
                             Convert.ToDateTime(item.Model.data_credito);
-                        if (dbparcel.SaleStatusId == 1 || dbparcel.SaleStatusId == 2)
+
+                        var allStatus = new List<int?>() { 1, 2, 20 };
+
+                        if (allStatus.Contains(dbparcel.SaleStatusId))
                         {
                             dbparcel.SaleStatusId = 2;
                             if (!dbparcel.SaleStatusHistorical.Any(x => x.SaleStatusId == dbparcel.SaleStatusId) && !saveSaleStatus.Any(x => x.InstallmentId == dbparcel.InstallmentId && x.SaleStatusId == dbparcel.SaleStatusId))
