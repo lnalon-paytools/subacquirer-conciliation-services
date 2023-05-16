@@ -206,6 +206,7 @@ namespace SplitCommon.Services
                     mdrTax = merc.MinimumTariffAmount.Value;
             }
 
+    
 
             var netAmountCalculated = Convert.ToDecimal(model.Amount - (mdrTax));
 
@@ -295,7 +296,10 @@ namespace SplitCommon.Services
             }
 
             #endregion
-
+            var ass= DateTime.Now.ToBrazilDateTime();
+            db.Terminal
+       .Where(x => x.TerminalId == terminal.TerminalId)
+       .Update(x => new Terminal { LastSaleDate = DateTime.Now.ToBrazilDateTime() });
             //sale.ExpirationDate = sale.SaleInstallment.Select(x => x.PrevisionPaymentDate).Max();
 
             return sale;
