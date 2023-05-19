@@ -523,6 +523,17 @@ namespace PhoebusImport
                 var status = gatewayStatus.FirstOrDefault(s => s.PaymentGatewayCode == payStatus && s.PaymentGatewayId == GatewayId);
                 var response = statusResponse.FirstOrDefault(s => s.Code == item.ResponseCode);
 
+                if (response == null)
+                    response = statusResponse.FirstOrDefault();
+
+                if (response.Code.Length > 6)
+                        response = statusResponse.FirstOrDefault();
+
+                if( item.CardNumber== "627780******3653")
+                {
+
+                }
+
                 #endregion
 
                 if (!gatewayExists && !insertGateway.Any(s => s.AcquirerNsu == item.AcquirerNsu) && !saleTransactionExists)
@@ -540,7 +551,7 @@ namespace PhoebusImport
                         Value = item.Value,
                         Terminal = item.TefTerminal,
                         Date = cstTime,
-                        HostResponse = item.ResponseCode,
+                        HostResponse = response.Code,
                         HostResponseId = response?.Id,
                         InstallmentQtd = item.Parcels,
                         BrandId = brandDb.BrandId,
@@ -593,7 +604,7 @@ namespace PhoebusImport
                             SaleOrigemId = null,
                             SaleTypeId = saletype.SaleTypeId,
                             StartedAt = cstTime,
-                            StatusReason = item.ResponseCode,
+                            StatusReason = response.Code,
                             TerminalNsu = item.Nsu,
                             Tid = "",
                             Terminal = new TerminalLogical()
@@ -658,7 +669,7 @@ namespace PhoebusImport
                         SaleOrigemId = null,
                         SaleTypeId = saletype.SaleTypeId,
                         StartedAt = cstTime,
-                        StatusReason = item.ResponseCode,
+                        StatusReason = response.Code,
                         TerminalNsu = item.Nsu,
                         Tid = "",
 
@@ -697,7 +708,15 @@ namespace PhoebusImport
             }
             Console.WriteLine($"{_message} - Inserindo na gateway");
 
-            db.BulkInsert(insertGateway);
+            var nul = insertGateway.Where(x => x.HostResponse == null).ToList();
+            var nual = insertGateway.Where(x => string.IsNullOrEmpty(x.HostResponse)).ToList();
+            var nuasl = insertGateway.Where(x => x.HostResponse.Length > 6).ToList();
+
+            db.BulkInsert(insertGateway, o =>
+            {
+                o.IncludeGraph = true;
+                o.UnsafeMode = true;
+            });
             count = 1;
             totalCOunt = InsertSale.Count;
 
