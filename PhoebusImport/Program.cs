@@ -1,10 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Drawing.Printing;
+using System.IO;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading;
 using BaseReader.Importer;
 using BaseReader.Services;
+using Newtonsoft.Json.Linq;
 using PhoebusReader.Api;
 using PhoebusReader.Api.Models;
 using RestEase;
@@ -31,6 +35,7 @@ namespace PhoebusImport
             var threadProcess = new List<ThreadProcess>();
 
             _phoebusApi = RestClient.For<IPhoebusApi>(Host);
+
 
             if (Importer.Active)
             {
@@ -63,26 +68,34 @@ namespace PhoebusImport
                         var gatewayService = new GatewayService();
                         var token = gatewayService.GetTokenByGatewayId(GatewayId).FirstOrDefault();
 
-                        bool reprocess = true;
+                        bool reprocess = false;
                         var message = $"PhoebusService - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
                         lastRunDate = lastRunDate.Value.AddHours(-2);
                         var listDate = new List<DateTime>();
 
+
+                        //getCanceled(token.Key, message, new DateTime(2023, 06, 12), 100);
+                        //return;
+
                         if (!reprocess)
                         {
-                            for (int i = 0; i <= (runDate - lastRunDate.Value).TotalDays; i++)
+                            listDate.Add(runDate.Date);
+                            var difDays = Convert.ToInt32((runDate.Date - lastRunDate.Value.Date).TotalDays);
+                            for (int i = 0; i <= difDays; i++)
                             {
-                                listDate.Add(lastRunDate.Value.AddDays(i));
+                                listDate.Add(lastRunDate.Value.AddDays(i).Date);
                             }
+                            listDate = listDate.Distinct().OrderBy(x=>x).ToList();
                             foreach (var date in listDate)
                             {
+                                 message = $"PhoebusService - {date.ToString("dd-MM-yyyy")}";
                                 var finalDate = EndOfDay(date);
 
                                 Console.WriteLine("Inserindoo vendas");
                                 new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message, false, false, false);
 
                                 Console.WriteLine("Inserindo Pix");
-                                message = $"PhoebusServicePix - {lastRunDate.Value.ToString("dd-MM-yyyy")}";
+                                message = $"PhoebusServicePix - {date.ToString("dd-MM-yyyy")}";
                                 new ThreadProcess(_phoebusApi, token.CompanyId, token.Key, Convert.ToDateTime(date.Date), finalDate, GatewayId, message, true, false, false);
                             }
                         }
@@ -171,6 +184,110 @@ namespace PhoebusImport
         {
             return new DateTime(date.Year, date.Month, date.Day, 23, 59, 59, 59);
         }
+
+        public static void getCanceled(string token, string _message, DateTime date, int PageSize = 100)
+        {
+
+            var inicialDate = new DateTime(2023, 01, 01);
+            var today = DateTime.Now.Date;
+            var diffDays = (today - inicialDate).TotalDays + 1;
+            var listOcurrence = new List<string>();
+            listOcurrence.Add($"DtPesquisaPhoebus;NSU;TerminalNsu;SaleId;InstallmentId;NrParcela;Ec;DtCancelamentoUTC;DtCancelamento-3;DtTransacao;DtPagamento;Statusvenda;ValorBruto;ValorLiq;ValorAntecipado");
+            var inicialM = inicialDate.Month;
+            date = inicialDate;
+            for (int ii = 0; ii < diffDays; ii++)
+            {
+                bool changeMonth = false;
+                 inicialM = date.Month;
+
+
+                date = inicialDate.AddDays(ii).Date;
+                var finalM = date.Month;
+
+                if (inicialM != finalM )
+                {
+                    File.AppendAllLines($@"d:\VendasCanceladasPhoebus-{inicialM}.csv", listOcurrence);
+                    listOcurrence.Clear();
+                    listOcurrence.Add($"DtPesquisaPhoebus;NSU;TerminalNsu;SaleId;InstallmentId;NrParcela;Ec;DtCancelamentoUTC;DtCancelamento-3;DtTransacao;DtPagamento;Statusvenda;ValorBruto;ValorLiq;ValorAntecipado");
+                }
+
+
+                _message = $"Dia {date}";
+                var header = $"Bearer {token}";
+                Console.WriteLine($"{_message} - Carregando Vendas phoebus");
+                var result = _phoebusApi.GetPaymentsNew(header, date.ToString("yyyy-MM-dd"), "00:00:00", "23:59:59", PageSize, 1).Result;
+                var list = new List<PaymentApiModelBasic>();
+                list.AddRange(result.Content);
+                int count = 1;
+                int totalPages = result.TotalPages;
+                Console.WriteLine($"{_message} - {count++}/{totalPages} - Carregando vendas phoebus");
+
+                if (result.TotalPages > 1)
+                {
+                    for (var i = 2; i < result.TotalPages + 1; i++)
+                    {
+                        Console.WriteLine($"{_message} - {count++}/{totalPages} - Carregando vendas phoebus");
+                        list.AddRange(_phoebusApi.GetPaymentsNew(header, date.ToString("yyyy-MM-dd"), "00:00:00", "23:59:59", PageSize, i).Result.Content);
+                    }
+                }
+                var cancel = list.Where(x => x.ProductId == "004").ToList();
+                var allOriginalNsu = cancel.Select(x => x.OriginalNsu).Distinct().ToList();
+                var allOriginalDate = cancel.Select(x => x.OriginalDate.AddHours(-3).Date).Distinct().ToList();
+                var firstDate = allOriginalDate.OrderBy(x => x).FirstOrDefault();
+                var lastDate = allOriginalDate.OrderByDescending(x => x).FirstOrDefault();
+
+                var db = new SplitData.SplitDataEntities();
+                db.Database.CommandTimeout = 0;
+                var lstStatus = new List<int?>() { 2, 5, 9 };
+                var allSales = db.SaleInstallment
+                    .Include(x => x.Sale)
+                    .AsNoTracking()
+                    .Where(x =>
+                    DbFunctions.TruncateTime(x.Sale.TransactionDate) >= firstDate &&
+                    DbFunctions.TruncateTime(x.Sale.TransactionDate) <= lastDate &&
+                   lstStatus.Contains(x.SaleStatusId) &&
+                   allOriginalNsu.Contains(x.Sale.TerminalNsu)
+                    ).Select(x => new
+                    {
+                        x.SaleId,
+                        x.InstallmentId,
+                        x.InstalmentNumber,
+                        x.PaymentDate,
+                        x.AntecipationDate,
+                        x.AntecipatedAmount,
+                        x.GrossAmount,
+                        x.NetAmount,
+
+                        Sale = new
+                        {
+                            x.Sale.AcquirerTransactionKey,
+                            x.Sale.TerminalNsu,
+                            x.Sale.ClientMerchantId,
+                            x.Sale.TransactionDate,
+                        },
+                        SaleStatus = new
+                        {
+                            x.SaleStatus.Name
+                        }
+                    }).ToList();
+
+                if (!allSales.Any())
+                    continue;
+
+                foreach (var sale in allSales)
+                {
+                    var phoebsuSale = cancel.Where(x => x.OriginalNsu == sale.Sale.TerminalNsu).FirstOrDefault();
+                    listOcurrence.Add($"{date};{sale.Sale.AcquirerTransactionKey};{sale.Sale.TerminalNsu};{sale.SaleId};{sale.InstallmentId};{sale.InstalmentNumber};{sale.Sale.ClientMerchantId};{phoebsuSale.PaymentDate};{phoebsuSale.PaymentDate.AddHours(-3)};{sale.Sale.TransactionDate};{sale.PaymentDate};{sale.SaleStatus.Name};{sale.GrossAmount};{sale.NetAmount};{sale.AntecipatedAmount}");
+                }
+
+
+            }
+            if (listOcurrence.Any())
+                File.AppendAllLines($@"d:\VendasCanceladasPhoebus-{inicialM}.csv", listOcurrence);
+
+
+        }
+
     }
     public class ThreadProcess
     {
@@ -185,13 +302,17 @@ namespace PhoebusImport
         public int GatewayId { get; }
         public bool Running { get; set; }
         public bool Error { get; set; }
-
         public bool _Pix { get; set; }
         public bool _retroative { get; set; }
         public bool _retroativeMinutes { get; set; }
 
 
         public string Str = "";
+
+
+
+
+
 
         public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId, string message, bool pix, bool retroative = false, bool retroativeMinutes = false)
         {
@@ -392,19 +513,23 @@ namespace PhoebusImport
             var sales = result;
 
             var phoebusSales = sales.Where(t => t.ProductId != "004").OrderBy(a => a.PaymentDate).ToList();
+            phoebusSales.Clear();
             var phoebusSalesCancelation = sales.Where(t => t.ProductId == "004").OrderBy(a => a.PaymentDate).ToList();
             int count = 1;
             int totalCOunt = phoebusSales.Count;
 
-            var iniDate = phoebusSales.FirstOrDefault().PaymentDate;
+            var iniDate = phoebusSales.FirstOrDefault() != null ? phoebusSales.FirstOrDefault().PaymentDate : RunDate;
 
 
             var yesterday = date.AddHours(-3);
             var allPaymentGateways = db.PaymentGatewayTransaction
+                  .AsNoTracking()
                 .Where(t => t.Date >= yesterday).ToList();
             var dbSaleInstallment = db.SaleInstallment
                   .Include(x => x.Sale)
                   .Include(x => x.SaleStatusHistorical)
+                  .AsNoTracking()
+
           .Where(t => t.Sale.TransactionDate >= yesterday).ToList();
 
             var dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).Distinct().ToList();
@@ -417,8 +542,6 @@ namespace PhoebusImport
             var updateSaleInstallment = new List<SplitData.SaleInstallment>();
             var updateGatewayTransaction = new List<SplitData.PaymentGatewayTransaction>();
             var insertHistoryStatus = new List<SplitData.SaleStatusHistorical>();
-
-
 
             //phoebusSales.Clear();
             foreach (var item in phoebusSales)
@@ -527,9 +650,9 @@ namespace PhoebusImport
                     response = statusResponse.FirstOrDefault();
 
                 if (response.Code.Length > 6)
-                        response = statusResponse.FirstOrDefault();
+                    response = statusResponse.FirstOrDefault();
 
-                if( item.CardNumber== "627780******3653")
+                if (item.CardNumber == "627780******3653")
                 {
 
                 }
@@ -740,11 +863,15 @@ namespace PhoebusImport
             db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
 
             db = new SplitData.SplitDataEntities();
+            db.Database.CommandTimeout = 0;
+
             allPaymentGateways = db.PaymentGatewayTransaction
+                  .AsNoTracking()
     .Where(t => DbFunctions.TruncateTime(t.Date) == date.Date).ToList();
             dbSaleInstallment = db.SaleInstallment
                   .Include(x => x.Sale)
                   .Include(x => x.SaleStatusHistorical)
+                  .AsNoTracking()
           .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == date.Date).ToList();
 
             allPaymentGateways = db.PaymentGatewayTransaction.Where(t => DbFunctions.TruncateTime(t.Date) == date.Date).ToList();
@@ -756,8 +883,35 @@ namespace PhoebusImport
             {
                 Console.WriteLine($"{_message} - {count++}/{totalCOunt} - Cancelando a Sales");
 
+                var cstZone = TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time");
+                var cstTime1 = TimeZoneInfo.ConvertTimeFromUtc(item.OriginalDate, cstZone);
+                var OriginalDate = Convert.ToDateTime(cstTime1.ToString("yyyy/MM/dd, HH:mm:ss"));
+
                 var transaction = allPaymentGateways.FirstOrDefault(t => t.Nsu == item.OriginalNsu);
                 var saleTrans = dbSaleTransaction.FirstOrDefault(t => t.TerminalNsu == item.OriginalNsu);
+
+                if (OriginalDate.Date != date.Date)
+                {
+
+                    var pY = db.PaymentGatewayTransaction.FirstOrDefault(t => t.Nsu == item.OriginalNsu);
+                    if (pY != null)
+                        allPaymentGateways.Add(pY);
+
+                    var siY = db.SaleInstallment
+                 .Include(x => x.Sale)
+                 .Include(x => x.SaleStatusHistorical)
+                 .AsNoTracking().FirstOrDefault(t => t.Sale.TerminalNsu == item.OriginalNsu);
+
+                    if (siY != null)
+                    {
+                        dbSaleInstallment.Add(siY);
+                        dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).ToList();
+                    }
+
+                    transaction = allPaymentGateways.FirstOrDefault(t => t.Nsu == item.OriginalNsu);
+                    saleTrans = dbSaleTransaction.FirstOrDefault(t => t.TerminalNsu == item.OriginalNsu);
+                }
+
 
                 if (item.OriginalNsu == "1026149998")
                 {
@@ -851,14 +1005,16 @@ namespace PhoebusImport
             var yesterday = date.AddHours(-3);
 
             var allPaymentGateways = db.PaymentGatewayTransaction
-                .Where(t =>t.Date >= yesterday
+                .Where(t => t.Date >= yesterday
                  && t.BrandId == 4000
-                )
-                .ToList();
+                ).ToList();
+
             var dbSaleInstallment = db.SaleInstallment
                         .Include(x => x.Sale)
                         .Include(x => x.SaleStatusHistorical)
-                .Where(t => t.Sale.TransactionDate >= yesterday && t.Sale.BrandId == 4000).ToList();
+                        .AsNoTracking()
+                .Where(t => t.Sale.TransactionDate >= yesterday && t.Sale.BrandId == 4000)
+                .ToList();
 
             var dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).Distinct().ToList();
 
@@ -898,7 +1054,7 @@ namespace PhoebusImport
 
                 if (cstTime.Date != date.Date)
                 {
-                     gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.appPixId && p.Date.Value.Date == cstTime.Date);
+                    gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.appPixId && p.Date.Value.Date == cstTime.Date);
                     saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.TransactionDate.Value.Date == cstTime.Date);
 
                     if (cstTime < yesterday)
@@ -1114,6 +1270,7 @@ namespace PhoebusImport
             dbSaleInstallment = db.SaleInstallment
                        .Include(x => x.Sale)
                        .Include(x => x.SaleStatusHistorical)
+                        .AsNoTracking()
                .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == date.Date
                && t.Sale.BrandId == 4000).ToList();
 

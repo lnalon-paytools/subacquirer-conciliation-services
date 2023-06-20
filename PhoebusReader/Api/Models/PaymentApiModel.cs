@@ -271,6 +271,10 @@ namespace PhoebusReader.Api.Models
         [JsonProperty("original_nsu")]
         public string OriginalNsu { get; set; }
 
+        [JsonProperty("original_date")]
+        public DateTime OriginalDate { get; set; }
+
+
         [JsonProperty("simcard_provider")]
         public string SimcardProvider { get; set; }
 
