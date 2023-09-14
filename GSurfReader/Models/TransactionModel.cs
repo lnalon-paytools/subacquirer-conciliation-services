@@ -78,6 +78,11 @@ namespace GSurfReader.Models
 
         [JsonProperty("id_cliente")]
         public string idCliente { get; set; }
+
+        [JsonProperty("docCancel")]
+        public string NsuHostOriginal { get; set; }
+
+        
     }
 
     public class ResulModel

@@ -101,15 +101,15 @@ namespace GSurfReader
                     var saletypes = baseDb.SaleType.AsNoTracking().ToList();
 
                     var salesdbList = db.PaymentGatewayTransaction
-                        .Where(t => DbFunctions.TruncateTime( t.Date) == LastDate && t.PaymentGatewayId == GatewayId)
+                        .Where(t => DbFunctions.TruncateTime(t.Date) == LastDate && t.PaymentGatewayId == GatewayId)
                         .ToList();
                     //var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
-                    var dbSaleInstallment  = db.SaleInstallment
+                    var dbSaleInstallment = db.SaleInstallment
                         .Include(x => x.Sale)
                         .Include(x => x.SaleStatusHistorical)
-                        .Where(t => DbFunctions.TruncateTime( t.Sale.TransactionDate) == LastDate.Date ).ToList();
-                    
-                    var salesSdbList  = dbSaleInstallment.Select(x => x.Sale).ToList();
+                        .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == LastDate.Date).ToList();
+
+                    var salesSdbList = dbSaleInstallment.Select(x => x.Sale).ToList();
 
                     var brands = db.Brand.AsNoTracking().ToList();
                     var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include(x => x.Acquirer).ToList();
@@ -117,32 +117,33 @@ namespace GSurfReader
                     var InsertPaymentGateway = new List<SplitData.PaymentGatewayTransaction>();
                     var UpdatePaymentGateway = new List<SplitData.PaymentGatewayTransaction>();
                     var updateSaleInstallment = new List<SplitData.SaleInstallment>();
-                var insertHistoryStatus = new List<SplitData.SaleStatusHistorical>();
+                    var insertHistoryStatus = new List<SplitData.SaleStatusHistorical>();
                     var updateSale = new List<SplitData.Sale>();
                     var InsertSale = new List<SplitData.Sale>();
 
                     var TotalElements = elements.transacoes.Count;
                     int count = 0;
+                    var assd = elements.transacoes.Where(x => x.horaTrn == "235947").FirstOrDefault();
 
                     foreach (var item in elements.transacoes)
                     {
                         var dateA = DateTime.ParseExact(item.dataTrn, "yyyyMMdd", new CultureInfo("pt-BR"));
                         count++;
-                        if (!string.IsNullOrEmpty(item.nsuHost) && item.infoTransacao != "Abertura Pdv" && !item.infoTransacao.Contains("Estorno") && dateA.Date == LastDate.Date)
+                        if (!string.IsNullOrEmpty(item.nsuHost) && item.infoTransacao != "Consulta Conv Moeda DCC" && item.infoTransacao != "Abertura Pdv" && !item.infoTransacao.Contains("Estorno") && dateA.Date == LastDate.Date)
                         {
                             Console.WriteLine($"{_message} - {count}/{TotalElements} - NSU: {item.nsuHost}");
 
 
                             if (!string.IsNullOrEmpty(item.nsuHost))
-                                if (item.nsuHost.Contains("000629405903") || item.nsuHost.Contains("000629405903"))
+                                if (item.nsuHost.Contains("000759641053"))
                                 {
 
                                 }
-                            //else
-                            //    continue;
+                                //else
+                                //    continue;
 
 
-                            if(string.IsNullOrEmpty(item.nsuHost) || item.nsuHost == "000000000000")
+                            if (string.IsNullOrEmpty(item.nsuHost) || item.nsuHost == "000000000000")
                                 continue;
 
                             var time = DateTime.ParseExact(item.horaTrn, "HHmmss", CultureInfo.InvariantCulture);
@@ -542,12 +543,12 @@ namespace GSurfReader
                                                                     updateSaleInstallment.Add(parcel);
 
                                                                     if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId)
-                                                                        && !insertHistoryStatus.Any(x=>x.InstallmentId==parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
+                                                                        && !insertHistoryStatus.Any(x => x.InstallmentId == parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
                                                                     {
                                                                         var historial = new SplitData.SaleStatusHistorical
                                                                         {
-                                                                            InstallmentId= parcel.InstallmentId,
-                                                                            SaleId =  parcel.SaleId,
+                                                                            InstallmentId = parcel.InstallmentId,
+                                                                            SaleId = parcel.SaleId,
                                                                             SaleStatusId = parcel.SaleStatusId.Value,
                                                                             UpdateTime = DateTime.Now.ToBrazilDateTime(),
                                                                             Description = $"Alterado por GsurfService" + (_retroative ? " Reprocessar" : "")
@@ -573,7 +574,87 @@ namespace GSurfReader
 
                         }
                         else
+                        if (item.infoTransacao.Contains("Estorno"))
+                        {
                             Console.WriteLine($"{_message} - {count}/{TotalElements} - NSU: ");
+
+                            var transaction = salesdbList.FirstOrDefault(t => t.AcquirerNsu == item.NsuHostOriginal);
+                            var saleTrans = new Sale();
+                            var aucod = item.codAutorizacao == null ? "-" : item.codAutorizacao;
+                            saleTrans = salesSdbList.FirstOrDefault(t =>  t.AcquirerTransactionKey == item.NsuHostOriginal );
+
+
+                            var status = GetStatus(item.estado);
+                            if (!string.IsNullOrEmpty(item.nsuHost))
+                                if (item.nsuHost.Contains("001144887423"))
+                                {
+
+                                }
+                                else
+                                    continue;
+
+                            var salstatus = 4;
+
+                            if (saleTrans != null)
+                            {
+                                if (transaction.GatewayStatusId != (int)status && saleTrans.SaleStatusId != salstatus)
+                                {
+                                    if (transaction != null)
+                                    {
+                                        transaction.GatewayStatusId = (int)status; //(int)status;
+
+                                        if (saleTrans != null)
+                                        {
+                                            if (saleTrans.SaleStatusId != 5 && saleTrans.SaleStatusId != 9)
+                                            {
+
+                                                #region installments
+
+                                                var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
+
+                                                foreach (var parcel in installments)
+                                                {
+
+                                                    if (parcel.SaleStatusId != 5 && parcel.SaleStatusId != 9)
+                                                    {
+                                                        saleTrans.SaleStatusId = salstatus;
+
+                                                        parcel.SaleStatusId = salstatus;
+
+                                                        updateSaleInstallment.Add(parcel);
+
+                                                        if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId)
+                                                            && !insertHistoryStatus.Any(x => x.InstallmentId == parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
+                                                        {
+                                                            var historial = new SplitData.SaleStatusHistorical
+                                                            {
+                                                                InstallmentId = parcel.InstallmentId,
+                                                                SaleId = parcel.SaleId,
+                                                                SaleStatusId = parcel.SaleStatusId.Value,
+                                                                UpdateTime = DateTime.Now.ToBrazilDateTime(),
+                                                                Description = $"Alterado por GsurfService" + (_retroative ? " Reprocessar" : "")
+                                                            };
+                                                            insertHistoryStatus.Add(historial);
+                                                        }
+                                                    }
+                                                }
+
+                                                #endregion
+
+                                                updateSale.Add(saleTrans);
+                                            }
+                                        }
+
+                                        UpdatePaymentGateway.Add(transaction);
+                                    }
+                                }
+                            }
+
+                     
+                        }
+                        else
+                            Console.WriteLine($"{_message} - {count}/{TotalElements} - NSU: ");
+
 
                     }
                     InsertPaymentGateway = InsertPaymentGateway.Distinct().ToList();
@@ -605,12 +686,12 @@ namespace GSurfReader
                                 gatewayTransaction = salesdbList.FirstOrDefault(t => t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
                         }
 
-                    
+
                         if (gatewayTransaction == null)
                         {
                             if (item.AcquirersId == 1)
                                 gatewayTransaction = db.PaymentGatewayTransaction
-                                    .FirstOrDefault(t => DbFunctions.TruncateTime( item.TransactionDate) == DbFunctions.TruncateTime(t.Date) && t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                                    .FirstOrDefault(t => DbFunctions.TruncateTime(item.TransactionDate) == DbFunctions.TruncateTime(t.Date) && t.AcquirerMerchantCodeId == item.AcquirerMerchantCodeId && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
                             else
                                 gatewayTransaction = db.PaymentGatewayTransaction.FirstOrDefault(t => DbFunctions.TruncateTime(item.TransactionDate) == DbFunctions.TruncateTime(t.Date) && t.AuthorizationCode == aucod && t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
                         }
@@ -808,8 +889,8 @@ namespace GSurfReader
                         var duplicate = duplicated.ToList();
                         totalDupli += duplicate.Count();
 
-                        var toRemove = duplicate.Select(x=>x.SaleId).Distinct().ToList();
-                        duplicate.RemoveAll(x=>x.SaleId==toRemove.FirstOrDefault());
+                        var toRemove = duplicate.Select(x => x.SaleId).Distinct().ToList();
+                        duplicate.RemoveAll(x => x.SaleId == toRemove.FirstOrDefault());
 
                         totalDuplies += duplicate.Count();
                         var antecipado = duplicate.Where(x => x.SaleStatusId == 9).ToList();

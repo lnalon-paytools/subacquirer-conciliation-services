@@ -801,6 +801,12 @@ namespace AdiqReader.Files
                     var installments = salesInstallments.FirstOrDefault(i =>
                         i.SaleId == sale.SaleId && i.InstalmentNumber == item.Model.NumeroParcela);
 
+
+                    if(installments.InstallmentId== 16296730)
+                    {
+
+                    }
+
                     var saleacquirer = salesAcquirer.FirstOrDefault(s =>
                         s.AcquirerTransactionKey == item.Model.NsuHostTransacao &&
                         (s.TransactionDate.Year == item.Model.DataTransacao.Date.Year &&
