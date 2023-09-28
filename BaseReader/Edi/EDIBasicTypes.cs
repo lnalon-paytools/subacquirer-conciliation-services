@@ -653,7 +653,7 @@ namespace BaseReader.Edi
                                 cMinuto = this.FormatedValue.Substring(2, 2);
                                 cSegundo = this.FormatedValue.Substring(4, 2);
                             }
-                            this.NaturalValue = TimeSpan.Parse(cHora + ":" + cMinuto + ":"+ cSegundo);
+                            this.NaturalValue = TimeSpan.Parse(cHora + ":" + cMinuto + ":" + cSegundo);
                             break;
                         }
                     case TypeDataEdi.ediDataDDMMAAAAWithZeros:
@@ -789,95 +789,104 @@ namespace BaseReader.Edi
         /// </summary>
         public virtual void DecodificarLinha(string registerLine)
         {
-            RecordLine = registerLine;
-
-            switch (this.LineTypeAttribute.DelimitationType)
+            try
             {
-                case DelimitationType.Semicolon:
-                    _array = RecordLine.Split(';');
-                    break;
-                case DelimitationType.Comma:
-                    _array = RecordLine.Split(',');
-                    break;
-                case DelimitationType.TextEdi:
-                    _array = Fields.Select(s => s.NaturalValue).Cast<string>().ToArray();
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
 
-            if (this.LineTypeAttribute.DelimitationType == DelimitationType.TextEdi)
-            {
-                foreach (var campos in this.Fields)
+
+                RecordLine = registerLine;
+
+                switch (this.LineTypeAttribute.DelimitationType)
                 {
-                    if (this.MaximumSize > 0)
-                    {
-                        this.RecordLine =
-                            this.RecordLine.PadRight(this.MaximumSize, this.FillCharacter);
-                    }
-
-                    campos.FormatedValue = this.RecordLine.Substring(campos.InitialPosition, campos.FieldLength);
-                    campos.DecodificarEdiParaNatural();
+                    case DelimitationType.Semicolon:
+                        _array = RecordLine.Split(';');
+                        break;
+                    case DelimitationType.Comma:
+                        _array = RecordLine.Split(',');
+                        break;
+                    case DelimitationType.TextEdi:
+                        _array = Fields.Select(s => s.NaturalValue).Cast<string>().ToArray();
+                        break;
+                    default:
+                        throw new ArgumentOutOfRangeException();
                 }
 
-                _array = this.Fields.Select(s => s.NameField).ToArray();
-            }
-            else
-            {
-                foreach (var campo in this.Fields)
+                if (this.LineTypeAttribute.DelimitationType == DelimitationType.TextEdi)
                 {
-                    if (this.MaximumSize > 0)
+                    foreach (var campos in this.Fields)
                     {
-                        this.RecordLine = this.RecordLine.PadRight(this.MaximumSize, this.FillCharacter);
+                        if (this.MaximumSize > 0)
+                        {
+                            this.RecordLine =
+                                this.RecordLine.PadRight(this.MaximumSize, this.FillCharacter);
+                        }
+
+                        campos.FormatedValue = this.RecordLine.Substring(campos.InitialPosition, campos.FieldLength);
+                        campos.DecodificarEdiParaNatural();
                     }
 
-                    var field = this._array[campo.InitialPosition];
-
-                    campo.FormatedValue = field;
-                    campo.DecodificarEdiParaNatural();
-                }
-            }
-
-            var list = new Dictionary<string, object>();
-
-            foreach (var item in this.Fields)
-            {
-                if (item.NameField != null)
-                {
-                    if (!list.ContainsKey(item.NameField))
-                    {
-                        list.Add(item.NameField, item.NaturalValue);
-                    }
-
+                    _array = this.Fields.Select(s => s.NameField).ToArray();
                 }
                 else
                 {
-                    var campo = item.DescriptionField.Replace(" ", "");
-
-                    if (!list.ContainsKey(campo))
+                    foreach (var campo in this.Fields)
                     {
-                        list.Add(campo, item.NaturalValue);
+                        if (this.MaximumSize > 0)
+                        {
+                            this.RecordLine = this.RecordLine.PadRight(this.MaximumSize, this.FillCharacter);
+                        }
+
+                        var field = this._array[campo.InitialPosition];
+
+                        campo.FormatedValue = field;
+                        campo.DecodificarEdiParaNatural();
                     }
                 }
-            }
 
-            var o = JObject.FromObject(list);
+                var list = new Dictionary<string, object>();
 
-            var lineType = (LineTypeAttribute)this.GetType().GetCustomAttributes(true).FirstOrDefault();
-
-            if (lineType != null && lineType.Model != null)
-            {
-                var customModel = o.ToObject(lineType.Model);
-
-                var propertyInfo = this.GetType().GetProperty("Model");
-
-                if (propertyInfo != null)
+                foreach (var item in this.Fields)
                 {
-                    propertyInfo.SetValue(this, Convert.ChangeType(customModel, lineType.Model), null);
-                }
-            }
+                    if (item.NameField != null)
+                    {
+                        if (!list.ContainsKey(item.NameField))
+                        {
+                            list.Add(item.NameField, item.NaturalValue);
+                        }
 
-            Propertities = o;
+                    }
+                    else
+                    {
+                        var campo = item.DescriptionField.Replace(" ", "");
+
+                        if (!list.ContainsKey(campo))
+                        {
+                            list.Add(campo, item.NaturalValue);
+                        }
+                    }
+                }
+
+                var o = JObject.FromObject(list);
+
+                var lineType = (LineTypeAttribute)this.GetType().GetCustomAttributes(true).FirstOrDefault();
+
+                if (lineType != null && lineType.Model != null)
+                {
+                    var customModel = o.ToObject(lineType.Model);
+
+                    var propertyInfo = this.GetType().GetProperty("Model");
+
+                    if (propertyInfo != null)
+                    {
+                        propertyInfo.SetValue(this, Convert.ChangeType(customModel, lineType.Model), null);
+                    }
+                }
+
+                Propertities = o;
+            }
+            catch (Exception e)
+            {
+               
+            }
         }
 
         #endregion

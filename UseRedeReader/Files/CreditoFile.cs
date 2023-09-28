@@ -79,7 +79,7 @@ namespace RedeReader.Files
 
             if (CVNsuRotativo008.Any())
             {
-                var nsus = CVNsuRotativo008.Select(t => t.Model.numero_cv_nsu).ToList();
+                var nsus = CVNsuRotativo008.Select(t => t.Model.numero_cv_nsu.TrimStart('0')).ToList();
 
                 Console.WriteLine($"Vendas crédito à vista - Carregando vendas da base");
 
@@ -98,6 +98,8 @@ namespace RedeReader.Files
 
                 foreach (var item in CVNsuRotativo008)
                 {
+                    item.Model.numero_cv_nsu = item.Model.numero_cv_nsu.TrimStart('0');
+
                     Console.WriteLine($"Vendas crédito à vista - Nsu: {item.Model.numero_cv_nsu}");
 
                     var dataPrevisao = RegistroRvRotativo006.Where(t => t.Model.numero_RV == item.Model.numero_RV).FirstOrDefault();
@@ -178,7 +180,7 @@ namespace RedeReader.Files
 
             if (CVnsuParcelado012.Any())
             {
-                var nsus = CVnsuParcelado012.Select(t => t.Model.numero_cv_nsu).ToList();
+                var nsus = CVnsuParcelado012.Select(t => t.Model.numero_cv_nsu.TrimStart('0')).ToList();
 
                 Console.WriteLine($"Vendas crédito parcelado - Carregando vendas da base");
                 var salesinst = dbn.SaleInstallment.AsNoTracking()
@@ -195,9 +197,9 @@ namespace RedeReader.Files
 
                 foreach (var item in CVnsuParcelado012)
                 {
+                    item.Model.numero_cv_nsu = item.Model.numero_cv_nsu.TrimStart('0');
                     Console.WriteLine($"Vendas crédito parcelado - NSU: {item.Model.numero_cv_nsu}");
-
-                    if(item.Model.numero_cv_nsu == "000875333817")
+                    if (item.Model.numero_cv_nsu == "251984055")
                     {
 
                     }
