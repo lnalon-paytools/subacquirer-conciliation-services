@@ -79,7 +79,7 @@ namespace RedeReader.Files
 
             if (CVNsuRotativo008.Any())
             {
-                var nsus = CVNsuRotativo008.Select(t => t.Model.numero_cv_nsu.TrimStart('0')).ToList();
+                var nsus = CVNsuRotativo008.Select(t => t.Model.tipo_captura =="5" ? t.Model.numero_cv_nsu.TrimStart('0') : t.Model.numero_cv_nsu).ToList();
 
                 Console.WriteLine($"Vendas crédito à vista - Carregando vendas da base");
 
@@ -98,7 +98,7 @@ namespace RedeReader.Files
 
                 foreach (var item in CVNsuRotativo008)
                 {
-                    item.Model.numero_cv_nsu = item.Model.numero_cv_nsu.TrimStart('0');
+                    item.Model.numero_cv_nsu = item.Model.tipo_captura == "5" ? item.Model.numero_cv_nsu.TrimStart('0') : item.Model.numero_cv_nsu;
 
                     Console.WriteLine($"Vendas crédito à vista - Nsu: {item.Model.numero_cv_nsu}");
 
@@ -180,7 +180,7 @@ namespace RedeReader.Files
 
             if (CVnsuParcelado012.Any())
             {
-                var nsus = CVnsuParcelado012.Select(t => t.Model.numero_cv_nsu.TrimStart('0')).ToList();
+                var nsus = CVnsuParcelado012.Select(t => t.Model.tipo_captura == "5" ?  t.Model.numero_cv_nsu.TrimStart('0') : t.Model.numero_cv_nsu).ToList();
 
                 Console.WriteLine($"Vendas crédito parcelado - Carregando vendas da base");
                 var salesinst = dbn.SaleInstallment.AsNoTracking()
@@ -197,7 +197,8 @@ namespace RedeReader.Files
 
                 foreach (var item in CVnsuParcelado012)
                 {
-                    item.Model.numero_cv_nsu = item.Model.numero_cv_nsu.TrimStart('0');
+                    item.Model.numero_cv_nsu = item.Model.tipo_captura == "5" ? item.Model.numero_cv_nsu.TrimStart('0') : item.Model.numero_cv_nsu;
+
                     Console.WriteLine($"Vendas crédito parcelado - NSU: {item.Model.numero_cv_nsu}");
                     if (item.Model.numero_cv_nsu == "251984055")
                     {
