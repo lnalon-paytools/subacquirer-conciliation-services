@@ -625,11 +625,6 @@ namespace PhoebusImport
                     }
                 }
 
-                if(item.Brand.Contains("MAESTROCP"))
-                {
-
-                }
-
                 var brandDb = brands.FirstOrDefault(b => brandSplit.Contains(b.Name.ToLower()) && b.Active == true);
 
                 if (brandDb == null)
