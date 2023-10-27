@@ -311,9 +311,6 @@ namespace PhoebusImport
 
 
 
-
-
-
         public ThreadProcess(IPhoebusApi phoebusApi, string companyId, string token, DateTime lastDate, DateTime runDate, int gatewayId, string message, bool pix, bool retroative = false, bool retroativeMinutes = false)
         {
             _phoebusApi = phoebusApi;
@@ -513,7 +510,6 @@ namespace PhoebusImport
             var sales = result;
 
             var phoebusSales = sales.Where(t => t.ProductId != "004").OrderBy(a => a.PaymentDate).ToList();
-            phoebusSales.Clear();
             var phoebusSalesCancelation = sales.Where(t => t.ProductId == "004").OrderBy(a => a.PaymentDate).ToList();
             int count = 1;
             int totalCOunt = phoebusSales.Count;
@@ -620,12 +616,18 @@ namespace PhoebusImport
                         switch (item.Brand.ToString().ToLower())
                         {
                             case "maestro":
+                            case "maestrocp":
                                 brandSplit.Add("mastercard");
                                 break;
                         }
 
                         break;
                     }
+                }
+
+                if(item.Brand.Contains("MAESTROCP"))
+                {
+
                 }
 
                 var brandDb = brands.FirstOrDefault(b => brandSplit.Contains(b.Name.ToLower()) && b.Active == true);
