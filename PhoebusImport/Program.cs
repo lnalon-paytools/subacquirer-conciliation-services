@@ -519,12 +519,16 @@ namespace PhoebusImport
 
             var yesterday = date.AddHours(-3);
             var allPaymentGateways = db.PaymentGatewayTransaction
-                  .AsNoTracking()
-                .Where(t => t.Date >= yesterday).ToList();
+                .AsNoTracking()
+                .Where(t => t.Date >= yesterday)
+                .ToList();
+
+
+
             var dbSaleInstallment = db.SaleInstallment
-                  .Include(x => x.Sale)
-                  .Include(x => x.SaleStatusHistorical)
-                  .AsNoTracking()
+                .Include(x => x.Sale)
+                .Include(x => x.SaleStatusHistorical)
+                .AsNoTracking()
 
           .Where(t => t.Sale.TransactionDate >= yesterday).ToList();
 
@@ -545,39 +549,42 @@ namespace PhoebusImport
                 //try
                 //{
 
+                item.AcquirerNsu = item.AcquirerNsu ?? "";
+                if(item.AcquirerNsu.Length < 12 && item.Acquirer == "10")
+                {
+                    item.AcquirerNsu = (item.AcquirerNsu ?? "").PadLeft(12, '0');
+                }
+
                 var cstZone = TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time");
                 var cstTime1 = TimeZoneInfo.ConvertTimeFromUtc(item.PaymentDate, cstZone);
                 var cstTime = Convert.ToDateTime(cstTime1.ToString("yyyy/MM/dd, HH:mm:ss"));
 
-
-
                 var _authorizationCode = !string.IsNullOrEmpty(item.AuthorizationNumber) ? item.AuthorizationNumber : "-";
-                var gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Date == date.Date);
-                var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Date == date.Date);
+
+                var gatewayExists = allPaymentGateways
+                    .Where(x => item.AcquirerNsu.Contains(x.AcquirerNsu ?? ""))
+                    .Where(x => x.Date.Value.Date == date.Date)
+                    .Any();
+
+
+                var saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && item.AcquirerNsu.Contains(p.AcquirerTransactionKey ?? "") && p.TransactionDate.Value.Date == date.Date);
 
                 Console.WriteLine($"{_message} - {count++}/{totalCOunt} - {item.Nsu}");
 
                 if (cstTime.Date != date.Date)
                 {
-                    gatewayExists = allPaymentGateways.Any(p => p.AcquirerNsu == item.AcquirerNsu && p.Date.Value.Date == cstTime.Date);
-                    saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && p.TransactionDate.Value.Date == cstTime.Date);
+                    gatewayExists = allPaymentGateways.Any(p => item.AcquirerNsu.Contains(p.AcquirerNsu ?? "") && p.Date.Value.Date == cstTime.Date);
+                    saleTransactionExists = dbSaleTransaction.Any(p => p.AuthorizationCode == _authorizationCode && item.AcquirerNsu.Contains(p.AcquirerTransactionKey ?? "") && p.TransactionDate.Value.Date == cstTime.Date);
 
                     if (cstTime < yesterday)
                     {
-                        gatewayExists = db.PaymentGatewayTransaction.Any(p => p.AcquirerNsu == item.AcquirerNsu && DbFunctions.TruncateTime(p.Date) == cstTime.Date);
+                        gatewayExists = db.PaymentGatewayTransaction.Any(p => item.AcquirerNsu.Contains(p.AcquirerNsu ?? "") && DbFunctions.TruncateTime(p.Date) == cstTime.Date);
                         saleTransactionExists = db.Sale
-                            .Any(p => p.AuthorizationCode == _authorizationCode && p.AcquirerTransactionKey == item.AcquirerNsu && DbFunctions.TruncateTime(p.TransactionDate) == cstTime.Date);
+                            .Any(p => p.AuthorizationCode == _authorizationCode && item.AcquirerNsu.Contains(p.AcquirerTransactionKey ?? "") && DbFunctions.TruncateTime(p.TransactionDate) == cstTime.Date);
                     }
 
                 }
 
-
-                //if (!string.IsNullOrEmpty(item.AcquirerNsu) && item.AcquirerNsu.Contains("E31872495"))
-                //{
-                //    var teste = "e";
-                //}
-                //else
-                //    continue;
                 #region preenchendo valores 
 
                 var productType = "";
@@ -649,14 +656,9 @@ namespace PhoebusImport
                 if (response.Code.Length > 6)
                     response = statusResponse.FirstOrDefault();
 
-                if (item.CardNumber == "627780******3653")
-                {
-
-                }
-
                 #endregion
 
-                if (!gatewayExists && !insertGateway.Any(s => s.AcquirerNsu == item.AcquirerNsu) && !saleTransactionExists)
+                if (!gatewayExists && !insertGateway.Any(s => item.AcquirerNsu.Contains(s.AcquirerNsu ?? "")) && !saleTransactionExists)
                 {
                     var clientTransaction = new SplitData.PaymentGatewayTransaction()
                     {
@@ -735,11 +737,10 @@ namespace PhoebusImport
                             },
                             Acquirer = new AcquirerModel()
                             {
-                                AcquirerName = acquirerDb.Acquirer.Name
-
+                                AcquirerName = acquirerDb.Acquirer.Name,
                             }
                         },
-                        GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true, "PhoebusService" + (_retroative ? " reprocessar" : ""));
+                        GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, item.Acquirer != "10", "PhoebusService" + (_retroative ? " reprocessar" : ""));
 
                         if (sale != null)
                         {
@@ -753,7 +754,7 @@ namespace PhoebusImport
 
                 }
                 else
-                if (gatewayExists && (!saleTransactionExists && !InsertSale.Any(x => x.AuthorizationCode == _authorizationCode && x.AcquirerTransactionKey == item.AcquirerNsu)))
+                if (gatewayExists && (!saleTransactionExists && !InsertSale.Any(x => x.AuthorizationCode == _authorizationCode && item.AcquirerNsu.Contains(x.AcquirerTransactionKey ?? ""))))
                 {
                     var sale = saleService.CreateSale(new SaleModel()
                     {
@@ -804,7 +805,7 @@ namespace PhoebusImport
                             AcquirerName = acquirerDb.Acquirer.Name
                         }
                     },
-                      GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, true, "PhoebusService" + (_retroative ? " reprocessar" : ""));
+                      GetStaysByGatewayCode(status.PaymentGatewayCode, Convert.ToInt32(afiliationGateway.DefaultCode)), db, true, item.Acquirer != "10", "PhoebusService" + (_retroative ? " reprocessar" : ""));
 
                     if (sale != null)
                     {
@@ -828,15 +829,12 @@ namespace PhoebusImport
             }
             Console.WriteLine($"{_message} - Inserindo na gateway");
 
-            var nul = insertGateway.Where(x => x.HostResponse == null).ToList();
-            var nual = insertGateway.Where(x => string.IsNullOrEmpty(x.HostResponse)).ToList();
-            var nuasl = insertGateway.Where(x => x.HostResponse.Length > 6).ToList();
-
             db.BulkInsert(insertGateway, o =>
             {
                 o.IncludeGraph = true;
                 o.UnsafeMode = true;
             });
+
             count = 1;
             totalCOunt = InsertSale.Count;
 
@@ -844,10 +842,10 @@ namespace PhoebusImport
             {
                 Console.WriteLine($"{_message} - {count++}/{totalCOunt} - Atribuindo Gateway a Sale");
 
-                var gatewayTransaction = insertGateway.FirstOrDefault(t => t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu);
+                var gatewayTransaction = insertGateway.FirstOrDefault(t => item.AcquirerTransactionKey.Contains(t.AcquirerNsu ?? "") && t.Nsu == item.TerminalNsu);
 
                 if (gatewayTransaction == null)
-                    gatewayTransaction = allPaymentGateways.FirstOrDefault(t => t.AcquirerNsu == item.AcquirerTransactionKey && t.Nsu == item.TerminalNsu); ;
+                    gatewayTransaction = allPaymentGateways.FirstOrDefault(t => item.AcquirerTransactionKey.Contains(t.AcquirerNsu ?? "") && t.Nsu == item.TerminalNsu); ;
 
 
                 if (gatewayTransaction != null)

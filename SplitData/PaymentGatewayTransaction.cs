@@ -32,7 +32,7 @@ namespace SplitData
         public int GatewayStatusId { get; set; }
         public int PaymentGatewayId { get; set; }
         public string Acquirer { get; set; }
-        public Nullable<System.DateTime> Date { get; set; }
+        public DateTime? Date { get; set; }
         public Nullable<int> HostResponseId { get; set; }
         public string HostResponse { get; set; }
         public Nullable<int> AcquirersId { get; set; }

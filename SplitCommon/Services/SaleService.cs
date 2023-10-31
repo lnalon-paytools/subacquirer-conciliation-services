@@ -156,12 +156,20 @@ namespace SplitCommon.Services
             sale.ClientMerchantId = affiliation.ClientMerchantId;
             sale.CaptureMethodId = affiliation.CaptureMethodId;
 
-            var trade = db.TradeRepresentativeClients.AsNoTracking()
+            var trade = db.TradeRepresentativeClients
                 .Where(x => x.ClientMerchantId == sale.ClientMerchantId && x.FinishDate == null)
+                .Select(x => new
+                {
+                    x.TradeRepresentativeId,
+                    x.TradeRepresentative.TradeRepresentativeGroupId
+                })
                 .FirstOrDefault();
 
             if (trade != null)
+            {
                 sale.TradeRepresentativeId = trade.TradeRepresentativeId;
+                sale.TradeRepresentativeGroupId = trade.TradeRepresentativeGroupId;
+            }
 
 
             #endregion
