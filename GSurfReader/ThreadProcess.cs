@@ -13,6 +13,7 @@ using SplitCommon.Models;
 using System.Data.Entity;
 using SplitCommon.Services;
 using System.IO;
+using BaseReader.Edi;
 //using SplitData;
 
 namespace GSurfReader
@@ -315,6 +316,11 @@ namespace GSurfReader
                                 saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AuthorizationCode == aucod && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
                             }
                             int? intNull = null;
+                            if(string.IsNullOrEmpty(item.idCliente))
+                            {
+
+                            }
+
                             if (saleGatewayExsts == null && saleExists == null)
                             {
                                 var transaction = new SplitData.PaymentGatewayTransaction()

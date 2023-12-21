@@ -12,6 +12,7 @@ using SplitCommon.Models;
 using SplitData;
 using Z.EntityFramework.Plus;
 using System.Text.RegularExpressions;
+using System.Diagnostics;
 
 namespace SplitCommon.Services
 {
@@ -121,7 +122,7 @@ namespace SplitCommon.Services
             #region Merchant id
 
             var capture = db.CaptureMethodTerminals
-                .Include(x=>x.Terminal)
+                .Include(x => x.Terminal)
                 .AsNoTracking()
                 .Select(x => new
                 {
@@ -159,9 +160,9 @@ namespace SplitCommon.Services
             var affiliation = db.MerchantCaptureMethod
                 .Include(x => x.ClientMerchants)
                 .AsNoTracking()
-                .Select(x => new 
-                { 
-                    x.ClientMerchants.TaxId, 
+                .Select(x => new
+                {
+                    x.ClientMerchants.TaxId,
                     x.ClientMerchantId,
                     x.CaptureMethodId
                 }).FirstOrDefault(a => a.CaptureMethodId == terminal.CaptureMethodId);
@@ -169,18 +170,21 @@ namespace SplitCommon.Services
             if (affiliation == null)
                 return null;
 
-            var docTerminal = Regex.Replace(affiliation.TaxId, @"[^\d]", "");
-            var docGateway = Regex.Replace(model.doc, @"[^\d]", "");
 
-            if (!string.IsNullOrEmpty(docGateway))
+            if (!string.IsNullOrEmpty(model.doc))
             {
+                var docGateway = Regex.Replace(model.doc, @"[^\d]", "");
+                var docTerminal = Regex.Replace(affiliation.TaxId, @"[^\d]", "");
+
                 docGateway = (docGateway.TrimStart('0')).PadLeft(14, '0');
                 docTerminal = (docTerminal.TrimStart('0')).PadLeft(14, '0');
-                //docGateway = docGateway.PadLeft(14, '0');
-                //docTerminal = docTerminal.PadLeft(14, '0');
 
                 if (docTerminal != docGateway)
                     return null;
+            }
+            else
+            {
+
             }
 
             sale.CaptureMethodTerminalsId = terminal.CaptureMethodTerminalsId;
