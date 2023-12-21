@@ -3,21 +3,18 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using DateTimeExtensions;
-using DateTimeExtensions.NaturalText;
+using System.Data.Entity;
 using DateTimeExtensions.WorkingDays;
 using Nager.Date;
 using Nager.Date.Extensions;
 using SplitCommon.Models;
 using SplitData;
 using Z.EntityFramework.Plus;
-
+using System.Text.RegularExpressions;
 
 namespace SplitCommon.Services
 {
-
     public class SaleService
     {
 
@@ -123,7 +120,20 @@ namespace SplitCommon.Services
 
             #region Merchant id
 
-            var capture = db.CaptureMethodTerminals.AsQueryable();
+            var capture = db.CaptureMethodTerminals
+                .Include(x=>x.Terminal)
+                .AsNoTracking()
+                .Select(x => new
+                {
+                    x.LogicalNumberId,
+                    x.Terminal.SerialNumber,
+                    x.Active,
+                    x.DeactivateDate,
+                    x.CaptureMethodId,
+                    x.CaptureMethodTerminalsId,
+                    x.TerminalId
+                })
+                .AsQueryable();
 
             if (findWithLoginal && !findWithSerial)
             {
@@ -133,12 +143,12 @@ namespace SplitCommon.Services
             else
             if (findWithSerial && !findWithLoginal)
             {
-                capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber);
+                capture = capture.Where(t => t.SerialNumber == model.Terminal.SeriaNumber);
             }
             else
             if (findWithSerial && findWithLoginal)
             {
-                capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
+                capture = capture.Where(t => t.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
             }
 
             var terminal = capture.FirstOrDefault(t => t.Active == true && t.DeactivateDate == null);
@@ -146,11 +156,32 @@ namespace SplitCommon.Services
             if (terminal == null)
                 return null;
 
-            var affiliation = db.MerchantCaptureMethod.FirstOrDefault(a => a.CaptureMethodId == terminal.CaptureMethodId);
+            var affiliation = db.MerchantCaptureMethod
+                .Include(x => x.ClientMerchants)
+                .AsNoTracking()
+                .Select(x => new 
+                { 
+                    x.ClientMerchants.TaxId, 
+                    x.ClientMerchantId,
+                    x.CaptureMethodId
+                }).FirstOrDefault(a => a.CaptureMethodId == terminal.CaptureMethodId);
 
             if (affiliation == null)
                 return null;
 
+            var docTerminal = Regex.Replace(affiliation.TaxId, @"[^\d]", "");
+            var docGateway = Regex.Replace(model.doc, @"[^\d]", "");
+
+            if (!string.IsNullOrEmpty(docGateway))
+            {
+                docGateway = (docGateway.TrimStart('0')).PadLeft(14, '0');
+                docTerminal = (docTerminal.TrimStart('0')).PadLeft(14, '0');
+                //docGateway = docGateway.PadLeft(14, '0');
+                //docTerminal = docTerminal.PadLeft(14, '0');
+
+                if (docTerminal != docGateway)
+                    return null;
+            }
 
             sale.CaptureMethodTerminalsId = terminal.CaptureMethodTerminalsId;
             sale.ClientMerchantId = affiliation.ClientMerchantId;
@@ -214,7 +245,7 @@ namespace SplitCommon.Services
                     mdrTax = merc.MinimumTariffAmount.Value;
             }
 
-    
+
 
             var netAmountCalculated = Convert.ToDecimal(model.Amount - (mdrTax));
 
@@ -248,7 +279,7 @@ namespace SplitCommon.Services
             int vAmount = 0;
             if (isPix)
             {
-                sale.AcquirerAmount = sale.Amount -  0.12m;
+                sale.AcquirerAmount = sale.Amount - 0.12m;
                 sale.Spread = (sale.AcquirerAmount - sale.NetAmount);
 
             }
@@ -304,7 +335,7 @@ namespace SplitCommon.Services
             }
 
             #endregion
-            var ass= DateTime.Now.ToBrazilDateTime();
+            var ass = DateTime.Now.ToBrazilDateTime();
             db.Terminal
        .Where(x => x.TerminalId == terminal.TerminalId)
        .Update(x => new Terminal { LastSaleDate = DateTime.Now.ToBrazilDateTime() });

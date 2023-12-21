@@ -36,6 +36,7 @@ namespace SplitCommon.Models
     public class SaleModel
     {
         public string TerminalNsu { get; set; }
+        public string doc { get; set; }
         public decimal Amount { get; set; }
         public string StatusReason { get; set; }
         public string AuthorizationCode { get; set; }

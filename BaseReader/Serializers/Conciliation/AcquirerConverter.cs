@@ -8,7 +8,7 @@ using Newtonsoft.Json;
 using StackExchange.Redis;
 using StackExchange.Redis.Extensions.Core;
 using StackExchange.Redis.Extensions.Newtonsoft;
-using acquirers = BaseReader.Data.Models.acquirers;
+//using acquirers = BaseReader.Data.Models.acquirers;
 
 namespace BaseReader.Serializers.Conciliation
 {
