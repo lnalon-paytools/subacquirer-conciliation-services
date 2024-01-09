@@ -632,6 +632,14 @@ namespace PhoebusImport
                     }
                 }
 
+                if ((item.Brand ?? "").ToLower().Contains("elo"))
+                {
+                    brandSplit = new List<string>
+                    {
+                        "elo"
+                    };
+                }
+
                 var brandDb = brands.FirstOrDefault(b => brandSplit.Contains(b.Name.ToLower()) && b.Active == true);
 
                 if (brandDb == null)
