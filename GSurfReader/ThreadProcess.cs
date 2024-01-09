@@ -13,6 +13,7 @@ using SplitCommon.Models;
 using System.Data.Entity;
 using SplitCommon.Services;
 using System.IO;
+using BaseReader.Edi;
 //using SplitData;
 
 namespace GSurfReader
@@ -135,7 +136,7 @@ namespace GSurfReader
 
 
                             if (!string.IsNullOrEmpty(item.nsuHost))
-                                if (item.nsuHost.Contains("000759641053"))
+                                if (item.nsuHost.Contains("000348891062"))
                                 {
 
                                 }
@@ -282,12 +283,8 @@ namespace GSurfReader
                             }
 
                             if (!string.IsNullOrEmpty(productType2))
-                            {
                                 if (acquirerDb.AcquirerId != 16)
-                                {
                                     continue;
-                                }
-                            }
 
                             if (acquirerDb.AcquirerId == 16)
                                 if (string.IsNullOrEmpty(productType2))
@@ -319,6 +316,11 @@ namespace GSurfReader
                                 saleExists = salesSdbList.FirstOrDefault(t => t.AcquirersId == acquirerDb.AcquirerId && t.AuthorizationCode == aucod && t.AcquirerTransactionKey == item.nsuHost && t.TransactionDate.Value.Year == date.Date.Year && t.TransactionDate.Value.Month == date.Date.Month && t.TransactionDate.Value.Day == date.Date.Day);
                             }
                             int? intNull = null;
+                            if(string.IsNullOrEmpty(item.idCliente))
+                            {
+
+                            }
+
                             if (saleGatewayExsts == null && saleExists == null)
                             {
                                 var transaction = new SplitData.PaymentGatewayTransaction()
@@ -361,6 +363,7 @@ namespace GSurfReader
                                 {
                                     var sale = saleService.CreateSale(new SaleModel()
                                     {
+                                        doc = item.idCliente,
                                         InstallmentQtd = Convert.ToInt32(item.numParcelas),
                                         AcquirerAmount = 0,
                                         AcquirerAntecipatedAmount = 0,
@@ -433,6 +436,7 @@ namespace GSurfReader
                                 {
                                     var sale = saleService.CreateSale(new SaleModel()
                                     {
+                                        doc = item.idCliente,
                                         InstallmentQtd = Convert.ToInt32(item.numParcelas),
                                         AcquirerAmount = 0,
                                         AcquirerAntecipatedAmount = 0,
@@ -585,13 +589,13 @@ namespace GSurfReader
 
 
                             var status = GetStatus(item.estado);
-                            if (!string.IsNullOrEmpty(item.nsuHost))
-                                if (item.nsuHost.Contains("001144887423"))
-                                {
+                            //if (!string.IsNullOrEmpty(item.nsuHost))
+                            //    if (item.nsuHost.Contains("001144887423"))
+                            //    {
 
-                                }
-                                else
-                                    continue;
+                            //    }
+                            //    else
+                            //        continue;
 
                             var salstatus = 4;
 
