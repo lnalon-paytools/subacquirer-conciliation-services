@@ -59,8 +59,7 @@ namespace RedeReader.Files
 
             var dbn = new SplitData.SplitDataEntities();
             var saleService = new SplitCommon.Services.SaleService();
-            var companyDb = new SplitData.SplitDataEntities();
-            companyDb.Database.CommandTimeout = 0;
+            dbn.Database.CommandTimeout = 0;
 
             Console.WriteLine($"Vendas débito - Iniciando");
 
@@ -70,11 +69,14 @@ namespace RedeReader.Files
             var nsusInt = Registro05.Select(t => Convert.ToInt32(t.Model.numero_cv).ToString()).ToList();
             Console.WriteLine($"Vendas débito - Carregando vendas da base");
 
+
             var salesinst = dbn.SaleInstallment.AsNoTracking()
                     .Include(x => x.Sale)
                     .Include(x => x.SaleStatusHistorical)
                     .Where(t => nsus.Contains(t.Sale.AcquirerTransactionKey))
                     .ToList();
+
+
 
             var sales = salesinst.Select(x => x.Sale).Distinct().ToList();
 
@@ -87,10 +89,6 @@ namespace RedeReader.Files
                 Console.WriteLine($"Vendas débito - NSU: {item.Model.numero_cv}");
                 var nsu = item.Model.numero_cv;
 
-                if (nsu == "000375404009")
-                {
-
-                }
                 var codAuth = item.Model.cod_autorizacao;
 
                 var index = item.Model.cod_autorizacao.IndexOf(';');

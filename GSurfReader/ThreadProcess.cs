@@ -47,20 +47,10 @@ namespace GSurfReader
             _message = message;
             _retroative = retroative;
             //_CacheClient = cacheClient;
-            if (!retroative)
+            Thrd = new Thread(this.Run)
             {
-                Thrd = new Thread(this.Run)
-                {
-                    Name = companyId
-                };
-            }
-            else
-            {
-                Thrd = new Thread(this.Run)
-                {
-                    Name = companyId
-                };
-            }
+                Name = companyId
+            };
 
             Running = true;
 
@@ -124,7 +114,6 @@ namespace GSurfReader
 
                     var TotalElements = elements.transacoes.Count;
                     int count = 0;
-                    var assd = elements.transacoes.Where(x => x.horaTrn == "235947").FirstOrDefault();
 
                     foreach (var item in elements.transacoes)
                     {
@@ -133,15 +122,6 @@ namespace GSurfReader
                         if (!string.IsNullOrEmpty(item.nsuHost) && item.infoTransacao != "Consulta Conv Moeda DCC" && item.infoTransacao != "Abertura Pdv" && !item.infoTransacao.Contains("Estorno") && dateA.Date == LastDate.Date)
                         {
                             Console.WriteLine($"{_message} - {count}/{TotalElements} - NSU: {item.nsuHost}");
-
-
-                            if (!string.IsNullOrEmpty(item.nsuHost))
-                                if (item.nsuHost.Contains("000348891062"))
-                                {
-
-                                }
-                                //else
-                                //    continue;
 
 
                             if (string.IsNullOrEmpty(item.nsuHost) || item.nsuHost == "000000000000")
@@ -156,6 +136,11 @@ namespace GSurfReader
                             var response = statusResponse.FirstOrDefault(s => s.Code == item.codResp);
 
                             if (item.produto == null)
+                            {
+                                continue;
+                            }
+
+                            if(item.nsuHost != "000357901728")
                             {
                                 continue;
                             }
@@ -242,6 +227,7 @@ namespace GSurfReader
                                     productType = "voucher";
                                     break;
                                 case "Credito Parcelado com juros":
+                                    item.numParcelas = "1";
                                     productType = "credit";
                                     break;
                                 case "Credito a Vista Off-line":

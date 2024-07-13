@@ -61,6 +61,8 @@ namespace RedeReader.Files
             companyDb.Database.CommandTimeout = 0;
 
 
+            dbn.Database.CommandTimeout = 99999;
+
             //var ini = new DateTime(2023, 03, 01);
             //var fim = new DateTime(2023, 05, 13);
 
@@ -98,7 +100,9 @@ namespace RedeReader.Files
 
                 foreach (var item in CVNsuRotativo008)
                 {
+
                     item.Model.numero_cv_nsu = item.Model.tipo_captura == "5" ? item.Model.numero_cv_nsu.TrimStart('0') : item.Model.numero_cv_nsu;
+
 
                     Console.WriteLine($"Vendas crédito à vista - Nsu: {item.Model.numero_cv_nsu}");
 
@@ -175,17 +179,22 @@ namespace RedeReader.Files
                 });
 
             }
+
             companyDb = new SplitData.SplitDataEntities();
             companyDb.Database.CommandTimeout = 0;
 
             if (CVnsuParcelado012.Any())
             {
-                var nsus = CVnsuParcelado012.Select(t => t.Model.tipo_captura == "5" ?  t.Model.numero_cv_nsu.TrimStart('0') : t.Model.numero_cv_nsu).ToList();
+                var nsus = CVnsuParcelado012
+                    .Select(t => t.Model.tipo_captura == "5" ?  t.Model.numero_cv_nsu.TrimStart('0') : t.Model.numero_cv_nsu)
+                    .Distinct()
+                    .ToList();
 
                 Console.WriteLine($"Vendas crédito parcelado - Carregando vendas da base");
                 var salesinst = dbn.SaleInstallment.AsNoTracking()
                    .Include(x => x.Sale)
                    .Include(x => x.SaleStatusHistorical)
+                   .Where(x => x.Sale.InstallmentQtd > 1)
                    .Where(t => nsus.Contains(t.Sale.AcquirerTransactionKey))
                    .ToList();
                 var sales = salesinst.Select(x => x.Sale).Distinct().ToList();
@@ -200,10 +209,6 @@ namespace RedeReader.Files
                     item.Model.numero_cv_nsu = item.Model.tipo_captura == "5" ? item.Model.numero_cv_nsu.TrimStart('0') : item.Model.numero_cv_nsu;
 
                     Console.WriteLine($"Vendas crédito parcelado - NSU: {item.Model.numero_cv_nsu}");
-                    if (item.Model.numero_cv_nsu == "251984055")
-                    {
-
-                    }
 
                     var parcelas = ParcelasParceladoSemJuros014.Where(t => t.Model.numero_rv == item.Model.numero_rv && t.Model.numero_parcelas <= item.Model.numero_parcelas).ToList();
                     var dataPrevisao = RegistroRvParceladoSemJuros010.Where(t => t.Model.numero_rv == item.Model.numero_rv).FirstOrDefault();

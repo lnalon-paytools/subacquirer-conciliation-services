@@ -518,19 +518,20 @@ namespace PhoebusImport
 
 
             var yesterday = date.AddHours(-3);
+
             var allPaymentGateways = db.PaymentGatewayTransaction
-                .AsNoTracking()
-                .Where(t => t.Date >= yesterday)
+                .Where(x => x.PaymentGatewayId == GatewayId)
+                .Where(x => DbFunctions.TruncateTime(x.Date) >= yesterday.Date)
+                .Where(x => DbFunctions.TruncateTime(x.Date) <= date.Date)
                 .ToList();
-
-
 
             var dbSaleInstallment = db.SaleInstallment
                 .Include(x => x.Sale)
                 .Include(x => x.SaleStatusHistorical)
-                .AsNoTracking()
-
-          .Where(t => t.Sale.TransactionDate >= yesterday).ToList();
+                .Where(x => x.Sale.PaymentGatewayId == GatewayId)
+                .Where(x => DbFunctions.TruncateTime(x.Sale.TransactionDate) >= yesterday.Date)
+                .Where(x => DbFunctions.TruncateTime(x.Sale.TransactionDate) <= date.Date)
+                .ToList();
 
             var dbSaleTransaction = dbSaleInstallment.Select(x => x.Sale).Distinct().ToList();
 
@@ -689,7 +690,7 @@ namespace PhoebusImport
                         AuthorizationCode = item.AuthorizationNumber,
                         CaptureMode = item.CaptureChannel,
                         CardNumber = item.CardNumber,
-                        EstablishmentCode = item.TefMerchant,
+                        EstablishmentCode = item.MerchantNationalId,
                         InfoTransaction = $"{item.Brand}-{item.ProductName}".ToLower(),
                         Mid = item.TefMerchant,
                         Product = item.ProductName,
@@ -716,6 +717,7 @@ namespace PhoebusImport
                             AuthorizedDate = cstTime,
                             BrandId = brandDb.BrandId,
                             CaptureMode = item.CaptureChannel,
+                            
                             CapturedAmount = item.Value,
                             CardExpirationDate = "",
                             GatewayStatusId = status.GatewayStatusId,
@@ -725,6 +727,7 @@ namespace PhoebusImport
                             FinishedAt = cstTime,
                             FirstDigits = "",
                             HolderName = item.CardHolder,
+                            doc = item.MerchantNationalId,
                             International = false,
                             IsFraud = false,
                             LastDigits = "",
@@ -754,10 +757,6 @@ namespace PhoebusImport
                         {
                             InsertSale.Add(sale);
                         }
-                        else
-                        {
-                            var teste = "";
-                        }
                     }
 
                 }
@@ -785,6 +784,7 @@ namespace PhoebusImport
                         GatewayStatusId = status.GatewayStatusId,
                         CardNumber = item.CardNumber,
                         TransactionDate = cstTime,
+                        doc = item.MerchantNationalId,
                         CashbackAmount = 0,
                         FinishedAt = cstTime,
                         FirstDigits = "",
@@ -1200,6 +1200,7 @@ namespace PhoebusImport
                         AuthorizedAmount = Convert.ToDecimal(item.payment.amount),
                         AuthorizedDate = cstTime,
                         BrandId = brandDb.BrandId,
+                        
                         CaptureMode = "POS",
                         CapturedAmount = Convert.ToDecimal(item.payment.amount),
                         CardExpirationDate = "",
