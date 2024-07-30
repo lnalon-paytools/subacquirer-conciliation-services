@@ -17,6 +17,7 @@ using ServiceStack.OrmLite;
 using ServiceStack.Text;
 using ServiceStack.WebHost.Endpoints.Support.Markdown;
 using SplitCommon.Models;
+using SplitData.DbContexts;
 using Exception = System.Exception;
 
 namespace PhoebusImport
@@ -236,7 +237,7 @@ namespace PhoebusImport
                 var firstDate = allOriginalDate.OrderBy(x => x).FirstOrDefault();
                 var lastDate = allOriginalDate.OrderByDescending(x => x).FirstOrDefault();
 
-                var db = new SplitData.SplitDataEntities();
+                var db = new SplitDataEntities();
                 db.Database.CommandTimeout = 0;
                 var lstStatus = new List<int?>() { 2, 5, 9 };
                 var allSales = db.SaleInstallment
@@ -493,7 +494,7 @@ namespace PhoebusImport
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
 
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
-            var db = new SplitData.SplitDataEntities();
+            var db = new SplitDataEntities();
             var aaaa = result.Where(x => x.Value == 2).ToList();
 
             //System.IO.File.WriteAllText(@"D:\\vendas.txt", result.ToJson());
@@ -501,8 +502,8 @@ namespace PhoebusImport
             db.Database.CommandTimeout = 0;
             Console.WriteLine($"{_message} - Carregando vendas da base");
 
-            var insertGateway = new List<SplitData.PaymentGatewayTransaction>();
-            var InsertSale = new List<SplitData.Sale>();
+            var insertGateway = new List<PaymentGatewayTransaction>();
+            var InsertSale = new List<Sale>();
             var brands = db.Brand.AsNoTracking().ToList();
             var gatewayStatus = db.GatewayStatus.ToList();
             var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include("Acquirer").ToList();
@@ -539,10 +540,10 @@ namespace PhoebusImport
             var statusResponse = db.AcquirerHostResponse.AsNoTracking().ToList();
             var afiliationGateway = baseDb.AfiliationGateway.AsNoTracking().FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
 
-            var updateSale = new List<SplitData.Sale>();
-            var updateSaleInstallment = new List<SplitData.SaleInstallment>();
-            var updateGatewayTransaction = new List<SplitData.PaymentGatewayTransaction>();
-            var insertHistoryStatus = new List<SplitData.SaleStatusHistorical>();
+            var updateSale = new List<Sale>();
+            var updateSaleInstallment = new List<SaleInstallment>();
+            var updateGatewayTransaction = new List<PaymentGatewayTransaction>();
+            var insertHistoryStatus = new List<SaleStatusHistorical>();
 
             //phoebusSales.Clear();
             foreach (var item in phoebusSales)
@@ -612,6 +613,13 @@ namespace PhoebusImport
                         break;
                 }
 
+                if (productType == "")
+                {
+                    var s = JsonSerializer.SerializeToString(item);
+                    File.WriteAllText("voucher.json", s);
+                    continue;
+                }
+
                 var acquirerDb = acquirerPayment.FirstOrDefault(a => a.PaymentGatewayid == GatewayId && a.Code == item.Acquirer);
                 var saletype = saletypes.FirstOrDefault(c => c.Code == productType);
 
@@ -669,7 +677,7 @@ namespace PhoebusImport
 
                 if (!gatewayExists && !insertGateway.Any(s => item.AcquirerNsu.Contains(s.AcquirerNsu ?? "")) && !saleTransactionExists)
                 {
-                    var clientTransaction = new SplitData.PaymentGatewayTransaction()
+                    var clientTransaction = new PaymentGatewayTransaction()
                     {
                         AcquirerNsu = item.AcquirerNsu,
                         AuthorizationNumber = item.AuthorizationNumber,
@@ -738,6 +746,7 @@ namespace PhoebusImport
                             SaleTypeId = saletype.SaleTypeId,
                             StartedAt = cstTime,
                             StatusReason = response.Code,
+                            
                             TerminalNsu = item.Nsu,
                             Tid = "",
                             Terminal = new TerminalLogical()
@@ -865,7 +874,7 @@ namespace PhoebusImport
             InsertSale = InsertSale.Distinct().ToList();
             db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
 
-            db = new SplitData.SplitDataEntities();
+            db = new SplitDataEntities();
             db.Database.CommandTimeout = 0;
 
             allPaymentGateways = db.PaymentGatewayTransaction
@@ -915,14 +924,6 @@ namespace PhoebusImport
                     saleTrans = dbSaleTransaction.FirstOrDefault(t => t.TerminalNsu == item.OriginalNsu);
                 }
 
-
-                if (item.OriginalNsu == "1026149998")
-                {
-                    var TESTE = "";
-                }
-                //else
-                //    continue;
-
                 if (transaction != null)
                 {
                     transaction.GatewayStatusId = 5;
@@ -943,7 +944,7 @@ namespace PhoebusImport
                              && !insertHistoryStatus.Any(x => x.InstallmentId == parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
 
                             {
-                                var historial = new SplitData.SaleStatusHistorical
+                                var historial = new SaleStatusHistorical
                                 {
                                     InstallmentId = parcel.InstallmentId,
                                     SaleId = parcel.SaleId,
@@ -988,13 +989,13 @@ namespace PhoebusImport
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
 
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
-            var db = new SplitData.SplitDataEntities();
+            var db = new SplitDataEntities();
 
             db.Database.CommandTimeout = 0;
             Console.WriteLine($"{_message} - Carregando vendas da base");
 
-            var insertGateway = new List<SplitData.PaymentGatewayTransaction>();
-            var InsertSale = new List<SplitData.Sale>();
+            var insertGateway = new List<PaymentGatewayTransaction>();
+            var InsertSale = new List<Sale>();
             var brands = db.Brand.AsNoTracking().ToList();
             var gatewayStatus = db.GatewayStatus.ToList();
             var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include("Acquirer").ToList();
@@ -1024,10 +1025,10 @@ namespace PhoebusImport
             var statusResponse = db.AcquirerHostResponse.AsNoTracking().ToList();
             var afiliationGateway = baseDb.AfiliationGateway.AsNoTracking().FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
 
-            var updateSale = new List<SplitData.Sale>();
-            var updateSaleInstallment = new List<SplitData.SaleInstallment>();
-            var updateGatewayTransaction = new List<SplitData.PaymentGatewayTransaction>();
-            var insertHistoryStatus = new List<SplitData.SaleStatusHistorical>();
+            var updateSale = new List<Sale>();
+            var updateSaleInstallment = new List<SaleInstallment>();
+            var updateGatewayTransaction = new List<PaymentGatewayTransaction>();
+            var insertHistoryStatus = new List<SaleStatusHistorical>();
 
 
 
@@ -1086,7 +1087,7 @@ namespace PhoebusImport
                 if (!gatewayExists && !insertGateway.Any(s => s.AcquirerNsu == item.appPixId) && !saleTransactionExists)
                 {
                     var Amount = Convert.ToDecimal(item.payment.amount);
-                    var clientTransaction = new SplitData.PaymentGatewayTransaction()
+                    var clientTransaction = new PaymentGatewayTransaction()
                     {
                         AcquirerNsu = item.appPixId,
                         AuthorizationNumber = item.payment.endToEndId,
@@ -1173,10 +1174,6 @@ namespace PhoebusImport
                         if (sale != null)
                         {
                             InsertSale.Add(sale);
-                        }
-                        else
-                        {
-                            var teste = "";
                         }
                     }
 
@@ -1268,7 +1265,7 @@ namespace PhoebusImport
             InsertSale = InsertSale.Distinct().ToList();
             db.BulkInsert(InsertSale, o => o.IncludeGraph = true);
 
-            db = new SplitData.SplitDataEntities();
+            db = new SplitDataEntities();
             allPaymentGateways = db.PaymentGatewayTransaction.Where(t => DbFunctions.TruncateTime(t.Date) == date.Date).ToList();
 
             dbSaleInstallment = db.SaleInstallment
@@ -1309,7 +1306,7 @@ namespace PhoebusImport
                              && !insertHistoryStatus.Any(x => x.InstallmentId == parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
 
                             {
-                                var historial = new SplitData.SaleStatusHistorical
+                                var historial = new SaleStatusHistorical
                                 {
                                     InstallmentId = parcel.InstallmentId,
                                     SaleId = parcel.SaleId,
@@ -1348,72 +1345,6 @@ namespace PhoebusImport
             });
         }
 
-        private void CalculateWaiting(string companyId)
-        {
-            var baseDb = new BaseReader.Context.new_conciliationEntities();
-            var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
-            var afiliationGateway = baseDb.AfiliationGateway.FirstOrDefault(g => g.PaymentGatewayid == GatewayId && g.CompanyId == companyId);
-
-            var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
-            var db = new SplitData.SplitDataEntities(connectionString);
-
-            if (Convert.ToInt32(afiliationGateway.DefaultCode) == 2)
-            {
-                using (var trans = db.Database.BeginTransaction())
-                {
-                    try
-                    {
-                        var result = db.SaleInstallment.Where(c => c.SaleStatusId == 2)
-                        .GroupBy(g => new
-                        {
-                            g.Sale.ClientMerchantId
-                        })
-                        .Select(s => new
-                        {
-                            s.Key.ClientMerchantId,
-                            TotalAmount = s.Sum(d => d.NetAmount)
-                        })
-                        .ToList();
-
-                        var accountList = db.MerchantAccount.ToList();
-
-                        foreach (var item in accountList)
-                        {
-                            try
-                            {
-                                Console.WriteLine(item.ClientMerchantId);
-
-                                var amount = result.FirstOrDefault(m => m.ClientMerchantId == item.ClientMerchantId);
-
-                                if (amount != null)
-                                {
-                                    item.WaitingFunds = Convert.ToDecimal(amount.TotalAmount);
-
-                                    db.SaveChanges();
-                                }
-                                else
-                                {
-                                    item.WaitingFunds = Convert.ToDecimal(0);
-
-                                    db.SaveChanges();
-                                }
-                            }
-                            catch (Exception ed)
-                            {
-
-                            }
-                        }
-
-                        trans.Commit();
-                    }
-                    catch (Exception ex)
-                    {
-                        trans.Rollback();
-                    }
-                }
-            }
-        }
-
         public static DateTime StartOfDay(DateTime date)
         {
             return new DateTime(date.Year, date.Month, date.Day, 0, 0, 0, 0);
@@ -1432,7 +1363,7 @@ namespace PhoebusImport
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == companyId);
 
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
-            var db = new SplitData.SplitDataEntities();
+            var db = new SplitDataEntities();
 
             var gatewayStatus = db.GatewayStatus.AsNoTracking().ToList();
             var date = StartOfDay(lastDate);
@@ -1459,9 +1390,9 @@ namespace PhoebusImport
                 }
             }
 
-            var updateSale = new List<SplitData.Sale>();
-            var updateSaleInstallment = new List<SplitData.SaleInstallment>();
-            var updateGatewayTransaction = new List<SplitData.PaymentGatewayTransaction>();
+            var updateSale = new List<Sale>();
+            var updateSaleInstallment = new List<SaleInstallment>();
+            var updateGatewayTransaction = new List<PaymentGatewayTransaction>();
             int count = 1;
             int TotalCount = AllGateways.Count;
             foreach (var item in AllGateways)

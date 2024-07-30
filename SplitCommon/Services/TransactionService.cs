@@ -10,12 +10,6 @@ namespace SplitCommon.Services
 {
     public class TransactionService
     {
-        public void AddTransaction(PaymentGatewayTransaction transaction)
-        {
-            var db = new SplitData.SplitDataEntities();
-
-            db.PaymentGatewayTransaction.Add(transaction);
-            db.SaveChanges();
-        }
+        
     }
 }

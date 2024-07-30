@@ -1,20 +1,17 @@
-﻿
-using GSurfReader.Api;
+﻿using GSurfReader.Api;
 using GSurfReader.Models;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Threading;
 using ServiceStack;
 using ServiceStack.OrmLite;
-using SplitData;
 using SplitCommon.Models;
-using System.Data.Entity;
 using SplitCommon.Services;
+using SplitData.DbContexts;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Globalization;
 using System.IO;
-using BaseReader.Edi;
-//using SplitData;
+using System.Linq;
+using System.Threading;
 
 namespace GSurfReader
 {
@@ -69,7 +66,7 @@ namespace GSurfReader
             var dataBase = baseDb.Company.FirstOrDefault(c => c.Code == CompanyId);
 
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=PhoebusService\"";
-            var db = new SplitData.SplitDataEntities();
+            var db = new SplitDataEntities();
             var aas = db.Bank.FirstOrDefault();
 
             using (var trans = db.Database.BeginTransaction())
@@ -94,23 +91,22 @@ namespace GSurfReader
                     var salesdbList = db.PaymentGatewayTransaction
                         .Where(t => DbFunctions.TruncateTime(t.Date) == LastDate && t.PaymentGatewayId == GatewayId)
                         .ToList();
-                    //var salesdbList = db.PaymentGatewayTransaction.Where(t => t.Date.Value.Year == LastDate.Year && t.Date.Value.Month == LastDate.Month && t.Date.Value.Day == LastDate.Day && t.PaymentGatewayId == GatewayId).ToList();
-                    var dbSaleInstallment = db.SaleInstallment
-                        .Include(x => x.Sale)
-                        .Include(x => x.SaleStatusHistorical)
-                        .Where(t => DbFunctions.TruncateTime(t.Sale.TransactionDate) == LastDate.Date).ToList();
 
-                    var salesSdbList = dbSaleInstallment.Select(x => x.Sale).ToList();
+                    var salesSdbList = db.Sale
+                        .Include(x => x.SaleInstallment)
+                        .Where(x => DbFunctions.TruncateTime(x.TransactionDate) == LastDate.Date)
+                        .Where(x => x.PaymentGatewayId == GatewayId || x.PaymentGatewayId == null)
+                        .ToList();
 
                     var brands = db.Brand.AsNoTracking().ToList();
                     var acquirerPayment = baseDb.AcquirerPaymentGateway.AsNoTracking().Include(x => x.Acquirer).ToList();
 
-                    var InsertPaymentGateway = new List<SplitData.PaymentGatewayTransaction>();
-                    var UpdatePaymentGateway = new List<SplitData.PaymentGatewayTransaction>();
-                    var updateSaleInstallment = new List<SplitData.SaleInstallment>();
-                    var insertHistoryStatus = new List<SplitData.SaleStatusHistorical>();
-                    var updateSale = new List<SplitData.Sale>();
-                    var InsertSale = new List<SplitData.Sale>();
+                    var InsertPaymentGateway = new List<PaymentGatewayTransaction>();
+                    var UpdatePaymentGateway = new List<PaymentGatewayTransaction>();
+                    var updateSaleInstallment = new List<SaleInstallment>();
+                    var insertHistoryStatus = new List<SaleStatusHistorical>();
+                    var updateSale = new List<Sale>();
+                    var InsertSale = new List<Sale>();
 
                     var TotalElements = elements.transacoes.Count;
                     int count = 0;
@@ -136,11 +132,6 @@ namespace GSurfReader
                             var response = statusResponse.FirstOrDefault(s => s.Code == item.codResp);
 
                             if (item.produto == null)
-                            {
-                                continue;
-                            }
-
-                            if(item.nsuHost != "000357901728")
                             {
                                 continue;
                             }
@@ -309,7 +300,7 @@ namespace GSurfReader
 
                             if (saleGatewayExsts == null && saleExists == null)
                             {
-                                var transaction = new SplitData.PaymentGatewayTransaction()
+                                var transaction = new PaymentGatewayTransaction()
                                 {
                                     Terminal = item.idCliente,
                                     Acquirer = item.descrRede,
@@ -522,7 +513,7 @@ namespace GSurfReader
 
                                                             #region installments
 
-                                                            var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
+                                                            var installments = saleTrans.SaleInstallment;
 
                                                             foreach (var parcel in installments)
                                                             {
@@ -535,7 +526,7 @@ namespace GSurfReader
                                                                     if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId)
                                                                         && !insertHistoryStatus.Any(x => x.InstallmentId == parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
                                                                     {
-                                                                        var historial = new SplitData.SaleStatusHistorical
+                                                                        var historial = new SaleStatusHistorical
                                                                         {
                                                                             InstallmentId = parcel.InstallmentId,
                                                                             SaleId = parcel.SaleId,
@@ -600,7 +591,7 @@ namespace GSurfReader
 
                                                 #region installments
 
-                                                var installments = dbSaleInstallment.Where(s => s.SaleId == saleTrans.SaleId).ToList();
+                                                var installments = saleTrans.SaleInstallment;
 
                                                 foreach (var parcel in installments)
                                                 {
@@ -616,7 +607,7 @@ namespace GSurfReader
                                                         if (!parcel.SaleStatusHistorical.Any(x => x.SaleStatusId == parcel.SaleStatusId)
                                                             && !insertHistoryStatus.Any(x => x.InstallmentId == parcel.InstallmentId && x.SaleStatusId == parcel.SaleStatusId))
                                                         {
-                                                            var historial = new SplitData.SaleStatusHistorical
+                                                            var historial = new SaleStatusHistorical
                                                             {
                                                                 InstallmentId = parcel.InstallmentId,
                                                                 SaleId = parcel.SaleId,
@@ -723,7 +714,6 @@ namespace GSurfReader
                     saletypes.Clear();
                     salesdbList.Clear();
                     salesSdbList.Clear();
-                    dbSaleInstallment.Clear();
                     brands.Clear();
                     acquirerPayment.Clear();
 
@@ -830,7 +820,7 @@ namespace GSurfReader
 
         public void getDupli()
         {
-            var db = new SplitData.SplitDataEntities();
+            var db = new SplitDataEntities();
 
             db.Database.CommandTimeout = 0;
             Console.WriteLine("iniciando");

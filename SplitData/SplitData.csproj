@@ -50,701 +50,399 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Acquirer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="AcquirerCode.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="AcquirerCodeMcc.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="AcquirerCodeTaxes.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="AcquirerHostResponse.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="AcquirerMerchantCode.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="AntecipationRequest.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="AntecipationRequestStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Apps.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="AppsCaptureType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Asl.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="a_historico_pos.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Bank.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BankAccount.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BankFileConfiguration.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BankFiles.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Bins.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BoletoMdr.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BoletoNegotiation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="boleto_certo_.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Brand.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CalendarHolidays.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CaptureMethodTerminals.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CaptureMethodTerminals_bkp.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccount.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccountTransaction.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccountTransactionData.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccountTransactionDataUnregistered.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccountTransactionMerchant.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccountTransactionParcel.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccountTransactionParcelUnregistered.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackAccountTransactionProducts.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackAccountTransactionRating.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackAccountTransactionRatingTags.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccountTransactionUnregistered.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackAccountTransferer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackAnswer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackDailyTransactionByCustomer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackInviteFriends.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackInviteLink.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackInviteLinkCustomers.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackInviteRedeem.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackInvites.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackMerchantsTags.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackPlan.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackPlanCustomer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackPlanInvitation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackProductMerchant.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackProvider.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackProviderCustomers.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackQuestion.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackSurvey.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackSurveyQuestion.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackSurveySent.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashBackTransactionType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackVoucher.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CashbackVoucherCustomer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
     <Compile Include="Class1.cs" />
-    <Compile Include="Client.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantGroups.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantGroupUsers.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantPartner.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantPortalUsers.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantReceiverBanckAccount.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantReceivers.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchants.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsActiveBlacklist.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsAttributes.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsBranch.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsCashBack.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsCurrentAccount.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsFirstTransaction.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsHotDeals.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsPartners.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantSplitReceivers.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantSplitRules.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsProducts.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsProductTaxes.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsRatingValues.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsRental.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsSellerCommission.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsSellers.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsSellersBlacklist.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsSellersWhitelist.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsTags.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsTerminals.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsTransaction.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsTransactions.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ClientMerchantsUser.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="clisp.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CloudWalkCalback.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CloVisa.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ConciliationFile.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ConciliationLog.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CostCenter.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Currency.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustomerInvitationMethodRegister.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustomerPreferences.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustomerPreferenceType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustomerRequests.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustomerRequestStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustomerRequestTypes.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Customers.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustomersMerchantsFavorites.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="CustumersComments.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="DashboardAccess.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="data_anteriores.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="DateClosingErrorLog.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Department.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="EstablishmenTypes.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ExtraDataPreset.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Flags.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="GatewayStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="importacao_antecipação.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Installations.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="LogicalNumber.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="LoginRegisterLogs.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceAccount.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceAccountTransaction.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceAccountTransactionPayment.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceAccountTransactionPaymentMerchant.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceAccountTransactionPaymentTransactions.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceAccountTransactionPaymentTransactions_bk.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceBulkAnticipations.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceBulkAnticipationsTransactions.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MarketPlaceTransactionType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Mcc.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Mdr.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MdrComposition.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MdrNegotiation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MdrType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantAccount.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantBalance.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantBalanceBlocked.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantBalanceFuture.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantBalanceItem.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantBalanceOperation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantBalanceOperationSale.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantBankAccount.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantCaptureMethod.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantCaptureMethodAntecipation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantCoverImages.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantDocument.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantExtraData.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantFile.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantGroups.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPayment.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPaymentFrequency.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPaymentOperation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPaymentPeriod.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPaymentStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantPaymentType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Merchants.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantsRatings.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MerchantStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MobileCarrier.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MobileCarrierApn.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MobileSimCard.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MobileSimCardHistorical.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MobileStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Model.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Model.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Model.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model.edmx</DependentUpon>
-    </Compile>
-    <Compile Include="MovementType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PaymentGateway.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PaymentGatewayTransaction.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PaymentLog.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PaymentOperation.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PhoneRegister.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Plan1_.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PlataformType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="presage_tran.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Product.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ProductList.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
+    <Compile Include="DbContexts\AccountSaleMerchant.cs" />
+    <Compile Include="DbContexts\Acquirer.cs" />
+    <Compile Include="DbContexts\AcquirerCode.cs" />
+    <Compile Include="DbContexts\AcquirerCodeMcc.cs" />
+    <Compile Include="DbContexts\AcquirerCodeTaxes.cs" />
+    <Compile Include="DbContexts\AcquirerHostResponse.cs" />
+    <Compile Include="DbContexts\AcquirerMerchantCode.cs" />
+    <Compile Include="DbContexts\ActingStates.cs" />
+    <Compile Include="DbContexts\AdiqFileItems.cs" />
+    <Compile Include="DbContexts\AdiqFiles.cs" />
+    <Compile Include="DbContexts\AntecipationRequest.cs" />
+    <Compile Include="DbContexts\AntecipationRequestStatus.cs" />
+    <Compile Include="DbContexts\Ap09.cs" />
+    <Compile Include="DbContexts\Ap09Error.cs" />
+    <Compile Include="DbContexts\Ap1.cs" />
+    <Compile Include="DbContexts\Ap10.cs" />
+    <Compile Include="DbContexts\Ap10B.cs" />
+    <Compile Include="DbContexts\Ap10BError.cs" />
+    <Compile Include="DbContexts\Ap10BLiquidacao.cs" />
+    <Compile Include="DbContexts\Ap10Error.cs" />
+    <Compile Include="DbContexts\Ap1Error.cs" />
+    <Compile Include="DbContexts\Ap1Status.cs" />
+    <Compile Include="DbContexts\Ap25.cs" />
+    <Compile Include="DbContexts\Ap25Error.cs" />
+    <Compile Include="DbContexts\Ap8.cs" />
+    <Compile Include="DbContexts\Ap8EfeitosContrato.cs" />
+    <Compile Include="DbContexts\Ap8RunHistory.cs" />
+    <Compile Include="DbContexts\ApiKey.cs" />
+    <Compile Include="DbContexts\Apps.cs" />
+    <Compile Include="DbContexts\AppsCaptureType.cs" />
+    <Compile Include="DbContexts\Asl.cs" />
+    <Compile Include="DbContexts\AzureSQLMaintenanceCMDQueue.cs" />
+    <Compile Include="DbContexts\AzureSQLMaintenanceLog.cs" />
+    <Compile Include="DbContexts\a_historico_pos.cs" />
+    <Compile Include="DbContexts\BalanceTypes.cs" />
+    <Compile Include="DbContexts\Bank.cs" />
+    <Compile Include="DbContexts\BankAccount.cs" />
+    <Compile Include="DbContexts\BankFileConfiguration.cs" />
+    <Compile Include="DbContexts\BankFiles.cs" />
+    <Compile Include="DbContexts\Bins.cs" />
+    <Compile Include="DbContexts\BoletoMdr.cs" />
+    <Compile Include="DbContexts\BoletoNegotiation.cs" />
+    <Compile Include="DbContexts\boleto_certo_.cs" />
+    <Compile Include="DbContexts\Brand.cs" />
+    <Compile Include="DbContexts\BS2Token.cs" />
+    <Compile Include="DbContexts\CacheEntry.cs" />
+    <Compile Include="DbContexts\CalendarHolidays.cs" />
+    <Compile Include="DbContexts\CaptureMethodTerminals.cs" />
+    <Compile Include="DbContexts\CaptureMethodTerminals_bkp.cs" />
+    <Compile Include="DbContexts\cartao_fraude_elo_um.cs" />
+    <Compile Include="DbContexts\CashBackAccount.cs" />
+    <Compile Include="DbContexts\CashBackAccountTransaction.cs" />
+    <Compile Include="DbContexts\CashBackAccountTransactionData.cs" />
+    <Compile Include="DbContexts\CashBackAccountTransactionDataUnregistered.cs" />
+    <Compile Include="DbContexts\CashBackAccountTransactionMerchant.cs" />
+    <Compile Include="DbContexts\CashBackAccountTransactionParcel.cs" />
+    <Compile Include="DbContexts\CashBackAccountTransactionParcelUnregistered.cs" />
+    <Compile Include="DbContexts\CashbackAccountTransactionProducts.cs" />
+    <Compile Include="DbContexts\CashbackAccountTransactionRating.cs" />
+    <Compile Include="DbContexts\CashbackAccountTransactionRatingTags.cs" />
+    <Compile Include="DbContexts\CashBackAccountTransactionUnregistered.cs" />
+    <Compile Include="DbContexts\CashBackAccountTransferer.cs" />
+    <Compile Include="DbContexts\CashbackAnswer.cs" />
+    <Compile Include="DbContexts\CashBackDailyTransactionByCustomer.cs" />
+    <Compile Include="DbContexts\CashBackInviteFriends.cs" />
+    <Compile Include="DbContexts\CashbackInviteLink.cs" />
+    <Compile Include="DbContexts\CashbackInviteLinkCustomers.cs" />
+    <Compile Include="DbContexts\CashbackInviteRedeem.cs" />
+    <Compile Include="DbContexts\CashBackInvites.cs" />
+    <Compile Include="DbContexts\CashBackMerchantsTags.cs" />
+    <Compile Include="DbContexts\CashbackPlan.cs" />
+    <Compile Include="DbContexts\CashbackPlanCustomer.cs" />
+    <Compile Include="DbContexts\CashbackPlanInvitation.cs" />
+    <Compile Include="DbContexts\CashbackProductMerchant.cs" />
+    <Compile Include="DbContexts\CashbackProvider.cs" />
+    <Compile Include="DbContexts\CashbackProviderCustomers.cs" />
+    <Compile Include="DbContexts\CashbackQuestion.cs" />
+    <Compile Include="DbContexts\CashbackSurvey.cs" />
+    <Compile Include="DbContexts\CashbackSurveyQuestion.cs" />
+    <Compile Include="DbContexts\CashbackSurveySent.cs" />
+    <Compile Include="DbContexts\CashBackTransactionType.cs" />
+    <Compile Include="DbContexts\CashbackVoucher.cs" />
+    <Compile Include="DbContexts\CashbackVoucherCustomer.cs" />
+    <Compile Include="DbContexts\cbe.cs" />
+    <Compile Include="DbContexts\CercAppliedEffects.cs" />
+    <Compile Include="DbContexts\CercContractEffects.cs" />
+    <Compile Include="DbContexts\CercFiles.cs" />
+    <Compile Include="DbContexts\CercFilesError.cs" />
+    <Compile Include="DbContexts\CercFileStatus.cs" />
+    <Compile Include="DbContexts\CercUrAccounts.cs" />
+    <Compile Include="DbContexts\CercUrInstallments.cs" />
+    <Compile Include="DbContexts\CercUrs.cs" />
+    <Compile Include="DbContexts\ClickSignDocuments.cs" />
+    <Compile Include="DbContexts\ClickSignDocumentStatuses.cs" />
+    <Compile Include="DbContexts\ClickSignDocumentStatusHistories.cs" />
+    <Compile Include="DbContexts\Client.cs" />
+    <Compile Include="DbContexts\ClientMerchantAddresses.cs" />
+    <Compile Include="DbContexts\ClientMerchantAlias.cs" />
+    <Compile Include="DbContexts\ClientMerchantAliasError.cs" />
+    <Compile Include="DbContexts\ClientMerchantAliasStatus.cs" />
+    <Compile Include="DbContexts\ClientMerchantCancelHistory.cs" />
+    <Compile Include="DbContexts\ClientMerchantGroups.cs" />
+    <Compile Include="DbContexts\ClientMerchantGroupUsers.cs" />
+    <Compile Include="DbContexts\CLientMerchantKycs.cs" />
+    <Compile Include="DbContexts\ClientMerchantLink.cs" />
+    <Compile Include="DbContexts\ClientMerchantLoginHistories.cs" />
+    <Compile Include="DbContexts\ClientMerchantLogs.cs" />
+    <Compile Include="DbContexts\ClientMerchantNote.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingAddresses.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingAdms.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingBankAccounts.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingBankAccountTypes.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingBaseRates.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingCaptureMethodRates.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingCaptureMethods.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingDocuments.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingDocumentStatuses.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingDocumentTypes.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingHistories.cs" />
+    <Compile Include="DbContexts\CLientMerchantOnboardingKycs.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingPendindSteps.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingPhones.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardings.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingStepHistories.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardingSteps.cs" />
+    <Compile Include="DbContexts\ClientMerchantOnboardReport.cs" />
+    <Compile Include="DbContexts\ClientMerchantPartner.cs" />
+    <Compile Include="DbContexts\ClientMerchantPercentageRates.cs" />
+    <Compile Include="DbContexts\ClientMerchantPortalUsers.cs" />
+    <Compile Include="DbContexts\ClientMerchantReceiverBanckAccount.cs" />
+    <Compile Include="DbContexts\ClientMerchantReceivers.cs" />
+    <Compile Include="DbContexts\ClientMerchants.cs" />
+    <Compile Include="DbContexts\ClientMerchantsActiveBlacklist.cs" />
+    <Compile Include="DbContexts\ClientMerchantsAttributes.cs" />
+    <Compile Include="DbContexts\ClientMerchantsBranch.cs" />
+    <Compile Include="DbContexts\ClientMerchantsCashBack.cs" />
+    <Compile Include="DbContexts\ClientMerchantsCurrentAccount.cs" />
+    <Compile Include="DbContexts\ClientMerchantsFirstTransaction.cs" />
+    <Compile Include="DbContexts\ClientMerchantsHotDeals.cs" />
+    <Compile Include="DbContexts\ClientMerchantSignContracts.cs" />
+    <Compile Include="DbContexts\ClientMerchantsPartners.cs" />
+    <Compile Include="DbContexts\ClientMerchantSplitReceivers.cs" />
+    <Compile Include="DbContexts\ClientMerchantSplitRules.cs" />
+    <Compile Include="DbContexts\ClientMerchantsProducts.cs" />
+    <Compile Include="DbContexts\ClientMerchantsProductTaxes.cs" />
+    <Compile Include="DbContexts\ClientMerchantsRatesMdr.cs" />
+    <Compile Include="DbContexts\ClientMerchantsRatingValues.cs" />
+    <Compile Include="DbContexts\ClientMerchantsRental.cs" />
+    <Compile Include="DbContexts\ClientMerchantsSellerCommission.cs" />
+    <Compile Include="DbContexts\ClientMerchantsSellers.cs" />
+    <Compile Include="DbContexts\ClientMerchantsSellersBlacklist.cs" />
+    <Compile Include="DbContexts\ClientMerchantsSellersWhitelist.cs" />
+    <Compile Include="DbContexts\ClientMerchantsTags.cs" />
+    <Compile Include="DbContexts\ClientMerchantStatuses.cs" />
+    <Compile Include="DbContexts\ClientMerchantsTerminals.cs" />
+    <Compile Include="DbContexts\ClientMerchantsTransaction.cs" />
+    <Compile Include="DbContexts\ClientMerchantsTransactions.cs" />
+    <Compile Include="DbContexts\ClientMerchantsUser.cs" />
+    <Compile Include="DbContexts\ClientMerchantWorkingHours.cs" />
+    <Compile Include="DbContexts\clisp.cs" />
+    <Compile Include="DbContexts\CloudWalkCalback.cs" />
+    <Compile Include="DbContexts\CloVisa.cs" />
+    <Compile Include="DbContexts\Cnaes.cs" />
+    <Compile Include="DbContexts\ConciliationFile.cs" />
+    <Compile Include="DbContexts\ConciliationLog.cs" />
+    <Compile Include="DbContexts\ConciliationStatus.cs" />
+    <Compile Include="DbContexts\CostCenter.cs" />
+    <Compile Include="DbContexts\Currency.cs" />
+    <Compile Include="DbContexts\CustomerInvitationMethodRegister.cs" />
+    <Compile Include="DbContexts\CustomerPreferences.cs" />
+    <Compile Include="DbContexts\CustomerPreferenceType.cs" />
+    <Compile Include="DbContexts\CustomerRequests.cs" />
+    <Compile Include="DbContexts\CustomerRequestStatus.cs" />
+    <Compile Include="DbContexts\CustomerRequestTypes.cs" />
+    <Compile Include="DbContexts\Customers.cs" />
+    <Compile Include="DbContexts\CustomersMerchantsFavorites.cs" />
+    <Compile Include="DbContexts\CustumersComments.cs" />
+    <Compile Include="DbContexts\DashboardAccess.cs" />
+    <Compile Include="DbContexts\data_anteriores.cs" />
+    <Compile Include="DbContexts\DateClosingErrorLog.cs" />
+    <Compile Include="DbContexts\Department.cs" />
+    <Compile Include="DbContexts\EstablishmenTypes.cs" />
+    <Compile Include="DbContexts\ExtraDataPreset.cs" />
+    <Compile Include="DbContexts\Flags.cs" />
+    <Compile Include="DbContexts\fraude_cielo_22.cs" />
+    <Compile Include="DbContexts\fraude_elo.cs" />
+    <Compile Include="DbContexts\fraude_master.cs" />
+    <Compile Include="DbContexts\fraude_master_1.cs" />
+    <Compile Include="DbContexts\fraude_santander.cs" />
+    <Compile Include="DbContexts\GatewayStatus.cs" />
+    <Compile Include="DbContexts\importacao_antecipação.cs" />
+    <Compile Include="DbContexts\Installations.cs" />
+    <Compile Include="DbContexts\LogicalNumber.cs" />
+    <Compile Include="DbContexts\LoginRegisterLogs.cs" />
+    <Compile Include="DbContexts\MarketPlaceAccount.cs" />
+    <Compile Include="DbContexts\MarketPlaceAccountTransaction.cs" />
+    <Compile Include="DbContexts\MarketPlaceAccountTransactionPayment.cs" />
+    <Compile Include="DbContexts\MarketPlaceAccountTransactionPaymentMerchant.cs" />
+    <Compile Include="DbContexts\MarketPlaceAccountTransactionPaymentTransactions.cs" />
+    <Compile Include="DbContexts\MarketPlaceAccountTransactionPaymentTransactions_bk.cs" />
+    <Compile Include="DbContexts\MarketPlaceBulkAnticipations.cs" />
+    <Compile Include="DbContexts\MarketPlaceBulkAnticipationsTransactions.cs" />
+    <Compile Include="DbContexts\MarketPlaceTransactionType.cs" />
+    <Compile Include="DbContexts\Mcc.cs" />
+    <Compile Include="DbContexts\Mdr.cs" />
+    <Compile Include="DbContexts\MdrComposition.cs" />
+    <Compile Include="DbContexts\MdrNegotiation.cs" />
+    <Compile Include="DbContexts\MdrOnboarding.cs" />
+    <Compile Include="DbContexts\MdrRepresentative.cs" />
+    <Compile Include="DbContexts\MdrType.cs" />
+    <Compile Include="DbContexts\MerchantAccount.cs" />
+    <Compile Include="DbContexts\MerchantBalance.cs" />
+    <Compile Include="DbContexts\MerchantBalanceBlocked.cs" />
+    <Compile Include="DbContexts\MerchantBalanceFuture.cs" />
+    <Compile Include="DbContexts\MerchantBalanceItem.cs" />
+    <Compile Include="DbContexts\MerchantBalanceOperation.cs" />
+    <Compile Include="DbContexts\MerchantBalanceOperationSale.cs" />
+    <Compile Include="DbContexts\MerchantBankAccount.cs" />
+    <Compile Include="DbContexts\MerchantCaptureMethod.cs" />
+    <Compile Include="DbContexts\MerchantCaptureMethodAntecipation.cs" />
+    <Compile Include="DbContexts\MerchantCoverImages.cs" />
+    <Compile Include="DbContexts\MerchantDocument.cs" />
+    <Compile Include="DbContexts\MerchantExtraData.cs" />
+    <Compile Include="DbContexts\MerchantFile.cs" />
+    <Compile Include="DbContexts\MerchantGroups.cs" />
+    <Compile Include="DbContexts\MerchantPayment.cs" />
+    <Compile Include="DbContexts\MerchantPaymentFrequency.cs" />
+    <Compile Include="DbContexts\MerchantPaymentOperation.cs" />
+    <Compile Include="DbContexts\MerchantPaymentPeriod.cs" />
+    <Compile Include="DbContexts\MerchantPaymentStatus.cs" />
+    <Compile Include="DbContexts\MerchantPaymentType.cs" />
+    <Compile Include="DbContexts\Merchants.cs" />
+    <Compile Include="DbContexts\MerchantsRatings.cs" />
+    <Compile Include="DbContexts\MerchantStatus.cs" />
+    <Compile Include="DbContexts\MobileCarrier.cs" />
+    <Compile Include="DbContexts\MobileCarrierApn.cs" />
+    <Compile Include="DbContexts\MobileSimCard.cs" />
+    <Compile Include="DbContexts\MobileSimCardHistorical.cs" />
+    <Compile Include="DbContexts\MobileStatus.cs" />
+    <Compile Include="DbContexts\MonitoramentoContatos.cs" />
+    <Compile Include="DbContexts\MovementType.cs" />
+    <Compile Include="DbContexts\NewParentAuth.cs" />
+    <Compile Include="DbContexts\OnBoardAction.cs" />
+    <Compile Include="DbContexts\OnBoardActionTarget.cs" />
+    <Compile Include="DbContexts\OnBoardActionType.cs" />
+    <Compile Include="DbContexts\OnBoardActivity.cs" />
+    <Compile Include="DbContexts\OnBoardActivityTarget.cs" />
+    <Compile Include="DbContexts\OnBoardActivityType.cs" />
+    <Compile Include="DbContexts\OnboardGroup.cs" />
+    <Compile Include="DbContexts\OnboardProcess.cs" />
+    <Compile Include="DbContexts\OnboardRequest.cs" />
+    <Compile Include="DbContexts\OnboardRequestAction.cs" />
+    <Compile Include="DbContexts\OnboardRequestData.cs" />
+    <Compile Include="DbContexts\OnboardRequestFile.cs" />
+    <Compile Include="DbContexts\OnboardRequestNote.cs" />
+    <Compile Include="DbContexts\OnBoardState.cs" />
+    <Compile Include="DbContexts\OnBoardStateTypes.cs" />
+    <Compile Include="DbContexts\OnboardTarget.cs" />
+    <Compile Include="DbContexts\OnBoardTransition.cs" />
+    <Compile Include="DbContexts\OnBoardTransitionActivity.cs" />
+    <Compile Include="DbContexts\OnboardUser.cs" />
+    <Compile Include="DbContexts\ParcelasBackup_20_06_2024.cs" />
+    <Compile Include="DbContexts\PaymentGateway.cs" />
+    <Compile Include="DbContexts\PaymentGatewayTransaction.cs" />
+    <Compile Include="DbContexts\PaymentLog.cs" />
+    <Compile Include="DbContexts\PaymentOperation.cs" />
+    <Compile Include="DbContexts\PhoneRegister.cs" />
+    <Compile Include="DbContexts\Plan1_.cs" />
+    <Compile Include="DbContexts\PlanConta_.cs" />
+    <Compile Include="DbContexts\PlataformType.cs" />
+    <Compile Include="DbContexts\precos_importacao.cs" />
+    <Compile Include="DbContexts\presage_tran.cs" />
+    <Compile Include="DbContexts\Product.cs" />
+    <Compile Include="DbContexts\ProductList.cs" />
+    <Compile Include="DbContexts\RatePlanTypes.cs" />
+    <Compile Include="DbContexts\Rental.cs" />
+    <Compile Include="DbContexts\RentalConfiguration.cs" />
+    <Compile Include="DbContexts\RentalMdr.cs" />
+    <Compile Include="DbContexts\RentalMdrComposition.cs" />
+    <Compile Include="DbContexts\RentalPeriod.cs" />
+    <Compile Include="DbContexts\RentalRange.cs" />
+    <Compile Include="DbContexts\RentalType.cs" />
+    <Compile Include="DbContexts\RentEstablishments.cs" />
+    <Compile Include="DbContexts\RtmFilePayments.cs" />
+    <Compile Include="DbContexts\RtmFiles.cs" />
+    <Compile Include="DbContexts\RtmFileTypes.cs" />
+    <Compile Include="DbContexts\RtmMovementTypes.cs" />
+    <Compile Include="DbContexts\RtmPaymentErrors.cs" />
+    <Compile Include="DbContexts\RtmPaymentInstallments.cs" />
+    <Compile Include="DbContexts\RtmPayments.cs" />
+    <Compile Include="DbContexts\RtmPaymentStatusHistories.cs" />
+    <Compile Include="DbContexts\RtmPointOfSaleTypes.cs" />
+    <Compile Include="DbContexts\RtmStatuses.cs" />
+    <Compile Include="DbContexts\RtmTransferForms.cs" />
+    <Compile Include="DbContexts\Sale.cs" />
+    <Compile Include="DbContexts\SaleAcquirer.cs" />
+    <Compile Include="DbContexts\SaleBoleto.cs" />
+    <Compile Include="DbContexts\SaleClosing.cs" />
+    <Compile Include="DbContexts\SaleHistory.cs" />
+    <Compile Include="DbContexts\SaleInstallment.cs" />
+    <Compile Include="DbContexts\SaleInstallmentSplits.cs" />
+    <Compile Include="DbContexts\SaleInstallment_bk.cs" />
+    <Compile Include="DbContexts\SaleMetadata.cs" />
+    <Compile Include="DbContexts\SaleOrigem.cs" />
+    <Compile Include="DbContexts\SaleRefused.cs" />
+    <Compile Include="DbContexts\SaleRefusedInstallment.cs" />
+    <Compile Include="DbContexts\SaleSplits.cs" />
+    <Compile Include="DbContexts\SaleStatus.cs" />
+    <Compile Include="DbContexts\SaleStatusHistorical.cs" />
+    <Compile Include="DbContexts\SaleType.cs" />
+    <Compile Include="DbContexts\SaleWithoutEC.cs" />
+    <Compile Include="DbContexts\SaleWithoutECInstallment.cs" />
+    <Compile Include="DbContexts\Sale_bk.cs" />
+    <Compile Include="DbContexts\sale_teste.cs" />
+    <Compile Include="DbContexts\ScheduleCommand.cs" />
+    <Compile Include="DbContexts\SplitDataEntities.cs" />
+    <Compile Include="DbContexts\SplitTypes.cs" />
+    <Compile Include="DbContexts\Square.cs" />
+    <Compile Include="DbContexts\Stock.cs" />
+    <Compile Include="DbContexts\StoneTransactions.cs" />
+    <Compile Include="DbContexts\SubAcquirersAccount.cs" />
+    <Compile Include="DbContexts\TeaserCity.cs" />
+    <Compile Include="DbContexts\TeaserCityCustomer.cs" />
+    <Compile Include="DbContexts\Terminal.cs" />
+    <Compile Include="DbContexts\TerminalHistorical.cs" />
+    <Compile Include="DbContexts\TerminalManufacturer.cs" />
+    <Compile Include="DbContexts\TerminalModel.cs" />
+    <Compile Include="DbContexts\TerminalPlataform.cs" />
+    <Compile Include="DbContexts\TerminalStatus.cs" />
+    <Compile Include="DbContexts\TerminalType.cs" />
+    <Compile Include="DbContexts\TesteQueue.cs" />
+    <Compile Include="DbContexts\Timezone.cs" />
+    <Compile Include="DbContexts\TimezoneAdjustmentRule.cs" />
+    <Compile Include="DbContexts\TradeRepresentative.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeAccounts.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeApiKey.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeBalanceInstallments.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeBalances.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeBankAccounts.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeBankAccountTypes.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeBrandRates.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeClients.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeGroup.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeGroupAccount.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeGroupBalance.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeGroupCallUrls.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeGroupCost.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeGroupMdr.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeGroupMdrHistorical.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeGroupPortal.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeInvoices.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeInvoiceStatuses.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeLoginHistories.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeLogs.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeNotifications.cs" />
+    <Compile Include="DbContexts\TradeRepresentativePaymentInstallments.cs" />
+    <Compile Include="DbContexts\TradeRepresentativePayments.cs" />
+    <Compile Include="DbContexts\TradeRepresentativePaymentStatuses.cs" />
+    <Compile Include="DbContexts\TradeRepresentativePaymentStatusHistories.cs" />
+    <Compile Include="DbContexts\TradeRepresentativePlanBrandRates.cs" />
+    <Compile Include="DbContexts\TradeRepresentativePlans.cs" />
+    <Compile Include="DbContexts\TradeRepresentativePortalApiKeys.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeRates.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeRateTypes.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeTokens.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeTokenTypes.cs" />
+    <Compile Include="DbContexts\TradeRepresentativeTypes.cs" />
+    <Compile Include="DbContexts\TransactionProfile.cs" />
+    <Compile Include="DbContexts\TransactionProfileBrand.cs" />
+    <Compile Include="DbContexts\TransactionsConciliationLog.cs" />
+    <Compile Include="DbContexts\TypeSalePaymentPrevision.cs" />
+    <Compile Include="DbContexts\UrContasBancarias.cs" />
+    <Compile Include="DbContexts\UrPagamentoChargeback.cs" />
+    <Compile Include="DbContexts\UrPagamentoErro.cs" />
+    <Compile Include="DbContexts\UrPagamentos.cs" />
+    <Compile Include="DbContexts\UrPagamentosBk.cs" />
+    <Compile Include="DbContexts\UrPagamentosBk1007.cs" />
+    <Compile Include="DbContexts\UrPagamentoStatus.cs" />
+    <Compile Include="DbContexts\UrParcelas.cs" />
+    <Compile Include="DbContexts\UrParcelasBk.cs" />
+    <Compile Include="DbContexts\UserAuth.cs" />
+    <Compile Include="DbContexts\UserAuthDetails.cs" />
+    <Compile Include="DbContexts\UserAuthRole.cs" />
+    <Compile Include="DbContexts\UserAuthRolePermissionGroup.cs" />
+    <Compile Include="DbContexts\ZipCodes.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Rental.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RentalConfiguration.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RentalMdr.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RentalMdrComposition.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RentalPeriod.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RentalRange.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RentalType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="RentEstablishments.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Sale.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleAcquirer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleBoleto.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleClosing.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleHistory.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleInstallment.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleInstallment_bk.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleMetadata.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleOrigem.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleStatusHistorical.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleWithoutEC.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SaleWithoutECInstallment.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Sale_bk.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="sale_teste.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ScheduleCommand.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Stock.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="StoneTransactions.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SubAcquirersAccount.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TeaserCity.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TeaserCityCustomer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Terminal.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TerminalHistorical.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TerminalManufacturer.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TerminalModel.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TerminalPlataform.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TerminalStatus.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TerminalType.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Timezone.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TimezoneAdjustmentRule.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TradeRepresentative.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TradeRepresentativeClients.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TradeRepresentativeGroup.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TransactionProfile.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TransactionProfileBrand.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TransactionsConciliationLog.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TypeSalePaymentPrevision.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ZipCodes.cs">
-      <DependentUpon>Model.tt</DependentUpon>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <EntityDeploy Include="Model.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>Model.Designer.cs</LastGenOutput>
-    </EntityDeploy>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.Config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Model.edmx.diagram">
-      <DependentUpon>Model.edmx</DependentUpon>
-    </None>
     <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="Model.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Model.Context.cs</LastGenOutput>
-      <DependentUpon>Model.edmx</DependentUpon>
-    </Content>
-    <Content Include="Model.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Model.edmx</DependentUpon>
-      <LastGenOutput>Model.cs</LastGenOutput>
-    </Content>
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />

@@ -1,38 +1,23 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using DateTimeExtensions;
-using System.Data.Entity;
+﻿using DateTimeExtensions;
 using DateTimeExtensions.WorkingDays;
 using Nager.Date;
 using Nager.Date.Extensions;
 using SplitCommon.Models;
-using SplitData;
-using Z.EntityFramework.Plus;
-using System.Text.RegularExpressions;
+using SplitData.DbContexts;
+using System;
+using System.Collections;
+using System.Data.Entity;
 using System.Diagnostics;
+using System.Globalization;
+using System.Linq;
+using System.Text.RegularExpressions;
+using Z.EntityFramework.Plus;
 
 namespace SplitCommon.Services
 {
     public class SaleService
     {
 
-        public void SaveAcquirerSale(List<SaleAcquirer> saleAcquirerList)
-        {
-            var db = new SplitData.SplitDataEntities();
-
-            db.BulkInsert(saleAcquirerList);
-        }
-
-        public List<SaleAcquirer> GetSalesAcquirer(List<string> nsuList)
-        {
-            var db = new SplitData.SplitDataEntities();
-            var sales = db.SaleAcquirer.Where(s => nsuList.Contains(s.AcquirerTransactionKey)).ToList();
-
-            return sales;
-        }
 
         public SaleAcquirer CreateSaleAcquirer(SaleModel model)
         {
@@ -57,15 +42,12 @@ namespace SplitCommon.Services
             return saleAcquirer;
         }
 
-        public Sale CreateSale(SaleModel model, int status, SplitData.SplitDataEntities db, bool findWithSerial, bool findWithLoginal, string from)
+        public Sale CreateSale(SaleModel model, int status, SplitDataEntities db, bool findWithSerial, bool findWithLoginal, string from)
         {
-            //var db = new SplitData.SplitDataEntities();
-
-            int? nullInt = null;
-
             if (model.Amount <= 0)
                 return null;
 
+            model.CardNumber = (model.CardNumber ?? "").TrimStart('0');
 
             var sale = new Sale
             {
@@ -96,7 +78,7 @@ namespace SplitCommon.Services
                 BrandId = model.BrandId,
                 SaleStatusId = status,
 
-                AcquirerMerchantCodeId = model.AquirerLogical == null ? nullInt : model.AquirerLogical.AcquirerMerchantCodeId
+                AcquirerMerchantCodeId = model.AquirerLogical == null ? (int?)null : model.AquirerLogical.AcquirerMerchantCodeId
             };
 
             if (!string.IsNullOrEmpty(model.CardNumber))
@@ -105,25 +87,35 @@ namespace SplitCommon.Services
                 sale.FirstDigits = model.CardNumber.Substring(0, 6);
             }
 
-            #region Bin
-
-            if (!string.IsNullOrEmpty(sale.FirstDigits))
+            if ((sale.FirstDigits ?? "").Length == 6)
             {
-                //var binCard = Convert.ToDouble(sale.FirstDigits);
-                //var bin = db.Bins.FromCache().FirstOrDefault(b => b.Bin == binCard);
+                var bin = db.Bins
+                    .Where(x => x.BinCode == sale.FirstDigits)
+                    .DeferredFirstOrDefault()
+                    .FromCache();
 
-                //if (bin != null)
-                //{
-                //    sale.BinId = bin.BinId;
-                //}
+                sale.BinId = bin?.BinId;
             }
-            #endregion
-
-            #region Merchant id
 
             var capture = db.CaptureMethodTerminals
-                .Include(x => x.Terminal)
-                .AsNoTracking()
+                .Where(x => x.DeactivateDate == null)
+                .Where(x => x.Active == true)
+                .AsQueryable();
+
+            if (findWithLoginal && !findWithSerial)
+            {
+                capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
+            }
+            else if (findWithSerial && !findWithLoginal)
+            {
+                capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber);
+            }
+            else if (findWithSerial && findWithLoginal)
+            {
+                capture = capture.Where(t => t.Terminal.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
+            }
+
+            var terminal = capture
                 .Select(x => new
                 {
                     x.LogicalNumberId,
@@ -132,49 +124,29 @@ namespace SplitCommon.Services
                     x.DeactivateDate,
                     x.CaptureMethodId,
                     x.CaptureMethodTerminalsId,
-                    x.TerminalId
+                    x.TerminalId,
+                    x.MerchantCaptureMethod.ClientMerchants.TaxId,
+                    x.MerchantCaptureMethod.ClientMerchantId,
+                    x.MerchantCaptureMethod.RatePlanTypeId,
+                    x.MerchantCaptureMethod.MinimumTariffAmount,
+                    TradeRepresentative = x.MerchantCaptureMethod.ClientMerchants.TradeRepresentativeClients
+                        .Where(y => y.FinishDate == null)
+                        .Select(y => new
+                        {
+                            y.TradeRepresentativeId,
+                            y.TradeRepresentative.TradeRepresentativeGroupId
+                        })
+                        .FirstOrDefault()
                 })
-                .AsQueryable();
-
-            if (findWithLoginal && !findWithSerial)
-            {
-                capture = capture.Where(t => t.LogicalNumberId == model.Terminal.LogicalNumber);
-
-            }
-            else
-            if (findWithSerial && !findWithLoginal)
-            {
-                capture = capture.Where(t => t.SerialNumber == model.Terminal.SeriaNumber);
-            }
-            else
-            if (findWithSerial && findWithLoginal)
-            {
-                capture = capture.Where(t => t.SerialNumber == model.Terminal.SeriaNumber || t.LogicalNumberId == model.Terminal.LogicalNumber);
-            }
-
-            var terminal = capture.FirstOrDefault(t => t.Active == true && t.DeactivateDate == null);
+                .FirstOrDefault();
 
             if (terminal == null)
                 return null;
 
-            var affiliation = db.MerchantCaptureMethod
-                .Include(x => x.ClientMerchants)
-                .AsNoTracking()
-                .Select(x => new
-                {
-                    x.ClientMerchants.TaxId,
-                    x.ClientMerchantId,
-                    x.CaptureMethodId
-                }).FirstOrDefault(a => a.CaptureMethodId == terminal.CaptureMethodId);
-
-            if (affiliation == null)
-                return null;
-
-
             if (!string.IsNullOrEmpty(model.doc))
             {
                 var docGateway = Regex.Replace(model.doc, @"[^\d]", "");
-                var docTerminal = Regex.Replace(affiliation.TaxId, @"[^\d]", "");
+                var docTerminal = Regex.Replace(terminal.TaxId, @"[^\d]", "");
 
                 docGateway = (docGateway.TrimStart('0')).PadLeft(14, '0');
                 docTerminal = (docTerminal.TrimStart('0')).PadLeft(14, '0');
@@ -182,85 +154,79 @@ namespace SplitCommon.Services
                 if (docTerminal != docGateway)
                     return null;
             }
-            else
-            {
-
-            }
 
             sale.CaptureMethodTerminalsId = terminal.CaptureMethodTerminalsId;
-            sale.ClientMerchantId = affiliation.ClientMerchantId;
-            sale.CaptureMethodId = affiliation.CaptureMethodId;
-
-            var trade = db.TradeRepresentativeClients
-                .Where(x => x.ClientMerchantId == sale.ClientMerchantId && x.FinishDate == null)
-                .Select(x => new
-                {
-                    x.TradeRepresentativeId,
-                    x.TradeRepresentative.TradeRepresentativeGroupId
-                })
-                .FirstOrDefault();
-
-            if (trade != null)
-            {
-                sale.TradeRepresentativeId = trade.TradeRepresentativeId;
-                sale.TradeRepresentativeGroupId = trade.TradeRepresentativeGroupId;
-            }
-
-
-            #endregion
-
-            #region Types
+            sale.ClientMerchantId = terminal.ClientMerchantId;
+            sale.CaptureMethodId = terminal.CaptureMethodId;
+            sale.TradeRepresentativeId = terminal.TradeRepresentative?.TradeRepresentativeId;
+            sale.TradeRepresentativeGroupId = terminal.TradeRepresentative?.TradeRepresentativeGroupId;
             sale.AcquirersId = model.AcquirersId;
             sale.PaymentGatewayId = model.PaymentGatewayId;
             sale.GatewayStatusId = model.GatewayStatusId;
             sale.AcquirerCodeId = model.AcquirerCodeId;
             sale.SaleTypeId = model.SaleTypeId;
             sale.BrandId = model.BrandId;
-            #endregion
 
             #region Mdr
-            var transactionProfile = db.TransactionProfile.FirstOrDefault(t => t.SaleTypeId == model.SaleTypeId
-            && (model.InstallmentQtd >= t.InstalmentStart && model.InstallmentQtd <= t.InstalmentEnd));
+            var transactionProfileQuery = db.TransactionProfile
+                .Where(x => x.RatePlanTypeId == terminal.RatePlanTypeId || x.RatePlanTypeId == null)
+                .Where(x => x.SaleTypeId == model.SaleTypeId)
+                .AsQueryable();
+
             bool isPix = false;
             if (model.SaleTypeName == "pix")
             {
-                transactionProfile = db.TransactionProfile.FirstOrDefault(t => t.SaleTypeId == model.SaleTypeId && (t.InstalmentStart == 0 && t.InstalmentEnd == 0));
+                transactionProfileQuery = transactionProfileQuery
+                    .Where(x => x.InstalmentStart == 0)
+                    .Where(x => x.InstalmentEnd == 0);
+                    
                 isPix = true;
             }
+            else
+            {
+                transactionProfileQuery = transactionProfileQuery
+                    .Where(x => model.InstallmentQtd >= x.InstalmentStart)
+                    .Where(x => model.InstallmentQtd <= x.InstalmentEnd);
+            }
+
+            var transactionProfile = transactionProfileQuery
+                .SingleOrDefault();
 
             if (transactionProfile == null)
                 return null;
 
-            var mdrNegotiation = db.MdrNegotiation.Include("Mdr").FirstOrDefault(n => n.CaptureMethodId == affiliation.CaptureMethodId && n.BrandId == sale.BrandId && n.Mdr.ProfileId == transactionProfile.ProfileId && n.EndDate == null);
+            var mdrNegotiation = db.MdrNegotiation
+                .Where(x => x.CaptureMethodId == terminal.CaptureMethodId)
+                .Where(x => x.BrandId == sale.BrandId)
+                .Where(x => x.Mdr.ProfileId == transactionProfile.ProfileId)
+                .Where(x => x.EndDate == null)
+                .Select(x => new
+                {
+                    Charging = x.Mdr.Charging ?? 0,
+                    Discount = x.Discount ?? 0,
+                    MdrNegotiationId = x.MdrNegotiationId,
+                    DaysToPay = x.Mdr.DaysToPay ?? 1
+                })
+                .SingleOrDefault();
+
 
             if (mdrNegotiation == null)
             {
                 return null;
             }
 
-            var mdrTax = Convert.ToDecimal(((model.Amount * (mdrNegotiation.Mdr.Charging / 100)) / 100) * (100 - mdrNegotiation.Discount));
+            var mdrTax = ((model.Amount * (mdrNegotiation.Charging / 100)) / 100) * (100 - mdrNegotiation.Discount);
 
-            var merc = mdrNegotiation.MerchantCaptureMethod;
 
-            if (merc.MinimumTariffAmount.HasValue)
+            if (terminal.MinimumTariffAmount.HasValue && mdrTax < terminal.MinimumTariffAmount.Value)
             {
-                if (mdrTax < merc.MinimumTariffAmount.Value)
-
-                    mdrTax = merc.MinimumTariffAmount.Value;
+                mdrTax = terminal.MinimumTariffAmount.Value;
             }
 
-
-
-            var netAmountCalculated = Convert.ToDecimal(model.Amount - (mdrTax));
+            var netAmountCalculated = model.Amount - mdrTax;
 
             sale.MdrNegotiationId = mdrNegotiation.MdrNegotiationId;
             sale.Spread = 0;
-
-            //if (decimal.Round(mdrTax, 2) < affiliation.MinimumTariffAmount)
-            //{
-            //    mdrTax = Convert.ToDecimal(affiliation.MinimumTariffAmount);
-            //}
-
             sale.Fee = decimal.Round(mdrTax, 2);
             sale.NetAmount = decimal.Round(netAmountCalculated, 2);
             #endregion
@@ -285,15 +251,12 @@ namespace SplitCommon.Services
             {
                 sale.AcquirerAmount = sale.Amount - 0.12m;
                 sale.Spread = (sale.AcquirerAmount - sale.NetAmount);
-
             }
 
             for (var i = 1; i < model.InstallmentQtd + 1; i++)
             {
-                var previsionDate = Convert.ToDateTime(sale.TransactionDate, new CultureInfo("pt-BR")).AddDays((int)mdrNegotiation.Mdr.DaysToPay * i);
+                var previsionDate = Convert.ToDateTime(sale.TransactionDate, new CultureInfo("pt-BR")).AddDays(mdrNegotiation.DaysToPay * i);
                 var dateBusiness = GetNextWorkingDay(previsionDate);
-
-
 
                 var saleInstalment = new SaleInstallment
                 {
@@ -323,9 +286,8 @@ namespace SplitCommon.Services
                     saleInstalment.AcquirerAmount = model.InstallmentAcquirerAmount;
                 }
 
-
-
                 sale.SaleInstallment.Add(saleInstalment);
+
                 var historial = new SaleStatusHistorical
                 {
                     SaleInstallment = saleInstalment,
@@ -339,11 +301,10 @@ namespace SplitCommon.Services
             }
 
             #endregion
-            var ass = DateTime.Now.ToBrazilDateTime();
+
             db.Terminal
-       .Where(x => x.TerminalId == terminal.TerminalId)
-       .Update(x => new Terminal { LastSaleDate = DateTime.Now.ToBrazilDateTime() });
-            //sale.ExpirationDate = sale.SaleInstallment.Select(x => x.PrevisionPaymentDate).Max();
+               .Where(x => x.TerminalId == terminal.TerminalId)
+               .Update(x => new Terminal { LastSaleDate = DateTime.Now.ToBrazilDateTime() });
 
             return sale;
         }
@@ -369,19 +330,6 @@ namespace SplitCommon.Services
             }
 
             return varParcelas;
-        }
-
-        public Sale UpdateSale(SaleModel saleModel)
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<Sale> GetSales(List<string> nsuList)
-        {
-            var db = new SplitData.SplitDataEntities();
-            var sales = db.Sale.Where(s => nsuList.Contains(s.AcquirerTransactionKey)).ToList();
-
-            return sales;
         }
 
         private DateTime GetNextWorkingDay(DateTime date)
