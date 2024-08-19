@@ -2,16 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using AdiqReader.Lines;
-using BaseReader.Context;
 using BaseReader.Edi;
 using SplitCommon.Models;
 using System.Data.Entity;
-using System.Security.Cryptography.X509Certificates;
-using SplitData;
-using RestSharp;
 using BaseReader.Ultility;
-using BaseReader.Data.Models;
-using System.Security.Cryptography;
+using SplitData.DbContexts;
 
 namespace AdiqReader.Files
 {
@@ -34,7 +29,7 @@ namespace AdiqReader.Files
         }
 
 
-        public void Import(new_conciliationEntities db)
+        public void Import(BaseReader.Context.new_conciliationEntities db)
         {
             db.Database.CommandTimeout = 0;
             var affiliationAcquirer = db.AcquirerAffiliation.FirstOrDefault(f => f.Code == Header.Model.IdentificacaoDestinario);
@@ -43,7 +38,7 @@ namespace AdiqReader.Files
             //var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-br-so.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=#KFnOLTU3dZw;MultipleActiveResultSets=True;App=AdiqService\"";
             //   var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog={dataBase.DefaultDatabase};user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
             ////var connectionString = $"metadata=res://*/Model.csdl|res://*/Model.ssdl|res://*/Model.msl;provider=System.Data.SqlClient;provider connection string=\"data source=bcpag-dev-br.database.windows.net;initial catalog=backoffice_140922_00;user id=bcpag;password=dev@brasilcash!@#123;MultipleActiveResultSets=True;App=AdiqService\"";
-            var companyDb = new SplitData.SplitDataEntities();
+            var companyDb = new SplitDataEntities();
             companyDb.Database.CommandTimeout = 0;
 
             var aaa = companyDb.Bank.AsNoTracking().FirstOrDefault();
@@ -56,10 +51,10 @@ namespace AdiqReader.Files
             var salesNsuCodigooPedido = Cvs.Select(s => s.Model.CodigoPedido).ToList();
 
 
-            var sales = new List<SplitData.Sale>();
-            var salesgateway = new List<SplitData.PaymentGatewayTransaction>();
-            var salesAcquirer = new List<SplitData.SaleAcquirer>();
-            var salesInstallments = new List<SplitData.SaleInstallment>();
+            var sales = new List<Sale>();
+            var salesgateway = new List<PaymentGatewayTransaction>();
+            var salesAcquirer = new List<SaleAcquirer>();
+            var salesInstallments = new List<SaleInstallment>();
 
             var start = 0;
             var Skip = 10000;
@@ -90,12 +85,12 @@ namespace AdiqReader.Files
 
             var salesInstallmentsCancelation = salesAjustmentsCancelation.SelectMany(x => x.SaleInstallment).ToList();
 
-            var listSaleAcquirerInsert = new List<SplitData.SaleAcquirer>();
+            var listSaleAcquirerInsert = new List<SaleAcquirer>();
 
-            var listSaleUpdate = new List<SplitData.Sale>();
-            var listSaleInsert = new List<SplitData.Sale>();
-            var listSaleInstallmentUpdate = new List<SplitData.SaleInstallment>();
-            var listSaleStatus = new List<SplitData.SaleStatusHistorical>();
+            var listSaleUpdate = new List<Sale>();
+            var listSaleInsert = new List<Sale>();
+            var listSaleInstallmentUpdate = new List<SaleInstallment>();
+            var listSaleStatus = new List<SaleStatusHistorical>();
 
             var saleService = new SplitCommon.Services.SaleService();
 
@@ -117,7 +112,7 @@ namespace AdiqReader.Files
                         && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                         && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
-                    var sale = new SplitData.Sale();
+                    var sale = new Sale();
                     sale = null;
                     if (item.Model.MeioCaptura == "5")
                     {
@@ -144,7 +139,7 @@ namespace AdiqReader.Files
 
                     }
 
-                    var acquirerSale = new SplitData.SaleAcquirer()
+                    var acquirerSale = new SaleAcquirer()
                     {
                         InstallmentQtd = item.Model.NumeroTotalParcelas,
                         AcquirerTransactionKey = nsu,
@@ -182,7 +177,7 @@ namespace AdiqReader.Files
 
                     Console.WriteLine($"Vendas crédito adquirente: {item.Model.NsuHostTransacao}");
                     var nsu = item.Model.NsuHostTransacao;
-                    var sale = new SplitData.Sale();
+                    var sale = new Sale();
                     sale = null;
 
                     if (item.Model.MeioCaptura == "5")
@@ -218,7 +213,7 @@ namespace AdiqReader.Files
                 && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
                     }
 
-                    var acquirerSale = new SplitData.SaleAcquirer()
+                    var acquirerSale = new SaleAcquirer()
                     {
                         InstallmentQtd = item.Model.NumeroTotalParcelas,
                         AcquirerTransactionKey = item.Model.NsuHostTransacao,
@@ -274,7 +269,7 @@ namespace AdiqReader.Files
 
 
 
-                var sale = new SplitData.Sale();
+                var sale = new Sale();
                 sale = null;
                 if (item.Model.MeioCaptura == "5")
                 {
@@ -372,7 +367,7 @@ namespace AdiqReader.Files
                             if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId)
                                 && !listSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
                             {
-                                var historial = new SplitData.SaleStatusHistorical
+                                var historial = new SaleStatusHistorical
                                 {
                                     InstallmentId = installment.InstallmentId,
                                     SaleId = installment.SaleId,
@@ -505,7 +500,7 @@ namespace AdiqReader.Files
                     && s.AuthorizationCode.TrimEnd('0') == item.Model.CodigoAutorizacao.TrimEnd('0')
                     && (s.TransactionDate.Value.Year == item.Model.DataTransacao.Date.Year && s.TransactionDate.Value.Month == item.Model.DataTransacao.Date.Month && s.TransactionDate.Value.Day == item.Model.DataTransacao.Date.Day));
 
-                var sale = new SplitData.Sale();
+                var sale = new Sale();
                 sale = null;
                 if (item.Model.MeioCaptura == "5")
                 {
@@ -592,7 +587,7 @@ namespace AdiqReader.Files
 
                             if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) && !listSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
                             {
-                                var historial = new SplitData.SaleStatusHistorical
+                                var historial = new SaleStatusHistorical
                                 {
                                     InstallmentId = installment.InstallmentId,
                                     SaleId = installment.SaleId,
@@ -751,7 +746,7 @@ namespace AdiqReader.Files
                 o.UnsafeMode = true;
             });
 
-            companyDb = new SplitData.SplitDataEntities();
+            companyDb = new SplitDataEntities();
 
             companyDb.Database.CommandTimeout = 0;
             start = 0;
@@ -777,8 +772,8 @@ namespace AdiqReader.Files
 
             sales = salesInstallments.Select(x => x.Sale).Distinct().ToList();
 
-            var listSaleInstallmenPaymenttUpdate = new List<SplitData.SaleInstallment>();
-            var listSaleAcquirerUpdate = new List<SplitData.SaleAcquirer>();
+            var listSaleInstallmenPaymenttUpdate = new List<SaleInstallment>();
+            var listSaleAcquirerUpdate = new List<SaleAcquirer>();
 
 
             //sales = companyDb.Sale.Include(x => x.SaleInstallment).Where(s => salesNsu.Contains(s.AcquirerTransactionKey) || salesNsuCodigooPedido.Contains(s.AcquirerTransactionKey)).ToList();
@@ -861,11 +856,11 @@ namespace AdiqReader.Files
             }
             #endregion
 
-            var listSaleCancelationUpdate = new List<SplitData.Sale>();
-            var listSaleCancelationInstallmentUpdate = new List<SplitData.SaleInstallment>();
-            var listCancelationSaleStatus = new List<SplitData.SaleStatusHistorical>();
-            var insertBalance = new List<SplitData.MerchantBalance>();
-            var updateAccount = new List<SplitData.MerchantAccount>();
+            var listSaleCancelationUpdate = new List<Sale>();
+            var listSaleCancelationInstallmentUpdate = new List<SaleInstallment>();
+            var listCancelationSaleStatus = new List<SaleStatusHistorical>();
+            var insertBalance = new List<MerchantBalance>();
+            var updateAccount = new List<MerchantAccount>();
 
             #region Cancelamentos
 
@@ -889,7 +884,7 @@ namespace AdiqReader.Files
                 {
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();
                     bool AlreadyPaid = false;
-                    List<SplitData.SaleInstallment> allPaid = new List<SplitData.SaleInstallment>();
+                    List<SaleInstallment> allPaid = new List<SaleInstallment>();
                     foreach (var installment in installments)
                     {
                         if (installment.SaleStatusId == 2 || installment.SaleStatusId == 16 || installment.SaleStatusId == 1)
@@ -897,7 +892,7 @@ namespace AdiqReader.Files
                             installment.SaleStatusId = 4;
                             if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) && !listCancelationSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
                             {
-                                var historial = new SplitData.SaleStatusHistorical
+                                var historial = new SaleStatusHistorical
                                 {
                                     InstallmentId = installment.InstallmentId,
                                     SaleId = installment.SaleId,
@@ -959,7 +954,7 @@ namespace AdiqReader.Files
                         if (amount > 0)
                         {
 
-                            var extrat = new SplitData.MerchantBalance
+                            var extrat = new MerchantBalance
                             {
                                 MerchantAccountId = Account.MerchantAccountId,
                                 BalanceAmount = oldBa - (amount),
@@ -1018,7 +1013,7 @@ namespace AdiqReader.Files
                     var installments = salesInstallmentsCancelation.Where(i => i.SaleId == sale.SaleId).ToList();
 
 
-                    List<SplitData.SaleInstallment> allPaid = new List<SplitData.SaleInstallment>();
+                    List<SaleInstallment> allPaid = new List<SaleInstallment>();
                     foreach (var installment in installments)
                     {
                         if (installment.SaleStatusId == 2 || installment.SaleStatusId == 16 || installment.SaleStatusId == 1)
@@ -1026,7 +1021,7 @@ namespace AdiqReader.Files
                             installment.SaleStatusId = 4;
                             if (!installment.SaleStatusHistorical.Any(x => x.SaleStatusId == installment.SaleStatusId) && !listCancelationSaleStatus.Any(x => x.InstallmentId == installment.InstallmentId && x.SaleStatusId == installment.SaleStatusId))
                             {
-                                var historial = new SplitData.SaleStatusHistorical
+                                var historial = new SaleStatusHistorical
                                 {
                                     InstallmentId = installment.InstallmentId,
                                     SaleId = installment.SaleId,
@@ -1091,7 +1086,7 @@ namespace AdiqReader.Files
                             if (amount > 0)
                             {
 
-                                var extrat = new SplitData.MerchantBalance
+                                var extrat = new MerchantBalance
                                 {
                                     MerchantAccountId = Account.MerchantAccountId,
                                     BalanceAmount = oldBa - (amount),

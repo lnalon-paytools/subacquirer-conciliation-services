@@ -60,6 +60,8 @@ namespace AdiqImporter
                     }
                 }
 
+                vanAcquirer.Path = "C://SERVICES//ADIQ";
+
                 var files = ediAdiq.ListFiles(vanAcquirer.Path);
 
                 foreach (var item in files)

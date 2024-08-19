@@ -88,13 +88,19 @@ namespace GSurfReader
                     var gatewayStatus = db.GatewayStatus.AsNoTracking().ToList();
                     var saletypes = baseDb.SaleType.AsNoTracking().ToList();
 
+                    var startDate = new DateTime(LastDate.Year, LastDate.Month, LastDate.Day, 0, 0, 0, 0);
+                    var finalDate = new DateTime(LastDate.Year, LastDate.Month, LastDate.Day, 23, 59, 59, 999);
+
                     var salesdbList = db.PaymentGatewayTransaction
-                        .Where(t => DbFunctions.TruncateTime(t.Date) == LastDate && t.PaymentGatewayId == GatewayId)
+                        .Where(x => x.Date >= startDate)
+                        .Where(x => x.Date <= finalDate)
+                        .Where(t => t.PaymentGatewayId == GatewayId)
                         .ToList();
 
                     var salesSdbList = db.Sale
                         .Include(x => x.SaleInstallment)
-                        .Where(x => DbFunctions.TruncateTime(x.TransactionDate) == LastDate.Date)
+                        .Where(x => x.TransactionDate >= startDate)
+                        .Where(x => x.TransactionDate <= finalDate)
                         .Where(x => x.PaymentGatewayId == GatewayId || x.PaymentGatewayId == null)
                         .ToList();
 

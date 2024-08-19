@@ -8,7 +8,7 @@ namespace SplitData.DbContexts
     public partial class SplitDataEntities : DbContext
     {
         public SplitDataEntities()
-            : base("Data Source=bcpag-br-so.database.windows.net;Initial Catalog=backoffice_2024-07-29T11-00Z;user=bcpag;password=#KFnOLTU3dZw;") { }
+            : base("Data Source=bcpag-br-so.database.windows.net;Initial Catalog=backoffice_2024-08-07T11-00Z;user=bcpag;password=#KFnOLTU3dZw;") { }
 
         public virtual DbSet<a_historico_pos> a_historico_pos { get; set; }
         public virtual DbSet<AccountSaleMerchant> AccountSaleMerchant { get; set; }

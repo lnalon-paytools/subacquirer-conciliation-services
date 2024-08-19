@@ -6,6 +6,7 @@ using SplitCommon.Models;
 using SplitData.DbContexts;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.Diagnostics;
 using System.Globalization;
@@ -15,31 +16,33 @@ using Z.EntityFramework.Plus;
 
 namespace SplitCommon.Services
 {
+    public class Representative
+    {
+        public int TradeRepresentativeId { get; set; }
+        public int? TradeRepresentativeGroupId { get; set; }
+    }
     public class SaleService
     {
+        IDictionary<string, Representative> representatives = new Dictionary<string, Representative>();
 
-
-        public SaleAcquirer CreateSaleAcquirer(SaleModel model)
+        private Representative GetRepresentative(SplitDataEntities db, string clientMerchantId)
         {
-            var saleAcquirer = new SaleAcquirer
+            if(!representatives.TryGetValue(clientMerchantId, out var representative))
             {
-                AcquirerTransactionKey = model.AcquirerTransactionKey,
-                TransactionDate = model.TransactionDate,
-                Tid = model.Tid,
-                BrandId = model.BrandId,
-                StatusReason = model.StatusReason,
-                Amount = model.Amount,
-                //NetAmount = model.NetAmount,
-                //Fee = model.Fee,
-                //AntecipationFee = model.Fee,
-                SerialNumber = model.Terminal.SeriaNumber,
-                GenerateSale = false,
-                InstallmentQtd = model.InstallmentQtd,
-                AcquirersId = model.AcquirersId,
-                Mid = model.Mid
-            };
+                representative = db.TradeRepresentativeClients
+                    .Where(x => x.ClientMerchantId == clientMerchantId)
+                    .Where(x => x.FinishDate == null)
+                    .Select(x => new Representative
+                    {
+                        TradeRepresentativeId = x.TradeRepresentativeId,
+                        TradeRepresentativeGroupId = x.TradeRepresentative.TradeRepresentativeGroupId
+                    })
+                    .FirstOrDefault();
 
-            return saleAcquirer;
+                representatives[clientMerchantId] = representative;
+            }
+
+            return representative;
         }
 
         public Sale CreateSale(SaleModel model, int status, SplitDataEntities db, bool findWithSerial, bool findWithLoginal, string from)
@@ -128,20 +131,15 @@ namespace SplitCommon.Services
                     x.MerchantCaptureMethod.ClientMerchants.TaxId,
                     x.MerchantCaptureMethod.ClientMerchantId,
                     x.MerchantCaptureMethod.RatePlanTypeId,
-                    x.MerchantCaptureMethod.MinimumTariffAmount,
-                    TradeRepresentative = x.MerchantCaptureMethod.ClientMerchants.TradeRepresentativeClients
-                        .Where(y => y.FinishDate == null)
-                        .Select(y => new
-                        {
-                            y.TradeRepresentativeId,
-                            y.TradeRepresentative.TradeRepresentativeGroupId
-                        })
-                        .FirstOrDefault()
+                    x.MerchantCaptureMethod.MinimumTariffAmount
                 })
                 .FirstOrDefault();
 
             if (terminal == null)
                 return null;
+
+
+            var tradeRepresentative = GetRepresentative(db, terminal.ClientMerchantId);
 
             if (!string.IsNullOrEmpty(model.doc))
             {
@@ -158,8 +156,8 @@ namespace SplitCommon.Services
             sale.CaptureMethodTerminalsId = terminal.CaptureMethodTerminalsId;
             sale.ClientMerchantId = terminal.ClientMerchantId;
             sale.CaptureMethodId = terminal.CaptureMethodId;
-            sale.TradeRepresentativeId = terminal.TradeRepresentative?.TradeRepresentativeId;
-            sale.TradeRepresentativeGroupId = terminal.TradeRepresentative?.TradeRepresentativeGroupId;
+            sale.TradeRepresentativeId = tradeRepresentative?.TradeRepresentativeId;
+            sale.TradeRepresentativeGroupId = tradeRepresentative?.TradeRepresentativeGroupId;
             sale.AcquirersId = model.AcquirersId;
             sale.PaymentGatewayId = model.PaymentGatewayId;
             sale.GatewayStatusId = model.GatewayStatusId;
